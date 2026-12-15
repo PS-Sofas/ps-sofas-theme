@@ -1,0 +1,928 @@
+{%- comment -%}
+  ----------------------------------------------------------------------------------------------------------------------
+  PRODUCT INFO
+  ----------------------------------------------------------------------------------------------------------------------
+
+  This snippet renders all the blocks of a given product. It uses the blocks of the section currently in use (there is
+  no need to manually pass the section as it is globally available)
+
+  ********************************************
+  Supported variables
+  ********************************************
+
+  * product: the product on which to render the information (if blank, it renders placeholder information)
+  * product_form_id: the ID of the product form
+  * context: the context of the product info. Can be "main_product", "featured_product" or "quick_buy"
+{%- endcomment -%}
+
+{% assign accessories_count = product.metafields.custom.accessories.value.count %}
+{% assign has_accessories = false %}
+
+{% if accessories_count > 0 %}
+  {% assign has_accessories = true %}
+{% endif %}
+
+{%- liquid
+  assign is_reverse_options = product.metafields.picker.is_reverse_options
+  assign preselect_variant = product.metafields.card.preselect_variant.value
+  assign target = product.selected_or_first_available_variant
+  if preselect_variant.product.id == product.id and product.selected_variant == blank
+    assign target = preselect_variant
+  endif
+-%}
+<safe-sticky class="product-info {% if is_reverse_options == true %}product-info--reverse-options{% endif %}">
+  {%- assign inside_block_group_context = false -%}
+  {%- assign current_block_group_name = '' -%}
+  {%- assign current_block_group_counter = 0 -%}
+
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign previous_block_index = forloop.index0 | minus: 1
+      assign next_block_index = forloop.index0 | plus: 1
+      assign previous_block = section.blocks[previous_block_index]
+      assign next_block = section.blocks[next_block_index]
+
+      comment
+        You can use your own condition to create smart grouping. When two or more blocks match the condition, they are
+        automatically grouped by a div that will take the desired class. This can even work for more than 2 elements
+        (for instance if you specify accordion follow by an accordion). The theme takes care of properly opening and
+        closing the group for proper HTML. In order to make it work, you need to create one condition explaining when
+        to enter into the group, and you need to indicate a block_group_class and block_group_name. Most of the time,
+        the two will be identical. However, the block_group_name must be unique. This means that as long as the block_group_name
+        stays the same, then another group will not be created as long as the conditions match.
+      endcomment
+
+      assign allow_block_group = true
+
+      if block.type == 'offer' and next_block.type == 'offer'
+        assign block_group_class = 'product-info__offer-list'
+        assign block_group_name = 'product-info__offer-list'
+      elsif block.type == 'collapsible_text' and next_block.type == 'collapsible_text'
+        assign block_group_class = 'accordion-group'
+        assign block_group_name = 'accordion-group'
+      elsif block.type == 'collapsible_text' and next_block.type == 'description' and product.description != blank and next_block.settings.collapse_content
+        assign block_group_class = 'accordion-group'
+        assign block_group_name = 'accordion-group'
+      elsif block.type == 'description' and product.description != blank and block.settings.collapse_content and next_block.type == 'collapsible_text'
+        assign block_group_class = 'accordion-group'
+        assign block_group_name = 'accordion-group'
+      else
+        assign allow_block_group = false
+        assign block_group_class = ''
+        assign current_block_group_name = ''
+      endif
+
+      if allow_block_group
+        assign new_block_group_name = block_group_name
+
+        if inside_block_group_context == true and new_block_group_name != current_block_group_name
+          assign allow_block_group = false
+        else
+          assign current_block_group_name = new_block_group_name
+        endif
+      endif
+    -%}
+
+    {%- capture block_content -%}
+      {%- case block.type -%}
+        {%- when '@app' -%}
+          {%- render block -%}
+
+        {%- when 'vendor' -%}
+          {%- if product.vendor != blank -%}
+            <div class="product-info__vendor">
+              {%- render 'vendor' with product.vendor -%}
+            </div>
+          {%- endif -%}
+
+        {%- when 'title' -%}
+          {%- capture title_name -%}
+            {%- if block.settings.fit_one_line -%}
+              {%- render 'pdp-fit-text' -%}
+              <fit-text>{{- product.title -}}</fit-text>
+            {%- else -%}
+              {{- product.title -}}
+            {%- endif -%}
+          {%- endcapture -%}
+          {%- capture title_content -%}
+            {{- title_name -}}
+            {%- if product.metafields.custom.style != blank -%}
+              <span class="product-info__title-style">[ {{ product.metafields.custom.style.value }} ]</span>
+            {%- endif -%}
+          {%- endcapture -%}
+          {%- capture title_style -%}margin-top: {{ block.settings.margin_top_desktop | default: 10 }}px !important; margin-bottom: {{ block.settings.margin_bottom_desktop | default: 10 }}px !important;{%- endcapture -%}
+          {%- if request.page_type == 'product' -%}
+            <h1 class="product-info__title {{ block.settings.heading_tag }}" style="{{ title_style }}">
+              {{- title_content -}}
+            </h1>
+          {%- else -%}
+            <h2 class="product-info__title {{ block.settings.heading_tag }}" style="{{ title_style }}">
+              <a href="{{ product.url }}">{{ title_content }}</a>
+            </h2>
+          {%- endif -%}
+
+        {%- when 'badges' -%}
+          {%- render 'product-badges', product: product, variant: target, context: 'product', types: 'custom', class: 'product-info__badge-list' -%}
+
+        {%- when 'sku' -%}
+          {% if target.sku != blank %}
+            <variant-sku class="product-info__sku text-xs text-subdued">
+              {{- 'product.general.sku' | t }} {{ target.sku -}}
+            </variant-sku>
+          {%- endif -%}
+
+        {%- when 'price' -%}
+          {%- if target != nil -%}
+            <div class="product-info__price">
+              {%- if next_block.type == 'rating' -%}
+                {%- render 'product-rating',
+                  product: product,
+                  show_empty: next_block.settings.show_empty,
+                  custom_snippet: next_block.settings.custom_snippet,
+                  block: next_block -%}
+              {%- endif -%}
+              <div class="rating-with-text">
+                {%- render 'price-list', variant: target, size: 'xlg', reflect_compare_price_change: true -%}
+                {%- render 'product-badges', types: 'sold_out, discount', variant: target, product: product, context: 'product', class: 'product-info__badge-list' -%}
+
+                {%- comment -%}If the next block is a rating block, then we add it as part of this one to have it inline{%- endcomment -%}
+
+              </div>
+
+              {%- if block.settings.show_taxes_notice -%}
+                <p class="text-sm text-subdued">
+                  {%- if cart.taxes_included -%}
+                    {{ 'product.general.taxes_included' | t }}
+                  {%- else -%}
+                    {{ 'product.general.taxes_excluded' | t }}
+                  {%- endif -%}
+
+                  {%- if shop.shipping_policy.body != blank -%}
+                    {{ 'product.general.shipping_policy_html' | t: link: shop.shipping_policy.url }}
+                  {%- endif -%}
+                </p>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+        {%- when 'promo_timer' -%}
+          {%- comment -%} Source toggle: global theme settings vs this block's own settings {%- endcomment -%}
+          {%- liquid
+            if block.settings.use_global_promo
+              assign pt_first_load = settings.promo_timer_first_load
+              assign pt_text = settings.promo_timer_text
+              assign pt_discount_code = settings.promo_timer_discount_code
+              assign pt_timer_text = settings.promo_timer_timer_text
+              assign pt_end_date = settings.promo_timer_end_date
+              assign pt_background_image = settings.promo_timer_background_image
+              assign pt_background_gradient = settings.promo_timer_background_gradient
+              assign pt_text_color = settings.promo_timer_text_color
+              assign pt_values_text_color = settings.promo_timer_values_text_color
+            else
+              assign pt_first_load = block.settings.first_load
+              assign pt_text = block.settings.text
+              assign pt_discount_code = block.settings.discount_code
+              assign pt_timer_text = block.settings.timer_text
+              assign pt_end_date = block.settings.timer_end_date
+              assign pt_background_image = block.settings.background_image
+              assign pt_background_gradient = block.settings.background_gradient
+              assign pt_text_color = block.settings.text_color
+              assign pt_values_text_color = block.settings.values_text_color
+            endif
+          -%}
+          {%- assign show_promo_timer = true -%}
+          {%- if pt_end_date != blank -%}
+            {%- assign current_timestamp = 'now' | date: '%s' | plus: 0 -%}
+            {%- assign timer_end_timestamp = pt_end_date | date: '%s' | plus: 0 -%}
+            {%- if timer_end_timestamp > 0 and timer_end_timestamp <= current_timestamp -%}
+              {%- assign show_promo_timer = false -%}
+            {%- endif -%}
+          {%- endif -%}
+
+          {%- if target != nil and show_promo_timer -%}
+            {%- assign content_class = 'product-info__promo-timer relative countdown-timer-container' -%}
+            {% if pt_first_load == true %}
+              {%- assign content_class = 'product-info__promo-timer relative countdown-timer-container product-info__promo-timer--load' -%}
+            {% endif %}
+            <div {% render 'surface', class: content_class, background_gradient: pt_background_gradient, text_color: pt_text_color %}>
+              {% # theme-check-disable %}
+              {%- if pt_background_image != blank -%}
+                <img
+                  class="object-fill"
+                  src="{{ pt_background_image | img_url: 'master' }}"
+                  alt="{{ pt_background_image.alt }}"
+                  loading="lazy">
+              {%- endif -%}
+              {% # theme-check-enable %}
+              <div class="product-info__promo-timer-inner relative z-index-1 v-stack gap-4">
+                {%- if pt_text != blank -%}
+                  <div class="product-info__promo-timer-text">
+                    {{- pt_text -}}
+                  </div>
+                {%- endif -%}
+                {%- if pt_discount_code != blank or pt_timer_text != blank -%}
+                  <div class="product-info__promo-timer-footer h-stack justify-between gap-2">
+                    {%- if pt_discount_code != blank -%}
+                      <div class="product-info__promo-timer-dcode h5">
+                        {{- pt_discount_code -}}
+                      </div>
+                    {%- endif -%}
+                    {%- if pt_timer_text != blank -%}
+                      <div class="product-info__promo-timer-timer h-stack" style="color: {{ pt_values_text_color }}">
+                        {{- pt_timer_text -}}
+                      </div>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+
+        {%- when 'rating' -%}
+          {%- comment -%}If the previous block is of type price, then the rating has been rendered inside it so we do not render it twice{%- endcomment -%}
+
+          {%- if previous_block.type != 'price' -%}
+            <div class="product-info__rating">
+              {%- render 'product-rating',
+                product: product,
+                custom_snippet: block.settings.custom_snippet,
+                show_empty: block.settings.show_empty,
+                block: block -%}
+            </div>
+          {%- endif -%}
+
+        {%- when 'payment_terms' -%}
+          <payment-terms class="product-info__payment-terms">
+            {%- capture product_installment_form_id -%}{{ product_form_id }}-product-installment-form{%- endcapture -%}
+
+            {%- form 'product', product, id: product_installment_form_id -%}
+              <input type="hidden" name="id" value="{{ target.id }}">
+              {{- form | payment_terms -}}
+            {%- endform -%}
+          </payment-terms>
+
+        {%- when 'separator' -%}
+          <hr class="product-info__separator">
+
+        {%- when 'description' -%}
+          {%- if block.settings.collapse_content -%}
+            {%- if product.description != blank -%}
+              {%- capture accordion_title -%}{{ 'product.general.description' | t }}{%- endcapture -%}
+              {%- capture accordion_content -%}<div class="prose">{{ product.description }}</div>{%- endcapture -%}
+
+              {%- assign icon = block.settings.custom_icon | default: block.settings.icon -%}
+              {%- render 'accordion', withPlus: true, title: accordion_title, content: accordion_content, icon: icon, icon_width: block.settings.icon_width, class: 'product-info__accordion', block: block -%}
+            {%- endif -%}
+          {%- else -%}
+            {%- if product.description != blank -%}
+              <div class="product-info__description">
+                <div class="prose">
+                  {{- product.description -}}
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endif -%}
+
+        {%- when 'zepto_variant_picker' -%}
+          {%- liquid
+            assign card_title = block.settings.option_name
+            assign card_handle = block.settings.option_handle
+            assign card_image = block.settings.image
+
+            if card_handle == ''
+              assign card_handle = block.settings.option_name | handle
+            endif
+          -%}
+        
+          <div
+            class="variant-picker__option--zepto"
+            option-placement="{{ block.settings.option_visibility }}"
+            data-option-name="{{ card_title }}"
+            data-option-name-slug="{{ card_title | handle }}"
+            {%- if block.settings.checkbox_title != blank -%} data-checkbox-title="{{ block.settings.checkbox_title | escape }}" {%- endif -%}
+            {%- if block.settings.add_options_activation_checkbox -%} data-option-has-toggler="true" {%- endif -%}
+          >
+            {%- if block.settings.add_options_activation_checkbox -%}
+              <div
+                class="variant-picker__radiobuttons-options-toggler pplr-checkbox radioButtonsOptionsToggler"
+                data-toggle-target-index="{{ block.settings.options_activation_checkbox_target_index | default: 1 }}"
+              >
+                <label class="pplrlabel flex-1 w-100 gap-0">
+                  <input type="checkbox" onchange="toggleInlineRadioButton(this);window.PPLR_CAlCULATE_PRICE();"
+                    class="pplrcheckbox" name="properties[{{ card_title }} enable]"
+                    form="{{ product_form_id }}">
+                  {{ block.settings.options_activation_checkbox_label }}
+                </label>
+              </div>
+            {%- endif -%}
+            {%- style %}
+              .product-personalizer .pplr-wrapper.pplr-{{ card_handle }} {
+                --position-type: {{ block.settings.option_visibility }};
+              }
+              {% if block.settings.option_visibility == 'popup' %}
+                div:not([custom-zepto-drawer="open"]) > .product-personalizer .pplr-wrapper.pplr-{{ card_handle }} {
+                  display: none !important;
+                  --position-type: "popup";
+                }
+
+              {% elsif block.settings.option_visibility == 'buybox' %}
+                div[custom-zepto-drawer="open"] > .product-personalizer .pplr-wrapper.pplr-{{ card_handle }} {
+                  display: none !important;
+                  --position-type: "buybox";
+                }
+              {% endif %}
+
+              {% if block.settings.option_type == 'colors' %}
+                .product-personalizer .pplr-wrapper.pplr-{{ card_handle }} .pplr_thumb_image.pplr-swatch-main .pplr-swatch-element:not(a).pplrimage {
+                  --width: 42px;
+                  --image-width: 100%;
+                  border: none;
+                }
+              
+                .product-personalizer .pplr-wrapper.pplr-{{ card_handle }} .pplr-swatch-main {
+                  justify-content: start;
+                }
+                
+                .product-personalizer .pplr-wrapper.pplr-{{ card_handle }} .img_dropdown {
+                  display: none !important;
+                }
+              {% endif %}
+
+              {% if block.settings.option_type == "add_ons" %}
+                .product-personalizer .pplr-wrapper.pplr-{{ card_handle }} {
+                  border-bottom: none;
+
+                  .pplrlabel {
+                    gap: var(--spacing-3);
+                    font-size: var(--text-lg) !important;
+                    position: relative;
+
+                    &:before {
+                      content: "";
+                      background: #ac894c;
+                      width: 20px;
+                      height: 20px;
+                      background-image: var(--plus-svg-url);
+                      background-repeat: no-repeat;
+                      border-radius: 50%;
+                      background-size: 10px;
+                      background-position: center;
+                    }
+                  }
+
+                  .pplr_thumb_image {
+                    border: none !important;
+                    padding: 0 !important;
+                  }
+
+                  span.ppdata {
+                    font-size: 13px;
+                    font-weight: 600;
+                    line-height: 1.1;
+                  }
+
+                  .pplrimage.selected {
+                    border-color: #272727 !important;
+                      &:after {
+                        content: "";
+                        background-image: var(--chekbox-solid-svg-url) !important;
+                        background: #fff;
+                        border-radius: 50%;
+                        background-size: contain;
+                    }
+                  }
+
+                  & span.pplrimage {
+                    --gap: 16px !important;
+                    overflow: hidden!important;
+                    border-radius: 10px !important;
+                    position: relative  !important;
+                    background-color: #f6f6f6 !important;
+                    border: 2px solid transparent !important;
+                    display: block  !important;
+                    height: auto !important;
+                    aspect-ratio: auto !important;
+
+                    .img_dropdown {
+                      text-align: center;
+                      padding: 6px;
+                    }
+                    &:before {
+                      box-shadow: none !important;
+                      background-size: cover !important;
+                      aspect-ratio: 1.4 !important;
+                    }
+                  }
+                }
+              {% endif %}
+              
+              {% if card_image != blank %}
+                div[custom-zepto-drawer="open"] > .product-personalizer .pplr-wrapper.pplr-{{ card_handle }} .pplrlabel::before {
+                  content: '';
+                  display: inline-block;
+                  height: 50px;
+                  width: 50px;
+                  flex-shrink: 0;
+                  margin-right: 35px;
+                  background: url({{ card_image | image_url: width: 100, height: 100 }}) center / cover no-repeat;
+                }
+              {% endif %}
+            {% endstyle -%}
+
+            {%- assign card_drawer = block.settings.drawer -%}
+            {%- capture card_drawer_id -%}pplr-drawer-{{ block.id }}-{{ product_form_id }}{%- endcapture -%}
+
+            {%- if card_drawer != blank -%}
+              <button aria-controls="{{ card_drawer_id }}" aria-expanded="false">info</button>
+              <x-drawer id="{{ card_drawer_id }}" class="drawer drawer--lg">
+                <span
+                  class="h5"
+                  slot="header"
+                >
+                  {{ card_title }}
+                </span>
+
+                <div class="prose">
+                  {{- block.settings.drawer -}}
+                </div>
+              </x-drawer>
+            {%- endif -%}
+          </div>
+
+        {%- when 'variant_picker' -%}
+          <div class="product-info__variant-picker">
+            {%- render 'variant-picker', 
+              product: product, 
+              form_id: product_form_id,
+              update_url: update_url, 
+              hide_sold_out_variants: block.settings.hide_sold_out_variants, 
+              section: section,
+              block: block,
+              load_color_popup: true,
+              variant: target
+            -%}
+          </div>
+
+        {%- when 'product_variations' -%}
+          {%- assign contains_product = false -%}
+
+          {%- for product_variation in block.settings.products -%}
+            {%- if product_variation == product -%}
+              {%- assign contains_product = true -%}
+            {%- endif -%}
+          {%- endfor -%}
+
+          {%- if contains_product -%}
+            {%- comment -%}
+              IMPLEMENTATION NOTE: this feature allows to connect different products on the same page. It is therefore
+              visually similar to a variant picker, although it does not share the functionality
+            {%- endcomment -%}
+
+            <div class="product-info__product-picker">
+              <div class="variant-picker">
+                <fieldset class="variant-picker__option">
+                  {%- assign metafield_parts = block.settings.option_value_metafield | split: '.' -%}
+                  {%- assign metafield_namespace = metafield_parts | first -%}
+                  {%- assign metafield_key = metafield_parts | last -%}
+
+                  {%- if block.settings.option_name != blank -%}
+                    <div class="variant-picker__option-info">
+                      <div class="h-stack gap-2">
+                        <legend class="text-subdued">{{ block.settings.option_name }}:</legend>
+                        <span>{{ product.metafields[metafield_namespace][metafield_key].value | escape }}</span>
+                        {% render 'product-option-details-popup', option_name: block.settings.option_name %}
+                      </div>
+
+                    </div>
+                  {%- endif -%}
+
+                  <div class="variant-picker__option-values wrap gap-1">
+                    {%- for product_variation in block.settings.products -%}
+                      {%- assign label = product_variation.metafields[metafield_namespace][metafield_key].value -%}
+
+                      {%- if product_variation == product -%}
+                        {%- assign selected = true -%}
+                      {%- else -%}
+                        {%- assign selected = false -%}
+                      {%- endif -%}
+
+                      {%- case block.settings.selector_style -%}
+                        {%- when 'swatch' -%}
+                          {%- render 'option-value', type: 'swatch', url: product_variation.url, label: label, selected: selected -%}
+
+                        {%- when 'variant_image' -%}
+                          {%- render 'option-value', type: 'thumbnail', url: product_variation.url, label: label, image: product_variation.featured_media, selected: selected, bordered: true -%}
+
+                        {%- when 'block' -%}
+                          {%- render 'option-value', type: 'block', url: product_variation.url, label: label, selected: selected -%}
+
+                        {%- when 'block_swatch' -%}
+                          {%- render 'option-value', type: 'block', url: product_variation.url, label: label, selected: selected, show_swatch: true -%}
+                      {%- endcase -%}
+                    {%- endfor -%}
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+          {%- endif -%}
+
+        {%- when 'line_item_property' -%}
+          {%- if block.settings.label != blank -%}
+            {%- capture name -%}properties[{{ block.settings.label | escape }}]{%- endcapture -%}
+
+            <div class="product-info__property">
+              {%- if block.settings.type == 'text' -%}
+                {%- if block.settings.allow_long_text -%}
+                  {%- render 'input', label: block.settings.label, name: name, form: product_form_id, multiline: 4, required: block.settings.required, maxlength: block.settings.max_length -%}
+                {%- else -%}
+                  {%- render 'input', type: 'text', label: block.settings.label, name: name, form: product_form_id, required: block.settings.required, maxlength: block.settings.max_length -%}
+                {%- endif -%}
+              {%- else -%}
+                {%- render 'checkbox', label: block.settings.label, name: name, required: block.settings.required, form: product_form_id -%}
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+        {%- when 'quantity_selector' -%}
+          {%- if product.available -%}
+            {%- assign variant = target -%}
+
+            <div class="product-info__quantity-selector">
+              <div class="form-control">
+                <label for="{{ product_form_id }}-quantity" class="block-label text-subdued">{{- 'product.quantity.label' | t -}}:</label>
+
+                <quantity-selector class="quantity-selector">
+                  <button type="button" class="quantity-selector__button" aria-label="{{ 'product.quantity.decrease_quantity' | t }}">{% render 'icon' with 'minus', width: 10, height: 2 %}</button>
+                  <input id="{{ product_form_id }}-quantity" type="number" is="quantity-input" inputmode="numeric" class="quantity-selector__input" name="quantity" form="{{ product_form_id }}" value="{{ variant.quantity_rule.min | default: 1 }}" step="{{ variant.quantity_rule.increment }}" min="{{ variant.quantity_rule.min }}" {% if variant.quantity_rule.max != nil %}max="{{ variant.quantity_rule.max }}"{% endif %} autocomplete="off">
+                  <button type="button" class="quantity-selector__button" aria-label="{{ 'product.quantity.increase_quantity' | t }}">{% render 'icon' with 'plus', width: 10, height: 10 %}</button>
+                </quantity-selector>
+              </div>
+
+              {%- liquid
+                assign quantity_rules = ''
+
+                if variant.quantity_rule.min > 1
+                  assign rule = 'product.quantity.minimum_of' | t: min: variant.quantity_rule.min
+                  assign quantity_rules = quantity_rules | append: ' / ' | append: rule
+                endif
+
+                if variant.quantity_rule.max != nil
+                  assign rule = 'product.quantity.maximum_of' | t: max: variant.quantity_rule.max
+                  assign quantity_rules = quantity_rules | append: ' / ' | append: rule
+                endif
+
+                if variant.quantity_rule.increment > 1
+                  assign rule = 'product.quantity.increment_of' | t: step: variant.quantity_rule.increment
+                  assign quantity_rules = quantity_rules | append: ' / ' | append: rule
+                endif
+              -%}
+
+              {%- if quantity_rules != blank -%}
+                <p class="text-subdued text-sm">{{ quantity_rules | remove_first: ' / ' | capitalize }}</p>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+        {%- when 'volume_pricing' -%}
+          {%- render 'volume-pricing-table', variant: target -%}
+
+        {%- when 'inventory' -%}
+          <div class="product-info__inventory">
+            {%- render 'inventory', variant: target, low_threshold: block.settings.low_inventory_threshold, form_id: product_form_id -%}
+          </div>
+
+        {%- when 'shipping_conditions' -%}
+          {%- if request.page_type != 'password' -%}
+            {% render 'product-shipping-conditions', variant:target %}
+          {%- endif -%}
+
+        {%- when 'buy_buttons' -%}
+          {%- assign main_form_exists = true -%}
+
+          {%- if request.page_type != 'password' -%}
+            <div class="product-info__buy-buttons v-stack gap-4">
+              <div class="product-info__buy-buttons-top h-stack wrap gap-2">
+                <div class="swym-wishlist-button-bar"></div>
+
+                {%- # Split payment -%}
+                {%- assign card_button_label = block.settings.split_payment_button_label -%}
+
+                {%- if card_button_label != blank -%}
+                  {%- assign card_popup_content = block.settings.split_payment_popup_content -%}
+
+                  {%- if card_popup_content != blank -%}
+                    {%- assign card_drawer_id = 'product-split-payment-drawer' -%}
+                  {%- endif -%}
+
+                  <button
+                    type="button"
+                    class="product-info__split-payment h-stack justify-center grow"
+                    {% if card_popup_content != blank %}aria-controls="{{ card_drawer_id | escape }}" aria-expanded="false"{% endif %}
+                  >
+                    {%- assign card_variant = target -%}
+                    {%- capture card_amount_html -%}
+                      <span class="shopPaySplitPrice">{{ card_variant.price | divided_by: 4 | money }}</span>
+                    {%- endcapture -%}
+
+                    <div class="product-info__split-payment-inner h-stack gap-3">
+                      <span class="product-info__split-payment-text">
+                        {%- assign card_replace = '{amount}' -%}
+                        {{ card_button_label | replace: card_replace, card_amount_html }}
+                      </span>
+
+                      {%- assign card_button_image = block.settings.split_payment_button_image -%}
+                      {%- if card_button_image != blank -%}
+                        {%- capture card_style -%}
+                          --media-ratio: {{ card_button_image.aspect_ratio }};
+                        {%- endcapture -%}
+                        {{- card_button_image | image_url: height: 36 | image_tag: class: 'icon', style: card_style -}}
+                      {%- endif -%}
+                    </div>
+                  </button>
+
+                  {%- if card_popup_content != blank -%}
+                    <x-drawer id="{{ card_drawer_id }}" class="drawer drawer--lg">
+                      <span class="h5" slot="header">
+                        {%- if card_button_image != blank -%}
+                          {%- capture card_style -%}
+                            height: 18px;
+                            width: auto;
+                            aspect-ratio: {{ card_button_image.aspect_ratio }};
+                          {%- endcapture -%}
+                          {{- card_button_image | image_url: height: 36 | image_tag: class: 'icon', style: card_style -}}
+                        {%- endif -%}
+                      </span>
+
+                      <div class="prose">
+                        {{ card_popup_content }}
+                      </div>
+                    </x-drawer>
+                  {%- endif -%}
+                {%- endif -%}
+                {%- # /Split payment -%}
+
+                <payment-terms hidden class="product-info__payment-terms">
+                  {%- capture product_installment_form_id -%}{{ product_form_id }}-product-installment-form{%- endcapture -%}
+
+                  {%- form 'product', product, id: product_installment_form_id -%}
+                    <input type="hidden" name="id" value="{{ target.id }}">
+                    {{- form | payment_terms -}}
+                  {%- endform -%}
+                </payment-terms>
+              </div>
+              {%- render 'buy-buttons', product: product, form_id: product_form_id, show_payment_button: block.settings.show_payment_button, show_gift_card_recipient: block.settings.show_gift_card_recipient, atc_button_background: block.settings.atc_button_background, atc_button_text_color: block.settings.atc_button_text_color, payment_button_background: block.settings.payment_button_background, payment_button_text_color: block.settings.payment_button_text_color, has_complementary_products: has_accessories, variant: target -%}
+            </div>
+          {%- endif -%}
+
+        {%- when 'pickup_availability' -%}
+          <div class="product-info__pickup-availability">
+            {%- render 'pickup-availability', product_variant: target -%}
+          </div>
+
+        {%- when 'text' -%}
+          {%- if block.settings.text != blank -%}
+            <div class="product-info__text">
+              <div class="prose">
+                {{- block.settings.text -}}
+              </div>
+            </div>
+          {%- endif -%}
+
+        {%- when 'social_proof' -%}
+          <div class="product-info__social-proof">
+            {%- render 'pdp-buybox-social-proof', block: block, product: product -%}
+          </div>
+
+        {%- when 'icon_link' -%}
+          <div class="product-info__icon-link">
+            {%- render 'pdp-buybox-icon-link', block: block -%}
+          </div>
+
+        {%- when 'collapsible_text' -%}
+          {%- if block.settings.title != blank -%}
+            {%- liquid
+              comment
+                Content source priority: Custom HTML > HTML metafield > Page > richtext Content
+              endcomment
+              assign accordion_body = block.settings.custom_html
+              if accordion_body == blank
+                assign accordion_body = block.settings.content_metafield
+              endif
+              if accordion_body == blank
+                assign accordion_body = block.settings.page.content
+              endif
+              if accordion_body == blank
+                assign accordion_body = block.settings.content
+              endif
+            -%}
+            {%- capture accordion_content -%}<div class="prose">{{ accordion_body }}</div>{%- endcapture -%}
+
+            {%- assign icon = block.settings.custom_icon | default: block.settings.icon -%}
+            {%- assign css_class = 'product-info__accordion' | append: ' ' | append: block.settings.css_class -%}
+            {% assign is_empty = false %}
+            {% if accordion_body == blank %}
+              {% assign is_empty = true %}
+            {% endif %}
+            {%- render 'accordion', withPlus:true, title: block.settings.title, content: accordion_content, icon: icon, icon_width: block.settings.icon_width, icon_background: block.settings.icon_background, icon_background_color: block.settings.icon_background_color, class: css_class, block: block, is_empty: is_empty -%}
+          {%- endif -%}
+
+        {%- when 'image' -%}
+          {%- if block.settings.image != blank -%}
+            <div class="product-info__image">
+              {%- capture sizes -%}{{ block.settings.max_width }}px{%- endcapture -%}
+              {%- capture widths -%}{{ block.settings.max_width }}, {{ block.settings.max_width | times: 2 | at_most: block.settings.image.width }}{%- endcapture -%}
+              {%- capture style -%}width: {{ block.settings.max_width }}px; {% if block.settings.alignment == 'center' %}margin-inline: auto{% elsif block.settings.alignment == 'end' %}margin-inline-start: auto;{% endif %}{%- endcapture -%}
+              {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: style: style, sizes: sizes, widths: widths -}}
+            </div>
+          {%- endif -%}
+
+        {%- when 'button' -%}
+          {%- if block.settings.text != blank or block.settings.extended_text != blank -%}
+            {%- assign block_label = block.settings.text -%}
+            {%- if block.settings.extended_text != blank -%}
+              {%- assign block_label = block.settings.extended_text -%}
+            {%- endif -%}
+            {%- assign block_link = block.settings.link -%}
+            {%- if block.settings.dynamic_link != blank -%}
+              {%- assign block_link = block.settings.dynamic_link -%}
+            {%- endif -%}
+            <div class="product-info__button">
+              {%- render 'button', content: block_label, href: block_link, size: block.settings.size, style: block.settings.style, stretch: block.settings.stretch, background: block.settings.background, text_color: block.settings.text_color -%}
+            </div>
+          {%- endif -%}
+
+        {%- when 'liquid' -%}
+          {%- if block.settings.liquid != blank -%}
+            <div class="product-info__liquid {{ block.settings.css_class }}">
+              {{ block.settings.liquid }}
+            </div>
+          {%- endif -%}
+
+        {%- when 'associated_products' -%}
+          <product-recommendations class="block" product="{{ product.id }}" limit="{{ block.settings.products_count }}" intent="complementary">
+            {%- if recommendations.performed and recommendations.products_count > 0 -%}
+              <div class="product-info__complementary-products v-stack gap-3 sm:gap-4">
+                {%- assign carousel_id = 'carousel-' | append: block.id -%}
+
+                {%- if block.settings.title != blank or block.settings.stack_products == false and recommendations.products_count > 1 -%}
+                  <div class="h-stack justify-between gap-4">
+                    {%- if block.settings.title != blank -%}
+                      <div class="product-info__complementary-header bold h-stack gap-3">
+                        <span class="circle-chevron">
+                          {%- render 'icon' with 'plus' -%}
+                        </span>
+                        <span class="grow">{{ block.settings.title | escape }}</span>
+                      </div>
+                    {%- endif -%}
+
+                    {%- if block.settings.stack_products == false and recommendations.products_count > 1 -%}
+                      <div class="h-stack gap-2 hidden sm:flex">
+                        <button is="prev-button" class="circle-chevron hover:colors" aria-controls="{{ carousel_id }}" aria-label="{{ 'general.accessibility.previous' | t | escape }}" disabled>{%- render 'icon' with 'chevron-left-small', direction_aware: true -%}</button>
+                        <button is="next-button" class="circle-chevron hover:colors" aria-controls="{{ carousel_id }}" aria-label="{{ 'general.accessibility.next' | t | escape }}">{%- render 'icon' with 'chevron-right-small', direction_aware: true -%}</button>
+                      </div>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+
+                {%- capture horizontal_products -%}
+                  {%- for associated_product in recommendations.products -%}
+                    {%- render 'horizontal-product', product: associated_product, show_add_to_cart: true, background: block.settings.background, text_color: block.settings.text_color, variant: target -%}
+                  {%- endfor -%}
+                {%- endcapture -%}
+
+                {%- assign horizontal_products_blends = true -%}
+                {%- assign section_background = section.settings.background_gradient | default: section.settings.background | default: settings.background -%}
+
+                {%- if block.settings.background != 'rgba(0,0,0,0)' and block.settings.background != blank and block.settings.background != section_background -%}
+                  {%- assign horizontal_products_blends = false -%}
+                {%- endif -%}
+
+                {%- if block.settings.addons_mode -%}
+                  {%- assign addons_count = 0 -%}
+                  {%- for addon in recommendations.products -%}
+                    {%- if addon.available -%}
+                      {%- assign addons_count = addons_count | plus: 1 -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                  <div class="pdp-addons pdpAddons">
+                    <div class="pdp-addons--grid v-stack gap-2.5">
+                      {%- for addon in recommendations.products -%}
+                        {%- assign addon_variant = addon.first_available_variant -%}
+                        {%- assign addon_id = 'addon' | append: block.id | append: addon_variant.id -%}
+                        <div class="pdp-addon--cell{% if forloop.index > 3 %} mod-extra3{% endif %}">
+                          <input type="checkbox" id="{{ addon_id }}" name="product-addon" form="{{ product_form_id }}"
+                            class="sr-only pdp-addon--input" value="{{ addon_variant.id }}">
+                          <label class="pdp-addon--unit text-center" for="{{ addon_id }}">
+                            <div class="pdp-addon--unit-img">
+                              {% # theme-check-disable %}
+                              <img src="{{ addon.featured_media | img_url: 'master' }}" alt="{{ addon.title }}"
+                                class="object-fill" loading="lazy">
+                              {% # theme-check-disable %}
+
+                              {%- render 'icon' with 'check-solid', class: 'pdp-addon--unit-added' -%}
+                            </div>
+                            <div class="pdp-addon--unit-info text-center v-stack gap-1">
+                              <div class="pdp-addon--unit-title">
+                                {{ addon.title }}
+                              </div>
+                              <div class="pdp-addon--unit-price">
+                                + {{ addon.price | money }}
+                              </div>
+                            </div>
+                          </label>
+                        </div>
+                      {%- endfor -%}
+                    </div>
+                    {%- if addons_count > 3 -%}
+                      <button type="button" class="button button--outline pdp-addons--showmore w-full pdpAddonsShowmoreBtn">
+                        <span class="text-capitalize" style="color:#272727B3">{{ 'general.accessibility.show_more' | t }}</span>
+                        <span class="text-capitalize" style="color:#272727B3">{{ 'general.accessibility.show_less' | t }}</span>
+                        {%- render 'icon' with 'plus-solid', class: "icon-plus-toggle" -%}
+                        {%- render 'icon' with 'minus-solid', class: "icon-minus-toggle" -%}
+                      </button>
+                    {%- endif -%}
+                  </div>
+                {%- else -%}
+                  {%- if block.settings.stack_products -%}
+                    <div class="horizontal-product-list {% if horizontal_products_blends %}border divide-y rounded-xs{% else %}separate{% endif %}">
+                      {{- horizontal_products -}}
+                    </div>
+                  {%- else -%}
+                    <scroll-carousel selector=".horizontal-product" id="{{ carousel_id }}" class="horizontal-product-list-carousel {% unless horizontal_products_blends %}separate{% endunless %} scroll-area bleed sm:unbleed">
+                      <div class="horizontal-product-list {% if horizontal_products_blends %}divide-x{% else %}separate{% endif %}">
+                        {{- horizontal_products -}}
+                      </div>
+                    </scroll-carousel>
+                  {%- endif -%}
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          </product-recommendations>
+
+        {%- when 'offer' -%}
+          {%- if block.settings.title != blank or block.settings.content != blank -%}
+            {%- render 'offer', block: block -%}
+          {%- endif -%}
+
+        {%- when 'share_buttons' -%}
+          <div class="product-form__share justify-items-{{ block.settings.alignment | replace: 'left', 'start' | replace: 'right', 'end' }}">
+            <div class="product-info__share-buttons">
+              <div class="share-buttons">
+                <span class="text-subdued">{{- 'general.social.share' | t -}}</span>
+
+                <ul class="h-stack" role="list">
+                  <li><a href="{% render 'share-link', host: 'facebook', title: product.title, description: product.description, url: product.url %}" class="share-buttons__item" aria-label="{{ 'general.social.share_on' | t: social_media: 'Facebook' }}">{%- render 'icon' with 'facebook', width: 20, height: 20 -%}</a></li>
+                  <li><a href="{% render 'share-link', host: 'twitter', title: product.title, description: product.description, url: product.url %}" class="share-buttons__item" aria-label="{{ 'general.social.share_on' | t: social_media: 'Twitter' }}">{%- render 'icon' with 'twitter', width: 20, height: 20 -%}</a></li>
+                  <li><a href="{% render 'share-link', host: 'pinterest', title: product.title, description: product.description, url: product.url %}" class="share-buttons__item" aria-label="{{ 'general.social.share_on' | t: social_media: 'Pinterest' }}">{%- render 'icon' with 'pinterest', width: 20, height: 20 -%}</a></li>
+                  <li><a href="{% render 'share-link', host: 'email', title: product.title, description: product.description, url: product.url %}" class="share-buttons__item" aria-label="{{ 'general.social.share_email' | t }}">{%- render 'icon' with 'email' -%}</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <button is="share-button" class="product-info__native-share">
+              {%- render 'icon' with 'share' -%} {{- 'general.social.share' | t -}}
+            </button>
+          </div>
+      {%- endcase -%}
+    {%- endcapture -%}
+
+    {%- if allow_block_group and inside_block_group_context == false -%}
+      {%- assign inside_block_group_context = true -%}
+      {%- assign current_block_group_counter = current_block_group_counter | plus: 1 -%}
+      <div
+        class="product-info__block-group {{ block_group_class }} block-group-{{ current_block_group_counter }}"
+        data-group-type="{{ block_group_name }}"
+      >
+    {%- endif -%}
+
+    {%- if block_content != blank -%}
+      <div
+        class="product-info__block-item"
+        data-block-id="{{ block.id }}"
+        data-block-type="{{ block.type | replace: '_', '-' }}"
+        {% unless block.type == '@app' or block.type == 'accordion' %}
+          {{- block.shopify_attributes -}}
+        {% endunless %}
+      >
+        {{- block_content -}}
+      </div>
+    {%- endif -%}
+
+    {%- if inside_block_group_context and allow_block_group == false -%}
+      {%- assign inside_block_group_context = false -%}
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- comment -%}
+    IMPLEMENTATION NOTE: under rare circumstances, merchant may want to show selectors to allow variant selection, but hide
+    the add to cart button. This is however problematic as product info is changed based on the form, so we create a default
+    one if no buy buttons exists
+  {%- endcomment -%}
+
+  {%- unless main_form_exists -%}
+    {%- form 'product', product, id: product_form_id, hidden: true -%}
+      <input type="hidden" disabled name="id" value="{{ target.id }}">
+    {%- endform -%}
+  {%- endunless -%}
+</safe-sticky>

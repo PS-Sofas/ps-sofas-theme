@@ -1,0 +1,92 @@
+{%- stylesheet -%}
+  .swatches-details-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #0006;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+  }
+
+  .swatches-details-modal-overlay {
+    cursor: var(--cursor-close-svg-url) 28 28, auto;
+  }
+
+  .swatches-details-modal-overlay.active {
+    display: flex;
+  }
+
+  .swatches-details-modal {
+    border-radius: var(--modal-border-radius);
+    position: relative;
+    overflow: hidden;
+    max-width: 700px;
+    width: 25vw;
+    cursor: auto;
+  }
+
+  .swatches-details-modal-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: transparent;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    background-color: #fff;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+  }
+
+  body.swatches-details-modal-open {
+    overflow: hidden;
+  }
+
+  @media screen and (max-width: 699px) {
+    .swatches-details-modal {
+      width: 80vw;
+    }
+  }
+{%- endstylesheet -%}
+
+<div class="swatches-details-modal-overlay" id="swatches-details-modalOverlay">
+  <div
+    style="--modal-border-radius: {{settings.modal_border_radius}}px"
+    class="swatches-details-modal"
+    id="swatches-details-modalContent"
+  >
+    <button class="swatches-details-modal-close" id="swatches-details-modalCloseBtn"><span>&times;</span></button>
+    <div class="swatches-details-modal-content-inner" id="swatches-details-modal-content-inner"></div>
+  </div>
+</div>
+
+{% javascript %}
+  document.addEventListener('DOMContentLoaded', () => {
+    const overlay = document.getElementById('swatches-details-modalOverlay');
+    const closeBtn = document.getElementById('swatches-details-modalCloseBtn');
+    const swatchesDetailsModalContent = document.getElementById('swatches-details-modalContent');
+
+    closeBtn.addEventListener('click', () => {
+      overlay.classList.remove('active');
+      document.body.classList.remove('swatches-details-modal-open');
+    });
+
+    overlay.addEventListener('click', () => {
+      overlay.classList.remove('active');
+      document.body.classList.remove('swatches-details-modal-open');
+    });
+
+    swatchesDetailsModalContent.addEventListener('click', (e) => {
+      e.stopPropagation();
+    });
+  });
+{% endjavascript %}

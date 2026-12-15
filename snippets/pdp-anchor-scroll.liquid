@@ -1,0 +1,80 @@
+{%- comment -%}
+  ----------------------------------------------------------------------------------------------------------------------
+  PDP ANCHOR SCROLL
+  ----------------------------------------------------------------------------------------------------------------------
+
+  Robust in-page anchor scrolling for the product page.
+
+  The theme's global handler (theme.js) animates a smooth scroll to the target's
+  position at click time. If a target section changes height AFTER the click
+  (e.g. a Swiper carousel initializing, or lazy images loading), the animation
+  lands at the now-stale position and the page appears to jump back.
+
+  This handler intercepts same-page anchor clicks on the PDP and keeps the target
+  aligned to the top until the layout has settled (or a 1.5s safety timeout),
+  so scrolling to sections like the customer gallery works reliably.
+{%- endcomment -%}
+
+<script>
+  (function () {
+    function stabilize(target) {
+      var start = Date.now();
+      var last = null;
+      var stableFrames = 0;
+
+      (function step() {
+        target.scrollIntoView({ block: 'start' });
+        var top = target.getBoundingClientRect().top;
+
+        if (last !== null && Math.abs(top - last) < 1) {
+          stableFrames++;
+        } else {
+          stableFrames = 0;
+        }
+        last = top;
+
+        // Stop once the target position is stable for a few frames or after 1.5s.
+        if (stableFrames < 3 && Date.now() - start < 1500) {
+          requestAnimationFrame(step);
+        }
+      })();
+    }
+
+    document.addEventListener(
+      'click',
+      function (event) {
+        var link = event.target.closest('a[href*="#"]');
+        if (!link) return;
+
+        var url;
+        try {
+          url = new URL(link.href);
+        } catch (e) {
+          return;
+        }
+
+        if (
+          url.pathname !== window.location.pathname ||
+          url.search !== window.location.search ||
+          url.hash === ''
+        ) {
+          return;
+        }
+
+        var target;
+        try {
+          target = document.querySelector(url.hash);
+        } catch (e) {
+          return;
+        }
+        if (!target) return;
+
+        // Run before (and instead of) the theme's global smooth-scroll handler.
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        stabilize(target);
+      },
+      true // capture phase, so this runs before the theme's document-level delegate
+    );
+  })();
+</script>

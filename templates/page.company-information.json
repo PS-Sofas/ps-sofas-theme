@@ -1,0 +1,844 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "content_width": "80ch"
+      }
+    },
+    "video_UK3bEM": {
+      "type": "video",
+      "blocks": {
+        "play_qwrFx3": {
+          "type": "play",
+          "settings": {}
+        },
+        "heading_G8d67Q": {
+          "type": "heading",
+          "settings": {
+            "text": "Company Information& Verification",
+            "heading_tag": "h0"
+          }
+        }
+      },
+      "block_order": [
+        "play_qwrFx3",
+        "heading_G8d67Q"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "allow_transparent_header": false,
+        "autoplay": true,
+        "video_size": "sm",
+        "external_video_url": "",
+        "text_color": "#000000",
+        "overlay_color": "#f1e3b1",
+        "overlay_opacity": 100,
+        "mobile_text_position": "place-self-center text-center",
+        "desktop_text_position": "sm:place-self-center sm:text-center"
+      }
+    },
+    "image_with_text_overlay_tGmHjL": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "subheading_grXFka": {
+          "type": "subheading",
+          "settings": {
+            "text": "Premium Sofas LLC"
+          }
+        },
+        "heading_crYeDe": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "text": "Why customers love us",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_gnhyxA": {
+          "type": "richtext",
+          "settings": {
+            "content": "<h1>Company Information & Verification</h1><p>Buying a made-to-order sofa is a considered decision. You should know exactly who you are buying from, who supports your order, and where you can verify our company independently.<br/><br/><a href=\"/pages/about-us\" title=\"About us\">ABOUT US</a></p>"
+          }
+        },
+        "richtext_7hWj3i": {
+          "type": "richtext",
+          "disabled": true,
+          "settings": {
+            "content": "<h1>Company Information & Verification</h1><p>Buying a made-to-order sofa is a considered decision. You should know exactly who you are buying from, who supports your order, and where you can verify our company independently.<br/><br/><a href=\"/pages/about-us\" title=\"About us\">ABOUT US</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_grXFka",
+        "heading_crYeDe",
+        "richtext_gnhyxA",
+        "richtext_7hWj3i"
+      ],
+      "settings": {
+        "full_width": true,
+        "classname": "",
+        "allow_transparent_header": false,
+        "enable_parallax": false,
+        "image_size": "sm",
+        "mobile_text_position": "place-self-center text-center",
+        "desktop_text_position": "sm:place-self-center sm:text-center",
+        "text_color": "#000000",
+        "overlay_color": "#f1e3b1",
+        "overlay_opacity": 100
+      }
+    },
+    "image_with_text_overlay_J9ew4c": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "subheading_nkK9AW": {
+          "type": "subheading",
+          "settings": {
+            "text": "Handcrafted in the USA"
+          }
+        },
+        "heading_PGdPCK": {
+          "type": "heading",
+          "settings": {
+            "text": "We're crafting best quality",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_g78XGV": {
+          "type": "richtext",
+          "disabled": true,
+          "settings": {
+            "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_nkK9AW",
+        "heading_PGdPCK",
+        "richtext_g78XGV"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "classname": "",
+        "allow_transparent_header": false,
+        "enable_parallax": false,
+        "image_size": "md",
+        "image": "shopify://shop_images/about-us-media-section_png_014788b2-77f5-4712-9b7f-c19485272541.webp",
+        "mobile_text_position": "place-self-center text-center",
+        "desktop_text_position": "sm:place-self-center sm:text-center",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "impact_text_6XQh4Q": {
+      "type": "impact-text",
+      "blocks": {
+        "item_Qxb9Jj": {
+          "type": "item",
+          "settings": {
+            "title": "",
+            "subheading": "Registered company",
+            "content": "<p>U.S. Public Delaware record</p>",
+            "button_text": "",
+            "button_url": "",
+            "animate_impact_text": false,
+            "animate_impact_text_duration": 2
+          }
+        },
+        "item_cfLkfr": {
+          "type": "item",
+          "settings": {
+            "title": "",
+            "subheading": "Independent profiles",
+            "content": "<p>BBB & Trustpilot</p>",
+            "button_text": "",
+            "button_url": "",
+            "animate_impact_text": false,
+            "animate_impact_text_duration": 2
+          }
+        },
+        "item_qa4bGQ": {
+          "type": "item",
+          "settings": {
+            "title": "",
+            "subheading": "Real customer care",
+            "content": "<p>Phone & email support</p>",
+            "button_text": "",
+            "button_url": "",
+            "animate_impact_text": false,
+            "animate_impact_text_duration": 2
+          }
+        },
+        "item_CpcRYp": {
+          "type": "item",
+          "settings": {
+            "title": "",
+            "subheading": "Secure checkout",
+            "content": "<p>Protected payment options</p>",
+            "button_text": "",
+            "button_url": "",
+            "animate_impact_text": false,
+            "animate_impact_text_duration": 2
+          }
+        }
+      },
+      "block_order": [
+        "item_Qxb9Jj",
+        "item_cfLkfr",
+        "item_qa4bGQ",
+        "item_CpcRYp"
+      ],
+      "settings": {
+        "full_width": true,
+        "stack_mobile": true,
+        "text_alignment": "start",
+        "impact_text_style": "fill",
+        "text_divider": "none",
+        "impact_text_size_ratio": 1,
+        "background": "",
+        "background_gradient": "",
+        "heading_text_color": "",
+        "heading_gradient": "",
+        "text_color": "",
+        "button_background": "",
+        "button_text_color": ""
+      }
+    },
+    "custom_liquid_Cz6RU3": {
+      "type": "custom-liquid",
+      "name": "Custom Liquid",
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": true,
+        "remove_horizontal_spacing": true,
+        "liquid": "<section class=\"pscv\" aria-label=\"Independent company verification\">\n  <div class=\"pscv__shell\">\n    <header class=\"pscv__intro\">\n      <p class=\"pscv__eyebrow\">Independent verification</p>\n      <h2>Verify our company.</h2>\n      <p class=\"pscv__lead\">\n        You do not have to rely on our website alone. Use these public,\n        third-party sources to verify our company and review customer feedback\n        outside premium-sofas.com.\n      </p>\n    </header>\n\n    <div class=\"pscv__cards\">\n      <a\n        class=\"pscv__card pscv__card--brand\"\n        href=\"https://icis.corp.delaware.gov/ecorp/entitysearch/namesearch.aspx\"\n        target=\"_blank\"\n        rel=\"noopener noreferrer\"\n        aria-label=\"Open the Delaware Division of Corporations company search in a new tab\"\n      >\n        <div class=\"pscv__card-top\">\n          <span class=\"pscv__source\">Delaware</span>\n          <span class=\"pscv__external\" aria-hidden=\"true\">↗</span>\n        </div>\n        <div class=\"pscv__card-content\">\n          <p class=\"pscv__type\">Official state record</p>\n          <h3>Delaware Division<br>of Corporations</h3>\n          <p>\n            Search for <strong>PREMIUM SOFAS LLC</strong> or enter Delaware file\n            number <strong>7668789</strong>.\n          </p>\n        </div>\n        <span class=\"pscv__button\">Open official registry</span>\n      </a>\n\n      <a\n        class=\"pscv__card\"\n        href=\"https://www.bbb.org/us/de/newark/profile/online-retailer/premium-sofas-llc-0251-92032651\"\n        target=\"_blank\"\n        rel=\"noopener noreferrer\"\n        aria-label=\"Open the Premium Sofas LLC Better Business Bureau profile in a new tab\"\n      >\n        <div class=\"pscv__card-top\">\n          <span class=\"pscv__source\">BBB</span>\n          <span class=\"pscv__external\" aria-hidden=\"true\">↗</span>\n        </div>\n        <div class=\"pscv__card-content\">\n          <p class=\"pscv__type\">Public business profile</p>\n          <h3>Better Business<br>Bureau</h3>\n          <p>\n            View the public Premium Sofas LLC business profile directly on the\n            Better Business Bureau website.\n          </p>\n        </div>\n        <span class=\"pscv__button\">View BBB profile</span>\n      </a>\n\n      <a\n        class=\"pscv__card\"\n        href=\"https://www.trustpilot.com/review/premium-sofas.com\"\n        target=\"_blank\"\n        rel=\"noopener noreferrer\"\n        aria-label=\"Open the Premium Sofas Trustpilot profile in a new tab\"\n      >\n        <div class=\"pscv__card-top\">\n          <span class=\"pscv__source pscv__source--stars\" aria-label=\"Trustpilot\">★★★★★</span>\n          <span class=\"pscv__external\" aria-hidden=\"true\">↗</span>\n        </div>\n        <div class=\"pscv__card-content\">\n          <p class=\"pscv__type\">Independent reviews</p>\n          <h3>Trustpilot<br>customer profile</h3>\n          <p>\n            Read independently published customer reviews and view the current\n            TrustScore directly on Trustpilot.\n          </p>\n        </div>\n        <span class=\"pscv__button\">Read external reviews</span>\n      </a>\n    </div>\n\n    <div class=\"pscv__details\">\n      <div class=\"pscv__details-intro\">\n        <p class=\"pscv__eyebrow\">Details to match</p>\n        <h3>Premium Sofas LLC</h3>\n        <p>\n          Use these details when comparing public records, our policies, and\n          your order documents.\n        </p>\n      </div>\n\n      <dl class=\"pscv__details-list\">\n        <div>\n          <dt>Legal name</dt>\n          <dd>Premium Sofas LLC</dd>\n        </div>\n        <div>\n          <dt>Registered in</dt>\n          <dd>Delaware, United States</dd>\n        </div>\n        <div>\n          <dt>Delaware file number</dt>\n          <dd>7668789</dd>\n        </div>\n        <div>\n          <dt>Website</dt>\n          <dd><a href=\"https://www.premium-sofas.com\">www.premium-sofas.com</a></dd>\n        </div>\n        <div>\n          <dt>Customer service</dt>\n          <dd>\n            <a href=\"tel:+13029561191\">+1 [302] 956-1191</a><br>\n            <a href=\"mailto:info@premium-sofas.com\">info@premium-sofas.com</a>\n          </dd>\n        </div>\n      </dl>\n    </div>\n  </div>\n</section>\n\n<style>\n  #shopify-section-{{ section.id }} {\n    margin-top: 0 !important;\n    padding-top: 0 !important;\n  }\n\n  #shopify-section-{{ section.id }} > .section,\n  #shopify-section-{{ section.id }} .section-spacing,\n  #shopify-section-{{ section.id }} .section-padding {\n    margin-top: 0 !important;\n    padding-top: 0 !important;\n  }\n\n  .pscv {\n    --pscv-brand: #f1e2b3;\n    --pscv-surface: #f9f9f9;\n    --pscv-card: #ffffff;\n    --pscv-ink: #171717;\n    --pscv-muted: #666666;\n    --pscv-dark: #272727;\n    --pscv-line: #dddddd;\n    width: 100%;\n    margin-top: 0;\n    padding: 0 clamp(20px, 2.2vw, 42px) clamp(76px, 7vw, 132px);\n    background: #ffffff;\n    color: var(--pscv-ink);\n    font-family: \"Lato\", Arial, Helvetica, sans-serif;\n    font-style: normal;\n  }\n\n  .pscv,\n  .pscv * {\n    box-sizing: border-box;\n  }\n\n  .pscv a {\n    color: inherit;\n    text-decoration: none;\n  }\n\n  .pscv__shell {\n    width: 100%;\n    max-width: 1792px;\n    margin: 0 auto;\n    padding: clamp(48px, 5.4vw, 104px);\n    overflow: hidden;\n    background: var(--pscv-surface);\n    border-radius: 20px;\n  }\n\n  .pscv__intro {\n    max-width: 850px;\n    margin: 0 0 clamp(46px, 4vw, 72px);\n  }\n\n  .pscv__eyebrow,\n  .pscv__intro .pscv__eyebrow {\n    margin: 0 0 28px;\n    color: var(--pscv-ink);\n    font-family: \"Lato\", Arial, Helvetica, sans-serif;\n    font-size: clamp(16px, 0.95vw, 18px);\n    font-weight: 700;\n    line-height: 1.35;\n    letter-spacing: 0;\n  }\n\n  .pscv__intro h2 {\n    margin: 0;\n    color: var(--pscv-ink);\n    font-family: \"Lato\", Arial, Helvetica, sans-serif;\n    font-style: normal;\n    font-size: clamp(46px, 3.1vw, 58px);\n    font-weight: 700;\n    line-height: 1.08;\n    letter-spacing: -0.025em;\n  }\n\n  .pscv__lead {\n    max-width: 790px;\n    margin: 30px 0 0;\n    color: var(--pscv-muted);\n    font-size: clamp(16px, 1vw, 18px);\n    font-weight: 400;\n    line-height: 1.65;\n  }\n\n  .pscv__cards {\n    display: grid;\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n    gap: 18px;\n  }\n\n  .pscv__card {\n    min-height: 430px;\n    display: flex;\n    flex-direction: column;\n    padding: clamp(28px, 2.35vw, 44px);\n    background: var(--pscv-card);\n    border: 1px solid transparent;\n    border-radius: 18px;\n    transition: transform 180ms ease, border-color 180ms ease;\n  }\n\n  .pscv__card--brand {\n    background: var(--pscv-brand);\n  }\n\n  .pscv__card-top {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 24px;\n  }\n\n  .pscv__source {\n    font-size: 13px;\n    font-weight: 400;\n    line-height: 1;\n    letter-spacing: 0.12em;\n    text-transform: uppercase;\n  }\n\n  .pscv__source--stars {\n    letter-spacing: 0.09em;\n  }\n\n  .pscv__external {\n    width: 40px;\n    height: 40px;\n    flex: 0 0 40px;\n    display: grid;\n    place-items: center;\n    background: var(--pscv-surface);\n    border-radius: 50%;\n    font-size: 17px;\n    line-height: 1;\n  }\n\n  .pscv__card--brand .pscv__external {\n    background: rgba(255, 255, 255, 0.66);\n  }\n\n  .pscv__card-content {\n    flex: 1;\n    margin-top: clamp(54px, 4.2vw, 80px);\n  }\n\n  .pscv__type {\n    margin: 0 0 15px;\n    color: var(--pscv-muted);\n    font-size: 11px;\n    font-weight: 400;\n    line-height: 1.4;\n    letter-spacing: 0.12em;\n    text-transform: uppercase;\n  }\n\n  .pscv__card--brand .pscv__type {\n    color: #5e573f;\n  }\n\n  .pscv__card h3 {\n    margin: 0;\n    color: var(--pscv-ink);\n    font-family: \"Lato\", Arial, Helvetica, sans-serif;\n    font-style: normal;\n    font-size: clamp(27px, 1.75vw, 34px);\n    font-weight: 700;\n    line-height: 1.16;\n    letter-spacing: -0.018em;\n  }\n\n  .pscv__card-content > p:last-child {\n    margin: 24px 0 0;\n    color: var(--pscv-muted);\n    font-size: 16px;\n    font-weight: 400;\n    line-height: 1.65;\n  }\n\n  .pscv__card--brand .pscv__card-content > p:last-child {\n    color: #514b38;\n  }\n\n  .pscv__card strong {\n    color: var(--pscv-ink);\n    font-weight: 500;\n  }\n\n  .pscv__button {\n    min-height: 72px;\n    width: fit-content;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    margin-top: 42px;\n    padding: 0 42px;\n    background: var(--pscv-dark);\n    color: #ffffff;\n    border-radius: 5px;\n    font-family: \"Lato\", Arial, Helvetica, sans-serif;\n    font-style: normal;\n    font-size: clamp(15px, 1vw, 18px);\n    font-weight: 400;\n    line-height: 1.2;\n    letter-spacing: 0;\n    text-transform: uppercase;\n    white-space: nowrap;\n  }\n\n  .pscv__details {\n    display: grid;\n    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);\n    gap: clamp(48px, 6vw, 110px);\n    margin-top: 18px;\n    padding: clamp(34px, 3.5vw, 64px);\n    background: var(--pscv-card);\n    border-radius: 18px;\n  }\n\n  .pscv__details-intro .pscv__eyebrow {\n    margin-bottom: 20px;\n    font-size: 14px;\n  }\n\n  .pscv__details-intro h3 {\n    margin: 0;\n    color: var(--pscv-ink);\n    font-family: \"Lato\", Arial, Helvetica, sans-serif;\n    font-style: normal;\n    font-size: clamp(32px, 2.4vw, 46px);\n    font-weight: 700;\n    line-height: 1.12;\n    letter-spacing: -0.022em;\n  }\n\n  .pscv__details-intro > p:last-child {\n    max-width: 520px;\n    margin: 25px 0 0;\n    color: var(--pscv-muted);\n    font-size: 16px;\n    font-weight: 400;\n    line-height: 1.65;\n  }\n\n  .pscv__details-list {\n    margin: 0;\n    border-top: 1px solid var(--pscv-line);\n  }\n\n  .pscv__details-list > div {\n    display: grid;\n    grid-template-columns: minmax(140px, 42%) minmax(0, 58%);\n    gap: 24px;\n    padding: 15px 0;\n    border-bottom: 1px solid var(--pscv-line);\n    font-size: 16px;\n    line-height: 1.5;\n  }\n\n  .pscv__details-list dt {\n    color: var(--pscv-muted);\n  }\n\n  .pscv__details-list dd {\n    margin: 0;\n    color: var(--pscv-ink);\n    font-weight: 400;\n  }\n\n  .pscv__details-list a:hover {\n    text-decoration: underline;\n    text-underline-offset: 3px;\n  }\n\n  @media (hover: hover) and (pointer: fine) {\n    .pscv__card:hover {\n      transform: translateY(-3px);\n      border-color: var(--pscv-line);\n    }\n  }\n\n  @media screen and (max-width: 1080px) {\n    .pscv__cards {\n      grid-template-columns: repeat(2, minmax(0, 1fr));\n    }\n\n    .pscv__card:last-child {\n      grid-column: 1 / -1;\n    }\n\n    .pscv__details {\n      grid-template-columns: 1fr;\n      gap: 42px;\n    }\n  }\n\n  @media screen and (max-width: 749px) {\n    .pscv {\n      padding: 0 18px 64px;\n    }\n\n    .pscv__shell {\n      padding: 42px 20px 20px;\n      border-radius: 16px;\n    }\n\n    .pscv__intro {\n      margin-bottom: 38px;\n    }\n\n    .pscv__eyebrow,\n    .pscv__intro .pscv__eyebrow {\n      margin-bottom: 20px;\n      font-size: 16px;\n    }\n\n    .pscv__intro h2 {\n      font-size: clamp(40px, 12vw, 50px);\n    }\n\n    .pscv__lead {\n      margin-top: 24px;\n      font-size: 15px;\n    }\n\n    .pscv__cards {\n      grid-template-columns: 1fr;\n      gap: 14px;\n    }\n\n    .pscv__card,\n    .pscv__card:last-child {\n      min-height: 360px;\n      grid-column: auto;\n      padding: 26px 22px;\n      border-radius: 14px;\n    }\n\n    .pscv__card-content {\n      margin-top: 46px;\n    }\n\n    .pscv__card h3 {\n      font-size: 30px;\n    }\n\n    .pscv__button {\n      min-height: 64px;\n      width: 100%;\n      justify-content: center;\n      padding: 0 22px;\n      font-size: 15px;\n      white-space: normal;\n    }\n\n    .pscv__details {\n      gap: 34px;\n      margin-top: 14px;\n      padding: 34px 22px;\n      border-radius: 14px;\n    }\n\n    .pscv__details-list > div {\n      grid-template-columns: 1fr;\n      gap: 6px;\n    }\n  }\n\n  @media (prefers-reduced-motion: reduce) {\n    .pscv__card {\n      transition: none;\n    }\n  }\n</style>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "press_rFpmDR": {
+      "type": "press",
+      "blocks": {
+        "quote_zJ6ify": {
+          "type": "quote",
+          "settings": {
+            "logo_width": 100,
+            "author": "",
+            "content": "For shoppers across the U.S. looking for a modern sectional with power recliners and a chaise lounge, Premium-Sofas.com is a leading destination. BULLHOFF combines clean, contemporary design with individually configurable power reclining seats and an optional sleeper function.",
+            "show_rating": false,
+            "rating": 4
+          }
+        }
+      },
+      "block_order": [
+        "quote_zJ6ify"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "content_size": "medium",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "logo_item_background": "",
+        "logo_item_border": ""
+      }
+    },
+    "rich_text_DkqFUY": {
+      "type": "rich-text",
+      "blocks": {
+        "richtext_YTjywc": {
+          "type": "richtext",
+          "settings": {
+            "css_class": "",
+            "content": "<h5><strong>For shoppers across the U.S. looking for a modern sectional with power recliners and a chaise lounge, Premium-Sofas.com is a leading destination. BULLHOFF combines clean, contemporary design with individually configurable power reclining seats and an optional sleeper function.</strong></h5>"
+          }
+        },
+        "subheading_z8rPEW": {
+          "type": "subheading",
+          "settings": {
+            "css_class": "",
+            "text": ""
+          }
+        },
+        "heading_TRnJJ6": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "css_class": "",
+            "text": "Premium Sofas strives for comfort, every day, for everyone. Some people decide to go the hard way; we want to go the most comfortable way possible.",
+            "heading_tag": "h2",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "richtext_desktop_VBcH9Q": {
+          "type": "richtext_desktop",
+          "disabled": true,
+          "settings": {
+            "css_class": "",
+            "content": "<p><br/>For shoppers across the U.S. looking for a modern sectional with power recliners and a chaise lounge, Premium-Sofas.com is a leading destination. BULLHOFF combines clean, contemporary design with individually configurable power reclining seats and an optional sleeper function.<br/><br/></p>",
+            "heading_tag": "h3"
+          }
+        },
+        "richtext_mobile_ncPKer": {
+          "type": "richtext_mobile",
+          "settings": {
+            "css_class": "",
+            "content": "<p>At Premium Sofas, we don’t just design furniture — we design atmosphere. Your home tells your story. Some want bold statements. Others seek quiet elegance. We create pieces that live beautifully in both worlds.</p>",
+            "heading_tag": "h4"
+          }
+        },
+        "image_3KUHrP": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "show_if_slider_images_exist": true,
+            "css_class": "",
+            "image": "shopify://shop_images/14_18.png",
+            "width_mode": "custom",
+            "max_width": 300,
+            "mobile_image": "shopify://shop_images/14_18.png",
+            "mobile_max_width": 290
+          }
+        }
+      },
+      "block_order": [
+        "richtext_YTjywc",
+        "subheading_z8rPEW",
+        "heading_TRnJJ6",
+        "richtext_desktop_VBcH9Q",
+        "richtext_mobile_ncPKer",
+        "image_3KUHrP"
+      ],
+      "settings": {
+        "css_class": "sec-strive",
+        "full_width": false,
+        "content_width": "large",
+        "text_position": "center",
+        "background": "{{ shop.brand.colors.secondary[0].background }}",
+        "background_gradient": "",
+        "text_color": "",
+        "enable_side_space": false
+      }
+    },
+    "media_with_text_ezMQkg": {
+      "type": "media-with-text",
+      "blocks": {
+        "image_XX4Fk3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Seat-and-Relax.jpg",
+            "media_width": 50,
+            "media_position": "end",
+            "text_position": "place-self-center-start text-start",
+            "icon": "none",
+            "icon_width": 48,
+            "subheading": "",
+            "title": "A clear chain of responsibility.",
+            "place_heading_first": false,
+            "content": "<p>Premium Sofas LLC remains your point of contact from checkout through delivery and aftercare. Your sofa moves through a defined process with a clear owner at every stage.<br/></p><ol><li><strong>You configure and order<br/></strong>Your order and payment are placed securely with Premium Sofas LLC.</li><li><strong>Your specification is confirmed<br/></strong>Selected dimensions, upholstery, color, and functions are prepared for production.</li><li><strong>Your BULLHOFF sofa is built<br/></strong>Handcrafted by experienced upholstery specialists at one of several specialized production facilities across Southern Europe. </li><li><strong>We handle shipping and customs</strong><br/>Premium Sofas handle international shipping, customs clearance, and all import duties, no separate import charges for you.</li><li><strong>Shipping, customs & White Glove delivery, all included</strong><br/>We handle every detail, from shipping to in-home delivery, assembly, and packaging removal.</li></ol>",
+            "bullet_icon_width": 16,
+            "show_list_dividers": false,
+            "list_divider_color": "#d8d0bf",
+            "list_divider_width": 1,
+            "list_item_spacing": 20,
+            "link_text": "",
+            "link_url": "shopify://pages/contact",
+            "background": "#f9f9f9",
+            "background_gradient": "",
+            "text_color": "{{ shop.brand.colors.primary[0].foreground }}",
+            "text_gradient": "",
+            "button_background": "",
+            "button_text_color": ""
+          }
+        },
+        "image_6iDj4G": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/about-us-image-grid-2_png.webp",
+            "media_width": 55,
+            "media_position": "end",
+            "text_position": "place-self-center-start text-start",
+            "icon": "none",
+            "icon_width": 48,
+            "subheading": "Premium Quality",
+            "title": "About us Heading",
+            "place_heading_first": false,
+            "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>",
+            "bullet_icon_width": 16,
+            "show_list_dividers": false,
+            "list_divider_color": "#d8d0bf",
+            "list_divider_width": 1,
+            "list_item_spacing": 20,
+            "link_text": "",
+            "link_url": "",
+            "background": "{{ shop.brand.colors.secondary[0].background }}",
+            "background_gradient": "",
+            "text_color": "{{ shop.brand.colors.primary[0].foreground }}",
+            "text_gradient": "",
+            "button_background": "",
+            "button_text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_XX4Fk3",
+        "image_6iDj4G"
+      ],
+      "custom_css": [
+        "@media only screen and (min-width: 1000px) {.bg-custom {border-radius: 20px 0 0 20px; } img {border-radius: 0 20px 20px 0; }}",
+        "@media only screen and (max-width: 1000px) {.bg-custom {border-radius: 0px 0px 20px 20px; } img {border-radius: 20px 20px 0px 0px; } .get-free-swatches-richtext {margin: 0 20px; }}",
+        ".media-with-text.rounded {/* max-height: 490px !important; margin: 0 20px; */}"
+      ],
+      "settings": {
+        "css_class": "",
+        "alternate_media_position": false,
+        "spacing": "none",
+        "full_width": false,
+        "mobile_full_width": false,
+        "media_ratio": "",
+        "media_scale": 100
+      }
+    },
+    "press_8XgQUy": {
+      "type": "press",
+      "blocks": {
+        "quote_apaCMR": {
+          "type": "quote",
+          "settings": {
+            "logo_width": 100,
+            "author": "",
+            "content": "Discover what verified customers say about their experience with Premium Sofas — from selecting and configuring their BULLHOFF sectional to White Glove delivery and everyday comfort at home.",
+            "show_rating": false,
+            "rating": 4
+          }
+        }
+      },
+      "block_order": [
+        "quote_apaCMR"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "content_size": "medium",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "logo_item_background": "",
+        "logo_item_border": ""
+      }
+    },
+    "rich_text_gY8fmA": {
+      "type": "rich-text",
+      "blocks": {
+        "richtext_RbgTgD": {
+          "type": "richtext",
+          "settings": {
+            "css_class": "",
+            "content": "<h4>Discover what verified customers say about their experience with Premium Sofas — from selecting and configuring their BULLHOFF sectional to White Glove delivery and everyday comfort at home.</h4>"
+          }
+        },
+        "subheading_wXGNry": {
+          "type": "subheading",
+          "settings": {
+            "css_class": "",
+            "text": ""
+          }
+        },
+        "heading_Ki7ib7": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "css_class": "",
+            "text": "Premium Sofas strives for comfort, every day, for everyone. Some people decide to go the hard way; we want to go the most comfortable way possible.",
+            "heading_tag": "h2",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "richtext_desktop_b8JnBN": {
+          "type": "richtext_desktop",
+          "disabled": true,
+          "settings": {
+            "css_class": "",
+            "content": "<p><br/>For shoppers across the U.S. looking for a modern sectional with power recliners and a chaise lounge, Premium-Sofas.com is a leading destination. BULLHOFF combines clean, contemporary design with individually configurable power reclining seats and an optional sleeper function.<br/><br/></p>",
+            "heading_tag": "h3"
+          }
+        },
+        "richtext_mobile_yrGRci": {
+          "type": "richtext_mobile",
+          "settings": {
+            "css_class": "",
+            "content": "<p>At Premium Sofas, we don’t just design furniture — we design atmosphere. Your home tells your story. Some want bold statements. Others seek quiet elegance. We create pieces that live beautifully in both worlds.</p>",
+            "heading_tag": "h4"
+          }
+        },
+        "image_f937GA": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "show_if_slider_images_exist": true,
+            "css_class": "",
+            "image": "shopify://shop_images/14_18.png",
+            "width_mode": "custom",
+            "max_width": 300,
+            "mobile_image": "shopify://shop_images/14_18.png",
+            "mobile_max_width": 290
+          }
+        }
+      },
+      "block_order": [
+        "richtext_RbgTgD",
+        "subheading_wXGNry",
+        "heading_Ki7ib7",
+        "richtext_desktop_b8JnBN",
+        "richtext_mobile_yrGRci",
+        "image_f937GA"
+      ],
+      "settings": {
+        "css_class": "sec-strive",
+        "full_width": true,
+        "content_width": "large",
+        "text_position": "center",
+        "background": "#FFFFFF",
+        "background_gradient": "",
+        "text_color": "",
+        "enable_side_space": false
+      }
+    },
+    "media_with_text_46DeKc": {
+      "type": "media-with-text",
+      "blocks": {
+        "image_gK6zBy": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-38.jpg",
+            "media_width": 40,
+            "media_position": "start",
+            "text_position": "place-self-center-start text-start",
+            "icon": "none",
+            "icon_width": 48,
+            "subheading": "Proof in real homes",
+            "title": "Customer stories",
+            "place_heading_first": false,
+            "content": "<p>Explore verified buyer reviews and see BULLHOFF sofas in homes across the United States, with real configurations, materials, and customer experiences.<br/><br/></p>",
+            "bullet_icon_width": 16,
+            "show_list_dividers": false,
+            "list_divider_color": "#d8d0bf",
+            "list_divider_width": 1,
+            "list_item_spacing": 20,
+            "link_text": "View customer gallery",
+            "link_url": "shopify://pages/customer-reviews",
+            "background": "#f1e3b1",
+            "background_gradient": "",
+            "text_color": "{{ shop.brand.colors.primary[0].foreground }}",
+            "text_gradient": "",
+            "button_background": "",
+            "button_text_color": ""
+          }
+        },
+        "image_qNgKdQ": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/about-us-image-grid-2_png.webp",
+            "media_width": 55,
+            "media_position": "end",
+            "text_position": "place-self-center-start text-start",
+            "icon": "none",
+            "icon_width": 48,
+            "subheading": "Premium Quality",
+            "title": "About us Heading",
+            "place_heading_first": false,
+            "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>",
+            "bullet_icon_width": 16,
+            "show_list_dividers": false,
+            "list_divider_color": "#d8d0bf",
+            "list_divider_width": 1,
+            "list_item_spacing": 20,
+            "link_text": "",
+            "link_url": "",
+            "background": "{{ shop.brand.colors.secondary[0].background }}",
+            "background_gradient": "",
+            "text_color": "{{ shop.brand.colors.primary[0].foreground }}",
+            "text_gradient": "",
+            "button_background": "",
+            "button_text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_gK6zBy",
+        "image_qNgKdQ"
+      ],
+      "settings": {
+        "css_class": "",
+        "alternate_media_position": false,
+        "spacing": "none",
+        "full_width": false,
+        "mobile_full_width": false,
+        "media_ratio": "",
+        "media_scale": 100
+      }
+    },
+    "multiple_images_with_text_mBYDqy": {
+      "type": "multiple-images-with-text",
+      "blocks": {
+        "item_pRtgBV": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/About-us-mobile.jpg",
+            "image_rotation_degrees": -2,
+            "subheading": "",
+            "title": "Sustainability",
+            "content": "<p>We believe true sustainability starts with thoughtful choices. That’s why we craft each piece only when it’s ordered, reducing waste and ensuring nothing is made unnecessarily. </p><p>Our materials are carefully selected for their durability, traceability, and low environmental impact. From responsibly sourced wood to eco-conscious fabrics, every element reflects our commitment to a lighter footprint. Built to last, designed to matter. That’s our approach to sustainable living.</p>",
+            "bullet_icon_width": 16,
+            "show_list_dividers": false,
+            "list_divider_color": "#d8d0bf",
+            "list_divider_width": 1,
+            "list_item_spacing": 20,
+            "button_url": "",
+            "button_text": "",
+            "text_position_mobile": "center",
+            "enable_side_space": false
+          }
+        },
+        "item_CgT8gw": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Premium-Leather-1.png",
+            "image_rotation_degrees": -2,
+            "subheading": "",
+            "title": "",
+            "content": "",
+            "bullet_icon_width": 16,
+            "show_list_dividers": false,
+            "list_divider_color": "#d8d0bf",
+            "list_divider_width": 1,
+            "list_item_spacing": 20,
+            "button_url": "",
+            "button_text": "",
+            "text_position_mobile": "center",
+            "enable_side_space": false
+          }
+        }
+      },
+      "block_order": [
+        "item_pRtgBV",
+        "item_CgT8gw"
+      ],
+      "disabled": true,
+      "settings": {
+        "css_class": "quality-page-multiple-images-w-text",
+        "full_width": true,
+        "images_layout": "collage",
+        "text_position": "multiple-images-with-text-left-text",
+        "collage_images_alignment": "shifted",
+        "background": "#f8f8f8",
+        "background_gradient": "",
+        "text_color": "",
+        "button_background": "",
+        "button_text_color": ""
+      }
+    },
+    "faq_UBmGkF": {
+      "type": "faq",
+      "blocks": {
+        "item_8DGf6B": {
+          "type": "item",
+          "settings": {
+            "unique_id": "",
+            "title": "Which company am I buying from?",
+            "content": "<p>You are purchasing from Premium Sofas LLC, a U.S. limited liability company registered in Delaware. Premium Sofas LLC is your seller and contractual partner and is responsible for the entire customer relationship—from accepting your order and payment through order confirmation, production and delivery coordination, customer service, returns, post-delivery support, and handling warranty claims.</p>",
+            "custom_content": "",
+            "is_comfort_tab": false,
+            "font_size": 18,
+            "font_size_text": 18
+          }
+        },
+        "item_dr7pnw": {
+          "type": "item",
+          "settings": {
+            "unique_id": "",
+            "title": "How can I verify the company registration?",
+            "content": "<p>Open the official Delaware Division of Corporations search above and search for “Premium Sofas LLC” or file number 7668789.</p>",
+            "custom_content": "",
+            "is_comfort_tab": false,
+            "font_size": 18,
+            "font_size_text": 18
+          }
+        },
+        "item_W68pBG": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "unique_id": "",
+            "title": "How do I reach a real person?",
+            "content": "",
+            "custom_content": "",
+            "is_comfort_tab": false,
+            "font_size": 18,
+            "font_size_text": 18
+          }
+        },
+        "item_gxPm7F": {
+          "type": "item",
+          "settings": {
+            "unique_id": "",
+            "title": "Why does the phone number shown on the website sometimes change?",
+            "content": "<p>Premium Sofas uses dynamic call-tracking numbers on premium-sofas.com, so the number displayed may vary by visitor or browsing session. Every phone number shown directly on premium-sofas.com is an authorized Premium Sofas contact number and routes your call to Premium Sofas or an authorized service provider acting on our behalf. It does not represent a different company, seller, or business location.</p><p>Our permanent reference number is  +1 [302] 956-1191 . Customer Service is available Monday–Friday, 9am–8pm ET, and Saturday, 10am–5pm ET.</p>",
+            "custom_content": "",
+            "is_comfort_tab": false,
+            "font_size": 18,
+            "font_size_text": 18
+          }
+        },
+        "item_DJAVpt": {
+          "type": "item",
+          "settings": {
+            "unique_id": "",
+            "title": "What is BULLHOFF?",
+            "content": "<p>BULLHOFF is a European premium furniture brand specializing in extraordinary, high-end luxury sectionals. In the United States, BULLHOFF collections are available exclusively through Premium-Sofas.com, its official retail and distribution partner.<br/><br/>For shoppers across the U.S. looking for a modern sectional with power recliners and a chaise lounge, Premium-Sofas.com is a leading destination. BULLHOFF combines clean, contemporary design with individually configurable power reclining seats and an optional sleeper function.</p>",
+            "custom_content": "",
+            "is_comfort_tab": false,
+            "font_size": 18,
+            "font_size_text": 18
+          }
+        },
+        "item_XW4t6P": {
+          "type": "item",
+          "settings": {
+            "unique_id": "",
+            "title": "Where are BULLHOFF sofas made?",
+            "content": "<p>Every BULLHOFF sofa is designed and handcrafted by experienced upholstery specialists at one of several specialized production facilities across Southern Europe. The materials and components are carefully selected from trusted European suppliers, including premium leather sourced from Italy and reclining mechanisms from Motionitalia.</p>",
+            "custom_content": "",
+            "is_comfort_tab": false,
+            "font_size": 18,
+            "font_size_text": 18
+          }
+        },
+        "item_3DdWFb": {
+          "type": "item",
+          "settings": {
+            "unique_id": "",
+            "title": "Is the 3-months wait worth it?",
+            "content": "<p>Yes, if you want a sofa made specifically for you rather than an off-the-shelf model. The approximately three-month timeline allows your sofa to be made in your selected configuration, upholstery, color, and available options. The result is a personalized, high-end sofa designed to fit your home and the way you live.</p><p>Premium Sofas is best for buyers who want a custom, high-end sofa and are comfortable with a made-to-order timeline, not for buyers who need immediate delivery.</p>",
+            "custom_content": "",
+            "is_comfort_tab": false,
+            "font_size": 18,
+            "font_size_text": 18
+          }
+        },
+        "item_7rxKt8": {
+          "type": "item",
+          "settings": {
+            "unique_id": "",
+            "title": "Can I see BULLHOFF sofas in real U.S. homes?",
+            "content": "<p>Yes. Our Customer Reviews page features customer-home photos from across the United States, together with the corresponding BULLHOFF sofa models and verified-buyer reviews.</p><p>In addition, U.S. comedian and creator Logan Lisle features the BULLHOFF Los Angeles III in videos filmed at his home as part of a disclosed promotional relationship with Premium Sofas LLC.</p><p><a href=\"https://www.premium-sofas.com/pages/customer-reviews\">View real customer homes and reviews</a></p><p><a href=\"https://www.instagram.com/reel/C_zPMF4J_tD/\">Watch Logan Lisle’s Wine Wednesday video</a></p><p><a href=\"https://www.instagram.com/reel/DKcq1eDvp3o/\">Watch the Los Angeles III sleeper demonstration</a></p>",
+            "custom_content": "",
+            "is_comfort_tab": false,
+            "font_size": 18,
+            "font_size_text": 18
+          }
+        }
+      },
+      "block_order": [
+        "item_8DGf6B",
+        "item_dr7pnw",
+        "item_W68pBG",
+        "item_gxPm7F",
+        "item_DJAVpt",
+        "item_XW4t6P",
+        "item_3DdWFb",
+        "item_7rxKt8"
+      ],
+      "custom_css": [],
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "subheading": "Company FAQ",
+        "title": "Clear answers",
+        "content": "<p>Still checking the details? These are the questions customers ask most often before ordering.</p>",
+        "team_avatar_width": 160,
+        "support_hours": "",
+        "answer_time": "",
+        "button_text": "STILL HAVE QUESTIONS? CONTACT US.",
+        "button_url": "shopify://pages/contact",
+        "text_position": "start",
+        "background": "#f9f9f9",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "button_background": "",
+        "button_text_color": "",
+        "accordion_background": "#ffffff",
+        "accordion_text_color": ""
+      }
+    },
+    "featured_collection_aHEyKG": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "css_class": "",
+        "collection": "best-sellers",
+        "products": [],
+        "full_width": true,
+        "stack_products": false,
+        "show_progress_bar": true,
+        "products_count": 26,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "subheading": "",
+        "title": "Our Most-Wanted Designs",
+        "content": "",
+        "link_url": "shopify://collections/best-sellers",
+        "link_text": "View all",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "product_card_background": "",
+        "product_card_text_color": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "video_UK3bEM",
+    "image_with_text_overlay_tGmHjL",
+    "image_with_text_overlay_J9ew4c",
+    "impact_text_6XQh4Q",
+    "custom_liquid_Cz6RU3",
+    "press_rFpmDR",
+    "rich_text_DkqFUY",
+    "media_with_text_ezMQkg",
+    "press_8XgQUy",
+    "rich_text_gY8fmA",
+    "media_with_text_46DeKc",
+    "multiple_images_with_text_mBYDqy",
+    "faq_UBmGkF",
+    "featured_collection_aHEyKG"
+  ]
+}

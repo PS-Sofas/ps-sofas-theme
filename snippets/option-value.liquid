@@ -1,0 +1,340 @@
+{%- comment -%}
+----------------------------------------------------------------------------------------------------------------------
+OPTION VALUE
+----------------------------------------------------------------------------------------------------------------------
+
+This component renders a single option value. It is a generic component that is used both on product and collection
+pages (for metaobject filtering). It ca be used to render a swatch, a block or a thumbnail.
+
+********************************************
+Supported variables
+********************************************
+
+* type: control the presentational type of the option value. Can be "swatch", "block", "thumbnail" or "image_filter". [REQUIRED]
+* form: the form ID to which the option value belongs. [REQUIRED FOR PRODUCT OPTION]
+* option_value: in the case of a product option, the option_value object. [REQUIRED FOR PRODUCT OPTION]
+* filter_value: in the case of a collection filter option, the filter_value object. [REQUIRED FOR COLLECTION FILTER]
+* param_name: the param_name attribute when field is submitted to the server [REQUIRED FOR PRODUCT OPTION, NOT NEEDED FOR COLLECTION FILTER]
+* option_position: the position of the option in the list of options [REQUIRED FOR PRODUCT OPTION]
+* output_variant_media: if set to true, the variant media will be outputted as a data attribute of the associated form control. This is
+                        done on card swatches to allow for a quick preview of the variant media.
+* url: if defined, option value will be used as a plain link tag instead of an input. If passing an option_value object, the product_url
+       will be used as the link target automatically. [OPTIONAL]
+* reload_page_for_combined_products: if set to true, when a given option value is connected to a combined product, the option will be generated
+                                     as a link instead, and will reload the whole page. This is needed for main page product, as other sections
+                                     might be different based on the other sections.
+* hide_if_disabled: if true, the option value will not be rendered if the option value is disabled. [OPTIONAL]
+
+Thumbnail specific parameters:
+
+* image: the image to use
+* size: can be 'sm' to make it smaller
+* bordered: if set to true, a border is added when the image is not selected
+
+Block swatch specific parameters
+
+* show_swatch: if set to true, show the color as a small tile.
+* color: a single color drop (used for product color swatches)
+* colors: an optional list of color drop (if not set, the theme will use the config based approach as a fallback). When more
+          than one color is given, a conic gradient is generated. It supports up to 4 colors.
+* image: an optional image used as the background (if not set, the theme will use the config based approach as a fallback)
+
+Color swatch specific parameters:
+
+* show_tooltip: if set to true, display a tooltip on hover
+* swatch: a swatch drop that can contain either an image or a color
+{%- endcomment -%}
+
+{%- assign shape_label_list = 'general.label.shape' | t | replace: ', ', ',' | downcase | split: ',' -%}
+{% assign option_is_shape = false %}
+{%- if shape_label_list contains option_downcase -%}
+  {% assign option_is_shape = true %}
+{% endif %}
+
+{%- assign color_label_list = 'general.label.color' | t | replace: ', ', ',' | downcase | split: ',' -%}
+{% assign isColor = false %}
+{%- if color_label_list contains option_downcase -%}
+  {% assign isColor = true %}
+{% endif %}
+
+{%- liquid
+  assign break_lines_css_class = ''
+  if option_value
+    assign label = label | default: option_value.name
+    assign value = option_value.id
+    assign disabled = false
+    assign selected = option_value.selected
+    assign allow_multiple = false
+    assign variant = option_value.variant
+    assign swatch = option_value.swatch
+
+    if option_value.product_url != blank and reload_page_for_combined_products
+      assign url = option_value.product_url
+    endif
+
+    if option_value.product_url != blank
+      assign product_handle = option_value.product_url | replace: '/products/', '' | split: '?' | first
+      if product_handle != blank
+        assign ref_product = all_products[product_handle]
+      endif
+    endif
+
+    if option_value.available == false
+      assign disabled = true
+    endif
+  elsif filter_value
+    assign label = label | default: filter_value.label
+    assign value = filter_value.value
+    assign param_name = filter_value.param_name
+    assign disabled = false
+    assign selected = filter_value.active
+    assign allow_multiple = true
+    assign variant = filter_value.variant
+    assign swatch = filter_value.swatch
+  endif
+
+  if label.size > 40 or value.size > 40
+    assign break_lines_css_class = ' break-lines'
+  endif
+
+  assign downcase_label = label | downcase | strip
+-%}
+
+{%- capture id -%}option-value-{{ id_prefix }}-{{ section.id }}-{{ param_name }}-{{ value | handle }}{%- endcapture -%}
+
+{%- liquid
+  if type == 'swatch' or type == 'block' and show_swatch
+    if option_is_shape
+      assign all_shape_options = shop.metaobjects.sofas_shapes['sofas-shapes']['shapes'].value
+      assign swatch_image = variant.product.metafields.custom.shape.value.icon  | image_url
+      if swatch_image != blank
+        assign swatch_style = '--swatch-background: url(' | append: swatch_image | append: ')'
+      elsif all_shape_options != blank
+        for shape_option in all_shape_options
+          assign name = shape_option.name.value | downcase | strip
+          assign icon = shape_option.icon.value
+          if name == downcase_label and icon != blank
+            assign swatch_image_url = icon | image_url
+            assign swatch_style = '--swatch-background: url(' | append: swatch_image_url | append: ')'
+          endif
+        endfor
+      endif
+    elsif isColor and variant.product.metafields.custom.colors_metaobjects != blank
+      assign downcase_label_color = downcase_label | split: ':_:' | last | downcase | strip
+      for color in variant.product.metafields.custom.colors_metaobjects.value
+        assign colorName = color.name | split: ':_:' | last | downcase | strip
+        if colorName == downcase_label_color
+          assign colorEntity = color
+          break
+        endif
+      endfor
+      if colorEntity
+        assign swatch_image = colorEntity.small_image  | image_url
+        if swatch_image
+          assign swatch_style = '--swatch-background: url(' | append: swatch_image | append: ')'
+        else
+          assign swatch_style = '--swatch-background: linear-gradient(to right, ' | append: colorEntity.color_code | append: ', ' | append: colorEntity.color_code | append: ')'
+        endif
+      else
+        assign swatch_config = settings.color_swatch_config | newline_to_br | split: '<br />'
+
+        assign swatch_style = '--swatch-background: linear-gradient(to right, ' | append: downcase_label | append: ', ' | append: downcase_label | append: ')'
+
+        for swatch_item in swatch_config
+          assign swatch_parts = swatch_item | split: ':_:'
+          assign swatch_name = swatch_parts.first | downcase | strip
+
+          if downcase_label == swatch_name
+            assign swatch_value = swatch_parts.last | strip
+
+            if swatch_value contains '#'
+              assign swatch_style = '--swatch-background: linear-gradient(to right, ' | append: swatch_value | append: ', ' | append: swatch_value | append: ')'
+            elsif swatch_value contains 'linear-gradient('
+              assign swatch_style = '--swatch-background: ' | append: swatch_value
+            elsif images[swatch_value] != blank
+              assign swatch_image = images[swatch_value] | image_url
+              assign swatch_style = '--swatch-background: url(' | append: swatch_image | append: ')'
+            endif
+
+            break
+          endif
+        endfor
+      endif
+    elsif swatch.image != blank
+      assign swatch_image = swatch.image | image_url
+      assign swatch_style = '--swatch-background: url(' | append: swatch_image | append: ')'
+    elsif swatch.color != blank
+      assign swatch_style = '--swatch-background: linear-gradient(to right, ' | append: swatch.color | append: ', ' | append: swatch.color | append: ')'
+    elsif ref_product != blank and ref_product.metafields.custom[option_downcase].value.icon.value != blank
+      assign swatch_image = ref_product.metafields.custom[option_downcase].value.icon.value | image_url
+      assign swatch_style = '--swatch-background: url(' | append: swatch_image | append: ')'
+    else
+      # When color or image is not explicitly passed, we parse the config
+      assign swatch_config = settings.color_swatch_config | newline_to_br | split: '<br />'
+
+      assign swatch_style = '--swatch-background: linear-gradient(to right, ' | append: downcase_label | append: ', ' | append: downcase_label | append: ')'
+
+      for swatch_item in swatch_config
+        assign swatch_parts = swatch_item | split: ':_:'
+        assign swatch_name = swatch_parts.first | downcase | strip
+
+        if downcase_label == swatch_name
+          assign swatch_value = swatch_parts.last | strip
+
+          if swatch_value contains '#'
+            assign swatch_style = '--swatch-background: linear-gradient(to right, ' | append: swatch_value | append: ', ' | append: swatch_value | append: ')'
+          elsif swatch_value contains 'linear-gradient('
+            assign swatch_style = '--swatch-background: ' | append: swatch_value
+          elsif images[swatch_value] != blank
+            assign swatch_image = images[swatch_value] | image_url
+            assign swatch_style = '--swatch-background: url(' | append: swatch_image | append: ')'
+          endif
+
+          break
+        endif
+      endfor
+    endif
+  endif
+-%}
+
+{%- capture attributes -%}
+  {%- if url == blank -%}
+    {%- assign option_value_tag = 'label' -%}
+    for="{{ id | escape }}"
+  {%- else -%}
+    {%- assign option_value_tag = 'a' -%}
+    {%- assign def_url = blank -%}
+    {%- for variant in product.variants -%}
+      {%- if variant.option1 == option_value.name or variant.option2 == option_value.name or variant.option3 == option_value.name -%}
+        {%- assign def_url = variant.url -%}
+      {%- endif -%}
+    {%- endfor -%}
+    href="{{ option_value.variant.url | default: def_url | default: url }}" {% if hide_if_disabled and disabled and selected == false %}is-hidden{% endif %}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- if url == blank -%}
+  {%- capture variant_attributes -%}
+    {%- if output_variant_media and option_value != blank and variant != blank -%}
+      data-variant-id="{{ variant.id }}" {% if variant.featured_media %}data-variant-media="{{ variant.featured_media | json | escape }}"{% endif %}
+    {%- endif -%}
+  {%- endcapture -%}
+
+  <input class="sr-only" type="{% if allow_multiple %}checkbox{% else %}radio{% endif %}" name="{{ param_name }}" id="{{ id | escape }}" value="{{ value | escape }}" {% if form %}form="{{ form }}"{% endif %} {% if selected %}checked="checked"{% endif %} {% if hide_if_disabled and disabled and selected == false %}disabled{% endif %} {% if option_value and option_value.product_url %}data-product-url="{{ option_value.product_url | escape }}"{% endif %} {% if option_position %}data-option-position="{{ option_position }}"{% endif %}  data-option-name="{{option_value.name}}" {{ variant_attributes }}>
+{%- elsif option_value and option_value.selected -%}
+  <input class="sr-only" type="radio" name="{{ param_name }}" id="{{ id | escape }}" value="{{ value | escape }}" data-option-position="{{ option_position }}" {% if form %}form="{{ form }}"{% endif %} checked="checked">
+{%- endif -%}
+
+{%- case type -%}
+  {%- when 'thumbnail' -%}
+    {%- assign image = image | default: variant.featured_media | default: variant.product.featured_media -%}
+
+    {%- if image != blank -%}
+      <{{ option_value_tag }} data-type="thumbnail" class="thumbnail-swatch {% if size == 'sm' %}thumbnail-swatch--sm{% endif %} {% if disabled %}is-disabled{% endif %} {% if selected and option_value_tag == 'a' %}is-selected{% endif %} {% if bordered %}border{% endif %}" {{ attributes }}>
+        <span class="sr-only">{{ label | default: value }}</span>
+        {{- image | image_url: width: image.width | image_tag: sizes: '60px', widths: '60,120', class: 'object-cover' -}}
+      </{{ option_value_tag }}>
+    {%- else -%}
+      <{{ option_value_tag }} data-type="thumbnail" class="block-swatch {{ break_lines_css_class }} {% if disabled %}is-disabled{% endif %} {% if selected and option_value_tag == 'a' %}is-selected{% endif %}" for="{{ id | escape }}" {{ attributes }}>
+        {{ label | default: value }}
+      </{{ option_value_tag }}>
+    {%- endif -%}
+
+  {%- when 'block' -%}
+    {%- assign white_label_list = 'general.label.white' | t | replace: ', ', ',' | downcase | split: ',' -%}
+
+    {%- if option_downcase == 'style' -%}
+      {%- assign break_lines_css_class = break_lines_css_class | prepend: ' block-swatch--rounded ' -%}
+    {%- endif -%}
+
+    <{{ option_value_tag }} data-type="block" class="block-swatch {{ break_lines_css_class }} {% if disabled %}is-disabled{% endif %} {% if selected and option_value_tag == 'a' %}is-selected{% endif %}" {{ attributes }}>
+      {%- if show_swatch -%}
+        <span class="block-swatch__color" style="{{ swatch_style }}"></span>
+      {%- endif -%}
+
+      <span>{{ label | default: value }}</span>
+    </{{ option_value_tag }}>
+    
+  {%- when 'swatch' -%}
+    {%- assign white_label_list = 'general.label.white' | t | replace: ', ', ',' | downcase | split: ',' -%}
+
+      {%- liquid
+        assign card_colors = nil
+        assign card_color_group__handle = option_name | handle
+        assign card_color_group =  shop.metaobjects.product_color_group[card_color_group__handle]
+
+        if card_color_group != blank
+          assign card_colors =  card_color_group['colors'].value
+        endif
+      -%}
+
+      {%- comment -%} label: {{ label }} {%- endcomment -%}
+      {%- comment -%} option_name: {{ option_name }} {%- endcomment -%}
+      {%- comment -%} card_color_group__handle: {{ card_color_group__handle }} {%- endcomment -%}
+      {%- comment -%} card_color_group.name: {{ card_color_group.name }} {%- endcomment -%}
+      {%- comment -%} card_colors: {{ card_colors | json }} {%- endcomment -%}
+
+      {%- if card_color_group.enable_color_families.value != blank -%}
+        {%- assign card_value__group = label | split: ' I ' | first | strip -%}
+        {%- assign card_value__name = label | split: ' I ' | last | strip -%}
+        {%- assign card_value__image = nil -%}
+        
+        {%- for card_color in card_colors -%}
+          {%- if card_color.name == card_value__name and card_value__group == card_color.color_family -%}
+            {%- assign card_value__image = card_color.small_image -%}
+            {%- capture swatch_style -%}
+              --swatch-background: url({{ card_value__image | image_url }});
+            {%- endcapture -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+      {%- else -%}
+        {%- for card_color in card_colors -%}
+          {%- if card_color.name == label -%}
+            <!-- card_color: {{ card_color.name }} -->
+            {%- assign card_value__image = card_color.small_image -%}
+            {%- capture swatch_style -%}
+              --swatch-background: url({{ card_value__image | image_url }});
+            {%- endcapture -%}
+            <!-- swatch_style: {{ swatch_style }} -->
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+
+      {%- comment -%}
+        Combined Listings: Ein Wert ohne aufloesbare Variante wird ausgeblendet.
+        Ausnahme: Zeigt product_url auf eine konkrete Variante (?variant=...), hat
+        Shopify die Auswahl sehr wohl aufgeloest -- der Wert existiert und muss
+        sichtbar bleiben. Nur wenn product_url ohne ?variant= zurueckfaellt, gibt es
+        den Wert fuer die aktuelle Auswahl wirklich nicht (z.B. 3-Seater/Sofa Set,
+        die es bei Style "Statement" nicht gibt).
+      {%- endcomment -%}
+      {% liquid
+        if option_value.variant == blank
+          assign hidden = true
+          if option_value.product_url contains 'variant='
+            assign hidden = false
+          endif
+        endif
+      %}
+
+      <{{ option_value_tag }}
+        data-type="swatch"
+        title="{{ label | default: value }}"
+        class="color-swatch {% if hidden %}d-none{% endif %} {% if settings.color_swatch_style == 'rectangle' %}color-swatch--rectangle{% endif %} {% if size == 'sm' %}color-swatch--sm{% endif %} {% if disabled %}is-disabled{% endif %} {% if selected and option_value_tag == 'a' %}is-selected{% endif %} {% if settings.color_swatch_style == 'round' %}rounded-full{% endif %}"
+        {% if show_tooltip %}data-tooltip="{{ label | default: value | escape }}"{% endif %}
+        style="{{ swatch_style }}"
+        {{ attributes }}
+      >
+        <span class="sr-only">{{ label | default: value }}</span>
+      </{{ option_value_tag }}>
+
+  {%- when 'image_filter' -%}
+    <{{ option_value_tag }} class="image-filter {% if disabled %}is-disabled{% endif %} {% if selected and option_value_tag == 'a' %}is-selected{% endif %}" {{ attributes }}>
+      {%- if filter_value.image -%}
+        {{- filter_value.image | image_url: width: filter_value.image.width | image_tag: loading: 'lazy', sizes: '32px', widths: '32,64,96', class: 'image-filter__image' -}}
+      {%- endif -%}
+
+      <span class="image-filter__label">{{ filter_value.label }} {% if section.settings.show_filter_values_count %}({{ filter_value.count }}){% endif %}</span>
+    </{{ option_value_tag }}>
+{%- endcase -%}

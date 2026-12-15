@@ -1,0 +1,131 @@
+{%- comment -%}
+  ----------------------------------------------------------------------------------------------------------------------
+  PDP BUYBOX – ICON LINK
+  ----------------------------------------------------------------------------------------------------------------------
+
+  Kleiner Icon + Text + Link Block für die PDP-BuyBox. Wird vom "Icon link"-Block
+  in sections/main-product.liquid gerendert (case 'icon_link' in product-info.liquid),
+  kann aber auch standalone verwendet werden.
+
+  Verwendung als Block:
+    {%- render 'pdp-buybox-icon-link', block: block -%}
+
+  Standalone (mit Overrides):
+    {%- render 'pdp-buybox-icon-link', text: 'See customer homes', link: '/pages/...', icon: 'picto-building', icon_width: 18 -%}
+
+  Supported variables (Block-Settings haben Vorrang):
+    * text        : der Linktext
+    * link        : Ziel-URL (ohne Link wird der Text ohne <a> ausgegeben)
+    * icon        : vordefiniertes Picto (siehe icon.liquid), z. B. 'picto-building'
+    * custom_icon : eigenes Icon (image), überschreibt das Picto wenn gesetzt
+    * icon_width  : Icon-Breite in px (Default 18)
+    * new_tab     : Link in neuem Tab öffnen (true/false)
+{%- endcomment -%}
+
+{%- liquid
+  if block != blank
+    assign text        = block.settings.text        | default: text
+    assign link        = block.settings.link        | default: link
+    assign icon        = block.settings.icon         | default: icon
+    assign custom_icon = block.settings.custom_icon  | default: custom_icon
+    assign new_tab     = block.settings.open_in_new_tab
+    assign icon_size_mobile   = block.settings.icon_size_mobile   | default: icon_size_mobile
+    assign icon_size_desktop  = block.settings.icon_size_desktop  | default: icon_size_desktop
+    assign font_size_mobile   = block.settings.font_size_mobile   | default: font_size_mobile
+    assign font_size_desktop  = block.settings.font_size_desktop  | default: font_size_desktop
+    assign font_weight        = block.settings.font_weight        | default: font_weight
+    assign underline_thickness = block.settings.underline_thickness | default: underline_thickness
+    assign space_top_mobile     = block.settings.margin_top_mobile     | default: 0
+    assign space_bottom_mobile  = block.settings.margin_bottom_mobile  | default: 0
+    assign space_top_desktop    = block.settings.margin_top_desktop    | default: 0
+    assign space_bottom_desktop = block.settings.margin_bottom_desktop | default: 0
+  endif
+
+  assign icon_size_mobile  = icon_size_mobile  | default: 18
+  assign icon_size_desktop = icon_size_desktop | default: 18
+  assign font_size_mobile  = font_size_mobile  | default: 15
+  assign font_size_desktop = font_size_desktop | default: 15
+  assign font_weight       = font_weight       | default: 400
+  assign underline_thickness = underline_thickness | default: 1
+  comment
+    Render the icon at the larger of the two sizes so it stays crisp; CSS scales it per breakpoint.
+  endcomment
+  assign icon_render_size = icon_size_desktop | at_least: icon_size_mobile
+-%}
+
+{%- if text != blank -%}
+  {%- capture icon_link_content -%}
+    {%- if custom_icon != blank -%}
+      {{- custom_icon | image_url: width: 96 | image_tag: width: icon_render_size, height: icon_render_size, class: 'pdp-icon-link__icon', loading: 'lazy' -}}
+    {%- elsif icon != blank and icon != 'none' -%}
+      {%- render 'icon', icon: icon, width: icon_render_size, height: icon_render_size, class: 'pdp-icon-link__icon' -%}
+    {%- endif -%}
+    <span class="pdp-icon-link__text">{{ text }}</span>
+  {%- endcapture -%}
+
+  <div class="pdp-icon-link-wrap" style="--il-mt-m: {{ space_top_mobile | default: 0 }}px; --il-mb-m: {{ space_bottom_mobile | default: 0 }}px; --il-mt-d: {{ space_top_desktop | default: 0 }}px; --il-mb-d: {{ space_bottom_desktop | default: 0 }}px; --il-icon-m: {{ icon_size_mobile }}px; --il-icon-d: {{ icon_size_desktop }}px; --il-font-m: {{ font_size_mobile }}px; --il-font-d: {{ font_size_desktop }}px; --il-fw: {{ font_weight }}; --il-ul: {{ underline_thickness }}px;">
+    {%- if link != blank -%}
+      <a href="{{ link }}" class="pdp-icon-link"{% if new_tab %} target="_blank" rel="noopener"{% endif %}>{{ icon_link_content }}</a>
+    {%- else -%}
+      <span class="pdp-icon-link pdp-icon-link--static">{{ icon_link_content }}</span>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{%- comment -%} Styles werden nur einmal pro Seite ausgegeben {%- endcomment -%}
+{%- unless pdp_icon_link_styles_rendered -%}
+  {%- assign pdp_icon_link_styles_rendered = true -%}
+  <style>
+    .pdp-icon-link-wrap {
+      margin-block: var(--il-mt-m, 0px) var(--il-mb-m, 0px);
+    }
+
+    @media screen and (min-width: 700px) {
+      .pdp-icon-link-wrap {
+        margin-block: var(--il-mt-d, 0px) var(--il-mb-d, 0px);
+      }
+    }
+
+    .pdp-icon-link {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 0.5rem;
+      font-family: var(--text-font-family, inherit);
+      font-size: var(--il-font-m, 0.9375rem);
+      font-weight: var(--il-fw, 400);
+      line-height: 1.4;
+      color: rgb(var(--text-color, 18 18 18));
+    }
+
+    .pdp-icon-link__icon {
+      flex: 0 0 auto;
+      display: block;
+      width: var(--il-icon-m, 18px);
+      height: var(--il-icon-m, 18px);
+    }
+
+    @media screen and (min-width: 700px) {
+      .pdp-icon-link {
+        font-size: var(--il-font-d, 0.9375rem);
+      }
+
+      .pdp-icon-link__icon {
+        width: var(--il-icon-d, 18px);
+        height: var(--il-icon-d, 18px);
+      }
+    }
+
+    .pdp-icon-link__text {
+      text-underline-offset: 0.2em;
+    }
+
+    a.pdp-icon-link .pdp-icon-link__text {
+      text-decoration: underline;
+      text-decoration-thickness: var(--il-ul, 1px);
+    }
+
+    a.pdp-icon-link:hover .pdp-icon-link__text {
+      text-decoration: none;
+    }
+  </style>
+{%- endunless -%}

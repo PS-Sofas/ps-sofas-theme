@@ -1,0 +1,146 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "content_width": "80ch"
+      }
+    },
+    "image_with_text_overlay_yJ7Pmm": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "heading_fTUUGt": {
+          "type": "heading",
+          "settings": {
+            "text": "Request a Free Sofa Consultation",
+            "heading_tag": "h1"
+          }
+        },
+        "subheading_9Ef4ED": {
+          "type": "subheading",
+          "settings": {
+            "text": ""
+          }
+        },
+        "richtext_RX9wGn": {
+          "type": "richtext",
+          "disabled": true,
+          "settings": {
+            "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_fTUUGt",
+        "subheading_9Ef4ED",
+        "richtext_RX9wGn"
+      ],
+      "settings": {
+        "full_width": true,
+        "classname": "",
+        "allow_transparent_header": false,
+        "enable_parallax": false,
+        "image_size": "sm",
+        "image": "shopify://shop_images/Request-Free-sofa-design-consultation-e.jpg",
+        "mobile_image": "shopify://shop_images/Request-Free-sofa-design-consultation-mob2.jpg",
+        "mobile_text_position": "place-self-center text-center",
+        "desktop_text_position": "sm:place-self-center sm:text-center",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "contact_dJXU7J": {
+      "type": "contact",
+      "blocks": {
+        "text_nHrwrj": {
+          "type": "text",
+          "settings": {
+            "title": "Phone",
+            "use_long_text": false,
+            "required": false
+          }
+        },
+        "text_Y4igPE": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "title": "Best Time to Call",
+            "use_long_text": false,
+            "required": false
+          }
+        },
+        "dropdown_rypewX": {
+          "type": "dropdown",
+          "settings": {
+            "title": "Preferred callback time",
+            "values": "As soon as possible, Morning — 9 AM to 12 PM (ET), Midday — 12 PM to 2 PM (ET), Afternoon — 2 PM to 5 PM (ET), Evening — 5 PM to 8 PM (ET), Specific date / time — please add details in the message box"
+          }
+        },
+        "dropdown_enL34p": {
+          "type": "dropdown",
+          "disabled": true,
+          "settings": {
+            "title": "What would you like help with?",
+            "values": "Choosing the right sofa, Leather / material options,"
+          }
+        },
+        "dropdown_MDHwkQ": {
+          "type": "dropdown",
+          "settings": {
+            "title": "Which collection are you interested in?",
+            "values": "Los Angeles, Texas, Chicago, California, Las Vegas, Florida, Phoenix, New York, Houston, New Jersey"
+          }
+        },
+        "text_eP4C8G": {
+          "type": "text",
+          "settings": {
+            "title": "Additional Details - Tell us about your room, preferred style, size, color, or any questions you have.",
+            "use_long_text": true,
+            "required": false
+          }
+        }
+      },
+      "block_order": [
+        "text_nHrwrj",
+        "text_Y4igPE",
+        "dropdown_rypewX",
+        "dropdown_enL34p",
+        "dropdown_MDHwkQ",
+        "text_eP4C8G"
+      ],
+      "settings": {
+        "full_width": true,
+        "subheading": "We're here for you!",
+        "title": "Let us help you find the perfect sofa",
+        "content": "<p>Our sofa specialists can help you choose the right model, <br/>leather, size, configuration, and delivery option for your home.<br/><br/>Call us at<br/>TEL: <a href=\"tel:0013029561191\" target=\"_blank\" title=\"tel:0013029561191\"><strong>+1 (302) 956-1191</strong></a><br/><br/>or <br/><strong>REQUEST A CALLBACK</strong></p>",
+        "text_position": "center",
+        "contact_form_size": "large",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "contact_background": "#f9f8f5",
+        "contact_text_color": "#000000",
+        "button_background": "",
+        "button_text_color": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_overlay_yJ7Pmm",
+    "contact_dJXU7J"
+  ]
+}

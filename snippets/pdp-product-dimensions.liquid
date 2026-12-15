@@ -1,0 +1,111 @@
+{%- if product.metafields.custom.dimensions_image != blank
+  or product.metafields.custom.dimensions_table_html_ != blank
+-%}
+  {%- assign product_gallery_id = 'product-dimensions-gallery' -%}
+  {%- assign media = product.metafields.custom.dimensions_image.value -%}
+  {%- capture sizes -%}(max-width: 740px) calc(100vw - 40px), (max-width: 999px) calc(100vw - 64px), min(760px, 42vw){%- endcapture -%}
+  <div class="pdp-dimensions">
+    <div class="pdp-dimensions__grid v-stack gap-5">
+      {%- if product.metafields.custom.dimensions_image != blank -%}
+        <div class="pdp-dimensions__gallery">
+          <product-gallery
+            form="{{ product_form_id }}1"
+            allow-zoom="3"
+            class="product-gallery product-gallery--desktop-carousel"
+          >
+            <div class="product-gallery__ar-wrapper">
+              <div class="product-gallery__media-list-wrapper">
+                <media-carousel
+                  desktop-mode="carousel_thumbnails_bottom"
+                  adaptive-height
+                  initial-index="0"
+                  id="{{ product_gallery_id }}"
+                  class="product-gallery__media-list bleed scroll-area md:unbleed"
+                >
+                  <div class="product-gallery__media snap-center" data-media-type="image">
+                    {%- render 'media',
+                      media: media,
+                      sizes: sizes,
+                      preload: true,
+                      autoplay: true,
+                      loop: true,
+                      group: 'product'
+                    -%}
+                  </div>
+                </media-carousel>
+
+                <div class="product-gallery__zoom">
+                  <button type="button" is="dimensions-zoom-button" class="circle-button circle-button--fill ring">
+                    <span class="sr-only">{{ 'product.gallery.zoom' | t }}</span>
+                    {%- render 'icon' with 'image-zoom' -%}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </product-gallery>
+        </div>
+      {%- endif -%}
+      {%- if product.metafields.custom.dimensions_table_html_ != blank -%}
+        <div class="pdp-dimensions__table">
+          {{ product.metafields.custom.dimensions_table_html_.value }}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+<div class="pdp-dimensions-extra-content">
+  {%- assign shape_label_list = 'general.label.shape' | t | replace: ', ', ',' | downcase | split: ',' -%}
+
+  {% assign is_valid = false %}
+
+  {% for shape_label in shape_label_list %}
+    {%- for option in product.options_with_values -%}
+      {% assign label_downcase = shape_label | downcase %}
+      {% assign option_downcase = option.name | downcase %}
+      {% if label_downcase == option_downcase %}
+        {% if option.values.size > 0 %}
+          {% assign is_valid = true %}
+        {% endif %}
+      {% endif %}
+    {%- endfor -%}
+  {% endfor %}
+
+  {% if is_valid %}
+    <div class="discover-the-possibilities">
+      <span class="discover-the-possibilities_title">DISCOVER THE POSSIBILITIES: </span>
+      <div class="discover-the-possibilities_list">
+        {% for shape_label in shape_label_list %}
+          {%- for option in product.options_with_values -%}
+            {% assign label_downcase = shape_label | downcase %}
+            {% assign option_downcase = option.name | downcase %}
+            {% if label_downcase == option_downcase %}
+              {%- for option_value in option.values -%}
+                {% if option_value.variant.product.metafields.custom.shape.value.icon != blank %}
+                  <a
+                    href="{{ option_value.variant.url | default: option_value.product_url }}"
+                    class="
+                      {% if option_value.variant.id == product.selected_or_first_available_variant.id %}
+                      discover-the-possibilities_active_item
+                      {% endif %}
+                    "
+                  >
+                    {{
+                      option_value.variant.product.metafields.custom.shape.value.icon
+                      | image_url: width: 60
+                      | image_tag
+                    }}
+                  </a>
+                {% endif %}
+              {%- endfor -%}
+            {% endif %}
+          {%- endfor -%}
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  {% if dimensions_custom_url != blank %}
+    <a class="pdp-dimensions-extra-content_link" href="{{dimensions_custom_url}}">{{ 'product.table.content_link' | t }}</a>
+  {% endif %}
+</div>

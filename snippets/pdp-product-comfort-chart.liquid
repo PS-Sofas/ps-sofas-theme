@@ -1,0 +1,26 @@
+<div class="pdp-comfort__chart v-stack mbl-0 gap-2">
+  <div class="pdp-comfort__chart-title h6 fw-600 text-uppercase">
+    {{ label }}
+  </div>
+  {%- if value != blank -%}
+    <div class="pdp-comfort__chart-value text-lg fw-500 mbl-0">
+      {{ value }}
+    </div>
+  {%- endif -%}
+  <div class="pdp-comfort__chart-bar mbl-0 relative" data-number="{{ number }}">
+    <div class="pdp-comfort__chart-bar-divs v-stack">
+      {%- for i in (1..4) -%}
+        <div class="pdp-comfort__chart-bar-division mbl-0{% if i <= number %} filled{% endif %}{% if i == 4 %} last{% endif %}"></div>
+      {%- endfor -%}
+    </div>
+    <div class="pdp-comfort__chart-bar-fill object-fill mbl-0" style="--width:{{ number | divided_by: 4.00 | times: 100 }}%"></div>
+  </div>
+  <div class="pdp-comfort__chart-bar-edges h-stack justify-between mbl-0">
+    <div class="pdp-comfort__chart-bar-edge mbl-0">
+      <span>{{ lvl_lower }}</span>
+    </div>
+    <div class="pdp-comfort__chart-bar-edge mbl-0">
+      <span>{{ lvl_upper }}</span>
+    </div>
+  </div>
+</div>

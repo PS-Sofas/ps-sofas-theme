@@ -1,0 +1,106 @@
+{%- assign has_comfort_text = false -%}
+{%- for i in (1..3) -%}
+  {%- assign meta_key = 'comfort_text_' | append: i -%}
+  {%- if product.metafields.custom[meta_key] != blank -%}
+    {%- assign has_comfort_text = true -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- for i in (1..4) -%}
+  {%- assign meta_key = 'comfort_rich_text_' | append: i -%}
+  {%- if product.metafields.custom[meta_key] != blank -%}
+    {%- assign has_comfort_text = true -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- if has_comfort_text != blank
+  or product.metafields.custom.comfort_seat_comfort != blank
+  or product.metafields.custom.comfort_seat_depth_classic != blank
+  or product.metafields.custom.comfort_seat_depth_luxury_premium != blank
+-%}
+  <div class="pdp-comfort">
+    <div class="pdp-comfort__grid h-stack wrap gap-6">
+      {%- if has_comfort_text != blank -%}
+        <div class="pdp-comfort__infos v-stack gap-3">
+          {%- for i in (1..5) -%}
+            {%- liquid
+              assign meta_key_text = 'comfort_text_' | append: i
+              assign meta_key_rich_text = 'comfort_rich_text_' | append: i
+              assign meta_key_img = 'comfort_icon_' | append: i
+
+              assign metafield_text = product.metafields.custom[meta_key_rich_text] | default: product.metafields.custom[meta_key_text]
+            -%}
+            {%- if metafield_text != blank -%}
+              <div class="pdp-comfort__infos-unit h-stack gap-10">
+                {%- if product.metafields.custom[meta_key_img] != blank -%}
+                  <div class="pdp-comfort__infos-unit-icon">
+                    <img
+                      width="240"
+                      height="240"
+                      src="{{ product.metafields.custom[meta_key_img] | img_url: 'master' }}"
+                      loading="lazy"
+                      alt="{{ product.metafields.custom[meta_key_img].alt }}"
+                    >
+                  </div>
+                {%- endif -%}
+                <div class="pdp-comfort__infos-unit-text grow">
+                  {{ metafield_text | metafield_tag }}
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      {%- if product.metafields.custom.comfort_seat_comfort != blank
+        or product.metafields.custom.comfort_seat_depth_classic != blank
+        or product.metafields.custom.comfort_seat_depth_luxury_premium != blank
+      -%}
+        <div class="pdp-comfort__charts v-stack gap-4">
+          {% comment %} Seat comfort {% endcomment %}
+          {%- if product.metafields.custom.comfort_seat_comfort != blank -%}
+            {%- capture label -%}{{ 'product.comfort.seat_comfort_label' | t }}{%- endcapture -%}
+            {%- capture label_lvl_lower -%}{{ 'product.comfort.seat_comfort_level_lower' | t }}{%- endcapture -%}
+            {%- capture label_lvl_upper -%}{{ 'product.comfort.seat_comfort_level_upper' | t }}{%- endcapture -%}
+            {% render 'pdp-product-comfort-chart',
+              label: label,
+              value: product.metafields.custom.comfort_seat_comfort_value,
+              number: product.metafields.custom.comfort_seat_comfort,
+              lvl_lower: label_lvl_lower,
+              lvl_upper: label_lvl_upper
+            %}
+          {%- endif -%}
+
+          {% comment %} Seat depth classic {% endcomment %}
+          {%- if product.metafields.custom.comfort_seat_depth_classic != blank -%}
+            {%- capture label -%}{{ 'product.comfort.seat_depth_classic' | t }}{%- endcapture -%}
+            {%- capture label_lvl_lower -%}{{ 'product.comfort.seat_depth_classic_level_lower' | t }}{%- endcapture -%}
+            {%- capture label_lvl_upper -%}{{ 'product.comfort.seat_depth_classic_level_upper' | t }}{%- endcapture -%}
+            {% render 'pdp-product-comfort-chart',
+              label: label,
+              value: product.metafields.custom.comfort_seat_depth_classic_value,
+              number: product.metafields.custom.comfort_seat_depth_classic,
+              lvl_lower: label_lvl_lower,
+              lvl_upper: label_lvl_upper
+            %}
+          {%- endif -%}
+
+          {% comment %} Seat depth luxury/premium {% endcomment %}
+          {%- if product.metafields.custom.comfort_seat_depth_luxury_premium != blank -%}
+            {%- capture label -%}{{ 'product.comfort.seat_depth_luxury' | t }}{%- endcapture -%}
+            {%- capture label_lvl_lower -%}{{ 'product.comfort.seat_depth_luxury_level_lower' | t }}{%- endcapture -%}
+            {%- capture label_lvl_upper -%}{{ 'product.comfort.seat_depth_luxury_level_upper' | t }}{%- endcapture -%}
+            {% render 'pdp-product-comfort-chart',
+              label: label,
+              value: product.metafields.custom.comfort_seat_depth_luxury_premium_value,
+              number: product.metafields.custom.comfort_seat_depth_luxury_premium,
+              lvl_lower: label_lvl_lower,
+              lvl_upper: label_lvl_upper
+            %}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}

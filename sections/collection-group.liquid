@@ -1,0 +1,36 @@
+<div class="{{section.settings.css_class}}">
+{% content_for 'blocks' %}
+</div>
+<div class="section section-blends section-full bleed collection-group-separator">
+<span></span>
+</div>
+
+{% schema %}
+  {
+    "name": "Collection group",
+    "class": "shopify-section--collection-group",
+    "settings": [
+      {
+        "type": "text",
+        "id": "css_class",
+        "label": "CSS Class"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "media-with-text-image"
+      },
+      {
+        "type": "featured-collection"
+      },
+      {
+        "type": "custom-liquid"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Collection group"
+      }
+    ]
+  }
+{% endschema %}

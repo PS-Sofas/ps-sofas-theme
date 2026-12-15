@@ -1,0 +1,856 @@
+{%- if section.blocks.size > 0 -%}
+  {%- liquid
+    assign section_dom_id = 'FlexibleImpactGrid-' | append: section.id
+    assign desktop_columns = section.settings.columns_desktop
+    assign mobile_columns = section.settings.columns_mobile | plus: 0
+    assign first_desktop_row_end = desktop_columns | plus: 1
+    assign first_mobile_row_end = mobile_columns | plus: 1
+    assign type_scale = section.settings.typography_scale | divided_by: 100.0
+    assign spacing_scale = section.settings.spacing_scale | divided_by: 100.0
+
+    case section.settings.layout_style
+      when 'facts'
+        assign preset_value_size = 26
+        assign preset_value_size_mobile = 24
+        assign preset_label_size = 13
+        assign preset_body_size = 16
+        assign preset_body_size_mobile = 16
+        assign preset_footer_size = 12
+        assign preset_item_padding_x = 32
+        assign preset_item_padding_y = 30
+        assign preset_min_height = 0
+      when 'editorial'
+        assign preset_value_size = 30
+        assign preset_value_size_mobile = 26
+        assign preset_label_size = 15
+        assign preset_body_size = 21
+        assign preset_body_size_mobile = 16
+        assign preset_footer_size = 13
+        assign preset_item_padding_x = 36
+        assign preset_item_padding_y = 38
+        assign preset_min_height = 220
+      else
+        assign preset_value_size = 70
+        assign preset_value_size_mobile = 52
+        assign preset_label_size = 15
+        assign preset_body_size = 19
+        assign preset_body_size_mobile = 16
+        assign preset_footer_size = 13
+        assign preset_item_padding_x = 40
+        assign preset_item_padding_y = 44
+        assign preset_min_height = 360
+    endcase
+
+    if section.settings.card_min_height > 0
+      assign preset_min_height = section.settings.card_min_height
+    endif
+
+    case section.settings.color_style
+      when 'light'
+        assign palette_background = '#FFFFFF'
+        assign palette_text = '#171612'
+        assign palette_muted = '#746D60'
+        assign palette_accent = '#8A6315'
+        assign palette_line = '#DED8CA'
+      when 'cream'
+        assign palette_background = '#F4EFE3'
+        assign palette_text = '#1D1B17'
+        assign palette_muted = '#504A40'
+        assign palette_accent = '#A8781C'
+        assign palette_line = '#D7CDB8'
+      when 'dark'
+        assign palette_background = '#12110E'
+        assign palette_text = '#F5F1E8'
+        assign palette_muted = '#C4BCAF'
+        assign palette_accent = '#D4A947'
+        assign palette_line = '#46433B'
+      else
+        assign palette_background = section.settings.background
+        assign palette_text = section.settings.text_color
+        assign palette_muted = section.settings.muted_text_color
+        assign palette_accent = section.settings.accent_color
+        assign palette_line = section.settings.line_color
+    endcase
+
+    assign item_padding_x = preset_item_padding_x | times: spacing_scale
+    assign item_padding_y = preset_item_padding_y | times: spacing_scale
+    assign section_class = 'flex-impact-grid flex-impact-grid--' | append: section.settings.layout_style | append: ' section--content-aligned'
+  -%}
+
+  {%- render 'section-spacing-collapsing', background: palette_background -%}
+
+  <style>
+    #shopify-section-{{ section.id }} {
+      background: {{ palette_background }};
+    }
+
+    #{{ section_dom_id }} {
+      --flex-impact-background: {{ palette_background }};
+      --flex-impact-text: {{ palette_text }};
+      --flex-impact-muted: {{ palette_muted }};
+      --flex-impact-accent: {{ palette_accent }};
+      --flex-impact-line: {{ palette_line }};
+      --flex-impact-line-width: {{ section.settings.line_width }}px;
+      --flex-impact-value-size: calc({{ preset_value_size }}px * {{ type_scale }});
+      --flex-impact-value-size-mobile: calc({{ preset_value_size_mobile }}px * {{ type_scale }});
+      --flex-impact-label-size: calc({{ preset_label_size }}px * {{ type_scale }});
+      --flex-impact-body-size: calc({{ preset_body_size }}px * {{ type_scale }});
+      --flex-impact-body-size-mobile: calc({{ preset_body_size_mobile }}px * {{ type_scale }});
+      --flex-impact-footer-size: calc({{ preset_footer_size }}px * {{ type_scale }});
+      --flex-impact-item-padding-x: {{ item_padding_x }}px;
+      --flex-impact-item-padding-y: {{ item_padding_y }}px;
+      --flex-impact-item-min-height: {{ preset_min_height }}px;
+      background: var(--flex-impact-background);
+      color: var(--flex-impact-text);
+      font-family: var(--text-font-family);
+      font-style: var(--text-font-style);
+      font-weight: var(--text-font-weight);
+      padding-block-start: {{ section.settings.padding_top }}px;
+      padding-block-end: {{ section.settings.padding_bottom }}px;
+    }
+
+    #{{ section_dom_id }} .flex-impact-grid__inner {
+      margin-inline: auto;
+    }
+
+    #{{ section_dom_id }} .flex-impact-grid__items {
+      grid-template-columns: repeat({{ desktop_columns }}, minmax(0, 1fr));
+      display: grid;
+
+      {%- if section.settings.show_top_line -%}
+        border-block-start: var(--flex-impact-line-width) solid var(--flex-impact-line);
+      {%- endif -%}
+
+      {%- if section.settings.show_bottom_line and section.settings.bottom_line_style == 'attached' -%}
+        border-block-end: var(--flex-impact-line-width) solid var(--flex-impact-line);
+      {%- endif -%}
+    }
+
+    #{{ section_dom_id }} .flex-impact-grid__floating-bottom-line {
+      width: 100%;
+      margin-block-start: {{ section.settings.floating_bottom_line_spacing }}px;
+      border-block-start: var(--flex-impact-line-width) solid var(--flex-impact-line);
+    }
+
+    #{{ section_dom_id }} .flex-impact-grid__item {
+      min-width: 0;
+      min-height: var(--flex-impact-item-min-height);
+      padding: var(--flex-impact-item-padding-y) var(--flex-impact-item-padding-x);
+      text-align: {{ section.settings.text_alignment }};
+      flex-direction: column;
+      align-items: {% case section.settings.text_alignment %}{% when 'center' %}center{% when 'end' %}flex-end{% else %}flex-start{% endcase %};
+      display: flex;
+    }
+
+    {%- if section.settings.show_vertical_lines -%}
+      @media screen and (min-width: 700px) {
+        #{{ section_dom_id }} .flex-impact-grid__item:not(:nth-child({{ desktop_columns }}n + 1)) {
+          border-inline-start: var(--flex-impact-line-width) solid var(--flex-impact-line);
+        }
+      }
+    {%- endif -%}
+
+    {%- if section.settings.show_row_lines -%}
+      @media screen and (min-width: 700px) {
+        #{{ section_dom_id }} .flex-impact-grid__item:nth-child(n + {{ first_desktop_row_end }}) {
+          border-block-start: var(--flex-impact-line-width) solid var(--flex-impact-line);
+        }
+      }
+    {%- endif -%}
+
+    #{{ section_dom_id }} .flexible-impact-value,
+    #{{ section_dom_id }} .flexible-impact-label,
+    #{{ section_dom_id }} .flexible-impact-description,
+    #{{ section_dom_id }} .flex-impact-grid__footer {
+      margin: 0 !important;
+    }
+
+    #{{ section_dom_id }} .flexible-impact-value {
+      color: var(--flex-impact-text);
+      font-family: var(--heading-font-family);
+      font-size: var(--flex-impact-value-size);
+      font-style: var(--heading-font-style);
+      font-weight: var(--heading-font-weight);
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+
+    #{{ section_dom_id }} .flex-impact-grid__value--accent,
+    #{{ section_dom_id }}.flex-impact-grid--process .flexible-impact-value {
+      color: var(--flex-impact-accent);
+    }
+
+    #{{ section_dom_id }} .flexible-impact-label {
+      color: var(--flex-impact-text);
+      font-family: var(--heading-font-family);
+      font-size: var(--flex-impact-label-size);
+      font-style: var(--heading-font-style);
+      font-synthesis: weight;
+      font-weight: {% if section.settings.label_font_weight == 'theme' %}var(--heading-font-weight){% else %}{{ section.settings.label_font_weight }}{% endif %};
+      letter-spacing: {{ section.settings.label_letter_spacing | divided_by: 100.0 }}em;
+      line-height: 1.4;
+      text-transform: {% if section.settings.uppercase_labels %}uppercase{% else %}none{% endif %};
+    }
+
+    #{{ section_dom_id }} .flexible-impact-description {
+      width: 100%;
+      color: var(--flex-impact-muted);
+      font-family: var(--text-font-family);
+      font-size: var(--flex-impact-body-size);
+      font-style: var(--text-font-style);
+      font-weight: var(--text-font-weight);
+      line-height: {{ section.settings.body_line_height | divided_by: 100.0 }};
+    }
+
+    #{{ section_dom_id }} .flexible-impact-description > :first-child {
+      margin-block-start: 0;
+    }
+
+    #{{ section_dom_id }} .flexible-impact-description > :last-child {
+      margin-block-end: 0;
+    }
+
+    #{{ section_dom_id }} .flex-impact-grid__footer {
+      width: 100%;
+      color: var(--flex-impact-accent);
+      font-size: var(--flex-impact-footer-size);
+      font-weight: 700;
+      letter-spacing: {{ section.settings.footer_letter_spacing | divided_by: 100.0 }}em;
+      line-height: 1.55;
+      text-transform: {% if section.settings.uppercase_footer %}uppercase{% else %}none{% endif %};
+    }
+
+    #{{ section_dom_id }}.flex-impact-grid--facts .flexible-impact-label,
+    #{{ section_dom_id }}.flex-impact-grid--editorial .flexible-impact-label {
+      order: 1;
+    }
+
+    #{{ section_dom_id }}.flex-impact-grid--facts .flexible-impact-value,
+    #{{ section_dom_id }}.flex-impact-grid--editorial .flexible-impact-value {
+      order: 2;
+    }
+
+    #{{ section_dom_id }}.flex-impact-grid--facts .flexible-impact-description,
+    #{{ section_dom_id }}.flex-impact-grid--editorial .flexible-impact-description {
+      order: 3;
+    }
+
+    #{{ section_dom_id }}.flex-impact-grid--facts .flex-impact-grid__footer,
+    #{{ section_dom_id }}.flex-impact-grid--editorial .flex-impact-grid__footer {
+      order: 4;
+    }
+
+    #{{ section_dom_id }}.flex-impact-grid--facts .flexible-impact-label {
+      margin-block-end: calc(16px * {{ spacing_scale }}) !important;
+    }
+
+    #{{ section_dom_id }}.flex-impact-grid--facts .flexible-impact-value {
+      margin-block-end: calc(8px * {{ spacing_scale }}) !important;
+    }
+
+    #{{ section_dom_id }}.flex-impact-grid--facts .flex-impact-grid__footer {
+      margin-block-start: calc(14px * {{ spacing_scale }}) !important;
+    }
+
+    #{{ section_dom_id }}.flex-impact-grid--editorial .flexible-impact-label {
+      margin-block-end: calc(16px * {{ spacing_scale }}) !important;
+    }
+
+    #{{ section_dom_id }}.flex-impact-grid--editorial .flexible-impact-value {
+      margin-block-end: calc(10px * {{ spacing_scale }}) !important;
+    }
+
+    #{{ section_dom_id }}.flex-impact-grid--editorial .flex-impact-grid__footer {
+      margin-block-start: auto !important;
+      padding-block-start: calc(16px * {{ spacing_scale }});
+    }
+
+    #{{ section_dom_id }}.flex-impact-grid--process .flexible-impact-value {
+      order: 1;
+      margin-block-end: calc(22px * {{ spacing_scale }}) !important;
+    }
+
+    #{{ section_dom_id }}.flex-impact-grid--process .flexible-impact-label {
+      order: 2;
+      margin-block-end: calc(16px * {{ spacing_scale }}) !important;
+    }
+
+    #{{ section_dom_id }}.flex-impact-grid--process .flexible-impact-description {
+      order: 3;
+    }
+
+    #{{ section_dom_id }}.flex-impact-grid--process .flex-impact-grid__footer {
+      order: 4;
+      margin-block-start: auto !important;
+      padding-block-start: calc(16px * {{ spacing_scale }});
+      border-block-start: var(--flex-impact-line-width) solid var(--flex-impact-line);
+    }
+
+    @media screen and (max-width: 699px) {
+      #{{ section_dom_id }} {
+        --flex-impact-value-size: var(--flex-impact-value-size-mobile);
+        --flex-impact-body-size: var(--flex-impact-body-size-mobile);
+        --flex-impact-item-min-height: 0px;
+        --flex-impact-item-padding-x: {{ section.settings.item_padding_horizontal_mobile }}px;
+        --flex-impact-item-padding-y: {{ section.settings.item_padding_vertical_mobile }}px;
+        padding-block-start: {{ section.settings.padding_top_mobile }}px;
+        padding-block-end: {{ section.settings.padding_bottom_mobile }}px;
+      }
+
+      {%- if section.settings.stack_mobile -%}
+        #{{ section_dom_id }} .flex-impact-grid__items {
+          grid-template-columns: repeat({{ mobile_columns }}, minmax(0, 1fr));
+        }
+
+        {%- if section.settings.show_vertical_lines and mobile_columns > 1 -%}
+          #{{ section_dom_id }} .flex-impact-grid__item:not(:nth-child({{ mobile_columns }}n + 1)) {
+            border-inline-start: var(--flex-impact-line-width) solid var(--flex-impact-line);
+          }
+        {%- endif -%}
+
+        {%- if section.settings.show_row_lines -%}
+          #{{ section_dom_id }} .flex-impact-grid__item:nth-child(n + {{ first_mobile_row_end }}) {
+            border-block-start: var(--flex-impact-line-width) solid var(--flex-impact-line);
+          }
+        {%- endif -%}
+      {%- else -%}
+        #{{ section_dom_id }} .flex-impact-grid__items {
+          grid-template-columns: none;
+          grid-auto-columns: minmax(78vw, 1fr);
+          grid-auto-flow: column;
+          scroll-snap-type: x mandatory;
+          scrollbar-width: none;
+          overflow-x: auto;
+        }
+
+        #{{ section_dom_id }} .flex-impact-grid__items::-webkit-scrollbar {
+          display: none;
+        }
+
+        #{{ section_dom_id }} .flex-impact-grid__item {
+          scroll-snap-align: start;
+        }
+
+        {%- if section.settings.show_vertical_lines -%}
+          #{{ section_dom_id }} .flex-impact-grid__item + .flex-impact-grid__item {
+            border-inline-start: var(--flex-impact-line-width) solid var(--flex-impact-line);
+          }
+        {%- endif -%}
+      {%- endif -%}
+
+      #{{ section_dom_id }}.flex-impact-grid--process .flexible-impact-value {
+        margin-block-end: calc(26px * {{ spacing_scale }}) !important;
+      }
+
+      {%- if section.settings.show_bottom_line and section.settings.bottom_line_style == 'floating' -%}
+        #{{ section_dom_id }} .flex-impact-grid__items {
+          border-block-end: var(--flex-impact-line-width) solid var(--flex-impact-line);
+        }
+
+        #{{ section_dom_id }} .flex-impact-grid__floating-bottom-line {
+          display: none;
+        }
+      {%- endif -%}
+
+      {%- unless section.settings.show_description_line_mobile -%}
+        #{{ section_dom_id }}.flex-impact-grid--process .flex-impact-grid__footer {
+          border-block-start: 0;
+        }
+      {%- endunless -%}
+    }
+  </style>
+
+  <div
+    id="{{ section_dom_id }}"
+    {% render 'section-properties', full_width: true, class: section_class %}
+  >
+    <div class="flex-impact-grid__inner section__content-boundary">
+      <div class="flex-impact-grid__items">
+        {%- for block in section.blocks -%}
+          <article class="flex-impact-grid__item" {{ block.shopify_attributes }}>
+            {%- if block.settings.value != blank -%}
+              <p class="flexible-impact-value{% if block.settings.highlight_value %} flex-impact-grid__value--accent{% endif %}">
+                {%- if block.settings.animate_value -%}
+                  <impact-text count-up="{{ block.settings.animation_duration }}" reveal-js>
+                    {{- block.settings.value | escape -}}
+                  </impact-text>
+                {%- else -%}
+                  {{- block.settings.value | escape -}}
+                {%- endif -%}
+              </p>
+            {%- endif -%}
+
+            {%- if block.settings.label != blank -%}
+              <h3 class="flexible-impact-label">{{ block.settings.label | escape }}</h3>
+            {%- endif -%}
+
+            {%- if block.settings.description != blank -%}
+              <div class="flexible-impact-description rte">
+                {{- block.settings.description -}}
+              </div>
+            {%- endif -%}
+
+            {%- if block.settings.footer != blank -%}
+              <p class="flex-impact-grid__footer">{{ block.settings.footer | escape }}</p>
+            {%- endif -%}
+          </article>
+        {%- endfor -%}
+      </div>
+
+      {%- if section.settings.show_bottom_line and section.settings.bottom_line_style == 'floating' -%}
+        <div class="flex-impact-grid__floating-bottom-line" aria-hidden="true"></div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Flexible impact grid",
+  "class": "shopify-section--flexible-impact-grid",
+  "tag": "section",
+  "disabled_on": {
+    "templates": ["password"],
+    "groups": ["header", "custom.overlay"]
+  },
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "layout_style",
+      "label": "Layout style",
+      "options": [
+        { "value": "facts", "label": "Compact facts" },
+        { "value": "editorial", "label": "Editorial cards" },
+        { "value": "process", "label": "Process steps" }
+      ],
+      "default": "process"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns on desktop",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "stack_mobile",
+      "label": "Stack on mobile",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Cards per row on mobile",
+      "options": [
+        { "value": "1", "label": "1 card" },
+        { "value": "2", "label": "2 cards" }
+      ],
+      "default": "1",
+      "visible_if": "{{ section.settings.stack_mobile }}"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        { "value": "start", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "end", "label": "Right" }
+      ],
+      "default": "start"
+    },
+    {
+      "type": "range",
+      "id": "card_min_height",
+      "label": "Minimum card height override",
+      "info": "Set to 0 to use the selected layout style.",
+      "min": 0,
+      "max": 600,
+      "step": 20,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Lines"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_top_line",
+      "label": "Show top line",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_bottom_line",
+      "label": "Show bottom line",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "bottom_line_style",
+      "label": "Bottom line position",
+      "options": [
+        { "value": "attached", "label": "Attached to cards" },
+        { "value": "floating", "label": "Floating below cards" }
+      ],
+      "default": "attached",
+      "visible_if": "{{ section.settings.show_bottom_line }}"
+    },
+    {
+      "type": "range",
+      "id": "floating_bottom_line_spacing",
+      "label": "Floating line spacing",
+      "min": 8,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80,
+      "visible_if": "{{ section.settings.show_bottom_line and section.settings.bottom_line_style == 'floating' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description_line_mobile",
+      "label": "Show line below description on mobile",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vertical_lines",
+      "label": "Show vertical dividers",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_row_lines",
+      "label": "Show row dividers",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "line_width",
+      "label": "Line width",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "select",
+      "id": "color_style",
+      "label": "Color style",
+      "options": [
+        { "value": "light", "label": "Light" },
+        { "value": "cream", "label": "Cream" },
+        { "value": "dark", "label": "Dark" },
+        { "value": "custom", "label": "Custom" }
+      ],
+      "default": "dark"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#12110E",
+      "visible_if": "{{ section.settings.color_style == 'custom' }}"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Headings and values",
+      "default": "#F5F1E8",
+      "visible_if": "{{ section.settings.color_style == 'custom' }}"
+    },
+    {
+      "type": "color",
+      "id": "muted_text_color",
+      "label": "Descriptions",
+      "default": "#C4BCAF",
+      "visible_if": "{{ section.settings.color_style == 'custom' }}"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#D4A947",
+      "visible_if": "{{ section.settings.color_style == 'custom' }}"
+    },
+    {
+      "type": "color",
+      "id": "line_color",
+      "label": "Lines",
+      "default": "#46433B",
+      "visible_if": "{{ section.settings.color_style == 'custom' }}"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "typography_scale",
+      "label": "Typography scale",
+      "min": 70,
+      "max": 140,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "checkbox",
+      "id": "uppercase_labels",
+      "label": "Uppercase labels",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "label_font_weight",
+      "label": "Label font weight",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme heading weight"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        },
+        {
+          "value": "800",
+          "label": "Extra bold"
+        }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "range",
+      "id": "label_letter_spacing",
+      "label": "Label letter spacing",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "%",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "body_line_height",
+      "label": "Description line height",
+      "min": 110,
+      "max": 200,
+      "step": 5,
+      "unit": "%",
+      "default": 155
+    },
+    {
+      "type": "checkbox",
+      "id": "uppercase_footer",
+      "label": "Uppercase footer",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "footer_letter_spacing",
+      "label": "Footer letter spacing",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "%",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "spacing_scale",
+      "label": "Card spacing scale",
+      "min": 70,
+      "max": 140,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Section top padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Section bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "header",
+      "content": "Mobile spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Section top padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Section bottom padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "item_padding_vertical_mobile",
+      "label": "Card vertical padding",
+      "min": 12,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "item_padding_horizontal_mobile",
+      "label": "Card horizontal padding",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 18
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Impact item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "SPECIFY"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value or number",
+          "default": "01"
+        },
+        {
+          "type": "checkbox",
+          "id": "highlight_value",
+          "label": "Use accent color for value",
+          "default": false
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description",
+          "default": "<p>Choose layout, upholstery, seat depth, and functions—or custom dimensions.</p>"
+        },
+        {
+          "type": "text",
+          "id": "footer",
+          "label": "Footer",
+          "default": "PREMIUM SOFAS SOFA SPECIALISTS"
+        },
+        {
+          "type": "header",
+          "content": "Number animation"
+        },
+        {
+          "type": "checkbox",
+          "id": "animate_value",
+          "label": "Show count-up animation",
+          "default": false
+        },
+        {
+          "type": "range",
+          "id": "animation_duration",
+          "label": "Count-up duration",
+          "min": 0.5,
+          "max": 5,
+          "step": 0.1,
+          "unit": "s",
+          "default": 2,
+          "visible_if": "{{ block.settings.animate_value }}"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Flexible impact grid",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "value": "01",
+            "label": "SPECIFY",
+            "description": "<p>Choose layout, upholstery, seat depth, and functions—or custom dimensions.</p>",
+            "footer": "PREMIUM SOFAS SOFA SPECIALISTS"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "value": "02",
+            "label": "CONFIRM",
+            "description": "<p>Every choice becomes one written order specification.</p>",
+            "footer": "FINAL ORDER SPECIFICATION"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "value": "03",
+            "label": "MAKE",
+            "description": "<p>Specialist workshops prepare the structural and upholstered components.</p>",
+            "footer": "BULLHOFF PRODUCTION COORDINATION"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "value": "04",
+            "label": "INSPECT & RELEASE",
+            "description": "<p>Each sofa is test-assembled, checked against the order, and released for delivery.</p>",
+            "footer": "PREMIUM SOFAS PRODUCT OPERATIONS"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

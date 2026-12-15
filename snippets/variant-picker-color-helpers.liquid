@@ -1,0 +1,22 @@
+{%- capture card_html -%}
+  {%- if block.settings.opposite_fabric_url != blank
+    and block.settings.opposite_fabric_text != blank -%}
+    <a href="{{ block.settings.opposite_fabric_url }}" class="button button--sm"
+      style="--button-background:241 228 175;--button-text-color:39 39 39;--button-outline-color:241 228 175">
+      {{ block.settings.opposite_fabric_text }}
+    </a>
+  {%- endif -%}
+  {%- if block.settings.swatches_samples_url != blank
+    and block.settings.swatches_samples_text != blank -%}
+    <a href="{{ block.settings.swatches_samples_url }}" class="link fw-500"
+      style="--button-background:241 228 175;--button-text-color:39 39 39;--button-outline-color:241 228 175">
+      {{ block.settings.swatches_samples_text }}
+    </a>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- if card_html != blank -%}
+  <div class="variant-picker__color-helpers h-stack justify-between">
+    {{ card_html }}
+  </div>
+{%- endif -%}

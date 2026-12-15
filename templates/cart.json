@@ -1,0 +1,261 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "blocks": {
+        "totals": {
+          "type": "totals",
+          "settings": {
+            "show_order_weight": false,
+            "show_shipping_text": true
+          }
+        },
+        "cart_note": {
+          "type": "cart_note",
+          "disabled": true,
+          "settings": {}
+        },
+        "checkout_button": {
+          "type": "checkout_button",
+          "settings": {}
+        },
+        "cross_sell_product_WdnLyF": {
+          "type": "cross_sell_product",
+          "disabled": true,
+          "settings": {
+            "product": "item-personalization",
+            "badge_text": "Advice",
+            "icon": "shopify://shop_images/shield-check-svgrepo-com.svg",
+            "link": "",
+            "link_text": "",
+            "text_desc": "Protection Plan from $273.99"
+          }
+        },
+        "support_bar_dCeXmy": {
+          "type": "support_bar",
+          "settings": {
+            "icon": "shopify://shop_images/phone-circle-svgrepo-com.svg",
+            "title": "Shopping Assistance",
+            "description": "Any question?",
+            "phone_num": "+1 (302) 956-1191"
+          }
+        },
+        "affirm_pay_over_time_messaging_cart_block_HBMAHx": {
+          "type": "shopify://apps/affirm-pay-over-time-messaging/blocks/cart-block/6dce54be-130d-4d13-9636-1e8f611b3071",
+          "settings": {
+            "logo_align": "left",
+            "font_size": 13,
+            "logo_color": "blue",
+            "logo_type": "logo",
+            "public_api_key": "",
+            "cart_selector": "",
+            "cart_total_selector": ""
+          }
+        },
+        "deposit_LBiWyM": {
+          "type": "deposit",
+          "settings": {
+            "button_label": "Pay <strong>50%</strong> today - <strong>50%</strong> later",
+            "popup_title": "50% now • 50% before delivery",
+            "popup_text": "<p>Pay <strong>50% today</strong> to confirm your order.</p><p>We’ll email you when it’s ready so you can pay the <strong>remaining 50%</strong> approximately <strong>two weeks before delivery</strong>.</p>"
+          }
+        },
+        "returns_block_3cBy3U": {
+          "type": "returns_block",
+          "disabled": true,
+          "settings": {
+            "title": "100 Day Trial + Free Returns",
+            "icon": "shopify://shop_images/bag-shopping-svgrepo-com.svg",
+            "description": "You’ll have 100 days to try your new sofa at home—and if it’s not the perfect fit, returns are completely free.",
+            "link": "shopify://pages/delivery-and-returns",
+            "link_text": "Learn More"
+          }
+        }
+      },
+      "block_order": [
+        "totals",
+        "cart_note",
+        "checkout_button",
+        "cross_sell_product_WdnLyF",
+        "support_bar_dCeXmy",
+        "affirm_pay_over_time_messaging_cart_block_HBMAHx",
+        "deposit_LBiWyM",
+        "returns_block_3cBy3U"
+      ],
+      "settings": {
+        "show_shipping_estimator": false,
+        "show_payment_icons": true
+      }
+    },
+    "17417042886d52c2d2": {
+      "type": "apps",
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false,
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "featured_product_hYKXj3": {
+      "type": "featured-product",
+      "blocks": {
+        "vendor_YcGi6P": {
+          "type": "vendor",
+          "settings": {}
+        },
+        "title_3kEYmD": {
+          "type": "title",
+          "settings": {
+            "heading_tag": "h2"
+          }
+        },
+        "badges_XWbkTj": {
+          "type": "badges",
+          "settings": {}
+        },
+        "price_p3QgJE": {
+          "type": "price",
+          "settings": {
+            "show_taxes_notice": false
+          }
+        },
+        "rating_mQ8Tnb": {
+          "type": "rating",
+          "settings": {
+            "show_empty": false
+          }
+        },
+        "separator_gh7htf": {
+          "type": "separator",
+          "settings": {}
+        },
+        "description_xqfwGq": {
+          "type": "description",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "collapse_content": false
+          }
+        },
+        "variant_picker_ibcT8U": {
+          "type": "variant_picker",
+          "settings": {
+            "hide_sold_out_variants": false,
+            "stack_blocks": true,
+            "selector_style": "block",
+            "swatch_selector_style": "swatch",
+            "variant_image_options": "",
+            "size_chart_page": ""
+          }
+        },
+        "quantity_selector_LHGxYW": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons_rKDaUW": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_payment_button": true,
+            "show_gift_card_recipient": true,
+            "atc_button_background": "",
+            "atc_button_text_color": "",
+            "payment_button_background": "",
+            "payment_button_text_color": ""
+          }
+        },
+        "pickup_availability_Jb3Qcn": {
+          "type": "pickup_availability",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "vendor_YcGi6P",
+        "title_3kEYmD",
+        "badges_XWbkTj",
+        "price_p3QgJE",
+        "rating_mQ8Tnb",
+        "separator_gh7htf",
+        "description_xqfwGq",
+        "variant_picker_ibcT8U",
+        "quantity_selector_LHGxYW",
+        "buy_buttons_rKDaUW",
+        "pickup_availability_Jb3Qcn"
+      ],
+      "disabled": true,
+      "name": "Featured product",
+      "settings": {
+        "full_width": true,
+        "product": "",
+        "desktop_media_width": 55,
+        "desktop_media_layout": "carousel_thumbnails_left",
+        "mobile_media_size": "expanded",
+        "mobile_carousel_control": "floating_dots",
+        "enable_video_autoplay": true,
+        "enable_video_looping": false,
+        "enable_image_zoom": true,
+        "max_image_zoom_level": 3,
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "input_background": "rgba(0,0,0,0)",
+        "input_text_color": ""
+      }
+    },
+    "featured_collection_fkVaGn": {
+      "type": "featured-collection",
+      "custom_css": [
+        ".section-full {padding-top: 0 !important;}"
+      ],
+      "name": "Featured collection",
+      "settings": {
+        "css_class": "",
+        "collection": "luxury-accessories",
+        "products": [
+          "arm-pad-in-leather",
+          "long-wooden-tray-for-sofa-arms",
+          "10-sofa-arm-with-2-cup-holders",
+          "wooden-tray-for-sofa-arms-ottoman",
+          "coffee-table-como-leather-high-wooden-legs",
+          "matera-26-31-inch-leather-marble-coffee-table",
+          "roma-round-leather-and-marble-coffee-table",
+          "ottoman-30x35-leather-i-texas"
+        ],
+        "full_width": true,
+        "stack_products": false,
+        "show_progress_bar": true,
+        "products_count": 15,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 3,
+        "subheading": "Complete your sofa with matching",
+        "title": "Add-ons",
+        "content": "",
+        "link_url": "shopify://collections/luxury-accessories",
+        "link_text": "View all",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "product_card_background": "",
+        "product_card_text_color": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "17417042886d52c2d2",
+    "featured_product_hYKXj3",
+    "featured_collection_fkVaGn"
+  ]
+}

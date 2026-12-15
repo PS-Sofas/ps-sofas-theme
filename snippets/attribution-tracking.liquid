@@ -1,0 +1,12 @@
+{%- comment -%}
+  Attribution tracking (GCID-Flow)
+  Captures ad click IDs (gclid, gbraid, wbraid, msclkid, ttclid, fbclid) plus
+  UTMs, landing page, referrer and timestamp, and writes them into the cart as
+  the hidden `_attribution` attribute so they reach the order for the metafield
+  Flow. See assets/attribution-tracking.js.
+
+  Intentionally NOT `defer`/`async`, and rendered before the product-page
+  redirect in theme.liquid: capture() must run synchronously before that
+  redirect's `window.location.href` navigates the query string away.
+{%- endcomment -%}
+<script src="{{ 'attribution-tracking.js' | asset_url }}"></script>

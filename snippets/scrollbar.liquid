@@ -1,0 +1,39 @@
+{%- comment -%}
+----------------------------------------------------------------------------------------------------------------------
+PROGRESS BAR COMPONENT
+----------------------------------------------------------------------------------------------------------------------
+
+This component is used in various scrollable section to show a custom scroll bar progress
+
+********************************************
+Supported variables
+********************************************
+
+* observes: the ID of the element being observed (or controlled)
+* default_progress: the default progress advancement (between 0 and 1)
+* show_buttons: if set to true prev/next buttons are also being shown
+* force_visible: pass true when the caller already knows the observed area is
+  scrollable, to skip the "peer-not-scrollable:hidden" auto-hide. That class
+  relies on a CSS sibling selector that only works when this component is the
+  very first non-"is-scrollable" element after the scroll area — any other
+  sibling in between (e.g. a "View all" toggle) breaks it and hides the bar
+  even when the area is scrollable.
+{%- endcomment -%}
+
+<div class="scrollbar{% unless force_visible %} peer-not-scrollable:hidden{% endunless %}">
+  <scroll-progress observes="{{ observes }}" class="scrollbar__progress" style="--scroll-progress: {{ default_progress }}"></scroll-progress>
+
+  {%- if show_buttons -%}
+    <div aria-controls="{{ observes }}" class="scrollbar__buttons">
+      <button is="prev-button" class="circle-button ring group" aria-controls="{{ observes }}" disabled>
+        <span class="sr-only">{{ 'general.accessibility.previous' | t }}</span>
+        <span class="animated-arrow animated-arrow--reverse"></span>
+      </button>
+
+      <button is="next-button" class="circle-button ring group" aria-controls="{{ observes }}">
+        <span class="sr-only">{{ 'general.accessibility.next' | t }}</span>
+        <span class="animated-arrow"></span>
+      </button>
+    </div>
+  {%- endif -%}
+</div>

@@ -1,0 +1,365 @@
+{%- render 'section-spacing-collapsing' -%}
+
+{%- comment -%}
+  ------------------------------------------------------------------------------------------------------------------------
+  CSS
+  ------------------------------------------------------------------------------------------------------------------------
+{%- endcomment -%}
+<style>
+  #shopify-section-{{ section.id }} .collection-list {
+      --collection-list-grid: auto / auto-flow minmax(125px, 25vw);
+      {% comment %} --grid-gutter: 0.5rem; {% endcomment %}
+  }
+
+  @media screen and (min-width: 700px) {
+    #shopify-section-{{ section.id }} .collection-list {
+      --collection-list-grid: auto / auto-flow 36vw;
+    }
+  }
+
+  @media screen and (min-width: 1000px) {
+    #shopify-section-{{ section.id }} .collection-list {
+      --collection-list-grid: auto / auto-flow calc(var(--container-inner-width) / {{ collections_per_row }} - (var(--grid-gutter) / 3 * 2));
+    }
+  }
+
+  @media screen and (min-width: 1400px) {
+    #shopify-section-{{ section.id }} .collection-list {
+      --collection-list-grid: auto / auto-flow calc(var(--container-inner-width) / {{ collections_per_row }} - (var(--grid-gutter) / {{ collections_per_row }} * {{ collections_per_row | minus: 1 }}));
+    }
+  }
+</style>
+{%- comment -%}
+  ------------------------------------------------------------------------------------------------------------------------
+  LIQUID
+  ------------------------------------------------------------------------------------------------------------------------
+{%- endcomment -%}
+
+<div {% render 'section-properties' %} data-swatch-section-block>
+  <div
+    class="swatch-section-block"
+    {% if section.settings.anchor_id != blank %}
+      id="{{section.settings.anchor_id}}"
+    {% endif %}
+  >
+    <div class="swatch-section-block-desktop-header">
+      <div class="swatch-section-block-headings">
+        <p class="swatch-section-block-subheading h5">
+          {{ section.settings.subheading }}
+        </p>
+        <p class="swatch-section-block-heading h3">
+          {{ section.settings.title }}
+        </p>
+        <p class="swatch-section-block-subtitle h6">
+          {{ section.settings.subtitle }}
+        </p>
+      </div>
+      <div class="swatch-section-block-labels">
+        <div class="prose">{{ section.settings.label1 }}</div>
+        <div class="prose">{{ section.settings.label2 }}</div>
+      </div>
+    </div>
+    <div class="swatch-section-block-left">
+      <div class="swatch-section-block-headings">
+        <p class="swatch-section-block-subheading h5">
+          {{ section.settings.subheading }}
+        </p>
+        <p class="swatch-section-block-heading h3">
+          {{ section.settings.title }}
+        </p>
+        <p class="swatch-section-block-subtitle h6">
+          {{ section.settings.subtitle }}
+        </p>
+      </div>
+      <div class="swatch-section-block-image">
+        {{- section.settings.image | image_url: width: 700 | image_tag -}}
+      </div>
+      <div class="swatch-section-block-icons">
+        {% for num in (1..3) %}
+          {% assign icon_title_key = 'icon' | append: num | append: '_title' %}
+          {% assign icon_image_key = 'icon' | append: num | append: '_image' %}
+          {% if section.settings[icon_title_key] != blank and section.settings[icon_image_key] != blank %}
+            <div class="swatch-section-block-icon">
+              <div class="swatch-section-block-icon-img">
+                {{- section.settings[icon_image_key] | image_url: width: 150 | image_tag -}}
+              </div>
+              <span class="swatch-section-block-icon-text">{{ section.settings[icon_title_key] }}</span>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+    <div class="swatch-section-block-right">
+      <div class="swatch-section-block-labels">
+        <div class="prose">{{ section.settings.label1 }}</div>
+        <div class="prose">{{ section.settings.label2 }}</div>
+      </div>
+      <div class="swatch-section-block-color-options-wrapper">
+        <div class="swatch-section-block-color-options">
+          {% for block in section.blocks %}
+            <div class="swatch-section-block-color-option {% if forloop.index > 8 %}swatch-section-block-color-option--hidden{% endif %}">
+              {{- block.settings.image | image_url: width: block.settings.width  | image_tag: loading: 'lazy', sizes: '100vw' -}}
+              {{
+                block.settings.image
+                | image_url: width: block.settings.width
+                | image_tag: class: 'hidden swatch-section-zoomed-image', loading: 'lazy', sizes: '100vw'
+              }}
+              <button class="swatch-section-block-color-option-btn" data-show-full-swatch-image-{{ section.id }}>
+                {%- render 'icon' with 'zoom-in' -%}
+              </button>
+              <span class="swatch-section-block-color-option-name">{{ block.settings.text }}</span>
+            </div>
+          {% endfor %}
+        </div>
+        <label class="swatch-section-block-swatches-show">
+          <input type="checkbox" id="swatches-{{section.id}}">
+          <span class="swatch-section-block-swatches-show-more-text">Show more</span>
+          <span class="swatch-section-block-swatches-show-less-text">Show less</span>
+          {%- render 'icon' with 'chevron-bottom', width: 20, height: 15 -%}
+        </label>
+      </div>
+
+      {% comment %}  {% endcomment %}
+
+      <div class="scrollable-with-controls">
+        {%- assign scroll_area_id = 'scroll-area-' | append: section.id -%}
+
+        <scroll-carousel
+          selector=".collection-card"
+          id="{{ scroll_area_id }}"
+          class="scroll-area bleed {% if section.blocks.size > collections_per_row %}is-scrollable{% endif %}"
+        >
+          <collection-list class="collection-list">
+            {% for block in section.blocks %}
+              <div class="swatch-section-block-color-option">
+                {{- block.settings.image | image_url: width: 200 | image_tag -}}
+                {{
+                  block.settings.image
+                  | image_url: width: 1700
+                  | image_tag: class: 'hidden swatch-section-zoomed-image', loading: 'lazy'
+                }}
+                <button class="swatch-section-block-color-option-btn" data-show-full-swatch-image-{{ section.id }}>
+                  {%- render 'icon' with 'zoom-in' -%}
+                </button>
+                <span class="swatch-section-block-color-option-name">{{ block.settings.text }}</span>
+              </div>
+            {% endfor %}
+          </collection-list>
+        </scroll-carousel>
+
+        {%- assign default_progress = collections_per_row | times: 1.0 | divided_by: section.blocks.size -%}
+        {%- render 'scrollbar', observes: scroll_area_id, default_progress: default_progress, show_buttons: true -%}
+      </div>
+
+      {% comment %}  {% endcomment %}
+      <div class="swatch-section-block-description" id="{{section.id}}">
+        <div class="prose">{{ section.settings.description_short }}</div>
+        <input type="checkbox" id="toggle-{{section.id}}">
+        <div class="prose">{{ section.settings.description_more }}</div>
+        <label for="toggle-{{section.id}}" class="swatch-section-block-description-show">
+          <span>Details</span>
+          {%- render 'icon' with 'chevron-bottom', width: 20, height: 15 -%}
+        </label>
+      </div>
+      {% if section.settings.product != blank %}
+        {% assign accessories_count = section.settings.product.metafields.custom.accessories.value.count %}
+        {% assign has_accessories = false %}
+
+        {% if accessories_count > 0 %}
+          {% assign has_accessories = true %}
+        {% endif %}
+
+        <button
+          {% if has_accessories %}
+            data-has-complementary-products="true"
+          {% endif %}
+          type="submit"
+          class="button button--xl swatch-sample-btn"
+          style="--button-background: 241 228 175 / var(--button-background-opacity, 1);--button-outline-color: 241 228 175;--button-text-color: 0 0 0;"
+          data-swatch-btn-product-id="{{section.settings.product.id}}"
+        >
+          <span swatch-not-applied>{{ section.settings.add_to_cart_text }}</span
+          ><span swatch-applied>Already applied</span>
+        </button>
+
+        {% comment %}
+          <form is="product-form" class="swatch-section-block-atc-btn" method="post" action="/cart/add">
+            <input type="hidden" name="id" value="{{section.settings.product.selected_or_first_available_variant.id}}">
+            <input type="hidden" name="quantity" value="1">
+            <button {% if has_accessories %} data-has-complementary-products="true" {% endif%} type="submit" class="button button--xl" style="--button-background: 241 228 175 / var(--button-background-opacity, 1);--button-outline-color: 241 228 175;--button-text-color: 0 0 0;">{{section.settings.add_to_cart_text}}</button>
+          </form>
+        {% endcomment %}
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% if section.settings.has_separator_line %}
+  <div class="swatch-section-block-separator section section-blends section-full">
+    <span></span>
+  </div>
+{% endif %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const showMoreInput = document.querySelector('#swatches-{{section.id}}');
+    if (!showMoreInput) return;
+    showMoreInput.addEventListener('change', (e) => {
+      if (e.currentTarget.checked) return;
+
+      console.log('swatch-section.liquid', 'e.currentTarget', e.currentTarget);
+      e.currentTarget.closest('[data-swatch-section-block]').scrollIntoView({ block: 'center', behavior: 'smooth' });
+    });
+  });
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const zoomButtons = document.querySelectorAll('[data-show-full-swatch-image-{{section.id}}]');
+    const overlay = document.getElementById('swatches-details-modalOverlay');
+    const modalContentInner = document.getElementById('swatches-details-modal-content-inner');
+
+    zoomButtons.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const imageEl = btn.parentNode.querySelector('.swatch-section-zoomed-image');
+        if (modalContentInner) {
+          modalContentInner.innerHTML = '';
+          const clonedImageEl = imageEl.cloneNode(true);
+          clonedImageEl.classList.remove('hidden');
+          modalContentInner.appendChild(clonedImageEl);
+          overlay.classList.add('active');
+          document.body.classList.add('swatches-details-modal-open');
+        }
+      })
+    );
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Swatch section",
+  "tag": "section",
+  "disabled_on": {
+    "templates": ["password"],
+    "groups": ["header", "custom.overlay"]
+  },
+  "blocks": [
+    {
+      "type": "block",
+      "name": "Swatch block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Name"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor Id"
+    },
+    {
+      "type": "checkbox",
+      "id": "has_separator_line",
+      "label": "Has separator line",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Galliano"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Perfomance velvet"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Family & Pet Friendly"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "icon1_title",
+      "label": "Icon 1 Title"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon1_image",
+      "label": "Icon 1"
+    },
+    {
+      "type": "text",
+      "id": "icon2_title",
+      "label": "Icon 2 Title"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon2_image",
+      "label": "Icon 2"
+    },
+    {
+      "type": "text",
+      "id": "icon3_title",
+      "label": "Icon 3 Title"
+    },
+    {
+      "type": "image_picker",
+      "id": "icon3_image",
+      "label": "Icon 3"
+    },
+    {
+      "type": "richtext",
+      "id": "label1",
+      "label": "Label 1"
+    },
+    {
+      "type": "richtext",
+      "id": "label2",
+      "label": "Label 2"
+    },
+    {
+      "type": "richtext",
+      "id": "description_short",
+      "label": "Description Short"
+    },
+    {
+      "type": "richtext",
+      "id": "description_more",
+      "label": "Description More"
+    },
+    {
+      "type": "text",
+      "id": "add_to_cart_text",
+      "label": "Add to cart text"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Swatch section"
+    }
+  ]
+}
+{% endschema %}

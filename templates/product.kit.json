@@ -1,0 +1,2235 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "promo_timer_mQEU7z": {
+          "type": "promo_timer",
+          "disabled": true,
+          "settings": {
+            "use_global_promo": false,
+            "text": "Unlock a <b>$500 </b>Halloween Discount",
+            "first_load": false,
+            "discount_code": "Code: HALL25",
+            "timer_text": "Expiring in&nbsp;<span class=\"banner-countdown countTimer\" data-date=\"02 November 2025 04:00:00 EDT\"></span>",
+            "timer_end_date": "",
+            "background_image": "shopify://shop_images/HW-Sale.png",
+            "background_gradient": "linear-gradient(0deg, rgba(0, 0, 0, 0.85) 28%, rgba(255, 102, 0, 0.8) 90%)",
+            "text_color": "#eeeae4",
+            "values_text_color": "#e37e16"
+          }
+        },
+        "badges": {
+          "type": "badges",
+          "settings": {}
+        },
+        "judge_me_reviews_preview_badge_fUkzaT": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "heading_tag": "h5",
+            "fit_one_line": false,
+            "margin_top_desktop": 10,
+            "margin_bottom_desktop": 10,
+            "margin_top_mobile": 10,
+            "margin_bottom_mobile": 10
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "show_taxes_notice": false
+          }
+        },
+        "text_MYxARw": {
+          "type": "text",
+          "name": "Subtitel",
+          "settings": {
+            "text": "{{ product.metafields.custom.subtitle | metafield_tag }}"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "hide_sold_out_variants": true,
+            "stack_blocks": true,
+            "selector_style": "block",
+            "swatch_selector_style": "swatch",
+            "variant_image_options": "",
+            "size_chart_page": "free-swatches",
+            "opposite_fabric_url": "",
+            "opposite_fabric_text": "{{ product.metafields.custom.fabric_name.value }}",
+            "swatches_samples_url": "",
+            "swatches_samples_text": "",
+            "custom_options_popup_button_label": "",
+            "custom_options_css_class": "customOptionsMount",
+            "details_popup_button_link": "shopify://pages/free-swatches",
+            "details_popup_button_label": "Get Free Swatches"
+          }
+        },
+        "zepto_variant_picker_4tC6fg": {
+          "type": "zepto_variant_picker",
+          "name": "Zepto: Leather Type",
+          "settings": {
+            "option_name": "Leather Type",
+            "option_handle": "leather-type",
+            "option_type": "",
+            "option_visibility": "buybox",
+            "add_options_activation_checkbox": false,
+            "options_activation_checkbox_label": "",
+            "options_activation_checkbox_target_index": 1,
+            "checkbox_title": "",
+            "drawer": "<p><strong>Options<br/><br/>Genuine Italian COMFORT / Softline:</strong><br/>The seat cushions, backrests, and armrests are upholstered in genuine Italian leather to ensure durability and comfort where it matters most. The less exposed areas, such as the back, sides, and base, are covered in high-quality <em>Softline</em> synthetic leather. This material closely mimics the look and feel of real leather and offers an excellent price-performance ratio without compromising on aesthetics.<br/><br/><strong>Top-Grain Italian BUFFALO / Softline:</strong><br/>High-contact zones like seats, armrests, and backrests are covered in top-grain Italian buffalo leather, known for its rich texture and breathability. The remaining areas, such as the rear, sides, and lower panels, are finished with <em>Softline</em> synthetic leather. This smart combination provides an authentic leather experience while keeping the sofa accessible in price.</p><p><strong>FULL Leather<br/></strong><br/><strong>Genuine Italian Comfort - FULL Leather:</strong><br/>This version features full upholstery in genuine Italian leather across the entire sofa, including sides and back. It’s the ideal choice for those seeking a consistent, premium leather feel and an elegant look from every angle.</p><p><strong>TOP-GRAIN Italian Buffalo - FULL Leather:</strong><br/>Fully upholstered in top-grain Italian buffalo leather, this version offers a naturally structured, luxurious surface on all visible parts of the sofa. It’s a premium option for those who value craftsmanship, character, and full-leather quality.</p><p><br/><br/>Want to dive deeper? Discover more about our leather types and materials on the \"<a href=\"/pages/swatches\" title=\"Swatches\"><strong>Free Swatches</strong></a>\" page.</p>"
+          }
+        },
+        "zepto_variant_picker_wxWyrr": {
+          "type": "zepto_variant_picker",
+          "name": "Zepto: Add-ons",
+          "settings": {
+            "option_name": "addons",
+            "option_handle": "addons",
+            "option_type": "add_ons",
+            "option_visibility": "buybox",
+            "add_options_activation_checkbox": false,
+            "options_activation_checkbox_label": "",
+            "options_activation_checkbox_target_index": 1,
+            "checkbox_title": "",
+            "drawer": ""
+          }
+        },
+        "zepto_variant_picker_nbT4nF": {
+          "type": "zepto_variant_picker",
+          "name": "Zepto: Color Exclusively Offered in Full Top-Grain Leather",
+          "settings": {
+            "option_name": "Color Exclusively Offered in Full Top-Grain Leather",
+            "option_handle": "color-exclusively-offered-in-full-top-grain-leather",
+            "option_type": "",
+            "option_visibility": "buybox",
+            "add_options_activation_checkbox": false,
+            "options_activation_checkbox_label": "",
+            "options_activation_checkbox_target_index": 1,
+            "checkbox_title": "",
+            "drawer": "<p>The color you selected is a special color <strong>(Taupe, Burgundy, Ocean, Lightblue, Mint, Evergreen)</strong>, available only in full top-grain leather.<br/></p><p><strong>TOP-GRAIN Italian Buffalo - FULL Leather:</strong><br/>Fully upholstered in top-grain Italian buffalo leather, this version offers a naturally structured, luxurious surface on all visible parts of the sofa. It’s a premium option for those who value craftsmanship, character, and full-leather quality.<br/><br/>Want to dive deeper? Discover more about our leather types and materials on the \"<a href=\"/pages/swatches\" title=\"Swatches\"><strong>Free Swatches</strong></a>\" page.</p>"
+          }
+        },
+        "zepto_variant_picker_DR7JiX": {
+          "type": "zepto_variant_picker",
+          "name": "Zepto: Recliner Full",
+          "settings": {
+            "option_name": "Reclining I Upgrade to Reclining Seats",
+            "option_handle": "reclining--upgrade-to-reclining-seats",
+            "option_type": "",
+            "option_visibility": "buybox",
+            "add_options_activation_checkbox": true,
+            "options_activation_checkbox_label": "Add powered recline to seats",
+            "options_activation_checkbox_target_index": 1,
+            "checkbox_title": "",
+            "drawer": "<h4>Power Recliner – Seat & Headrest. <strong><br/></strong>Enjoy signature functionality.</h4><p><strong>Power Recliner:</strong> Smooth, motorized <strong>seat and headrest</strong> adjustment via built-in switches and additional wireless remote control.<br/><strong>Premium Reclining Mechanism:</strong> Durable Made-in-Italy System offering endless positions for personalized comfort.<br/><strong>USB-C Charging:</strong> Discreetly built-in charger for your devices.<br/><strong>Cable-Free Use:</strong> Includes extra battery pack for flexible, cordless placement.<br/><strong>Sturdy Build:</strong> Supports up to 350 lbs for lasting reliability.<br/><strong>Wall-Hugging:</strong> Requires 4” clearance - for space-saving setups.<br/><br/><strong>Important note: </strong>The reclining function is not available when <strong>recliner seats</strong> are placed in the center of the sofa. <br/><br/>The Reclining Function cannot be combined with the <strong>+5.5\" seat depth </strong>option. These features are not compatible. Only the +4\" seat depth option is available in this case.</p>"
+          }
+        },
+        "zepto_variant_picker_CFwH6A": {
+          "type": "zepto_variant_picker",
+          "name": "Zepto: Recliner",
+          "settings": {
+            "option_name": "Reclining I Upgrade your Seats",
+            "option_handle": "reclining--upgrade-your-seats",
+            "option_type": "",
+            "option_visibility": "buybox",
+            "add_options_activation_checkbox": true,
+            "options_activation_checkbox_label": "Add powered recline to seats",
+            "options_activation_checkbox_target_index": 1,
+            "checkbox_title": "",
+            "drawer": "<h4>Power Recliner – Seat Only. <br/>Enjoy premium functionality.</h4><p><strong>Power Recliner:</strong> Smooth, motorized <strong>seat </strong>adjustment via built-in switches and additional wireless remote control.<br/><strong>Premium Reclining Mechanism:</strong> Durable Made-in-Italy System offering endless positions for personalized comfort.<br/><strong>USB-C Charging:</strong> Discreetly built-in charger for your devices.<br/><strong>Cable-Free Use:</strong> Includes extra battery pack for flexible, cordless placement.<br/><strong>Sturdy Build:</strong> Supports up to 350 lbs for lasting reliability.<br/><strong>Wall-Hugging:</strong> Requires 4” clearance - for space-saving setups.<br/><br/><strong>Important note: </strong>The reclining function is not available when <strong>recliner seats</strong> are placed in the center of the sofa. <br/><br/>The Reclining Function cannot be combined with the <strong>+5.5\" seat depth </strong>option. These features are not compatible. Only the +4\" seat depth option is available in this case.</p>"
+          }
+        },
+        "zepto_variant_picker_MmfNaK": {
+          "type": "zepto_variant_picker",
+          "name": "Zepto: Reclining Seat Placement - 1 Seat",
+          "settings": {
+            "option_name": "Reclining Seat Placement - 1 Seat",
+            "option_handle": "reclining-seat-placement--1-seat",
+            "option_type": "",
+            "option_visibility": "buybox",
+            "add_options_activation_checkbox": false,
+            "options_activation_checkbox_label": "",
+            "options_activation_checkbox_target_index": 1,
+            "checkbox_title": "",
+            "drawer": "<h4><strong>Power Recliners - enjoy signature functionality.</strong></h4><p><strong>Power Recliner:</strong> Smooth, motorized adjustment via built-in switches and additional wireless remote control.<br/><strong>Premium Reclining Mechanism:</strong> Durable Made-in-Italy System offering endless positions for personalized comfort.<br/><strong>USB-C Charging:</strong> Discreetly built-in charger for your devices.<br/><strong>Cable-Free Use:</strong> Includes extra battery pack for flexible, cordless placement.<br/><strong>Sturdy Build:</strong> Supports up to 350 lbs for lasting reliability.<br/><strong>Wall-Hugging:</strong> Requires 4” clearance - for space-saving setups.</p>"
+          }
+        },
+        "zepto_variant_picker_x9wUec": {
+          "type": "zepto_variant_picker",
+          "name": "Zepto: Reclining Seat Placement - 2 Seats",
+          "settings": {
+            "option_name": "Reclining Seat Placement - 2 Seats",
+            "option_handle": "reclining-seat-placements--2-seats",
+            "option_type": "",
+            "option_visibility": "buybox",
+            "add_options_activation_checkbox": false,
+            "options_activation_checkbox_label": "",
+            "options_activation_checkbox_target_index": 1,
+            "checkbox_title": "",
+            "drawer": "<h4><strong>Power Recliners - enjoy signature functionality.</strong></h4><p><strong>Power Recliner:</strong> Smooth, motorized adjustment via built-in switches and additional wireless remote control.<br/><strong>Premium Reclining Mechanism:</strong> Durable Made-in-Italy System offering endless positions for personalized comfort.<br/><strong>USB-C Charging:</strong> Discreetly built-in charger for your devices.<br/><strong>Cable-Free Use:</strong> Includes extra battery pack for flexible, cordless placement.<br/><strong>Sturdy Build:</strong> Supports up to 350 lbs for lasting reliability.<br/><strong>Wall-Hugging:</strong> Requires 4” clearance - for space-saving setups.</p>"
+          }
+        },
+        "zepto_variant_picker_94KP6N": {
+          "type": "zepto_variant_picker",
+          "name": "Zepto: Reclining Seat Placement - 3 Seats",
+          "settings": {
+            "option_name": "Reclining Seat Placement - 3 Seats",
+            "option_handle": "reclining-seat-placements--3-seats",
+            "option_type": "",
+            "option_visibility": "buybox",
+            "add_options_activation_checkbox": false,
+            "options_activation_checkbox_label": "",
+            "options_activation_checkbox_target_index": 1,
+            "checkbox_title": "",
+            "drawer": "<h4><strong>Power Recliners - enjoy signature functionality.</strong></h4><p><strong>Power Recliner:</strong> Smooth, motorized adjustment via built-in switches and additional wireless remote control.<br/><strong>Premium Reclining Mechanism:</strong> Durable Made-in-Italy System offering endless positions for personalized comfort.<br/><strong>USB-C Charging:</strong> Discreetly built-in charger for your devices.<br/><strong>Cable-Free Use:</strong> Includes extra battery pack for flexible, cordless placement.<br/><strong>Sturdy Build:</strong> Supports up to 350 lbs for lasting reliability.<br/><strong>Wall-Hugging:</strong> Requires 4” clearance - for space-saving setups.</p>"
+          }
+        },
+        "zepto_variant_picker_CxDhX4": {
+          "type": "zepto_variant_picker",
+          "name": "Zepto: Reclining Seat Placement - 4 Seats",
+          "settings": {
+            "option_name": "Reclining Seat Placement - 4 Seats",
+            "option_handle": "reclining-seat-placements--4-seats",
+            "option_type": "",
+            "option_visibility": "buybox",
+            "add_options_activation_checkbox": false,
+            "options_activation_checkbox_label": "",
+            "options_activation_checkbox_target_index": 1,
+            "checkbox_title": "",
+            "drawer": "<h4><strong>Power Recliners - enjoy signature functionality.</strong></h4><p><strong>Power Recliner:</strong> Smooth, motorized adjustment via built-in switches and additional wireless remote control.<br/><strong>Premium Reclining Mechanism:</strong> Durable Made-in-Italy System offering endless positions for personalized comfort.<br/><strong>USB-C Charging:</strong> Discreetly built-in charger for your devices.<br/><strong>Cable-Free Use:</strong> Includes extra battery pack for flexible, cordless placement.<br/><strong>Sturdy Build:</strong> Supports up to 350 lbs for lasting reliability.<br/><strong>Wall-Hugging:</strong> Requires 4” clearance - for space-saving setups.</p>"
+          }
+        },
+        "zepto_variant_picker_3xxjCp": {
+          "type": "zepto_variant_picker",
+          "name": "Zepto: Reclining Seat Placement - 5 Seats",
+          "settings": {
+            "option_name": "Reclining Seat Placement - 5 Seats",
+            "option_handle": "reclining-seat-placements--5-seats",
+            "option_type": "",
+            "option_visibility": "buybox",
+            "add_options_activation_checkbox": false,
+            "options_activation_checkbox_label": "",
+            "options_activation_checkbox_target_index": 1,
+            "checkbox_title": "",
+            "drawer": "<h4><strong>Power Recliners - enjoy signature functionality.</strong></h4><p><strong>Power Recliner:</strong> Smooth, motorized adjustment via built-in switches and additional wireless remote control.<br/><strong>Premium Reclining Mechanism:</strong> Durable Made-in-Italy System offering endless positions for personalized comfort.<br/><strong>USB-C Charging:</strong> Discreetly built-in charger for your devices.<br/><strong>Cable-Free Use:</strong> Includes extra battery pack for flexible, cordless placement.<br/><strong>Sturdy Build:</strong> Supports up to 350 lbs for lasting reliability.<br/><strong>Wall-Hugging:</strong> Requires 4” clearance - for space-saving setups.</p>"
+          }
+        },
+        "zepto_variant_picker_9zxPtN": {
+          "type": "zepto_variant_picker",
+          "name": "Zepto: Sleeper",
+          "settings": {
+            "option_name": "Add Sleeper Function (+$1,590)",
+            "option_handle": "add-sleeper-function-1590",
+            "option_type": "",
+            "option_visibility": "buybox",
+            "add_options_activation_checkbox": false,
+            "options_activation_checkbox_label": "",
+            "options_activation_checkbox_target_index": 1,
+            "checkbox_title": "Pull-Out Sleeper Function",
+            "drawer": "<h4><strong>Sleeper Function - add versatility and comfort.</strong></h4><p>Looking for a stylish sofa that also offers a night’s sleep? Our Premium Sleeper upgrade adds extra versatility to your living space. It features a high-quality, hypoallergenic mattress with a medium firmness level, designed for comfort and support.<br/><br/>All sectional sofas are equipped with a sleeper function in the 2-seater element, featuring a <strong>mattress size of 48\"x73\"</strong>. In all 3-seater sofas, a larger sleeper function is integrated, with a <strong>mattress size of 63\"x73\"</strong>.</p><p><strong>Easy Pull-Out Mechanism:</strong> Effortless setup with smooth, space-saving operation.<br/><strong>Strong Frame:</strong> Epoxy-coated steel construction for long-term durability<br/><strong>Medium Hardness Mattress (H2 Firmness):</strong> Balanced support with approx. 5” height.<br/><strong>Hypoallergenic Cover:</strong> Stretch fabric with built-in anti-dustmite protection.<br/><strong>Breathable Design:</strong> 3D ribbon enhances airflow and sleeping comfort.<br/><strong>Occasional Use:</strong> Not suitable for daily sleep by users with spinal or back issues.<br/><br/><strong>Important note: </strong>The sleeper function is not available when <strong>recliner seats</strong> are placed in the center of the sofa. <br/><br/>The Sleeper Function cannot be combined with the <strong>+5.5\" seat depth </strong>option. These features are not compatible. Only the +4\" seat depth option is available in this case.</p>"
+          }
+        },
+        "zepto_variant_picker_AVkejy": {
+          "type": "zepto_variant_picker",
+          "name": "Zepto: Add Depth and Width",
+          "settings": {
+            "option_name": "Add Depth and Width",
+            "option_handle": "add-depth-and-width",
+            "option_type": "",
+            "option_visibility": "popup",
+            "add_options_activation_checkbox": false,
+            "options_activation_checkbox_label": "",
+            "options_activation_checkbox_target_index": 1,
+            "checkbox_title": "",
+            "drawer": "<h4><strong>Chaise Lounge - Enhance </strong><br/><strong>Comfort and Relaxation.</strong></h4><p>For enhanced relaxation, <strong>customize your sofa with an extra-long chaise lounge </strong>section. Select the extension that best suits your space and maximizes your comfort - Ideal for heights 5'1\"+.<br/><br/>Please note that chaise lounges with a final length of 230 cm or more will be manufactured in two pieces to ensure safe transport.</p>"
+          }
+        },
+        "zepto_variant_picker_kdwFXe": {
+          "type": "zepto_variant_picker",
+          "name": "Zepto: Customize your chaise",
+          "settings": {
+            "option_name": "Customize your chaise | Ideal for heights 5'1\"+",
+            "option_handle": "customize-your-chaise--ideal-for-heights-51",
+            "option_type": "",
+            "option_visibility": "popup",
+            "add_options_activation_checkbox": false,
+            "options_activation_checkbox_label": "",
+            "options_activation_checkbox_target_index": 1,
+            "checkbox_title": "",
+            "drawer": "<h4><strong>Chaise Lounge - Enhance </strong><br/><strong>Comfort and Relaxation.</strong></h4><p>For enhanced relaxation, <strong>customize your sofa with an extra-long chaise lounge </strong>section. Select the extension that best suits your space and maximizes your comfort - Ideal for heights 5'1\"+.<br/><br/>Please note that chaise lounges with a final length of 230 cm or more will be manufactured in two pieces to ensure safe transport.</p>"
+          }
+        },
+        "zepto_variant_picker_tAVqJC": {
+          "type": "zepto_variant_picker",
+          "name": "Zepto: Extend your Seat Depth",
+          "settings": {
+            "option_name": "Extend your Seat Depth",
+            "option_handle": "extend-your-seat-depth",
+            "option_type": "",
+            "option_visibility": "popup",
+            "add_options_activation_checkbox": false,
+            "options_activation_checkbox_label": "",
+            "options_activation_checkbox_target_index": 1,
+            "checkbox_title": "",
+            "drawer": "<h4><strong>Experience Ultimate Comfort with Extra-Deep Seats.</strong></h4><p>For those who value exceptional comfort and a more relaxed lounging experience, we offer the option to upgrade your <strong>luxury sofa with extra-deep seats</strong>. <br/><br/>This feature is particularly recommended for taller individuals or anyone who enjoys stretching out and sinking deeper into the sofa.</p><p>The upgrade applies to the entire sofa, and you may choose an additional seat depth of either<strong> 4\" or 5.5\"</strong>, allowing you to tailor your sofa perfectly to your comfort needs.<br/><br/>Please note that this modification may also affect the overall dimensions of the sofa.</p><p><strong>Important note:</strong> The seat depth extension of <strong>+5.5\"</strong> cannot be combined with the <strong>Sleeper Function</strong> or <strong>Reclining Seats</strong>. These options are not compatible. In this case, only the <strong>+4\"</strong> option is available.</p>"
+          }
+        },
+        "zepto_variant_picker_RiapaL": {
+          "type": "zepto_variant_picker",
+          "name": "Zepto: Armrest Style",
+          "settings": {
+            "option_name": "Armrest Style",
+            "option_handle": "armrest-style",
+            "option_type": "",
+            "option_visibility": "buybox",
+            "add_options_activation_checkbox": false,
+            "options_activation_checkbox_label": "",
+            "options_activation_checkbox_target_index": 1,
+            "checkbox_title": "",
+            "drawer": "<h2><strong>Armrest Style Options</strong><br/></h2><ul><li><strong>Signature Arms:</strong> A clean, symmetrical look featuring our generous <strong>wide </strong>signature arms. Designed to sit flush with the frame, they offer a massive, stable surface for premium relaxation.<br/></li><li><strong>Cupholder Arms:</strong> The ultimate home-cinema upgrade. Features dual <strong>wide arms</strong> with <strong>integrated cupholders</strong>, providing a bold aesthetic and high-end convenience.<br/></li><li><strong>Signature LEFT | Cupholders RIGHT:</strong> A versatile hybrid layout. This configuration features a clean<strong> signature arm</strong> on the left and a functional <strong>arm with integrated cupholders</strong> on the right.<br/></li><li><strong>Cupholders LEFT | Signature RIGHT:</strong> Tailored for your lounging preference. A functional <strong>arm with integrated cupholders</strong> on the left, paired with a sleek, matching<strong> signature arm</strong> on the right.</li></ul>"
+          }
+        },
+        "zepto_variant_picker_waMHeB": {
+          "type": "zepto_variant_picker",
+          "name": "Zepto: Chaise Lounge",
+          "settings": {
+            "option_name": "Chaise Lounge",
+            "option_handle": "",
+            "option_type": "",
+            "option_visibility": "popup",
+            "add_options_activation_checkbox": false,
+            "options_activation_checkbox_label": "",
+            "options_activation_checkbox_target_index": 1,
+            "checkbox_title": "",
+            "drawer": "<h4><strong>Chaise Lounge - Tailor your Chaise.</strong></h4><p>Tailor your chaise lounge to reflect your personal style and comfort desires. <br/><br/>You may choose to order the chaise <strong>without the side shelf, LED lighting and glass plate.</strong><br/><br/>Additionally, the chaise can be fully <strong>upholstered up to the edge</strong>, providing extra seating space and a seamless finish with the base frame, eliminating any visible step at the front.</p>"
+          }
+        },
+        "zepto_variant_picker_k7jeC4": {
+          "type": "zepto_variant_picker",
+          "name": "Zepto: Change Legs",
+          "settings": {
+            "option_name": "Change Legs",
+            "option_handle": "change-legs",
+            "option_type": "",
+            "option_visibility": "popup",
+            "add_options_activation_checkbox": false,
+            "options_activation_checkbox_label": "",
+            "options_activation_checkbox_target_index": 1,
+            "checkbox_title": "",
+            "drawer": "<h4><strong>Add Personality and Style.</strong></h4><p>Personalize your sofa by choosing legs that reflect your style and preferences. Select your design to perfectly complement your sofa and your living space.</p>"
+          }
+        },
+        "zepto_variant_picker_eEADwC": {
+          "type": "zepto_variant_picker",
+          "name": "Zepto: Extend your Sofa with Extra Seats",
+          "settings": {
+            "option_name": "Extend your Sofa with Extra Seats",
+            "option_handle": "extend-your-sofa-with-extra-seats",
+            "option_type": "",
+            "option_visibility": "popup",
+            "add_options_activation_checkbox": false,
+            "options_activation_checkbox_label": "",
+            "options_activation_checkbox_target_index": 1,
+            "checkbox_title": "",
+            "drawer": "<h4><strong>Add Seats, Increase Space and Style.</strong></h4><p>We offer the option to extend the width of your sofa by <strong>adding additional seats. </strong>Please note that this will increase the overall dimensions of the sofa.<br/><br/>If there is no sketch of the sofa extension available here, please let us know after your purchase on which side of the sofa you would like the additional seats to be added.<br/><br/>If you wish to request an extension that is not listed here, simply submit a <a href=\"/pages/custom-made\" title=\"Custom-Made\"><strong>Custom Request</strong></a><strong>.</strong></p>"
+          }
+        },
+        "zepto_variant_picker_Aitrz3": {
+          "type": "zepto_variant_picker",
+          "name": "Zepto: Change Color",
+          "settings": {
+            "option_name": "Change Color",
+            "option_handle": "change-color",
+            "option_type": "",
+            "option_visibility": "popup",
+            "add_options_activation_checkbox": false,
+            "options_activation_checkbox_label": "",
+            "options_activation_checkbox_target_index": 1,
+            "checkbox_title": "",
+            "drawer": "<h4><strong>Add Personality and Style.</strong></h4><p>You can change your sofa’s accent color here if your preferred option wasn’t shown in the Buybox. Select the shade that best suits your style.<br/><br/>Please note that the modification you have selected here will not be visually displayed in an image.</p>"
+          }
+        },
+        "zepto_variant_picker_gRmAd7": {
+          "type": "zepto_variant_picker",
+          "name": "Zepto: Ideal for Narrow Hallways & Doors",
+          "settings": {
+            "option_name": "Ideal for Narrow Hallways & Doors",
+            "option_handle": "ideal-for-narrow-hallways--doors",
+            "option_type": "",
+            "option_visibility": "popup",
+            "add_options_activation_checkbox": false,
+            "options_activation_checkbox_label": "",
+            "options_activation_checkbox_target_index": 1,
+            "checkbox_title": "",
+            "drawer": "<h4><strong>Worried About Tight Staircases?</strong></h4><p>If you're unsure whether the large sofa pieces like chaise lounge or a three seater will fit through your staircase in one piece, opt for the <strong>two-piece chaise lounge / two-piece three seater </strong>(2+1-seater)<strong> </strong>version. Discreet metal connectors securely join both sections. This option makes delivery through tight spaces much easier.</p>"
+          }
+        },
+        "zepto_variant_picker_jbKtXL": {
+          "type": "zepto_variant_picker",
+          "name": "Zepto: Apply customizations",
+          "settings": {
+            "option_name": "Apply customizations",
+            "option_handle": "apply-customizations",
+            "option_type": "",
+            "option_visibility": "popup",
+            "add_options_activation_checkbox": false,
+            "options_activation_checkbox_label": "",
+            "options_activation_checkbox_target_index": 1,
+            "checkbox_title": "",
+            "drawer": ""
+          }
+        },
+        "color_picker_GpGfqM": {
+          "type": "color_picker",
+          "settings": {
+            "option_name": "Fabric",
+            "show_button_label": "Show All Fabrics",
+            "hide_button_label": "Hide Fabric",
+            "primary_button_label": "{{ product.metafields.custom.fabric_name.value }}",
+            "primary_button_link": "",
+            "product_primary_button_link": "{{ product.metafields.custom.complementary_product_leather_fabric.value }}",
+            "secondary_button_label": "Free Swatches",
+            "secondary_button_link": "shopify://pages/free-swatches",
+            "enable_color_families": true,
+            "colors": [
+              "galliano-silver",
+              "copy-of-galliano-silver",
+              "galliano-chocolate",
+              "galliano-black",
+              "modena-latte-1",
+              "modena-beige",
+              "modena-ocean",
+              "modena-forest",
+              "modena-lightgray",
+              "modena-darkgray",
+              "nubuck-latte-1",
+              "nubuck-sahara",
+              "nubuck-black",
+              "nubuck-lightgray",
+              "nubuck-stone",
+              "nubuck-darkgray",
+              "milano-white",
+              "milano-denim",
+              "milano-aqua",
+              "milano-lightgray",
+              "milano-darkgray",
+              "milano-truffle",
+              "venice-latte",
+              "venice-sand",
+              "venice-platin",
+              "florence-pearl",
+              "florence-sand",
+              "florence-aqua",
+              "florence-cement",
+              "imperial-latte",
+              "imperial-toffee",
+              "imperial-black"
+            ]
+          }
+        },
+        "color_picker_WcW8rE": {
+          "type": "color_picker",
+          "settings": {
+            "option_name": "Leather Color",
+            "show_button_label": "Show Leathers",
+            "hide_button_label": "Hide Leathers",
+            "primary_button_label": "{{ product.metafields.custom.fabric_name.value }}",
+            "primary_button_link": "shopify://collections/3-seater-sofas",
+            "product_primary_button_link": "{{ product.metafields.custom.complementary_product_leather_fabric.value }}",
+            "secondary_button_label": "Free Swatches",
+            "secondary_button_link": "shopify://pages/free-swatches",
+            "enable_color_families": false,
+            "colors": [
+              "white",
+              "creme",
+              "ecru",
+              "sample",
+              "sahara",
+              "taupe",
+              "ocean",
+              "mint",
+              "nougat",
+              "oxford",
+              "black",
+              "lightgray",
+              "darkgray",
+              "burgundy",
+              "evergreen",
+              "havanna",
+              "lightblue",
+              "m-1",
+              "m-2",
+              "m-3",
+              "m-4",
+              "ivory-oxford",
+              "ecru-oxford",
+              "nougat-ivory",
+              "nougat-havanna",
+              "sahara-oxford",
+              "oxford-nougat",
+              "oxford-havanna",
+              "lightgray-darkgray",
+              "stone-white",
+              "stone-black",
+              "darkgray-lightgray",
+              "black-white",
+              "black-nougat",
+              "black-stone",
+              "burgundy-white",
+              "mint-white",
+              "mint-evergreen",
+              "ocean-ivory",
+              "ocean-black"
+            ]
+          }
+        },
+        "zepto_product_personalizer_product_personalizer_page_kFrRCJ": {
+          "type": "shopify://apps/zepto-product-personalizer/blocks/product_personalizer_page/7411210d-7b32-4c09-9455-e129e3be4729",
+          "settings": {
+            "product": "{{product}}"
+          }
+        },
+        "shipping_conditions_6zxB3P": {
+          "type": "shipping_conditions",
+          "settings": {}
+        },
+        "affirm_pay_over_time_messaging_product_block_n4Rf4L": {
+          "type": "shopify://apps/affirm-pay-over-time-messaging/blocks/product-block/6dce54be-130d-4d13-9636-1e8f611b3071",
+          "disabled": true,
+          "settings": {
+            "logo_align": "left",
+            "font_size": 16,
+            "logo_color": "blue",
+            "logo_type": "logo",
+            "public_api_key": "A3LRXMMTIOQQXNIS",
+            "price_selector": ".product-shipping-conditions .sale-price"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "disabled": true,
+          "settings": {
+            "show_payment_button": false,
+            "show_gift_card_recipient": true,
+            "atc_button_background": "",
+            "atc_button_text_color": "",
+            "payment_button_background": "",
+            "payment_button_text_color": "",
+            "split_payment_button_label": "",
+            "split_payment_popup_content": ""
+          }
+        },
+        "offer_TtB9z3": {
+          "type": "offer",
+          "disabled": true,
+          "settings": {
+            "text_alignment": "start",
+            "icon_position": "aligned",
+            "icon": "picto-truck",
+            "icon_width": 20,
+            "title": "Free White Glove",
+            "content": "",
+            "background": "#ffffff",
+            "text_color": "#a07e46"
+          }
+        },
+        "offer_Wd3D3Q": {
+          "type": "offer",
+          "disabled": true,
+          "settings": {
+            "text_alignment": "start",
+            "icon_position": "aligned",
+            "icon": "picto-timer",
+            "icon_width": 20,
+            "title": "100-Days Trial",
+            "content": "",
+            "background": "#ffffff",
+            "text_color": "#a07e46"
+          }
+        },
+        "offer_HdJpNT": {
+          "type": "offer",
+          "disabled": true,
+          "settings": {
+            "text_alignment": "start",
+            "icon_position": "aligned",
+            "icon": "picto-return",
+            "icon_width": 20,
+            "title": "Free Returns",
+            "content": "",
+            "background": "#ffffff",
+            "text_color": "#a07e46"
+          }
+        },
+        "button_LL7rMg": {
+          "type": "button",
+          "settings": {
+            "link": "shopify://pages/custom-made-sofas",
+            "dynamic_link": "",
+            "text": "Get Your Custom-Made Sofa",
+            "extended_text": "<div class=\"h-stack gap-2 text-start text-transform-none\">\n<div class=\"grow\">\n<div class=\"fw-600\" style=\"font-size: 1.3em;\">\nDesign Your Dream Sofa Now \n</div>\n<div class=\"fw-500\" style=\"font-size:0.875em;opacity:0.8\">\nCustom Sofas: Designed to Fit Your Space.\n</div>\n</div>\n{%- render 'icon', icon: 'chevron-right', width: 12, height: 30 -%}\n</div>",
+            "size": "xl",
+            "style": "fill",
+            "stretch": true,
+            "background": "#ffffff",
+            "text_color": "#272727"
+          }
+        },
+        "collapsible_text_TtEcwm": {
+          "type": "collapsible_text",
+          "disabled": true,
+          "settings": {
+            "css_class": "",
+            "icon": "none",
+            "custom_icon": "shopify://shop_images/contact_support_24dp_5F6368_FILL1_wght300_GRAD0_opsz24_1.svg",
+            "icon_width": 48,
+            "icon_background": false,
+            "icon_background_color": "#8a7a3e",
+            "title": "Questions? Get in touch!",
+            "content": "",
+            "custom_html": "",
+            "content_metafield": "",
+            "page": ""
+          }
+        },
+        "offer_qpHDrG": {
+          "type": "offer",
+          "disabled": true,
+          "settings": {
+            "text_alignment": "center",
+            "icon_position": "stacked",
+            "icon": "picto-coupon",
+            "custom_icon": "shopify://shop_images/mail_24dp_5F6368_FILL1_wght300_GRAD0_opsz24_1_1.svg",
+            "icon_width": 100,
+            "title": "Email us",
+            "content": "<p><a href=\"/pages/contact\" title=\"/pages/contact\">send email</a></p>",
+            "background": "#f3f3f3",
+            "text_color": "rgba(0,0,0,0)"
+          }
+        },
+        "offer_3XfRwM": {
+          "type": "offer",
+          "settings": {
+            "text_alignment": "center",
+            "icon_position": "stacked",
+            "icon": "picto-coupon",
+            "custom_icon": "shopify://shop_images/call_24dp_5F6368_FILL1_wght300_GRAD0_opsz24_1.svg",
+            "icon_width": 100,
+            "title": "Call us",
+            "content": "<p><a href=\"tel:00013029561191\" target=\"_blank\" title=\"tel:00013029561191\">+1 (302) 956-1191</a></p>",
+            "background": "#f3f3f3",
+            "text_color": "rgba(0,0,0,0)"
+          }
+        },
+        "offer_BAmF3F": {
+          "type": "offer",
+          "disabled": true,
+          "settings": {
+            "text_alignment": "center",
+            "icon_position": "stacked",
+            "icon": "picto-coupon",
+            "custom_icon": "shopify://shop_images/support_agent_24dp_5F6368_FILL1_wght300_GRAD0_opsz24_1.svg",
+            "icon_width": 100,
+            "title": "Request callback",
+            "content": "<p><a href=\"/pages/contact\" title=\"Contact\">schedule now</a></p>",
+            "background": "#f3f3f3",
+            "text_color": "rgba(0,0,0,0)"
+          }
+        },
+        "collapsible_text_qARiMC": {
+          "type": "collapsible_text",
+          "disabled": true,
+          "settings": {
+            "css_class": "",
+            "icon": "none",
+            "icon_width": 48,
+            "icon_background": false,
+            "icon_background_color": "#8a7a3e",
+            "title": "DETAILS",
+            "content": "{{ product.metafields.custom.details | metafield_tag }}",
+            "custom_html": "",
+            "content_metafield": "",
+            "page": ""
+          }
+        },
+        "collapsible_text_JPfVjh": {
+          "type": "collapsible_text",
+          "disabled": true,
+          "settings": {
+            "css_class": "dimensionsInnerLink",
+            "icon": "none",
+            "icon_width": 20,
+            "icon_background": false,
+            "icon_background_color": "#8a7a3e",
+            "title": "DIMENSIONS",
+            "content": "{{ product.metafields.custom.dimensions | metafield_tag }}<p><a href=\"#dimensions\" title=\"#dimensions\">Check out all detail Dimensions</a></p>",
+            "custom_html": "",
+            "content_metafield": "",
+            "page": ""
+          }
+        },
+        "collapsible_text_mYUFTw": {
+          "type": "collapsible_text",
+          "settings": {
+            "css_class": "",
+            "icon": "none",
+            "icon_width": 48,
+            "icon_background": false,
+            "icon_background_color": "#8a7a3e",
+            "title": "FREE WHITE GLOVE DELIVERY",
+            "content": "<p>Sit back and relax — we’ll take care of everything. We offer White Glove Delivery, ensuring a stress-free and seamless setup experience. </p><ul><li><strong>In-Room Delivery</strong>: Your sofa will be delivered by professional two-person delivery team into the room of your choice, no matter the floor level.</li><li><strong>Full Assembly</strong>: Our team will unpack and assemble your sofa exactly to specification.</li><li><strong>Packaging Removal</strong>: All boxes, plastic wraps, and protective materials will be taken away — no mess left behind.</li></ul><p>We believe receiving a premium sofa should feel just as premium as the sofa itself.</p>",
+            "custom_html": "",
+            "content_metafield": "",
+            "page": ""
+          }
+        },
+        "collapsible_text_AG3kNV": {
+          "type": "collapsible_text",
+          "settings": {
+            "css_class": "",
+            "icon": "none",
+            "icon_width": 48,
+            "icon_background": false,
+            "icon_background_color": "#8a7a3e",
+            "title": "100-DAY TRIAL +FREE RETURNS",
+            "content": "<p>Try it at home — risk-free. We’re confident you’ll love your new sofa, but if it’s not the perfect fit, you have:</p><ul><li><strong>100 Days</strong> to live with it and make sure it suits your space and lifestyle<br/></li><li><strong>Free returns</strong> with no hidden fees</li></ul><p>We’ll arrange pickup and refund your purchase, no questions asked.</p>",
+            "custom_html": "",
+            "content_metafield": "",
+            "page": ""
+          }
+        },
+        "collapsible_text_tkDaGr": {
+          "type": "collapsible_text",
+          "settings": {
+            "css_class": "",
+            "icon": "none",
+            "icon_width": 48,
+            "icon_background": false,
+            "icon_background_color": "#8a7a3e",
+            "title": "BUY NOW - PAY LATER",
+            "content": "<p>Premium quality, now more accessible than ever. Enjoy your new sofa today and pay over time with flexible financing options:</p><ul><li><strong>0% Interest Plans</strong> (subject to approval): Split your purchase into equal monthly payments with no interest or hidden fees.</li><li><strong>Pay Later Options</strong>: Choose from \"Pay in 30 Days\" or \"50% Deposit / 50% Balance Pay in 60 Days\" and extended payment plans up to 24 months.</li><li><strong>Instant Approval</strong>: Simply select your preferred payment method at checkout — no paperwork, no waiting.</li><li><strong>Trusted Partners</strong>: Financing options are powered by reputable providers like Shop Pay, Klarna, or Affirm.</li></ul><p>Enjoy the freedom to invest in lasting comfort — on your terms.</p>",
+            "custom_html": "",
+            "content_metafield": "",
+            "page": ""
+          }
+        },
+        "offer_HMQchU": {
+          "type": "offer",
+          "disabled": true,
+          "settings": {
+            "text_alignment": "start",
+            "icon_position": "aligned",
+            "icon": "picto-comment",
+            "icon_width": 24,
+            "title": "Questions? We're here to help!",
+            "content": "<p>Contact us via <a href=\"#\" title=\"#\">Chat</a> or Email at <a href=\"mailto:support@premiumsofas.com\" title=\"mailto:support@premiumsofas.com\">support@premiumsofas.com</a></p>",
+            "background": "{{ shop.brand.colors.secondary[0].background }}",
+            "text_color": "#4e4e4e"
+          }
+        }
+      },
+      "block_order": [
+        "promo_timer_mQEU7z",
+        "badges",
+        "judge_me_reviews_preview_badge_fUkzaT",
+        "title",
+        "price",
+        "text_MYxARw",
+        "variant_picker",
+        "zepto_variant_picker_4tC6fg",
+        "zepto_variant_picker_wxWyrr",
+        "zepto_variant_picker_nbT4nF",
+        "zepto_variant_picker_DR7JiX",
+        "zepto_variant_picker_CFwH6A",
+        "zepto_variant_picker_MmfNaK",
+        "zepto_variant_picker_x9wUec",
+        "zepto_variant_picker_94KP6N",
+        "zepto_variant_picker_CxDhX4",
+        "zepto_variant_picker_3xxjCp",
+        "zepto_variant_picker_9zxPtN",
+        "zepto_variant_picker_AVkejy",
+        "zepto_variant_picker_kdwFXe",
+        "zepto_variant_picker_tAVqJC",
+        "zepto_variant_picker_RiapaL",
+        "zepto_variant_picker_waMHeB",
+        "zepto_variant_picker_k7jeC4",
+        "zepto_variant_picker_eEADwC",
+        "zepto_variant_picker_Aitrz3",
+        "zepto_variant_picker_gRmAd7",
+        "zepto_variant_picker_jbKtXL",
+        "color_picker_GpGfqM",
+        "color_picker_WcW8rE",
+        "zepto_product_personalizer_product_personalizer_page_kFrRCJ",
+        "shipping_conditions_6zxB3P",
+        "affirm_pay_over_time_messaging_product_block_n4Rf4L",
+        "buy_buttons",
+        "offer_TtB9z3",
+        "offer_Wd3D3Q",
+        "offer_HdJpNT",
+        "button_LL7rMg",
+        "collapsible_text_TtEcwm",
+        "offer_qpHDrG",
+        "offer_3XfRwM",
+        "offer_BAmF3F",
+        "collapsible_text_qARiMC",
+        "collapsible_text_JPfVjh",
+        "collapsible_text_mYUFTw",
+        "collapsible_text_AG3kNV",
+        "collapsible_text_tkDaGr",
+        "offer_HMQchU"
+      ],
+      "custom_css": [
+        ".section-full {margin-top: 0px !important;}",
+        ".snap-center {background-color: #f9f9f9; border-radius: 8px;}",
+        ".button--xl {padding: 1.4em;}",
+        ".variant-picker__color-helpers a {justify-content: center; justify-items: center; font-weight: 1000; height: 40px !important; padding-top: 10px;}",
+        ".variant-picker__option ..shopPaySplitPrice {color: #000000;}",
+        ".product-info__promo-timer {margin-bottom: 20px;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "show_fixed_add_to_cart": true,
+        "desktop_media_width": 65,
+        "desktop_media_layout": "carousel_thumbnails_bottom",
+        "enable_side_arrows_on_desktop": true,
+        "mobile_media_size": "expanded",
+        "mobile_carousel_control": "thumbnails",
+        "enable_video_autoplay": true,
+        "enable_video_looping": true,
+        "enable_image_zoom": true,
+        "max_image_zoom_level": 1,
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "input_background": "rgba(0,0,0,0)",
+        "input_text_color": "",
+        "customize_button_text": "SEAT DEPTH, DIMENSIONS & DESIGN",
+        "customize_button_badge": "20+ Options",
+        "options_at_bottom": ""
+      }
+    },
+    "featured_collection_U4dqed": {
+      "type": "featured-collection",
+      "settings": {
+        "css_class": "",
+        "collection": "best-sellers",
+        "products": [],
+        "full_width": true,
+        "stack_products": false,
+        "show_progress_bar": true,
+        "products_count": 6,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 3,
+        "subheading": "",
+        "title": "Explore our Best Sellers",
+        "content": "",
+        "link_url": "shopify://collections/best-sellers",
+        "link_text": "View all",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "product_card_background": "",
+        "product_card_text_color": ""
+      }
+    },
+    "featured_collection_dLkrjB": {
+      "type": "featured-collection",
+      "disabled": true,
+      "custom_css": [
+        ".section-full {padding-top: 30px; padding-bottom: 30px;}"
+      ],
+      "settings": {
+        "css_class": "pdp-featured-collection-classname",
+        "collection": "{{ product.metafields.custom.collection.value }}",
+        "products": "{{ product.metafields.custom.products_from_collection.value }}",
+        "full_width": true,
+        "stack_products": false,
+        "show_progress_bar": false,
+        "products_count": 20,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 3,
+        "subheading": "Discover the variety",
+        "title": "SAME SOFA, DIFFERENT STYLE.",
+        "content": "",
+        "link_url": "",
+        "link_text": "Compare the collection",
+        "background": "#f9f9f9",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "product_card_background": "",
+        "product_card_text_color": ""
+      }
+    },
+    "pdp_key_features_yX9gL4": {
+      "type": "pdp-key-features",
+      "blocks": {
+        "item_gnFGeV": {
+          "type": "item",
+          "repeater": "{{ product.metafields.custom.key_features.value }}",
+          "settings": {
+            "icon": "{{ block.repeater.image.value }}",
+            "icon_position": "align-self: flex-start",
+            "image": "{{ block.repeater.image_2.value }}",
+            "title": "{{ block.repeater.heading.value }}",
+            "heading_tag": "h6",
+            "content": "<p>{{ block.repeater.content | metafield_tag }}</p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_gnFGeV"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "Key Features"
+      }
+    },
+    "multi_column_gQijMB": {
+      "type": "multi-column",
+      "blocks": {
+        "item_XWUyrN": {
+          "type": "item",
+          "repeater": "{{ product.metafields.custom.key_features.value }}",
+          "settings": {
+            "image": "{{ block.repeater.image.value }}",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "{{ block.repeater.heading.value }}",
+            "title_dynamic": "",
+            "heading_tag": "h6",
+            "content": "{{ block.repeater.content | metafield_tag }}",
+            "content_dynamic": "",
+            "link_url": "",
+            "link_url_dynamic": "",
+            "link_text": "",
+            "link_style": "link",
+            "whole_block_link": false,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_XWUyrN"
+      ],
+      "disabled": true,
+      "settings": {
+        "css_class": "pdp-keyfeatures",
+        "full_width": true,
+        "enable_slides_autoplay": false,
+        "stack_on_mobile": false,
+        "sliding_on_desktop": false,
+        "gap": "medium",
+        "text_alignment": "start",
+        "subheading": "",
+        "title": "Key Features",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "desktop_slides_per_view": ""
+      }
+    },
+    "custom_liquid_tYjA6A": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "custom_css": [
+        ".section-full {width: 0; height: 0; padding: 0;}"
+      ],
+      "name": "Custom Liquid",
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false,
+        "liquid": "<span id=\"dddddd0dd0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0\"></span>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "faq_3BMVmH": {
+      "type": "faq",
+      "blocks": {
+        "item_GHXn8X": {
+          "type": "item",
+          "settings": {
+            "unique_id": "dimensions",
+            "title": "Dimensions",
+            "content": "",
+            "custom_content": "<div class=\"v-stack gap-6\">\n{%- render 'pdp-product-dimensions', product: product, dimensions_custom_url: \"/pages/custom-made\"  -%}\n\n<div class=\"pdp-dimensions-note text-lg text-center\" style=\"font-size: 14px;\">\nIMPORTANT NOTE: These dimensions can change, accordingly to your chosen configuration, as you have the option to extend your sofa widths and deeps.</div>\n</div>",
+            "is_comfort_tab": false,
+            "font_size": 10,
+            "font_size_text": 18
+          }
+        },
+        "item_n3TyPR": {
+          "type": "item",
+          "settings": {
+            "unique_id": "",
+            "title": "Comfort",
+            "content": "",
+            "custom_content": "{%- render 'pdp-product-comfort', product: product -%}",
+            "is_comfort_tab": true,
+            "font_size": 22,
+            "font_size_text": 17
+          }
+        }
+      },
+      "block_order": [
+        "item_GHXn8X",
+        "item_n3TyPR"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "@media only screen and (max-width: 600px) {.section-full {padding-bottom: 40px; }}",
+        ".accordion__toggle {font-weight: 600;}",
+        ".pdp-dimensions-note {margin-bottom: 29px !important;}"
+      ],
+      "settings": {
+        "css_class": "pdp-specs-accordion",
+        "full_width": true,
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "team_avatar_width": 50,
+        "support_hours": "",
+        "answer_time": "",
+        "button_text": "",
+        "button_url": "",
+        "text_position": "center",
+        "background": "rgba(0,0,0,0)",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "button_background": "",
+        "button_text_color": "",
+        "accordion_background": "#f9f9f9",
+        "accordion_text_color": ""
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "disabled": true,
+      "settings": {
+        "recommendations_count": 6,
+        "products": [],
+        "full_width": true,
+        "stack_products": true,
+        "show_progress_bar": false,
+        "products_per_row_mobile": "1",
+        "products_per_row_desktop": 3,
+        "subheading": "",
+        "title": "You may also like",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "product_card_background": "",
+        "product_card_text_color": ""
+      }
+    },
+    "media_with_text_7eqnAk": {
+      "type": "media-with-text",
+      "blocks": {
+        "video_HCEQyQ": {
+          "type": "video",
+          "source": "{{ product.metafields.custom.pdp_content_section_video.value }}",
+          "settings": {
+            "video": "{{ product.metafields.custom.pdp_content_section_video.value.video_desktop.value }}",
+            "external_video_url": "",
+            "video_url": "{{ product.metafields.custom.pdp_content_section_video.value.video_link.value }}",
+            "external_video_url_dynamic": "",
+            "mobile_video_url": "{{ product.metafields.custom.pdp_content_section_video.value.video_link_mobile.value }}",
+            "poster_image": "{{ product.metafields.custom.pdp_content_section_video.value.image_placeholder.value }}",
+            "mobile_poster_image": "{{ product.metafields.custom.pdp_content_section_video.value.image_mobile.value }}",
+            "autoplay": true,
+            "media_width": 55,
+            "media_position": "end",
+            "text_position": "place-self-center-start text-start",
+            "icon": "none",
+            "icon_width": 24,
+            "subheading": "Design and Comfort",
+            "title": "{{ product.metafields.custom.pdp_content_section_video.value.heading.value }}",
+            "place_heading_first": false,
+            "content": "{{ product.metafields.custom.pdp_content_section_video.value.content | metafield_tag }}",
+            "bullet_icon_width": 16,
+            "show_list_dividers": false,
+            "list_divider_color": "#d8d0bf",
+            "list_divider_width": 1,
+            "list_item_spacing": 20,
+            "link_text": "",
+            "link_url": "",
+            "background": "rgba(0,0,0,0)",
+            "background_gradient": "",
+            "text_color": "rgba(0,0,0,0)",
+            "text_gradient": "",
+            "button_background": "",
+            "button_text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "video_HCEQyQ"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "@media only screen and (max-width: 1000px) {.section-full {margin: 0 !important; } .prose {padding: 20px; }}"
+      ],
+      "settings": {
+        "css_class": "pdp-media-video",
+        "alternate_media_position": false,
+        "spacing": "small",
+        "full_width": false,
+        "mobile_full_width": true,
+        "media_ratio": "3/2",
+        "media_scale": 100
+      }
+    },
+    "multiple_images_with_text_dwMkWJ": {
+      "type": "multiple-images-with-text",
+      "blocks": {
+        "item_TLfMrH": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Elegant-Woman-Sofa-1d-w.webp",
+            "image_rotation_degrees": -2,
+            "subheading": "Quality and Materials",
+            "title": "",
+            "content": "<h2>Exceptional is <br/>our baseline</h2><p>Life happens here, whether it’s family movie nights or unexpected naps. That’s why the BULLHOFF sofas are built to last — from premium Italian leather to a solid hardwood frame. We back that promise with a 10-year warranty and a 100-day return policy. <br/><br/>Feeling good about your sofa should start before you sit down.</p><p><a href=\"/pages/quality\" title=\"Quality\">Learn More</a></p>",
+            "bullet_icon_width": 16,
+            "show_list_dividers": false,
+            "list_divider_color": "#d8d0bf",
+            "list_divider_width": 1,
+            "list_item_spacing": 20,
+            "button_url": "shopify://pages/quality-and-craftsmanship",
+            "button_text": "",
+            "text_position_mobile": "start",
+            "enable_side_space": true
+          }
+        },
+        "item_MpCRKe": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Exceptional-Product-Leather-2-w.webp",
+            "image_rotation_degrees": 1.5,
+            "subheading": "",
+            "title": "",
+            "content": "",
+            "bullet_icon_width": 16,
+            "show_list_dividers": false,
+            "list_divider_color": "#d8d0bf",
+            "list_divider_width": 1,
+            "list_item_spacing": 20,
+            "button_url": "",
+            "button_text": "",
+            "text_position_mobile": "center",
+            "enable_side_space": false
+          }
+        }
+      },
+      "block_order": [
+        "item_TLfMrH",
+        "item_MpCRKe"
+      ],
+      "custom_css": [
+        "@media only screen and (max-width: 700px) {.prose {padding: 20px; }}",
+        "@media only screen and (max-width: 1000px) {.multiple-images-with-text__content-list {padding: 0px 10px; }}"
+      ],
+      "settings": {
+        "css_class": "pdp-quality-materials",
+        "full_width": true,
+        "images_layout": "collage",
+        "text_position": "multiple-images-with-text-right-text",
+        "collage_images_alignment": "shifted",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "button_background": "",
+        "button_text_color": ""
+      }
+    },
+    "collection_group_timje6": {
+      "type": "collection-group",
+      "blocks": {
+        "media_with_text_image_3bpwdJ": {
+          "type": "media-with-text-image",
+          "name": "Los Angeles",
+          "settings": {
+            "is_before_after": true,
+            "before_label": "MODERN",
+            "after_label": "EXCLUSIVE",
+            "before_label_color": "#272727",
+            "after_label_color": "#272727",
+            "full_width": false,
+            "spacing": "none",
+            "image": "{{ closest.product.metafields.custom.before_after_left_image.value }}",
+            "after_image": "{{ closest.product.metafields.custom.before_after_right_image.value }}",
+            "mobile_title": "Los Angeles",
+            "mobile_content": "<p>One model, two distinct vibes. Go for Modern for a sleek, timeless feel—or elevate your space with the dramatic elegance of the Exclusive version.<br/><br/>Whatever your style, this sofa adapts to your vision.<br/></p><h5><strong>WHAT´S YOUR STYLE?</strong></h5>",
+            "media_width": 60,
+            "media_ratio": "",
+            "custom_media_ratio": 200,
+            "media_position": "start",
+            "text_position": "place-self-center-start text-start",
+            "icon": "none",
+            "icon_width": 48,
+            "subheading": "Modern vs. Exclusive",
+            "title": "Same Sofa - Different Style",
+            "content": "<p>One model, two distinct vibes. Go for Modern for a sleek, timeless feel—or elevate your space with the dramatic elegance of the Exclusive version.<br/><br/>Whatever your style, this sofa adapts to your vision.<br/></p><h5><strong>WHAT´S YOUR STYLE?</strong></h5>",
+            "link_text": "",
+            "link_url": "#",
+            "block_background": "#f9f9f9",
+            "block_background_gradient": "",
+            "text_color": "rgba(0,0,0,0)",
+            "text_gradient": "",
+            "button_background": "rgba(0,0,0,0)",
+            "button_text_color": "{{ shop.brand.colors.primary[0].foreground }}"
+          },
+          "blocks": {}
+        },
+        "featured_collection_XzMzik": {
+          "type": "featured-collection",
+          "disabled": true,
+          "settings": {
+            "collection": "los-angeles-sofa-collection-bullhoff",
+            "products": [],
+            "full_width": true,
+            "stack_products": false,
+            "show_progress_bar": false,
+            "products_count": 50,
+            "products_per_row_mobile": "2",
+            "products_per_row_desktop": 4,
+            "text_size": "small",
+            "subheading": "",
+            "title": "",
+            "content": "",
+            "link_url": "",
+            "link_text": "",
+            "background": "",
+            "background_gradient": "",
+            "text_color": "",
+            "heading_color": "",
+            "heading_gradient": "",
+            "product_card_background": "",
+            "product_card_text_color": ""
+          },
+          "blocks": {}
+        },
+        "custom_liquid_pTrk48": {
+          "type": "custom-liquid",
+          "disabled": true,
+          "settings": {
+            "full_width": true,
+            "remove_vertical_spacing": false,
+            "remove_horizontal_spacing": false,
+            "liquid": "<div class=\"custom-separator\"></div>\n\n<style>\n  .custom-separator {\n    height: 2px; /* Höhe der Linie (Dicke) */\n    background-color: #f2f2f2; /* Farbe der Linie */\n    margin: 0px 0; /* Abstand oben und unten */\n    width: 100%; /* Breite der Linie */\n  }\n</style>",
+            "background": "",
+            "background_gradient": "",
+            "text_color": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "media_with_text_image_3bpwdJ",
+        "featured_collection_XzMzik",
+        "custom_liquid_pTrk48"
+      ],
+      "disabled": true,
+      "name": "Los Angeles",
+      "settings": {
+        "css_class": "collection-group-container-block"
+      }
+    },
+    "before_after_image_KFcMG8": {
+      "type": "before-after-image",
+      "disabled": true,
+      "custom_css": [
+        "@media only screen and (max-width: 700px) {.section-full {text-align: center; }}",
+        ".section-full {padding-top: 20px; padding-bottom: 0;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "hide_content": false,
+        "subheading": "Refined vs. Statement",
+        "title": "Same Sofa - Different Style",
+        "content": "<p>One model, two distinct vibes. Go for <strong>Refined </strong>for a sleek, timeless feel — or elevate your space with the dramatic elegance of the <strong>Statement </strong>version.<br/><br/>Whatever your style, this sofa adapts to your vision.<br/></p><h5><strong>WHAT´S YOUR STYLE?</strong></h5>",
+        "before_image": "{{ product.metafields.custom.before_after_left_image.value }}",
+        "after_image": "{{ product.metafields.custom.before_after_right_image.value }}",
+        "expand_image": false,
+        "text_position": "end",
+        "text_position_mobile": "center",
+        "before_after_text_position": "top",
+        "before_text": "",
+        "before_text_custom": "<div class=\"h5\">\n{%- if product.metafields.custom.style.value contains 'Statement' -%}\n<span style=\"background-color: #000000; opacity: 0.5; padding: 0.2em 0.4em; border-radius: 4px; display: inline-block;\">STATEMENT</span>\n{%- elsif product.metafields.custom.style.value contains 'Refined' -%}\n<span style=\"background-color: #000000; opacity: 0.5; padding: 0.2em 0.4em; border-radius: 4px; display: inline-block;\">REFINED</span>\n{%- endif -%}\n</div>",
+        "after_text": "",
+        "after_text_custom": "{%- if product.metafields.custom.modern_exclusive_product != blank -%}\n<div class=\"h5\" style=\"display: inline-block;\">\n  <a class=\"link beforeAfterStickyTarget\" href=\"{{ product.metafields.custom.modern_exclusive_product.value.url }}\">\n    {%- if product.metafields.custom.style.value contains 'Statement' -%}\n      <span style=\"background-color: #e8e7e7; opacity: 0.7; padding: 0.2em 0.4em; border-radius: 4px; display: inline-block;\">REFINED ></span>\n    {%- elsif product.metafields.custom.style.value contains 'Refined' -%}\n      <span style=\"background-color: #e8e7e7; opacity: 0.7; padding: 0.2em 0.4em; border-radius: 4px; display: inline-block;\">STATEMENT ></span>\n    {%- endif -%}\n  </a>\n</div>\n{%- endif -%}",
+        "drag_initial_position": 50,
+        "special_content": "{%- if product.metafields.custom.modern_exclusive_product != blank -%}<a class=\"before-after__stickylink beforeAfterStickyLink\" href=\"{{ product.metafields.custom.modern_exclusive_product.value.url }}\"><span class=\"sr-only\"></span>\n</a>\n{% endif %}",
+        "background": "#f9f9f9",
+        "background_gradient": "",
+        "text_color": "#000000",
+        "before_text_color": "#ffffff",
+        "after_text_color": "#000000",
+        "drag_cursor_background": "#454545",
+        "drag_cursor_color": "#eeeae4"
+      }
+    },
+    "multi_column_yqpKGp": {
+      "type": "multi-column",
+      "blocks": {
+        "item_tYLzDz": {
+          "type": "item",
+          "repeater": "{{ product.metafields.custom.customer_inspiration.value }}",
+          "settings": {
+            "image": "{{ block.repeater.image.value }}",
+            "image_dynamic": "",
+            "column_size": "2",
+            "title": "{{ block.repeater.customername.value }}",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "{{ block.repeater.product_content | metafield_tag }}",
+            "content_dynamic": "",
+            "link_url": "",
+            "link_url_dynamic": "",
+            "link_text": "{{ block.repeater.button_label.value }}",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        }
+      },
+      "block_order": [
+        "item_tYLzDz"
+      ],
+      "custom_css": [
+        "img {margin-bottom: 10px;}",
+        ".floating-controls-container .circle-button {top: calc(50% + 26px);}",
+        "@media screen and (max-width: 600px) {.floating-controls-container .circle-button {top: calc(50% + 72px); }}"
+      ],
+      "settings": {
+        "css_class": "customer-reviews-columns",
+        "full_width": true,
+        "enable_slides_autoplay": true,
+        "autoplay_speed": 4,
+        "stack_on_mobile": false,
+        "sliding_on_desktop": true,
+        "gap": "small",
+        "text_alignment": "start",
+        "subheading": "Inspiration",
+        "title": "PREMIUM SOFAS, IN REAL LIFE",
+        "content": "<p>We love seeing how you style your new sofa.</p>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "desktop_slides_per_view": "4.5"
+      }
+    },
+    "media_with_text_g9peyb": {
+      "type": "media-with-text",
+      "blocks": {
+        "image_wKEbA3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/swatches-FINAL-w.webp",
+            "media_width": 40,
+            "media_position": "end",
+            "text_position": "place-self-center-start text-start",
+            "icon": "none",
+            "icon_width": 48,
+            "subheading": "Free Swatches",
+            "title": "",
+            "place_heading_first": false,
+            "content": "<h2>Get your Free Swatches now!</h2><p>See it. Feel it. Love it. Touch before you buy — Order your Free Swatches today and choose your perfect color with confidence.</p>",
+            "bullet_icon_width": 16,
+            "show_list_dividers": false,
+            "list_divider_color": "#d8d0bf",
+            "list_divider_width": 1,
+            "list_item_spacing": 20,
+            "link_text": "Get free swatches",
+            "link_url": "shopify://pages/free-swatches",
+            "background": "#f9f9f9",
+            "background_gradient": "",
+            "text_color": "rgba(0,0,0,0)",
+            "text_gradient": "",
+            "button_background": "",
+            "button_text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_wKEbA3"
+      ],
+      "custom_css": [
+        "@media only screen and (min-width: 700px) {.bg-custom {border-radius: 20px 0 0 20px; } img {border-radius: 0 20px 20px 0; }}"
+      ],
+      "settings": {
+        "css_class": "pdp-free-swatches",
+        "alternate_media_position": false,
+        "spacing": "none",
+        "full_width": false,
+        "mobile_full_width": false,
+        "media_ratio": "",
+        "media_scale": 100
+      }
+    },
+    "rich_text_LPePbq": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_PBCT6e": {
+          "type": "heading",
+          "settings": {
+            "css_class": "",
+            "text": "What our customers are saying about us",
+            "heading_tag": "h2",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "richtext_jtCbfY": {
+          "type": "richtext",
+          "settings": {
+            "css_class": "",
+            "content": "<p><a href=\"#\" title=\"#\"><span style=\"text-decoration:underline\">Real all reviews</span></a></p>"
+          }
+        },
+        "divider_6Pjkx4": {
+          "type": "divider",
+          "settings": {}
+        },
+        "richtext_GerAAj": {
+          "type": "richtext",
+          "settings": {
+            "css_class": "",
+            "content": "<p><strong>EASY DELIVERY <br/></strong>\"Share what your customers are saying about your products, customer service or shipping rates.\"</p><p>★★★★★ <br/>Amanda F.</p>"
+          }
+        },
+        "richtext_VqdRFM": {
+          "type": "richtext",
+          "settings": {
+            "css_class": "",
+            "content": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_PBCT6e",
+        "richtext_jtCbfY",
+        "divider_6Pjkx4",
+        "richtext_GerAAj",
+        "richtext_VqdRFM"
+      ],
+      "disabled": true,
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "content_width": "small",
+        "text_position": "start",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "enable_side_space": false
+      }
+    },
+    "multiple_images_with_text_8k4zr3": {
+      "type": "multiple-images-with-text",
+      "blocks": {
+        "item_EkLJxa": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/White-Glove-Del-1c-w.webp",
+            "image_rotation_degrees": 1.5,
+            "subheading": "Get relaxed.",
+            "title": "",
+            "content": "<h1>Enjoy Free White Glove Delivery.</h1><p>We believe receiving a premium sofa should feel just as premium as the sofa itself. Sit back and relax — we’ll take care of everything. </p><p>We offer Free White Glove Delivery for every sofa, ensuring a stress-free experience.</p>",
+            "bullet_icon_width": 16,
+            "show_list_dividers": false,
+            "list_divider_color": "#d8d0bf",
+            "list_divider_width": 1,
+            "list_item_spacing": 20,
+            "button_url": "",
+            "button_text": "",
+            "text_position_mobile": "center",
+            "enable_side_space": false
+          }
+        },
+        "item_x7ejHU": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Returns-2-w.webp",
+            "image_rotation_degrees": -2,
+            "subheading": "No Worries.",
+            "title": "",
+            "content": "<h1>100-Day Trial +Free Returns.</h1><p>Not the right fit? No worries. We offer free returns and full refunds — no hassle, no hidden fees.</p><p>You’ll have 100 days to try your new sofa at home—and if it’s not the perfect fit, returns are completely free.</p>",
+            "bullet_icon_width": 16,
+            "show_list_dividers": false,
+            "list_divider_color": "#d8d0bf",
+            "list_divider_width": 1,
+            "list_item_spacing": 20,
+            "button_url": "",
+            "button_text": "",
+            "text_position_mobile": "center",
+            "enable_side_space": false
+          }
+        }
+      },
+      "block_order": [
+        "item_EkLJxa",
+        "item_x7ejHU"
+      ],
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "images_layout": "stacked",
+        "text_position": "multiple-images-with-text-right-text",
+        "collage_images_alignment": "shifted",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "button_background": "",
+        "button_text_color": ""
+      }
+    },
+    "reviews_carousel_NMpTYA": {
+      "type": "reviews-carousel",
+      "blocks": {
+        "review_cBebbR": {
+          "type": "review",
+          "settings": {
+            "logo_width": 100,
+            "subheading": "Easy delivery",
+            "content": "Write some content about what they says about your store.",
+            "author": "John Smith",
+            "show_rating": true,
+            "rating": 5
+          }
+        },
+        "review_xWWmmH": {
+          "type": "review",
+          "settings": {
+            "logo_width": 100,
+            "subheading": "High quality",
+            "content": "Item 0 Write some content about what they says about your store.",
+            "author": "Amanda Koller",
+            "show_rating": true,
+            "rating": 5
+          }
+        },
+        "review_NzBVDT": {
+          "type": "review",
+          "settings": {
+            "logo_width": 100,
+            "subheading": "Great look",
+            "content": "Item 1 Write some content about what they says about your store.",
+            "author": "Yurko Bevz",
+            "show_rating": true,
+            "rating": 5
+          }
+        }
+      },
+      "block_order": [
+        "review_cBebbR",
+        "review_xWWmmH",
+        "review_NzBVDT"
+      ],
+      "disabled": true,
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "title": "What our customers are saying about us",
+        "content": "",
+        "link_text": "Read all reviews",
+        "link_url": "shopify://pages/customer-reviews",
+        "background": "#f9f9f9",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "logo_item_background": "",
+        "logo_item_border": ""
+      }
+    },
+    "rich_text_idfR7n": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_xXCyWT": {
+          "type": "heading",
+          "settings": {
+            "css_class": "",
+            "text": "Trusted by 30,000+ BULLHOFF customers worldwide",
+            "heading_tag": "h3",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "divider_dRGGKB": {
+          "type": "divider",
+          "settings": {}
+        },
+        "image_7rETRX": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "show_if_slider_images_exist": true,
+            "css_class": "",
+            "image": "shopify://shop_images/Review_Badges.png",
+            "width_mode": "custom",
+            "max_width": 600,
+            "mobile_max_width": 400
+          }
+        },
+        "testimonials_link_pxtAxj": {
+          "type": "testimonials_link",
+          "settings": {
+            "text": "",
+            "url": "shopify://pages/customer-reviews",
+            "css_class": "",
+            "image": "shopify://shop_images/Review_Badges-2-N1.png",
+            "width_mode": "full_width",
+            "max_width": 600,
+            "mobile_max_width": 400
+          }
+        }
+      },
+      "block_order": [
+        "heading_xXCyWT",
+        "divider_dRGGKB",
+        "image_7rETRX",
+        "testimonials_link_pxtAxj"
+      ],
+      "settings": {
+        "css_class": "customers-trust-us-worldwide-block",
+        "full_width": true,
+        "content_width": "small",
+        "text_position": "start",
+        "background": "#f9f9f9",
+        "background_gradient": "",
+        "text_color": "",
+        "enable_side_space": false
+      }
+    },
+    "testimonials_BjaWph": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial_jWMJbX": {
+          "type": "testimonial",
+          "settings": {
+            "show_rating": true,
+            "rating": 5,
+            "rating_label": "Verified Buyer",
+            "author": "Antonio Villa de Rey",
+            "date": "",
+            "title": "Leather so soft",
+            "content": "<p>I placed my order January ‘24 and approximately 3.5 months later. Well worth the wait, as my custom buffalo leather couch was fantastic quality. The leather is great. The style matches the website photographs and their custom work matched my specifications. I’m overjoyed with my couch and would recommend Bullhoff to anyone now.</p>"
+          }
+        },
+        "testimonial_JY8Qam": {
+          "type": "testimonial",
+          "settings": {
+            "show_rating": true,
+            "rating": 5,
+            "rating_label": "Verified Buyer",
+            "author": "Lisa Rubiner",
+            "date": "",
+            "title": "Excellent product and service",
+            "content": "<p>Excellent quality, crafted to our custom specifications. Delivery and installation perfectly smooth. Customer service helpful from start to finish. Recommend Premium-Sofa service and brand!</p>"
+          }
+        },
+        "testimonial_wgXU7V": {
+          "type": "testimonial",
+          "settings": {
+            "show_rating": true,
+            "rating": 5,
+            "rating_label": "Verified Buyer",
+            "author": "Michal C.",
+            "date": "",
+            "title": "Sofas are awsome",
+            "content": "<p>The sofas are very nice. I got Buffalo leather, with sleeping option (both sofas). Leather is very thick and durable – I have a cat so it was important element when I ordered. I had many different sofas over years from US and Europe. This one is very unique with respect to sleeping setup. It is amazing how easy is to make and how comfortable is the mattress. The delivery is great as well.</p>"
+          }
+        },
+        "testimonial_J6meLa": {
+          "type": "testimonial",
+          "settings": {
+            "show_rating": true,
+            "rating": 5,
+            "rating_label": "Verified Buyer",
+            "author": "Silvia Burdi",
+            "date": "",
+            "title": "I love my new sofa",
+            "content": "<p>I love my new sofa! The service was great, every time I sent an email, they replied and were super helpful and explained in detail. Dorothy is knowledgeable and super responsive. Glass piece was missing, and they send the replacement immediately. I was hesitant to order online, but they are legit. It took a while to get my couch, but it was worth the wait. It is absolutely stunning! Silvia</p>"
+          }
+        },
+        "testimonial_nwzEqk": {
+          "type": "testimonial",
+          "settings": {
+            "show_rating": true,
+            "rating": 5,
+            "rating_label": "Verified Buyer",
+            "author": "Simon",
+            "date": "",
+            "title": "I purchased a blue \"Las Vegas\"…",
+            "content": "<p>I purchased a blue \"Las Vegas\" sectional couch from Premium Sofas. This is my best couch ever. The design is so amazing. Assembly was a bit challenging, but white glove service handled it. I'm so glad I found a designer sofa like that.</p>"
+          }
+        },
+        "testimonial_V7GeH6": {
+          "type": "testimonial",
+          "settings": {
+            "show_rating": true,
+            "rating": 5,
+            "rating_label": "Verified Buyer",
+            "author": "RJ",
+            "date": "",
+            "title": "Don’t worry, be amazed 100% legit…",
+            "content": "<p>I recently purchased a custom leather Bullhoff sectional from PremiumSofas.com, and I couldn’t be more thrilled with both the product and the exceptional service I received...<br/>If you’re looking for a beautiful, custom piece and want a team who genuinely cares about customer satisfaction, I highly recommend PremiumSofas.com and, especially, Dorothy Miller.</p>"
+          }
+        },
+        "testimonial_Hq4p8g": {
+          "type": "testimonial",
+          "settings": {
+            "show_rating": true,
+            "rating": 4,
+            "rating_label": "Verified Buyer",
+            "author": "KO Tree LLC",
+            "date": "",
+            "title": "Worth the wait",
+            "content": "<p>I finally received the sofa after a little over 4 month wait. It looks great. Comfortable. Good quality. I think the company should include a diagram for the wiring and a diagram showing the configuration of the sofa, but the delivery guys figured it out. Very happy with the product.</p>"
+          }
+        },
+        "testimonial_8TRwQX": {
+          "type": "testimonial",
+          "settings": {
+            "show_rating": true,
+            "rating": 5,
+            "rating_label": "Verified Buyer",
+            "author": "Alisha",
+            "date": "",
+            "title": "Unique Sectional",
+            "content": "<p>The sofa sectional is mega unique, it's beautiful. The leather looks amazing, I got Buffalo leather, the seat depth is great, and the delivery is great as well. Since my living room is pretty big, I ordered the sofa a little bigger, but I wish I'd ordered the chaise a little larger. Delivery has taken about 13 weeks. Despite the long delivery time, I got a sofa that fits perfectly into my living room, with amazing craftmanship.</p>"
+          }
+        },
+        "testimonial_WmGmiB": {
+          "type": "testimonial",
+          "disabled": true,
+          "settings": {
+            "show_rating": true,
+            "rating": 4,
+            "rating_label": "Verified Buyer",
+            "author": "John S.",
+            "date": "",
+            "title": "Testimonial 1",
+            "content": "<p>Share what your customers are saying about your products, customer service or shipping rates.</p>"
+          }
+        },
+        "testimonial_6K3Tmc": {
+          "type": "testimonial",
+          "disabled": true,
+          "settings": {
+            "show_rating": true,
+            "rating": 5,
+            "rating_label": "Verified Buyer",
+            "author": "Mary U.",
+            "date": "",
+            "title": "Testimonial 2",
+            "content": "<p>Share what your customers are saying about your products, customer service or shipping rates.</p>"
+          }
+        },
+        "testimonial_yErdER": {
+          "type": "testimonial",
+          "disabled": true,
+          "settings": {
+            "show_rating": true,
+            "rating": 4,
+            "rating_label": "Verified Buyer",
+            "author": "Joshua A.",
+            "date": "",
+            "title": "Testimonial 3",
+            "content": "<p>Share what your customers are saying about your products, customer service or shipping rates.</p>"
+          }
+        },
+        "testimonial_nBxrRL": {
+          "type": "testimonial",
+          "disabled": true,
+          "settings": {
+            "show_rating": true,
+            "rating": 4,
+            "rating_label": "Verified Buyer",
+            "author": "",
+            "date": "",
+            "title": "Testimonial",
+            "content": "<p>Share what your customers are saying about your products, customer service or shipping rates.</p>"
+          }
+        },
+        "testimonial_XrFGXN": {
+          "type": "testimonial",
+          "disabled": true,
+          "settings": {
+            "show_rating": true,
+            "rating": 4,
+            "rating_label": "Verified Buyer",
+            "author": "",
+            "date": "",
+            "title": "Testimonial",
+            "content": "<p>Share what your customers are saying about your products, customer service or shipping rates.</p>"
+          }
+        },
+        "testimonial_gxGjNb": {
+          "type": "testimonial",
+          "disabled": true,
+          "settings": {
+            "show_rating": true,
+            "rating": 4,
+            "rating_label": "Verified Buyer",
+            "author": "",
+            "date": "",
+            "title": "Testimonial",
+            "content": "<p>Share what your customers are saying about your products, customer service or shipping rates.</p>"
+          }
+        },
+        "testimonial_jtn8ka": {
+          "type": "testimonial",
+          "disabled": true,
+          "settings": {
+            "show_rating": true,
+            "rating": 4,
+            "rating_label": "Verified Buyer",
+            "author": "",
+            "date": "",
+            "title": "Testimonial",
+            "content": "<p>Share what your customers are saying about your products, customer service or shipping rates.</p>"
+          }
+        },
+        "testimonial_wgQd8J": {
+          "type": "testimonial",
+          "disabled": true,
+          "settings": {
+            "show_rating": true,
+            "rating": 4,
+            "rating_label": "Verified Buyer",
+            "author": "",
+            "date": "",
+            "title": "Testimonial",
+            "content": "<p>Share what your customers are saying about your products, customer service or shipping rates.</p>"
+          }
+        },
+        "testimonial_Tara7L": {
+          "type": "testimonial",
+          "disabled": true,
+          "settings": {
+            "show_rating": true,
+            "rating": 4,
+            "rating_label": "Verified Buyer",
+            "author": "",
+            "date": "",
+            "title": "Testimonial",
+            "content": "<p>Share what your customers are saying about your products, customer service or shipping rates.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_jWMJbX",
+        "testimonial_JY8Qam",
+        "testimonial_wgXU7V",
+        "testimonial_J6meLa",
+        "testimonial_nwzEqk",
+        "testimonial_V7GeH6",
+        "testimonial_Hq4p8g",
+        "testimonial_8TRwQX",
+        "testimonial_WmGmiB",
+        "testimonial_6K3Tmc",
+        "testimonial_yErdER",
+        "testimonial_nBxrRL",
+        "testimonial_XrFGXN",
+        "testimonial_gxGjNb",
+        "testimonial_jtn8ka",
+        "testimonial_wgQd8J",
+        "testimonial_Tara7L"
+      ],
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "stack_testimonials": false,
+        "card_max_width": 440,
+        "stack_on_mobile": true,
+        "mobile_visible_count": 3,
+        "readmore_text": "Read more",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "link_url": "shopify://pages/customer-reviews",
+        "link_text": "Read All Customer Reviews",
+        "background": "#f9f9f9",
+        "background_gradient": "",
+        "text_color": "",
+        "star_color": "#ac894c",
+        "heading_color": "",
+        "heading_gradient": "",
+        "testimonial_card_background": "#ffffff",
+        "testimonial_card_text_color": ""
+      }
+    },
+    "multi_column_8qpjJd": {
+      "type": "multi-column",
+      "blocks": {
+        "item_F7knFF": {
+          "type": "item",
+          "settings": {
+            "image_dynamic": "{%- for unit in product.metafields.custom.accessories.value -%}\n  {%- if forloop.index == 1 and unit.featured_image != blank -%}\n    {{ unit.featured_image | img_url: '1000x' }}\n  {%- endif -%}\n{%- endfor -%}",
+            "column_size": "4",
+            "title": "",
+            "title_dynamic": "{%- for unit in product.metafields.custom.accessories.value -%}\n  {%- if forloop.index == 1 and unit.metafields.custom.accessories_short_title != blank -%}\n    {{ unit.metafields.custom.accessories_short_title }}\n  {%- endif -%}\n{%- endfor -%}",
+            "heading_tag": "h4",
+            "content": "",
+            "content_dynamic": "{%- for unit in product.metafields.custom.accessories.value -%}\n  {%- if forloop.index == 1 and unit.metafields.custom.accessories_description != blank -%}\n    {{ unit.metafields.custom.accessories_description | metafield_tag }}\n  {%- endif -%}\n{%- endfor -%}",
+            "link_url": "",
+            "link_url_dynamic": "{%- for unit in product.metafields.custom.accessories.value -%}\n  {%- if forloop.index == 1 and unit.url != blank -%}\n    {{ unit.url }}\n  {%- endif -%}\n{%- endfor -%}",
+            "link_text": "Learn more",
+            "link_style": "link",
+            "whole_block_link": false,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        },
+        "item_iPa8F7": {
+          "type": "item",
+          "settings": {
+            "image_dynamic": "{%- for unit in product.metafields.custom.accessories.value -%}\n  {%- if forloop.index == 2 and unit.featured_image != blank -%}\n    {{ unit.featured_image | img_url: '1000x' }}\n  {%- endif -%}\n{%- endfor -%}",
+            "column_size": "4",
+            "title": "",
+            "title_dynamic": "{%- for unit in product.metafields.custom.accessories.value -%}\n  {%- if forloop.index == 2 and unit.metafields.custom.accessories_short_title != blank -%}\n    {{ unit.metafields.custom.accessories_short_title }}\n  {%- endif -%}\n{%- endfor -%}",
+            "heading_tag": "h4",
+            "content": "",
+            "content_dynamic": "{%- for unit in product.metafields.custom.accessories.value -%}\n  {%- if forloop.index == 2 and unit.metafields.custom.accessories_description != blank -%}\n    {{ unit.metafields.custom.accessories_description | metafield_tag }}\n  {%- endif -%}\n{%- endfor -%}",
+            "link_url": "",
+            "link_url_dynamic": "{%- for unit in product.metafields.custom.accessories.value -%}\n  {%- if forloop.index == 2 and unit.url != blank -%}\n    {{ unit.url }}\n  {%- endif -%}\n{%- endfor -%}",
+            "link_text": "Learn more",
+            "link_style": "link",
+            "whole_block_link": false,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        },
+        "item_8x6kJR": {
+          "type": "item",
+          "settings": {
+            "image_dynamic": "{%- for unit in product.metafields.custom.accessories.value -%}\n  {%- if forloop.index == 3 and unit.featured_image != blank -%}\n    {{ unit.featured_image | img_url: '1000x' }}\n  {%- endif -%}\n{%- endfor -%}",
+            "column_size": "4",
+            "title": "",
+            "title_dynamic": "{%- for unit in product.metafields.custom.accessories.value -%}\n  {%- if forloop.index == 3 and unit.metafields.custom.accessories_short_title != blank -%}\n    {{ unit.metafields.custom.accessories_short_title }}\n  {%- endif -%}\n{%- endfor -%}",
+            "heading_tag": "h4",
+            "content": "",
+            "content_dynamic": "{%- for unit in product.metafields.custom.accessories.value -%}\n  {%- if forloop.index == 3 and unit.metafields.custom.accessories_description != blank -%}\n    {{ unit.metafields.custom.accessories_description | metafield_tag }}\n  {%- endif -%}\n{%- endfor -%}",
+            "link_url": "",
+            "link_url_dynamic": "{%- for unit in product.metafields.custom.accessories.value -%}\n  {%- if forloop.index == 3 and unit.url != blank -%}\n    {{ unit.url }}\n  {%- endif -%}\n{%- endfor -%}",
+            "link_text": "Learn more",
+            "link_style": "link",
+            "whole_block_link": false,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        },
+        "item_EJrmEQ": {
+          "type": "item",
+          "settings": {
+            "image_dynamic": "{%- for unit in product.metafields.custom.accessories.value -%}\n  {%- if forloop.index == 2 and unit.featured_image != blank -%}\n    {{ unit.featured_image | img_url: '1000x' }}\n  {%- endif -%}\n{%- endfor -%}",
+            "column_size": "4",
+            "title": "",
+            "title_dynamic": "{%- for unit in product.metafields.custom.accessories.value -%}\n  {%- if forloop.index == 2 and unit.metafields.custom.accessories_short_title != blank -%}\n    {{ unit.metafields.custom.accessories_short_title }}\n  {%- endif -%}\n{%- endfor -%}",
+            "heading_tag": "h4",
+            "content": "",
+            "content_dynamic": "{%- for unit in product.metafields.custom.accessories.value -%}\n  {%- if forloop.index == 2 and unit.metafields.custom.accessories_description != blank -%}\n    {{ unit.metafields.custom.accessories_description | metafield_tag }}\n  {%- endif -%}\n{%- endfor -%}",
+            "link_url": "",
+            "link_url_dynamic": "{%- for unit in product.metafields.custom.accessories.value -%}\n  {%- if forloop.index == 2 and unit.url != blank -%}\n    {{ unit.url }}\n  {%- endif -%}\n{%- endfor -%}",
+            "link_text": "Learn more",
+            "link_style": "link",
+            "whole_block_link": false,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_F7knFF",
+        "item_iPa8F7",
+        "item_8x6kJR",
+        "item_EJrmEQ"
+      ],
+      "disabled": true,
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "enable_slides_autoplay": false,
+        "stack_on_mobile": false,
+        "sliding_on_desktop": false,
+        "gap": "medium",
+        "text_alignment": "start",
+        "subheading": "Make it match",
+        "title": "Must-have accessories",
+        "content": "",
+        "background": "#ffffff",
+        "background_gradient": "",
+        "text_color": "",
+        "desktop_slides_per_view": ""
+      }
+    },
+    "faq_k3GQCY": {
+      "type": "faq",
+      "blocks": {
+        "item_QeDdHt": {
+          "type": "item",
+          "settings": {
+            "unique_id": "",
+            "title": "Do you ship overseas?",
+            "content": "<p>Yes, we ship all over the world. Shipping costs will apply, and will be added at checkout. We run discounts and promotions all year, so stay tuned for exclusive deals.</p>",
+            "custom_content": "",
+            "is_comfort_tab": false,
+            "font_size": 18,
+            "font_size_text": 18
+          }
+        },
+        "item_4j76VY": {
+          "type": "item",
+          "settings": {
+            "unique_id": "",
+            "title": "How long will it take to get my orders?",
+            "content": "<p>It depends on where you are. Orders processed here will take 5-7 business days to arrive. Overseas deliveries can take anywhere from 7-16 days. Delivery details will be provided in your confirmation email.</p>",
+            "custom_content": "",
+            "is_comfort_tab": false,
+            "font_size": 18,
+            "font_size_text": 18
+          }
+        },
+        "item_gg47Uy": {
+          "type": "item",
+          "settings": {
+            "unique_id": "",
+            "title": "Any question?",
+            "content": "<p>You can contact us through our contact page! We will be happy to assist you.</p>",
+            "custom_content": "",
+            "is_comfort_tab": false,
+            "font_size": 18,
+            "font_size_text": 18
+          }
+        }
+      },
+      "block_order": [
+        "item_QeDdHt",
+        "item_4j76VY",
+        "item_gg47Uy"
+      ],
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "subheading": "",
+        "title": "Frequently Asked Questions",
+        "content": "<p>Our FAQ answers common questions about our premium sofas, including materials, delivery, returns, and care instructions.</p>",
+        "team_avatar_width": 160,
+        "support_hours": "Our customer support is available Monday to Friday.",
+        "answer_time": "",
+        "button_text": "",
+        "button_url": "",
+        "text_position": "start",
+        "background": "#f9f9f9",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "button_background": "",
+        "button_text_color": "",
+        "accordion_background": "#ffffff",
+        "accordion_text_color": ""
+      }
+    },
+    "benefits_compare_table_8EgLfm": {
+      "type": "benefits-compare-table",
+      "disabled": true,
+      "settings": {
+        "css_class": "pdp-comparison-table-section",
+        "subheading": "Understand the Difference",
+        "title": "Premium Sofas – Not Just a Premium Brand",
+        "content": "We stand for better materials, better service, and better sofas — without the compromise. BULHOFF is quality you can feel. See how we compare.",
+        "benefits_title": "BULHOFF by Premium sofas",
+        "dynamic_benefits": "",
+        "benefits": "Free White Glove Delivery/Carried in, unboxed, and assembled for you|Free 100-Day Trial & Returns/Test it at home with zero risk|Premium Italian Materials/Sourced for beauty, durability, and feel|Exceptional Craftmanship/Built by skilled artisans, not machines|Non-Toxic, Chemical-Free Materials/Complies with California’s strict safety laws|10-Year Limited Warranty/Built to last - and we stand behind it|Real Customer Photos & 5-Star Reviews/See how it looks in real homes",
+        "antibenefits_title": "Others",
+        "dynamic_antibenefits": "",
+        "antibenefits": "First Doorstep Drop-off/Left outside, you do the rest|No Trial or Paid Returns/Return costs and restocking fees apply|Lower-Grade Asian Materials/Looks good online, but wears fast|Mass-Produced/Assembly-line furniture, made to cut costs|No Health or Safety Certification/Unknown materials and finishes|1-Year or Less/Short coverage, fine print included|Generic Stock Photos Only/No transparency or real-world feedback",
+        "background": "#ffffff",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": ""
+      }
+    },
+    "multi_column_VYHK6p": {
+      "type": "multi-column",
+      "blocks": {
+        "item_tYYTdU": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/grid-content-footer-7_png.webp",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@customername",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p>Sofa: <a href=\"https://f7b97b-79.myshopify.com/#\" title=\"#\">Los Angeles</a></p>",
+            "content_dynamic": "",
+            "link_url": "",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_UC8ykn": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/grid-content-footer-3_png.webp",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@customername",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p>Sofa: <a href=\"https://f7b97b-79.myshopify.com/#\" title=\"#\">Los Angeles</a><br/>Table: <a href=\"https://f7b97b-79.myshopify.com/#\" title=\"#\">Marble Top</a></p>",
+            "content_dynamic": "",
+            "link_url": "",
+            "link_url_dynamic": "",
+            "link_text": "",
+            "link_style": "link",
+            "whole_block_link": false,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        },
+        "item_UiGwWU": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/homepage-small-space-2_png.webp",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@customername",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p>Sofa: <a href=\"https://f7b97b-79.myshopify.com/#\" title=\"#\">Los Angeles</a><br/>Table: <a href=\"https://f7b97b-79.myshopify.com/#\" title=\"#\">Marble Top</a></p>",
+            "content_dynamic": "",
+            "link_url": "",
+            "link_url_dynamic": "",
+            "link_text": "",
+            "link_style": "link",
+            "whole_block_link": false,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        },
+        "item_kEAqrD": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/homepage-small-space-1_png.webp",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@customername",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p>Sofa: <a href=\"https://f7b97b-79.myshopify.com/#\" title=\"#\">Los Angeles</a><br/>Table: <a href=\"https://f7b97b-79.myshopify.com/#\" title=\"#\">Marble Top</a></p>",
+            "content_dynamic": "",
+            "link_url": "",
+            "link_url_dynamic": "",
+            "link_text": "",
+            "link_style": "link",
+            "whole_block_link": false,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_tYYTdU",
+        "item_UC8ykn",
+        "item_UiGwWU",
+        "item_kEAqrD"
+      ],
+      "disabled": true,
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "enable_slides_autoplay": false,
+        "stack_on_mobile": false,
+        "sliding_on_desktop": false,
+        "gap": "small",
+        "text_alignment": "start",
+        "subheading": "Inspiration",
+        "title": "Get inspired by our customers",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "desktop_slides_per_view": ""
+      }
+    },
+    "1741790436c0ae1477": {
+      "type": "apps",
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false,
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "featured_collection_U4dqed",
+    "featured_collection_dLkrjB",
+    "pdp_key_features_yX9gL4",
+    "multi_column_gQijMB",
+    "custom_liquid_tYjA6A",
+    "faq_3BMVmH",
+    "related-products",
+    "media_with_text_7eqnAk",
+    "multiple_images_with_text_dwMkWJ",
+    "collection_group_timje6",
+    "before_after_image_KFcMG8",
+    "multi_column_yqpKGp",
+    "media_with_text_g9peyb",
+    "rich_text_LPePbq",
+    "multiple_images_with_text_8k4zr3",
+    "reviews_carousel_NMpTYA",
+    "rich_text_idfR7n",
+    "testimonials_BjaWph",
+    "multi_column_8qpjJd",
+    "faq_k3GQCY",
+    "benefits_compare_table_8EgLfm",
+    "multi_column_VYHK6p",
+    "1741790436c0ae1477"
+  ]
+}

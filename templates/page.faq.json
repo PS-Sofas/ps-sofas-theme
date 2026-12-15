@@ -1,0 +1,460 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "content_width": "80ch"
+      }
+    },
+    "image_with_text_overlay_KyneJb": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "subheading_hcPhTg": {
+          "type": "subheading",
+          "settings": {
+            "text": "Need assistance?"
+          }
+        },
+        "heading_Un6cwP": {
+          "type": "heading",
+          "settings": {
+            "text": "Help & FAQ",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_3LdxVE": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_hcPhTg",
+        "heading_Un6cwP",
+        "richtext_3LdxVE"
+      ],
+      "settings": {
+        "full_width": true,
+        "classname": "",
+        "allow_transparent_header": false,
+        "enable_parallax": false,
+        "image_size": "sm",
+        "image": "shopify://shop_images/Contact3b.jpg",
+        "mobile_image": "shopify://shop_images/Contact-mob.jpg",
+        "mobile_text_position": "place-self-center text-center",
+        "desktop_text_position": "sm:place-self-center sm:text-center",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "media_grid_xUntir": {
+      "type": "media-grid",
+      "blocks": {
+        "image_CLXFQq": {
+          "type": "image",
+          "settings": {
+            "title": "Topic",
+            "heading_tag": "h4",
+            "link_url": "",
+            "link_text": "",
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_column_span": 1,
+            "desktop_row_span": 1,
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "background": "{{ shop.brand.colors.secondary[1].background }}",
+            "background_gradient": "",
+            "text_color": "{{ shop.brand.colors.primary[0].foreground }}",
+            "text_gradient": "",
+            "button_background": "#000000",
+            "button_text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "image_n8hNRR": {
+          "type": "image",
+          "settings": {
+            "title": "Topic",
+            "heading_tag": "h4",
+            "link_url": "",
+            "link_text": "",
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_column_span": 1,
+            "desktop_row_span": 1,
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "background": "{{ shop.brand.colors.secondary[1].background }}",
+            "background_gradient": "",
+            "text_color": "{{ shop.brand.colors.primary[0].foreground }}",
+            "text_gradient": "",
+            "button_background": "#000000",
+            "button_text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "image_6Gr7Ec": {
+          "type": "image",
+          "settings": {
+            "title": "Topic",
+            "heading_tag": "h4",
+            "link_url": "",
+            "link_text": "",
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_column_span": 1,
+            "desktop_row_span": 1,
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "background": "{{ shop.brand.colors.secondary[1].background }}",
+            "background_gradient": "",
+            "text_color": "{{ shop.brand.colors.primary[0].foreground }}",
+            "text_gradient": "",
+            "button_background": "#000000",
+            "button_text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "image_j3AJQz": {
+          "type": "image",
+          "settings": {
+            "title": "Topic",
+            "heading_tag": "h4",
+            "link_url": "",
+            "link_text": "",
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_column_span": 1,
+            "desktop_row_span": 1,
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "background": "{{ shop.brand.colors.secondary[1].background }}",
+            "background_gradient": "",
+            "text_color": "{{ shop.brand.colors.primary[0].foreground }}",
+            "text_gradient": "",
+            "button_background": "#000000",
+            "button_text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_CLXFQq",
+        "image_n8hNRR",
+        "image_6Gr7Ec",
+        "image_j3AJQz"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "reduce_width": false,
+        "desktop_row_height": 150,
+        "mobile_row_height": 120,
+        "background": "",
+        "background_gradient": ""
+      }
+    },
+    "accordion_content_NbGCFP": {
+      "type": "accordion-content",
+      "blocks": {
+        "item_tPHYhT": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "title": "Question 1",
+            "content": "<p>Write content to help your customers to better understand your products or policies.</p>",
+            "page": ""
+          }
+        },
+        "item_PbU4kP": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "title": "Question 2",
+            "content": "<p>Write content to help your customers to better understand your products or policies.</p>",
+            "page": ""
+          }
+        },
+        "item_LJJqVa": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "title": "Question 3",
+            "content": "<p>Write content to help your customers to better understand your products or policies.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_tPHYhT",
+        "item_PbU4kP",
+        "item_LJJqVa"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "subheading": "",
+        "title": "Sofas",
+        "content": "",
+        "button_text": "",
+        "button_url": "",
+        "text_position": "center",
+        "background": "{{ shop.brand.colors.secondary[0].background }}",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "button_background": "",
+        "button_text_color": "",
+        "accordion_background": "{{ shop.brand.colors.secondary[0].foreground }}",
+        "accordion_text_color": ""
+      }
+    },
+    "accordion_content_NV4L6L": {
+      "type": "accordion-content",
+      "blocks": {
+        "item_3qygXk": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "title": "Question 1",
+            "content": "<p>Write content to help your customers to better understand your products or policies.</p>",
+            "page": ""
+          }
+        },
+        "item_FPWgNw": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "title": "Question 2",
+            "content": "<p>Write content to help your customers to better understand your products or policies.</p>",
+            "page": ""
+          }
+        },
+        "item_XgNFFE": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "title": "Question 3",
+            "content": "<p>Write content to help your customers to better understand your products or policies.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_3qygXk",
+        "item_FPWgNw",
+        "item_XgNFFE"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "subheading": "",
+        "title": "Shipping",
+        "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>",
+        "button_text": "",
+        "button_url": "",
+        "text_position": "start",
+        "background": "{{ shop.brand.colors.secondary[0].background }}",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "button_background": "",
+        "button_text_color": "",
+        "accordion_background": "{{ shop.brand.colors.secondary[0].foreground }}",
+        "accordion_text_color": ""
+      }
+    },
+    "accordion_content_bAJifH": {
+      "type": "accordion-content",
+      "blocks": {
+        "item_Dg9QrA": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "title": "Question 1",
+            "content": "<p>Write content to help your customers to better understand your products or policies.</p>",
+            "page": ""
+          }
+        },
+        "item_9CKUfV": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "title": "Question 2",
+            "content": "<p>Write content to help your customers to better understand your products or policies.</p>",
+            "page": ""
+          }
+        },
+        "item_WYERkn": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "title": "Question 3",
+            "content": "<p>Write content to help your customers to better understand your products or policies.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_Dg9QrA",
+        "item_9CKUfV",
+        "item_WYERkn"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "subheading": "",
+        "title": "Assembly service",
+        "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>",
+        "button_text": "",
+        "button_url": "",
+        "text_position": "start",
+        "background": "{{ shop.brand.colors.secondary[0].background }}",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "button_background": "",
+        "button_text_color": "",
+        "accordion_background": "{{ shop.brand.colors.secondary[0].foreground }}",
+        "accordion_text_color": ""
+      }
+    },
+    "media_grid_NWbwnL": {
+      "type": "media-grid",
+      "blocks": {
+        "image_mQ6zRJ": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Quality-Product-1d.jpg",
+            "title": "Quality",
+            "heading_tag": "h5",
+            "link_url": "shopify://pages/quality-and-craftsmanship",
+            "link_text": "",
+            "mobile_text_position": "place-self-end-start text-start",
+            "desktop_column_span": 1,
+            "desktop_row_span": 1,
+            "desktop_text_position": "sm:place-self-end-start sm:text-start",
+            "background": "#000000",
+            "background_gradient": "",
+            "text_color": "#ffffff",
+            "text_gradient": "",
+            "button_background": "#000000",
+            "button_text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 10
+          }
+        },
+        "image_Qg8MNg": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/swatches-1b.jpg",
+            "title": "Swatches",
+            "heading_tag": "h5",
+            "link_url": "shopify://pages/free-swatches",
+            "link_text": "",
+            "mobile_text_position": "place-self-end-start text-start",
+            "desktop_column_span": 1,
+            "desktop_row_span": 1,
+            "desktop_text_position": "sm:place-self-end-start sm:text-start",
+            "background": "#000000",
+            "background_gradient": "",
+            "text_color": "#ffffff",
+            "text_gradient": "",
+            "button_background": "#000000",
+            "button_text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 10
+          }
+        },
+        "image_UxkUmf": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/About_team_3e_f.jpg",
+            "title": "About Us",
+            "heading_tag": "h5",
+            "link_url": "shopify://pages/about-us",
+            "link_text": "",
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_column_span": 2,
+            "desktop_row_span": 2,
+            "desktop_text_position": "sm:place-self-end-start sm:text-start",
+            "background": "rgba(0,0,0,0)",
+            "background_gradient": "",
+            "text_color": "#ffffff",
+            "text_gradient": "",
+            "button_background": "#000000",
+            "button_text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 10
+          }
+        },
+        "image_JBdVCM": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Custom-Made-4.jpg",
+            "title": "Custom Made",
+            "heading_tag": "h5",
+            "link_url": "shopify://pages/custom-made-sofas",
+            "link_text": "",
+            "mobile_text_position": "place-self-end-start text-start",
+            "desktop_column_span": 2,
+            "desktop_row_span": 1,
+            "desktop_text_position": "sm:place-self-end-start sm:text-start",
+            "background": "#000000",
+            "background_gradient": "",
+            "text_color": "#ffffff",
+            "text_gradient": "",
+            "button_background": "#000000",
+            "button_text_color": "#ffffff",
+            "overlay_color": "#272727",
+            "overlay_opacity": 10
+          }
+        }
+      },
+      "block_order": [
+        "image_mQ6zRJ",
+        "image_Qg8MNg",
+        "image_UxkUmf",
+        "image_JBdVCM"
+      ],
+      "settings": {
+        "full_width": true,
+        "reduce_width": false,
+        "desktop_row_height": 290,
+        "mobile_row_height": 150,
+        "background": "",
+        "background_gradient": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_overlay_KyneJb",
+    "media_grid_xUntir",
+    "accordion_content_NbGCFP",
+    "accordion_content_NV4L6L",
+    "accordion_content_bAJifH",
+    "media_grid_NWbwnL"
+  ]
+}

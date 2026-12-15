@@ -1,0 +1,230 @@
+{%- comment %}<locksmith:fe94>{% endcomment -%}
+  {%- include 'locksmith' -%}
+{%- comment %}</locksmith:fe94>{% endcomment -%}
+
+{%- comment -%}
+------------------------------------------------------------------------------------------------------------------------
+NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing this theme as much as we did for
+  developing it. We have put a lot of work to make this theme as developer friendly as possible by offering you
+  hooks to integrate into critical parts of the theme. You will find the complete technical documentation (including
+  all events, dependencies...) in the "documentation.txt" file, located in the Assets folder.
+------------------------------------------------------------------------------------------------------------------------
+{%- endcomment -%}
+
+{%- capture content_for_layout_capture -%}
+  {{ content_for_layout }}
+{%- endcapture -%}
+
+<!doctype html>
+
+<html lang="{{ request.locale.iso_code }}" dir="{% render 'direction' %}">
+  <head>
+    {{ locksmith_initializations }}
+    {%- comment -%}
+      Must run before the product-page redirect below: that redirect fires a
+      synchronous window.location.href during head parsing (before
+      DOMContentLoaded), and its target URL drops the incoming query string —
+      so click IDs/UTMs must be captured before it navigates away.
+    {%- endcomment -%}
+    {%- render 'attribution-tracking' -%}
+    {%- if template.name == "product" -%}
+      {%- liquid
+        assign redirect_product = product.metafields.redirect.product_page.value
+        assign preselect_variant = product.metafields.card.preselect_variant.value
+        assign selected_variant = product.selected_variant
+        assign redirect_url = null
+        if redirect_product != blank
+          assign redirect_url = redirect_product.url
+        elsif selected_variant == blank and preselect_variant != blank
+          assign redirect_url = preselect_variant.url
+        endif
+      -%}
+      {%- if redirect_url != blank  -%}
+        <script>
+          window.location.href = "{{ redirect_url }}"
+        </script>
+      {%- endif -%}
+    {%- endif -%}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=1.0">
+    <meta name="theme-color" content="{{ settings.header_background }}">
+
+    <title>{% if page_title == blank %}{{ shop.name }}{% else %}{{ page_title }}{% if current_page != 1 %} &ndash; {{ 'general.page' | t: page: current_page }}{% endif %}{% endif %}</title>
+
+    {%- if page_description -%}
+      {%- comment %}<locksmith:2231>{% endcomment -%}
+        {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta name="description" content="{{ page_description | escape }}">{% endif -%}
+        {%- comment %}original: <meta name="description" content="{{ page_description | escape }}">{%- endcomment %}
+      {%- comment %}</locksmith:2231>{% endcomment -%}
+    {%- endif -%}
+
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon -%}
+      <link rel="shortcut icon" href="{{ settings.favicon | image_url: width: 96 }}">
+      <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180 }}">
+    {%- endif -%}
+
+    {%- comment -%}Few prefetch to increase performance on commonly used third-parties{%- endcomment -%}
+    <link rel="preconnect" href="https://cdn.shopify.com">
+    <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    <link rel="dns-prefetch" href="https://productreviews.shopifycdn.com">
+
+    {%- unless settings.heading_font.system? -%}
+      <link rel="preload" href="{{ settings.heading_font | font_url }}" as="font" type="font/woff2" crossorigin>
+    {%- endunless -%}
+
+    {%- unless settings.text_font.system? -%}
+      <link rel="preload" href="{{ settings.text_font | font_url }}" as="font" type="font/woff2" crossorigin>
+    {%- endunless -%}
+
+    {%- render 'social-meta-tags' -%}
+    {%- render 'microdata-schema' -%}
+    {%- render 'css-variables' -%}
+    {%- render 'js-variables' -%}
+
+    <script>
+      if (!(HTMLScriptElement.supports && HTMLScriptElement.supports('importmap'))) {
+        const importMapPolyfill = document.createElement('script');
+        importMapPolyfill.async = true;
+        importMapPolyfill.src = "{{ 'es-module-shims.min.js' | asset_url }}";
+
+        document.head.appendChild(importMapPolyfill);
+      }
+    </script>
+    <script type="importmap">
+      {%- comment -%}On Safari 16.3 and lower, a polyfill is used to load importmap{%- endcomment -%}
+      {
+        "imports": {
+          "vendor": "{{ 'vendor.min.js' | asset_url }}",
+          "theme": "{{ 'theme.js' | asset_url }}",
+          "photoswipe": "{{ 'photoswipe.min.js' | asset_url }}"
+        }
+      }
+    </script>
+
+    <script type="module" src="{{ 'vendor.min.js' | asset_url }}"></script>
+    <script type="module" src="{{ 'theme.js' | asset_url }}"></script>
+
+    {{ content_for_header }}
+
+    {{- 'theme.css' | asset_url | stylesheet_tag: preload: true -}}
+
+
+
+
+  </head>
+
+  <body class="{% if settings.zoom_image_on_hover %}zoom-image--enabled{% endif %}">
+    <script>
+      // Zepto option sets on the v3 renderer add .pplr-v3 to <body>, which switches on Zepto's v3 stylesheet
+      // and overrides our option styling (buy box + customize popup). The class is only a styling hook,
+      // so strip it to keep v3 option sets looking like v2 ones.
+      new MutationObserver(function () {
+        if (document.body.classList.contains('pplr-v3')) document.body.classList.remove('pplr-v3');
+      }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    </script>
+
+
+
+
+    <div data-zepto-container></div>
+    {%- render 'shadow-dom-templates' -%}
+
+    <a href="#main" class="skip-to-content sr-only">{{ 'general.accessibility.skip_to_content' | t }}</a>
+
+    {%- if request.page_type != 'password' -%}
+      {%- sections 'header-group' -%}
+      {%- sections 'overlay-group' -%}
+
+      {%- if settings.cart_type == 'popover' -%}
+        <cart-notification-drawer open-from="bottom" class="quick-buy-drawer drawer"></cart-notification-drawer>
+      {%- endif -%}
+
+      {%- if settings.cart_type != 'popover' -%}
+        <accessories-drawer open-from="bottom" class="accessories-drawer drawer">
+
+        </accessories-drawer>
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- if request.page_type == 'customers/account' or request.page_type == 'customers/order' or request.page_type == 'customers/addresses' -%}
+      {%- section 'account-banner' -%}
+    {%- endif -%}
+
+    <main role="main" id="main" class="anchor">
+      {{ content_for_layout }}
+
+      {%- comment -%}
+      IMPLEMENTATION NOTE: due to the very complex logic of margin/padding collapsing in Impact, the footer group is
+      added into the main element to ensure that dynamic sections added into the footer group are properly laid out.
+      {%- endcomment -%}
+      {%- if request.page_type != 'password' -%}
+        {%- sections 'footer-group' -%}
+      {%- endif -%}
+    </main>
+
+    {%- comment -%}
+    <script src="https://widget.reviews.co.uk/rating-snippet/dist.js"></script>
+    <link rel="stylesheet" href="https://widget.reviews.co.uk/rating-snippet/dist.css"/>
+    <script>
+      ratingSnippet("ruk_rating_snippet", {
+        store: "f7b97b-79.myshopify.com",
+        mode: "default",
+        color: "#0E1311",
+        linebreak: false,
+        text: "",
+        singularText: "",
+        lang: "en",
+        usePolaris: true,
+        showEmptyStars: false,
+      });
+    </script>
+    {%- endcomment -%}
+
+    {% render 'countdown-timer-scripts' %}
+    {% render 'swym-header-counter' %}
+
+    {%- assign shop_options_details = shop.metaobjects.shop_product_options_details['shop-product-options-details']['product_options'].value -%}
+    {%- if shop_options_details != blank -%}
+      {%- for option_details in shop_options_details -%}
+      {%- assign possible_option_names = option_details.eligible_option_names -%}
+        {%- assign possible_option_names_split = possible_option_names | split: ',' -%}
+        {%- if possible_option_names != blank -%}
+          {%- for poss_option_name in possible_option_names_split -%}
+            {%- assign poss_option_name = poss_option_name | strip -%}
+              <script>
+                window.shopProductOptionsDetails = {
+                  ...(window.shopProductOptionsDetails ?? {}),
+                  "{{ poss_option_name }}": `{{ option_details.option_details | metafield_tag }}`
+                }
+              </script>
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+    {% render 'zepto-details-modal' %}
+    {% render 'swatches-zoomed-modal' %}
+    {%- if content_for_layout_capture contains 'swiper-wrapper' -%}
+      {% comment %} <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" media="print" onload="this.media='all'">
+      <script async defer src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script> {% endcomment %}
+      {% comment %} {{ 'swiper-bundle.min.js' | asset_url | script_tag }} {% endcomment %}
+      {{ 'swiper-bundle.min.css' | asset_url | stylesheet_tag }}
+      <script src="{{ 'swiper-bundle.min.js' | asset_url }}" defer></script>
+    {%- endif -%}
+    <style>@media only screen and (max-width: 767px) {
+
+      #judgeme_product_reviews > div > div > div.jdgm-rev-widg__header > div.jdgm-row-stars{
+      display:block !important;}
+    #judgeme_product_reviews > div > div > div.jdgm-rev-widg__header > div.jdgm-row-stars > div.jdgm-rev-widg__summary > div > div.jdgm-rev-widg__summary-stars{
+        justify-content: center !important;
+    }
+    }
+    
+    @media screen and (max-width:650px){
+          .jdgm-rev-widg__summary{
+    border:none !important;}
+          }
+    </style>
+  </body>
+</html>

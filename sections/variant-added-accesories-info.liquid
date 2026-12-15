@@ -1,0 +1,68 @@
+{%- comment -%}
+----------------------------------------------------------------------------------------------------------------------
+VARIANT ADDED
+----------------------------------------------------------------------------------------------------------------------
+
+This section is used when a product is added to the cart, to show a notification. It is therefore only used internally
+by the theme and is not meant to be included directly into a page.
+{%- endcomment -%}
+{%- assign product_variant = product.selected_or_first_available_variant -%}
+{%- if product_variant.product.metafields.custom.accessories != blank -%}
+  <div class="accessories-drawer-info">
+    <button is="close-button" aria-label="{{ 'general.accessibility.close' | t | escape }}" class="accessories-drawer-info-close-btn">
+      {%- render 'icon' with 'close', width: 19, height: 19 -%}
+    </button>
+
+    <div class="accessories-drawer-main-product zmina">
+      <span class="h4 accessories-drawer-main-product-title">{{ 'product.general.added_to_cart' | t }}</span>
+      {%- assign image = product_variant.featured_media | default: product_variant.product.featured_media -%}
+      {%- if image != blank -%}
+        {{- image | image_url: width: 400 | image_tag: loading: 'lazy', class: 'quick-buy-drawer__media rounded-xs' -}}
+      {%- endif -%}
+
+      <div class="accessories-drawer-main-product-info">
+        <div class="accessories-drawer-main-product-info-left">
+          <span>{{ product_variant.product.title }}</span>
+          <span>{{ product_variant.product.variant_title }}</span>
+        </div>
+        <div class="accessories-drawer-main-product-info-right">
+          {%- assign matched_line_item = cart.items | where: 'product_id', product_variant.product.id | first -%}
+          <span>{{ matched_line_item.final_line_price | money }}</span>
+        </div>
+      </div>
+
+      <a href="{{ routes.cart_url }}" class="accessories-drawer-main-product-go-to-cart button button--xl">{{ 'cart.general.view_cart' | t }}</a>
+      <button is="close-button" class="accessories-drawer-main-product-continue">{{ 'cart.general.continue_shopping' | t }}</button>
+    </div>
+  
+    <div class="accessories-drawer-products-list">
+      <span class="h3 accessories-drawer-products-list-title">{{ 'product.accessories_drawer.frequently_bought_together' | t }}</span>
+      <div class="accessories-drawer-products-list-items-container">
+        <div class="accessories-drawer-products-list-items">
+          {% for product_item in product_variant.product.metafields.custom.accessories.value %}
+            <div class="accessories-drawer-products-list-item">
+              <div class="accessories-drawer-products-list-item-img">
+                {{- product_item.featured_image | image_url: width: 400 | image_tag: loading: 'lazy' -}}
+              </div>
+              <div class="accessories-drawer-products-list-item-info">
+                <span class="accessories-drawer-products-list-item-title">{{- product_item.title -}}</span>
+                <span class="accessories-drawer-products-list-item-price">{{- product_item.price | money -}}</span>
+                <form class="accessories-drawer-products-list-item-form" method="post" action="{{ routes.cart_add_url }}">
+                  <input type="hidden" name="id" value="{{ product_item.selected_or_first_available_variant.id }}">
+                  <input type="hidden" name="quantity" value="1">
+                  <button type="submit" class="accessories-drawer-products-list-item-add">{{ 'product.general.add_to_cart_button' | t }}</button>
+                </form>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Variant added"
+}
+{% endschema %}

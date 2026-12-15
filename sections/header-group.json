@@ -1,0 +1,361 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "message_EPChPi": {
+          "type": "message",
+          "disabled": true,
+          "settings": {
+            "text": "+++ BLACK FRIDAY SALE +++",
+            "url": ""
+          }
+        },
+        "message_zMVMDt": {
+          "type": "message",
+          "settings": {
+            "text": "+ Free Shipping & White Glove Service +",
+            "url": ""
+          }
+        },
+        "message_BYh6Yy": {
+          "type": "message",
+          "settings": {
+            "text": "+ 100-Day Trial + Free Returns +",
+            "url": ""
+          }
+        },
+        "message_HfLRxV": {
+          "type": "message",
+          "settings": {
+            "text": "+ Buy Now - Pay Later +",
+            "url": ""
+          }
+        },
+        "message_yfeKMd": {
+          "type": "message",
+          "settings": {
+            "text": "+ 30,000+ Customers Worldwide +",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "message_EPChPi",
+        "message_zMVMDt",
+        "message_BYh6Yy",
+        "message_HfLRxV",
+        "message_yfeKMd"
+      ],
+      "settings": {
+        "enable_sticky": false,
+        "autoplay": true,
+        "cycle_speed": 5,
+        "text_size": "text-xs",
+        "navigation_mode": "arrows",
+        "scrolling_speed": 10,
+        "background": "#f1e4af",
+        "background_gradient": "",
+        "text_color": "#000000"
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "mega_menu_wpMKtc": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "Sectionals",
+            "layout": "horizontal",
+            "submenu_style": "bold_heading",
+            "image_1": "shopify://shop_images/Elegant-Woman-Sofa-3b-N.jpg",
+            "image_heading_1": "Our Collections",
+            "image_link_1": "shopify://collections",
+            "image_text_color_1": "#ffffff",
+            "image_2": "shopify://shop_images/Custom-Made-square-2c-N.jpg",
+            "image_heading_2": "Custom-Sized",
+            "image_link_2": "shopify://pages/custom-made-sofas",
+            "image_text_color_2": "#ffffff",
+            "image_3": "shopify://shop_images/Custom-7-N.jpg",
+            "image_heading_3": "Customer Gallery",
+            "image_link_3": "shopify://pages/customer-reviews",
+            "image_text_color_3": "#ffffff",
+            "product": "",
+            "product_card_background": "",
+            "product_card_text_color": "",
+            "promo_content_layout": "grid",
+            "stretch_promo": false,
+            "drawer_link_image": "hide"
+          }
+        },
+        "mega_menu_aH684A": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "Sofas & Sectionals",
+            "layout": "horizontal",
+            "submenu_style": "bold_heading",
+            "image_1": "shopify://shop_images/Elegant-Woman-Sofa-New.jpg",
+            "image_heading_1": "Our Collections",
+            "image_link_1": "shopify://collections",
+            "image_text_color_1": "#ffffff",
+            "image_2": "shopify://shop_images/Custom-Made-square-New.jpg",
+            "image_heading_2": "Custom-Sized",
+            "image_link_2": "shopify://pages/custom-made-sofas",
+            "image_text_color_2": "#ffffff",
+            "image_heading_3": "",
+            "image_link_3": "",
+            "image_text_color_3": "#ffffff",
+            "product": "",
+            "product_card_background": "",
+            "product_card_text_color": "",
+            "promo_content_layout": "grid",
+            "stretch_promo": false,
+            "drawer_link_image": "hide"
+          }
+        },
+        "mega_menu_RktdaD": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "",
+            "layout": "horizontal",
+            "submenu_style": "bold_heading",
+            "image_heading_1": "",
+            "image_link_1": "",
+            "image_text_color_1": "#ffffff",
+            "image_heading_2": "",
+            "image_link_2": "",
+            "image_text_color_2": "#ffffff",
+            "image_heading_3": "",
+            "image_link_3": "",
+            "image_text_color_3": "#ffffff",
+            "product": "",
+            "product_card_background": "",
+            "product_card_text_color": "",
+            "promo_content_layout": "grid",
+            "stretch_promo": false,
+            "drawer_link_image": "hide"
+          }
+        },
+        "mega_menu_rimEwn": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "",
+            "layout": "horizontal",
+            "submenu_style": "bold_heading",
+            "image_heading_1": "",
+            "image_link_1": "",
+            "image_text_color_1": "#ffffff",
+            "image_heading_2": "",
+            "image_link_2": "",
+            "image_text_color_2": "#ffffff",
+            "image_heading_3": "",
+            "image_link_3": "",
+            "image_text_color_3": "#ffffff",
+            "product": "",
+            "product_card_background": "",
+            "product_card_text_color": "",
+            "promo_content_layout": "grid",
+            "stretch_promo": false,
+            "drawer_link_image": "hide"
+          }
+        },
+        "mega_menu_kGzk7V": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "",
+            "layout": "horizontal",
+            "submenu_style": "bold_heading",
+            "image_heading_1": "",
+            "image_link_1": "",
+            "image_text_color_1": "#ffffff",
+            "image_heading_2": "",
+            "image_link_2": "",
+            "image_text_color_2": "#ffffff",
+            "image_heading_3": "",
+            "image_link_3": "",
+            "image_text_color_3": "#ffffff",
+            "product": "",
+            "product_card_background": "",
+            "product_card_text_color": "",
+            "promo_content_layout": "grid",
+            "stretch_promo": false,
+            "drawer_link_image": "hide"
+          }
+        },
+        "mega_menu_TcfJt7": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "Sofas",
+            "layout": "horizontal",
+            "submenu_style": "bold_heading",
+            "image_1": "shopify://shop_images/White-Glove-Del-N.jpg",
+            "image_heading_1": "White Glove Delivery",
+            "image_link_1": "shopify://pages/delivery-and-returns",
+            "image_text_color_1": "#ffffff",
+            "image_2": "shopify://shop_images/Elegant-Woman-Sofa-3b-N.jpg",
+            "image_heading_2": "Our Collections",
+            "image_link_2": "shopify://collections",
+            "image_text_color_2": "#ffffff",
+            "image_3": "shopify://shop_images/Custom-7-N.jpg",
+            "image_heading_3": "Customer Gallery",
+            "image_link_3": "shopify://pages/customer-reviews",
+            "image_text_color_3": "#ffffff",
+            "product": "",
+            "product_card_background": "",
+            "product_card_text_color": "",
+            "promo_content_layout": "grid",
+            "stretch_promo": false,
+            "drawer_link_image": "hide"
+          }
+        },
+        "mega_menu_KptARi": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "",
+            "layout": "horizontal",
+            "submenu_style": "bold_heading",
+            "image_heading_1": "",
+            "image_link_1": "",
+            "image_text_color_1": "#ffffff",
+            "image_heading_2": "",
+            "image_link_2": "",
+            "image_text_color_2": "#ffffff",
+            "image_heading_3": "",
+            "image_link_3": "",
+            "image_text_color_3": "#ffffff",
+            "product": "",
+            "product_card_background": "",
+            "product_card_text_color": "",
+            "promo_content_layout": "grid",
+            "stretch_promo": false,
+            "drawer_link_image": "hide"
+          }
+        },
+        "mega_menu_GwLhni": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "Recliners",
+            "layout": "horizontal_center",
+            "submenu_style": "bold_heading",
+            "image_1": "shopify://shop_images/Elegant-Woman-Sofa-N2.jpg",
+            "image_heading_1": "Get Relaxed",
+            "image_link_1": "shopify://collections/recliners",
+            "image_text_color_1": "#ffffff",
+            "image_2": "shopify://shop_images/White-Glove-Del-N.jpg",
+            "image_heading_2": "White Glove Delivery",
+            "image_link_2": "shopify://pages/delivery-and-returns",
+            "image_text_color_2": "#ffffff",
+            "image_3": "shopify://shop_images/Custom-7-N.jpg",
+            "image_heading_3": "Customer Gallery",
+            "image_link_3": "shopify://pages/customer-reviews",
+            "image_text_color_3": "#ffffff",
+            "product": "",
+            "product_card_background": "",
+            "product_card_text_color": "",
+            "promo_content_layout": "grid",
+            "stretch_promo": false,
+            "drawer_link_image": "hide"
+          }
+        },
+        "mega_menu_yPhVDP": {
+          "type": "mega_menu",
+          "settings": {
+            "menu_item": "Sleepers",
+            "layout": "horizontal",
+            "submenu_style": "bold_heading",
+            "image_1": "shopify://shop_images/White-Glove-Del-N.jpg",
+            "image_heading_1": "White Glove Delivery",
+            "image_link_1": "shopify://pages/delivery-and-returns",
+            "image_text_color_1": "#ffffff",
+            "image_2": "shopify://shop_images/Elegant-Woman-Sofa-5N.jpg",
+            "image_heading_2": "Our Collections",
+            "image_link_2": "shopify://collections",
+            "image_text_color_2": "#ffffff",
+            "image_3": "shopify://shop_images/Custom-7-N.jpg",
+            "image_heading_3": "Customer Gallery",
+            "image_link_3": "shopify://pages/customer-reviews",
+            "image_text_color_3": "#ffffff",
+            "product": "",
+            "product_card_background": "",
+            "product_card_text_color": "",
+            "promo_content_layout": "grid",
+            "stretch_promo": false,
+            "drawer_link_image": "hide"
+          }
+        }
+      },
+      "block_order": [
+        "mega_menu_wpMKtc",
+        "mega_menu_aH684A",
+        "mega_menu_RktdaD",
+        "mega_menu_rimEwn",
+        "mega_menu_kGzk7V",
+        "mega_menu_TcfJt7",
+        "mega_menu_KptARi",
+        "mega_menu_GwLhni",
+        "mega_menu_yPhVDP"
+      ],
+      "custom_css": [
+        ".icon-wishlist {display: none;}"
+      ],
+      "settings": {
+        "enable_sticky": true,
+        "hide_on_scroll": false,
+        "logo": "shopify://shop_images/PREMIUMSOFAS.svg",
+        "logo_max_width": 200,
+        "logo_mobile_max_width": 145,
+        "menu": "main-menu-desktop",
+        "sidebar_menu": "mobile-menu",
+        "secondary_menu": "",
+        "menu_open_trigger": "hover",
+        "opening_from": "bottom",
+        "layout": "logo_center_navigation_center",
+        "show_social_media": true,
+        "wishlist_link": "#swym-wishlist",
+        "show_locale_selector": true,
+        "show_country_selector": true,
+        "show_country_flag": true,
+        "show_country_name": false,
+        "transparent_header_text_color": "#ffffff",
+        "transparent_logo": "shopify://shop_images/PREMIUMSOFAS-white.svg",
+        "reduce_padding": false,
+        "background_opacity": 100,
+        "background_blur_radius": 0,
+        "label_1": "Order Free Swatches",
+        "link_1": "/pages/swatches",
+        "background_1": "#000000",
+        "color_1": "#ffffff",
+        "border_1": "#000000",
+        "label_2": "",
+        "link_2": "",
+        "background_2": "#ffffff",
+        "color_2": "#000000",
+        "border_2": "#000000",
+        "text_1": "Free Shipping + White Glove",
+        "text_2": "100-day Trial + Free Returns",
+        "account_icon": "shopify://shop_images/create-a-small-account-icon-with-a-transparent-background.png",
+        "phone_icon": "shopify://shop_images/create-a-small-email-phone-with-a-transparent-background.png",
+        "phone_link": "shopify://pages/contact",
+        "phone_text": "Call",
+        "email_icon": "shopify://shop_images/create-a-small-email-icon-with-a-transparent-background.png",
+        "email_link": "/pages/contact",
+        "email_text": "Email"
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
+}

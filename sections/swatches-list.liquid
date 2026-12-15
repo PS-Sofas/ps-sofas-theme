@@ -1,0 +1,452 @@
+{%- render 'section-spacing-collapsing' -%}
+
+{%- comment -%}
+------------------------------------------------------------------------------------------------------------------------
+CSS
+------------------------------------------------------------------------------------------------------------------------
+{%- endcomment -%}
+
+{% assign collections_per_row = 5 %}
+
+<style>
+  #shopify-section-{{ section.id }} .collection-list {
+      --collection-list-grid: auto / auto-flow minmax(200px, 36vw);
+      {% comment %} --grid-gutter: 0.5rem; {% endcomment %}
+  }
+
+  @media screen and (min-width: 700px) {
+    #shopify-section-{{ section.id }} .collection-list {
+      --collection-list-grid: auto / auto-flow 36vw;
+    }
+  }
+
+  @media screen and (min-width: 1000px) {
+    #shopify-section-{{ section.id }} .collection-list {
+      --collection-list-grid: auto / auto-flow calc(var(--container-inner-width) / {{ collections_per_row }} - (var(--grid-gutter) / 3 * 2));
+    }
+  }
+
+  @media screen and (min-width: 1400px) {
+    #shopify-section-{{ section.id }} .collection-list {
+      --collection-list-grid: auto / auto-flow calc(var(--container-inner-width) / {{ collections_per_row }} - (var(--grid-gutter) / {{ collections_per_row }} * {{ collections_per_row | minus: 1 }}));
+    }
+  }
+</style>
+
+{%- comment -%}
+------------------------------------------------------------------------------------------------------------------------
+LIQUID
+------------------------------------------------------------------------------------------------------------------------
+{%- endcomment -%}
+
+{% comment %} top - click entire card {% endcomment %}
+{% comment %} top - unclick entire card {% endcomment %}
+
+<script>
+  window.elsSwatchesSelectedIds = []; 
+  window.elsSwatchesProductsList = {
+    {% for block in section.blocks %}
+        {{block.settings.product.id}}: {
+          variantId: "{{block.settings.product.selected_or_first_available_variant.id}}",
+          imgUrl: "{{block.settings.image | image_url: width: 50 }}"
+        },
+    {% endfor %}
+  }
+</script>
+
+{%- capture slides -%}
+  {%- for block in section.blocks -%}
+    {%- assign product = block.settings.product -%}
+    {%- assign collection = block.settings.collection -%}
+
+    <div class="free-swatch-product-card collection-card" reveal-js {% if block.settings.anchor_id != blank %}data-swatch-card-id="{{block.settings.anchor_id}}"{% endif %} data-free-swatch-product-id="{{product.id}}">
+      <div class="content-over-media group rounded-sm" style="--content-over-media-overlay: {{ block.settings.overlay_color.rgb }} / {{ block.settings.overlay_opacity | divided_by: 100.0 }}">
+        {%- if block.settings.image != blank -%}
+          {%- assign image = block.settings.image -%}
+
+          {%- if image != blank -%}
+            {% comment %} {%- capture sizes -%}(max-width: 699px) 73vw, {{ settings.page_width | divided_by: collections_per_row }}px{%- endcapture -%} {% endcomment %}
+            {%- capture sizes -%}100vw{%- endcapture -%}
+            {{- image | image_url: width: image.width | image_tag: loading: 'lazy', sizes: sizes, class: 'zoom-image' -}}
+          {%- endif -%}
+
+          <div class="collection-card__content-wrapper text-custom {{ block.settings.text_position }}" style="--text-color: {{ block.settings.text_color.rgb }}">
+            <p class="free-swatches-product-card-title">{{block.settings.swatch_type}}</p>
+            <span class="free-swatches-product-card-name"><span>{{block.settings.swatch_name_text}} </span>{%if block.settings.swatch_name_text_small != blank%}<span class="free-swatches-product-card-name--small">{{block.settings.swatch_name_text_small}}</span>{%endif%}</span>
+          </div>
+          {% if block.settings.product != blank %}
+            {% assign accessories_count = block.settings.product.metafields.custom.accessories.value.count %}
+            {% assign has_accessories = false %}
+
+            {% if accessories_count > 0 %}
+              {% assign has_accessories = true %}
+            {% endif %}
+          {% comment %} <form is="product-form" class="free-swatches-product-card-atc-button" method="post" action="/cart/add">
+            <input type="hidden" name="id" value="{{product.selected_or_first_available_variant.id}}">
+            <input type="hidden" name="quantity" value="1">
+            <button {% if has_accessories %} data-has-complementary-products="true" {% endif%} type="submit">{%- render 'icon' with 'plus', direction_aware: true -%}</button>
+          </form> {% endcomment %}
+            <button data-free-swaches-card class="free-swatches-product-card-atc-button">
+              {%- render 'swatches-plus-icon'-%}
+              {%- render 'swatches-check-icon'-%}
+            </button>
+          {% endif %}
+        {%- endif -%}
+      </div>
+      {% if block.settings.description != blank %}
+        <div class="free-swatches-product-card-description">
+            {{block.settings.description}}
+        </div>
+      {% endif %}
+    </div>
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- capture leather_slides -%}
+  {%- for block in section.blocks -%}
+    {% if block.settings.swatch_type != 'Leather Kit' %}
+      {% continue %}
+    {% endif %}
+    {%- assign product = block.settings.product -%}
+    {%- assign collection = block.settings.collection -%}
+
+    <div class="free-swatch-product-card collection-card" reveal-js {% if block.settings.anchor_id != blank %}data-swatch-card-id="{{block.settings.anchor_id}}"{% endif %} data-free-swatch-product-id="{{product.id}}">
+      <div class="content-over-media group rounded-sm" style="--content-over-media-overlay: {{ block.settings.overlay_color.rgb }} / {{ block.settings.overlay_opacity | divided_by: 100.0 }}">
+        {%- if block.settings.image != blank -%}
+          {%- assign image = block.settings.image -%}
+
+          {%- if image != blank -%}
+            {%- capture sizes -%}(max-width: 699px) 73vw, {{ settings.page_width | divided_by: collections_per_row }}px{%- endcapture -%}
+            {{- image | image_url: width: image.width | image_tag: loading: 'lazy', sizes: sizes, widths: '200,300,400,500,600,800,1000,1200,1400,1600', class: 'zoom-image' -}}
+          {%- endif -%}
+
+          <div class="collection-card__content-wrapper text-custom {{ block.settings.text_position }}" style="--text-color: {{ block.settings.text_color.rgb }}">
+            <p class="free-swatches-product-card-title">{{block.settings.swatch_type}}</p>
+            <span class="free-swatches-product-card-name"><span>{{block.settings.swatch_name_text}} </span>{%if block.settings.swatch_name_text_small != blank%}<span class="free-swatches-product-card-name--small">{{block.settings.swatch_name_text_small}}</span>{%endif%}</span>
+          </div>
+          {% if block.settings.product != blank %}
+            {% assign accessories_count = block.settings.product.metafields.custom.accessories.value.count %}
+            {% assign has_accessories = false %}
+
+            {% if accessories_count > 0 %}
+              {% assign has_accessories = true %}
+            {% endif %}
+            <button data-free-swaches-card class="free-swatches-product-card-atc-button" data-free-swatch-product-id="{{product.id}}">
+              {%- render 'swatches-plus-icon'-%}
+              {%- render 'swatches-check-icon'-%}
+            </button>
+          {% endif %}
+        {%- endif -%}
+      </div>
+      {% if block.settings.description != blank %}
+        <div class="free-swatches-product-card-description">
+            {{block.settings.description}}
+        </div>
+      {% endif %}
+    </div>
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- capture fabric_slides -%}
+    {%- for block in section.blocks -%}
+      {% if block.settings.swatch_type != 'Fabric Kit' %}
+      {% continue %}
+    {% endif %}
+
+    {%- assign product = block.settings.product -%}
+    {%- assign collection = block.settings.collection -%}
+
+    <div class="free-swatch-product-card collection-card" reveal-js {% if block.settings.anchor_id != blank %}data-swatch-card-id="{{block.settings.anchor_id}}"{% endif %} data-free-swatch-product-id="{{product.id}}">
+      <div class="content-over-media group rounded-sm" style="--content-over-media-overlay: {{ block.settings.overlay_color.rgb }} / {{ block.settings.overlay_opacity | divided_by: 100.0 }}">
+        {%- if block.settings.image != blank -%}
+          {%- assign image = block.settings.image -%}
+
+          {%- if image != blank -%}
+            {%- capture sizes -%}(max-width: 699px) 73vw, {{ settings.page_width | divided_by: collections_per_row }}px{%- endcapture -%}
+            {{- image | image_url: width: image.width | image_tag: loading: 'lazy', sizes: sizes, widths: '200,300,400,500,600,800,1000,1200,1400,1600', class: 'zoom-image' -}}
+          {%- endif -%}
+
+          <div class="collection-card__content-wrapper text-custom {{ block.settings.text_position }}" style="--text-color: {{ block.settings.text_color.rgb }}">
+            <p class="free-swatches-product-card-title">{{block.settings.swatch_type}}</p>
+            <span class="free-swatches-product-card-name"><span>{{block.settings.swatch_name_text}} </span>{%if block.settings.swatch_name_text_small != blank%}<span class="free-swatches-product-card-name--small">{{block.settings.swatch_name_text_small}}</span>{%endif%}</span>
+          </div>
+          {% if block.settings.product != blank %}
+            {% assign accessories_count = block.settings.product.metafields.custom.accessories.value.count %}
+            {% assign has_accessories = false %}
+
+            {% if accessories_count > 0 %}
+              {% assign has_accessories = true %}
+            {% endif %}
+            <button data-free-swaches-card class="free-swatches-product-card-atc-button" data-free-swatch-product-id="{{product.id}}">
+              {%- render 'swatches-plus-icon'-%}
+              {%- render 'swatches-check-icon'-%}
+            </button>
+          {% endif %}
+        {%- endif -%}
+      </div>
+      {% if block.settings.description != blank %}
+        <div class="free-swatches-product-card-description">
+            {{block.settings.description}}
+        </div>
+      {% endif %}
+    </div>
+  {%- endfor -%}
+{%- endcapture -%}
+
+
+<div {% render 'section-properties', class: section.settings.css_class %}>
+  <div class="section-stack free-swatch-product-cards-container">
+    {%- render 'section-header', heading: section.settings.title, heading_color: section.settings.heading_color, heading_gradient: section.settings.heading_gradient -%}
+      {% comment %} desktop items {% endcomment %}
+      <div class="{% if section.settings.show_progress_bar %}scrollable-with-controls{% else %}floating-controls-container{% endif %} desktop-swatches-list">
+        {%- assign scroll_area_id = 'scroll-area-' | append: section.id -%}
+  
+        <scroll-carousel selector=".collection-card" id="{{ scroll_area_id }}" class="scroll-area bleed {% if section.blocks.size > collections_per_row %}is-scrollable{% endif %}">
+          <collection-list class="collection-list">
+            {{- slides -}}
+          </collection-list>
+        </scroll-carousel>
+  
+          {%- if section.settings.show_progress_bar -%}
+            {%- assign default_progress = collections_per_row | times: 1.0 | divided_by: section.blocks.size -%}
+            {%- render 'scrollbar', observes: scroll_area_id, default_progress: default_progress, show_buttons: true -%}
+          {%- else -%}
+            <button is="prev-button" class="circle-button circle-button--lg circle-button--fill border group" aria-controls="{{ scroll_area_id }}" disabled>
+              <span class="sr-only">{{ 'general.accessibility.previous' | t }}</span>
+              <span class="animated-arrow animated-arrow--reverse"></span>
+            </button>
+  
+            <button is="next-button" class="circle-button circle-button--lg circle-button--fill border group" aria-controls="{{ scroll_area_id }}">
+              <span class="sr-only">{{ 'general.accessibility.next' | t }}</span>
+              <span class="animated-arrow"></span>
+            </button>
+          {%- endif -%}
+      </div>
+      {% comment %} end desktop items {% endcomment %}
+
+      {% comment %} leather items {% endcomment %}
+      <div class="mobile-swatches-list-container">
+        <p class="h3 mobile-swatches-list-title">LEATHER</p>
+        <div class="{% if section.settings.show_progress_bar %}scrollable-with-controls{% else %}floating-controls-container{% endif %} mobile-swatches-list">
+          {%- assign scroll_area_id = 'scroll-area-' | append: section.id | append: 'leather' -%}
+    
+          <scroll-carousel selector=".collection-card" id="{{ scroll_area_id }}" class="scroll-area bleed {% if section.blocks.size > collections_per_row %}is-scrollable{% endif %}">
+            <collection-list class="collection-list">
+              {{- leather_slides -}}
+            </collection-list>
+          </scroll-carousel>
+    
+            {%- if section.settings.show_progress_bar -%}
+              {%- assign default_progress = collections_per_row | times: 1.0 | divided_by: section.blocks.size -%}
+              {%- render 'scrollbar', observes: scroll_area_id, default_progress: default_progress, show_buttons: true -%}
+            {%- else -%}
+              <button is="prev-button" class="circle-button circle-button--lg circle-button--fill border group" aria-controls="{{ scroll_area_id }}" disabled>
+                <span class="sr-only">{{ 'general.accessibility.previous' | t }}</span>
+                <span class="animated-arrow animated-arrow--reverse"></span>
+              </button>
+    
+              <button is="next-button" class="circle-button circle-button--lg circle-button--fill border group" aria-controls="{{ scroll_area_id }}">
+                <span class="sr-only">{{ 'general.accessibility.next' | t }}</span>
+                <span class="animated-arrow"></span>
+              </button>
+            {%- endif -%}
+        </div>
+      </div>
+      {% comment %} end leather items {% endcomment %}
+
+      {% comment %} fabric items {% endcomment %}
+      <div class="mobile-swatches-list-container">
+        <p class="h3 mobile-swatches-list-title">FABRICS</p>
+        <div class="{% if section.settings.show_progress_bar %}scrollable-with-controls{% else %}floating-controls-container{% endif %} mobile-swatches-list">
+          {%- assign scroll_area_id = 'scroll-area-' | append: section.id | append: 'fabric' -%}
+    
+          <scroll-carousel selector=".collection-card" id="{{ scroll_area_id }}" class="scroll-area bleed {% if section.blocks.size > collections_per_row %}is-scrollable{% endif %}">
+            <collection-list class="collection-list">
+              {{- fabric_slides -}}
+            </collection-list>
+          </scroll-carousel>
+    
+            {%- if section.settings.show_progress_bar -%}
+              {%- assign default_progress = collections_per_row | times: 1.0 | divided_by: section.blocks.size -%}
+              {%- render 'scrollbar', observes: scroll_area_id, default_progress: default_progress, show_buttons: true -%}
+            {%- else -%}
+              <button is="prev-button" class="circle-button circle-button--lg circle-button--fill border group" aria-controls="{{ scroll_area_id }}" disabled>
+                <span class="sr-only">{{ 'general.accessibility.previous' | t }}</span>
+                <span class="animated-arrow animated-arrow--reverse"></span>
+              </button>
+    
+              <button is="next-button" class="circle-button circle-button--lg circle-button--fill border group" aria-controls="{{ scroll_area_id }}">
+                <span class="sr-only">{{ 'general.accessibility.next' | t }}</span>
+                <span class="animated-arrow"></span>
+              </button>
+            {%- endif -%}
+        </div>
+      </div>
+      {% comment %} end fabric items {% endcomment %}
+  </div>
+</div>
+
+
+{% schema %}
+{
+  "name": "Swatches List",
+  "class": "shopify-section--collection-list",
+  "tag": "section",
+  "disabled_on": {
+    "templates": ["password"],
+    "groups": ["header", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "css_class",
+      "label": "CSS class"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_progress_bar",
+      "label": "Show carousel progress bar",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Collection list"
+    },
+    {
+      "type": "header",
+      "content": "Colors",
+      "info": "Gradient replaces solid colors when set."
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "Background gradient"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color"
+    },
+    {
+      "type": "color_background",
+      "id": "heading_gradient",
+      "label": "Heading gradient"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "swatch",
+      "name": "Swatch",
+      "settings": [
+        {
+          "type": "text",
+          "id": "anchor_id",
+          "label": "Anchor Id",
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "1500 x 1800px .jpg recommended. Default to collection image."
+        },
+        {
+          "type": "select",
+          "id": "swatch_type",
+          "label": "Swatch Type",
+          "options": [
+            {
+              "value": "Leather Kit",
+              "label": "Leather Kit"
+            },
+            {
+              "value": "Fabric Kit",
+              "label": "Fabric Kit"
+            },
+          ],
+          "default": "Leather Kit"
+        },
+        {
+          "type": "text",
+          "id": "swatch_name_text",
+          "label": "Swatch Name Text",
+        },
+        {
+          "type": "text",
+          "id": "swatch_name_text_small",
+          "label": "Swatch Name Text Small",
+        },
+        {
+          "type": "header",
+          "content": "Colors"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "overlay_color",
+          "label": "Overlay",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "label": "Overlay opacity",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 30
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description"
+        },
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Swatches List",
+      "blocks": [
+        {
+          "type": "swatch"
+        },
+        {
+          "type": "swatch"
+        },
+        {
+          "type": "swatch"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

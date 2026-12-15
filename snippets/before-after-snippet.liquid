@@ -1,0 +1,136 @@
+{% comment %} 
+before_image
+before_image_mobile
+after_image
+after_image_mobile
+
+
+{% endcomment %}
+
+<style>
+  #shopify-section-{{ section_id }} {
+    --before-after-initial-drag-position: 50%;
+  }
+</style>
+
+<div class="section-stack__main before-after-snippet">
+    <div {% render 'surface', class: 'before-after shadow h-full', text_color: before_text_color %}>
+    <div {% render 'surface', class: 'before-after__before-image h-full', text_color: before_text_color %}>
+        {%- capture sizes -%}(max-width: 999px) 100vw, {% if text_position == 'center' and section.settings.expand_image %}min({{ settings.page_width }}px, 100vw){% else %}1000px{% endif %}{%- endcapture -%}
+
+        {%- if before_image != blank -%}
+        <picture>
+            {%- if before_image_mobile -%}
+            <source
+                media="(max-width: 699px)"
+                srcset="{{ before_image_mobile | image_url: width: '400x' }} 400w, {{ before_image_mobile | image_url: width: '600x' }} 600w, {{ before_image_mobile | image_url: width: '800x' }} 800w, {{ before_image_mobile | image_url: width: '1000x' }} 1000w"
+                width="{{ before_image_mobile.width }}"
+                height="{{ before_image_mobile.height }}"
+            >
+            {%- endif -%}
+
+            {{- before_image | image_url: width: before_image.width | image_tag: sizes: sizes, widths: '300,400,500,600,800,1000,1200,1400,1600,1800,2000', draggable: false, class: 'rounded w-full h-full' -}}
+        </picture>
+        {%- else -%}
+        {{- 'lifestyle-1' | placeholder_svg_tag: 'placeholder rounded' | replace: '<svg', '<svg preserveAspectRatio="xMinYMin slice"' -}}
+        {%- endif -%}
+
+        {%- if before_text != blank or before_text_custom != blank -%}
+        <div class="before-after__label before-after__label--left before-after__label--{{ section.settings.before_after_text_position }}">
+            {%- if before_text != blank -%}
+            <div class="before-after__caption h5">
+                {{- before_text | escape -}}
+            </div>
+            {%- endif -%}
+            {%- if before_text_custom != blank -%}
+            <div class="before-after__text">
+                {{- before_text_custom -}}
+            </div>
+            {%- endif -%}
+        </div>
+        {%- endif -%}
+    </div>
+
+    <div {% render 'surface', class: 'before-after__after-image', text_color: after_text_color %}>
+        {%- if after_image != blank -%}
+        <picture>
+            {%- if after_image_mobile != blank -%}
+            <source
+                media="(max-width: 699px)"
+                srcset="{{ after_image_mobile | image_url: width: '400x' }} 400w, {{ after_image_mobile | image_url: width: '600x' }} 600w, {{ after_image_mobile | image_url: width: '800x' }} 800w, {{ after_image_mobile | image_url: width: '1000x' }} 1000w"
+                width="{{ after_image_mobile.width }}"
+                height="{{ after_image_mobile.height }}"
+            >
+            {%- endif -%}
+
+            {{- after_image | image_url: width: section.settings.after_image.width | image_tag: sizes: sizes, widths: '300,400,500,600,800,1000,1200,1400,1600,1800,2000', class: 'object-fill rounded h-full', draggable: false -}}
+        </picture>
+        {%- else -%}
+        {{- 'lifestyle-2' | placeholder_svg_tag: 'bg-text filter-invert rounded' | replace: '<svg', '<svg preserveAspectRatio="xMinYMin slice"' -}}
+        {%- endif -%}
+
+        {%- if after_text != blank or after_text_custom != blank -%}
+        <div class="before-after__label before-after__label--right before-after__label--{{ section.settings.before_after_text_position }}">
+            {%- if after_text != blank -%}
+            <div class="before-after__caption h5">
+                {{- after_text | escape -}}
+            </div>
+            {%- endif -%}
+            {%- if after_text_custom != blank -%}
+            <div class="before-after__text">
+                {{- after_text_custom -}}
+            </div>
+            {%- endif -%}
+        </div>
+        {%- endif -%}
+    </div>
+
+    <div class="before-after__cursor-wrapper">
+        <split-cursor class="before-after__cursor" style="--background: 255 255 255; --text-color: 255 255 255;">
+        <span class="sr-only">{{ 'general.accessibility.drag' | t }}</span>
+
+        <svg role="presentation" focusable="false" width="28" height="35" viewBox="0 0 32 40">
+            <path d="M0 16C0 7.16344 7.16344 0 16 0C24.8366 0 32 7.16344 32 16V24C32 32.8366 24.8366 40 16 40C7.16344 40 0 32.8366 0 24V16Z" fill="rgb(255, 255, 255)"></path>
+            <path fill="rgb(0, 0, 0)" d="M11 14H13V26H11zM15 14H17V26H15zM19 14H21V26H19z"></path>
+        </svg>
+        </split-cursor>
+    </div>
+    </div>
+    {%- if section.settings.special_content != blank -%}
+    {{ section.settings.special_content }}
+    <script>
+        function syncFixedElementToTarget(fixedElement, targetElement) {
+        if (!fixedElement || !targetElement) {
+            return;
+        }
+        
+        const updatePositionAndSize = () => {
+            // Get target element's bounding client rect
+            const rect = targetElement.getBoundingClientRect();
+        
+            // Apply dynamic coordinates and size to the fixed element
+            fixedElement.style.left = `${rect.left}px`;
+            fixedElement.style.top = `${rect.top}px`;
+            fixedElement.style.width = `${rect.width}px`;
+            fixedElement.style.height = `${rect.height}px`;
+        };
+        
+        // Update position and size on page load and resize
+        updatePositionAndSize();
+        window.addEventListener("resize", updatePositionAndSize);
+        window.addEventListener("scroll", updatePositionAndSize, { passive: true });
+        
+        // Return a cleanup function to remove event listeners
+        return () => {
+            window.removeEventListener("resize", updatePositionAndSize);
+            window.removeEventListener("scroll", updatePositionAndSize);
+        };
+        }
+        
+        // Example usage
+        const targetElement = document.querySelector('#shopify-section-{{ section_id }} .beforeAfterStickyTarget');
+        const fixedElement = document.querySelector('#shopify-section-{{ section_id }} .beforeAfterStickyLink');
+        syncFixedElementToTarget(fixedElement, targetElement);
+    </script>
+    {%- endif -%}
+</div>

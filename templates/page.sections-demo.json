@@ -1,0 +1,133 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "content_width": "80ch"
+      }
+    },
+    "rich_text_tAid9b": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_KajmtV": {
+          "type": "heading",
+          "settings": {
+            "css_class": "Bestseller",
+            "text": "Bestseller",
+            "heading_tag": "h1",
+            "text_color": "",
+            "gradient": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_KajmtV"
+      ],
+      "custom_css": [
+        ".section-full {padding-block-end: var(--spacing-8);}"
+      ],
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "content_width": "small",
+        "text_position": "start",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "featured_collections_d4tGJG": {
+      "type": "featured-collections",
+      "blocks": {
+        "item_g99AM9": {
+          "type": "item",
+          "settings": {
+            "tab_name": "All Sofas",
+            "collection": "fabric",
+            "products": [],
+            "subheading": "",
+            "title": "",
+            "content": "",
+            "link_url": "",
+            "link_text": "View all"
+          }
+        },
+        "item_9XYk8N": {
+          "type": "item",
+          "settings": {
+            "tab_name": "Modern",
+            "collection": "modern",
+            "products": [],
+            "subheading": "",
+            "title": "",
+            "content": "",
+            "link_url": "",
+            "link_text": "View all"
+          }
+        },
+        "item_9pcJzy": {
+          "type": "item",
+          "settings": {
+            "tab_name": "Leather",
+            "collection": "leather",
+            "products": [],
+            "subheading": "",
+            "title": "",
+            "content": "",
+            "link_url": "",
+            "link_text": "View all"
+          }
+        },
+        "item_PLjCtH": {
+          "type": "item",
+          "settings": {
+            "tab_name": "Fabric",
+            "collection": "fabric",
+            "products": [],
+            "subheading": "",
+            "title": "",
+            "content": "",
+            "link_url": "",
+            "link_text": "View all"
+          }
+        }
+      },
+      "block_order": [
+        "item_g99AM9",
+        "item_9XYk8N",
+        "item_9pcJzy",
+        "item_PLjCtH"
+      ],
+      "settings": {
+        "full_width": true,
+        "stack_products": false,
+        "show_progress_bar": true,
+        "products_count": 10,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 3,
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "product_card_background": "",
+        "product_card_text_color": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_tAid9b",
+    "featured_collections_d4tGJG"
+  ]
+}

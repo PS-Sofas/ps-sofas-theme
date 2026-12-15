@@ -1,0 +1,1813 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "image_link_blocks_AndVFM": {
+      "type": "image-link-blocks",
+      "blocks": {
+        "item_9YMbna": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/sectional-chaise-couch-BULLHOFF-sofa-los-angeles-12.webp",
+            "stretch_image": true,
+            "link_text": "Text",
+            "link_url": "shopify://collections/leather",
+            "background": "",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "item_3B8pJj": {
+          "type": "item",
+          "settings": {
+            "stretch_image": true,
+            "link_text": "",
+            "link_url": "",
+            "background": "",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "item_NLEyaj": {
+          "type": "item",
+          "settings": {
+            "stretch_image": true,
+            "link_text": "",
+            "link_url": "",
+            "background": "",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "item_rfhEBN": {
+          "type": "item",
+          "settings": {
+            "stretch_image": true,
+            "link_text": "",
+            "link_url": "",
+            "background": "",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "item_bACjGK": {
+          "type": "item",
+          "settings": {
+            "stretch_image": true,
+            "link_text": "",
+            "link_url": "",
+            "background": "",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "item_kn9NKX": {
+          "type": "item",
+          "settings": {
+            "stretch_image": true,
+            "link_text": "",
+            "link_url": "",
+            "background": "",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "item_CBVpyY": {
+          "type": "item",
+          "settings": {
+            "stretch_image": true,
+            "link_text": "",
+            "link_url": "",
+            "background": "",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "item_ceVHmV": {
+          "type": "item",
+          "settings": {
+            "stretch_image": true,
+            "link_text": "",
+            "link_url": "",
+            "background": "",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "item_9YMbna",
+        "item_3B8pJj",
+        "item_NLEyaj",
+        "item_rfhEBN",
+        "item_bACjGK",
+        "item_kn9NKX",
+        "item_CBVpyY",
+        "item_ceVHmV"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": false,
+        "block_size": "small",
+        "subheading": "",
+        "title": "BUY YOUR PREMIUM SOFA",
+        "content": "<p>Use this text to share information about your brand with your customers. Describe a product,share announcements, or welcome customers to your store.</p>",
+        "link_url": "shopify://collections/exclusive",
+        "link_text": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": ""
+      }
+    },
+    "multi_column_hF6FwH": {
+      "type": "multi-column",
+      "blocks": {
+        "item_7zwnTD": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Link-1.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "",
+            "title_dynamic": "",
+            "heading_tag": "h4",
+            "content": "",
+            "content_dynamic": "",
+            "link_url": "shopify://collections/sectionals",
+            "link_url_dynamic": "",
+            "link_text": "ALL SECTIONALS",
+            "link_style": "link",
+            "whole_block_link": true,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        },
+        "item_TeawkD": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Link-1.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "",
+            "title_dynamic": "",
+            "heading_tag": "h4",
+            "content": "",
+            "content_dynamic": "",
+            "link_url": "shopify://collections/luxury-sofas",
+            "link_url_dynamic": "",
+            "link_text": "ALL SOFAS",
+            "link_style": "link",
+            "whole_block_link": false,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        },
+        "item_BQqhz4": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/3_Seater.png",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "",
+            "title_dynamic": "",
+            "heading_tag": "h4",
+            "content": "",
+            "content_dynamic": "",
+            "link_url": "shopify://collections/3-seater-sofas",
+            "link_url_dynamic": "",
+            "link_text": "3-SEATER",
+            "link_style": "link",
+            "whole_block_link": true,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        },
+        "item_YCfY3V": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Sofa_Set.png",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "",
+            "title_dynamic": "",
+            "heading_tag": "h4",
+            "content": "",
+            "content_dynamic": "",
+            "link_url": "shopify://collections/sofa-sets",
+            "link_url_dynamic": "",
+            "link_text": "SOFA SET",
+            "link_style": "link",
+            "whole_block_link": true,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        },
+        "item_ctfVwd": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/L_2.png",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "",
+            "title_dynamic": "",
+            "heading_tag": "h4",
+            "content": "",
+            "content_dynamic": "",
+            "link_url": "",
+            "link_url_dynamic": "",
+            "link_text": "L-CHAISE",
+            "link_style": "link",
+            "whole_block_link": false,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        },
+        "item_inE4Dp": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/2_c_2.png",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "",
+            "title_dynamic": "",
+            "heading_tag": "h4",
+            "content": "",
+            "content_dynamic": "",
+            "link_url": "",
+            "link_url_dynamic": "",
+            "link_text": "L-SHAPE",
+            "link_style": "link",
+            "whole_block_link": false,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        },
+        "item_NA6p3Q": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/L_2_c_2.png",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "",
+            "title_dynamic": "",
+            "heading_tag": "h4",
+            "content": "",
+            "content_dynamic": "",
+            "link_url": "shopify://collections",
+            "link_url_dynamic": "",
+            "link_text": "U-CHAISE",
+            "link_style": "link",
+            "whole_block_link": true,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        },
+        "item_ygRFQV": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/L_3_c_3.png",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "",
+            "title_dynamic": "",
+            "heading_tag": "h4",
+            "content": "",
+            "content_dynamic": "",
+            "link_url": "shopify://collections",
+            "link_url_dynamic": "",
+            "link_text": "U-CHAISE LARGE",
+            "link_style": "link",
+            "whole_block_link": true,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        },
+        "item_UzNXKM": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/L_collectionb.png",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "",
+            "title_dynamic": "",
+            "heading_tag": "h4",
+            "content": "",
+            "content_dynamic": "",
+            "link_url": "shopify://collections",
+            "link_url_dynamic": "",
+            "link_text": "ALL COLLECTIONS",
+            "link_style": "link",
+            "whole_block_link": true,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_7zwnTD",
+        "item_TeawkD",
+        "item_BQqhz4",
+        "item_YCfY3V",
+        "item_ctfVwd",
+        "item_inE4Dp",
+        "item_NA6p3Q",
+        "item_ygRFQV",
+        "item_UzNXKM"
+      ],
+      "disabled": true,
+      "settings": {
+        "css_class": "collection-quicknav",
+        "full_width": true,
+        "enable_slides_autoplay": false,
+        "stack_on_mobile": false,
+        "sliding_on_desktop": false,
+        "gap": "medium",
+        "text_alignment": "start",
+        "subheading": "",
+        "title": "",
+        "content": "<h3>Buy Premium {{ collection.title }}</h3>{{ collection.description }}",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "desktop_slides_per_view": ""
+      }
+    },
+    "banner": {
+      "type": "collection-banner",
+      "disabled": true,
+      "settings": {
+        "full_width": false,
+        "allow_transparent_header": false,
+        "enable_parallax": true,
+        "show_collection_title": true,
+        "show_collection_description": true,
+        "show_collection_image": true,
+        "collection_title_size": "h0",
+        "image_size": "auto",
+        "image": "shopify://shop_images/Hype-6.jpg",
+        "mobile_text_position": "place-self-center text-center",
+        "desktop_text_position": "sm:place-self-center sm:text-center",
+        "featured_product": "arm-10",
+        "featured_product_heading": "Featured product",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "collection_list_GUBKdH": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_REyzNB": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/vetsak-two-module-sofa-272x115-cord-velours-sand-02-1_jpg.webp",
+            "subheading": "",
+            "title": "All Sofas",
+            "cta_text": "",
+            "url": "",
+            "heading_tag": "h6",
+            "text_position": "place-self-end-start text-start",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 5
+          }
+        },
+        "collection_Naxwip": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/vetsak-four-module-chaise-sofa-314x199-velvet-stone-02_jpg.webp",
+            "subheading": "",
+            "title": "L-Sofas",
+            "cta_text": "",
+            "url": "",
+            "heading_tag": "h6",
+            "text_position": "place-self-end-start text-start",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 5
+          }
+        },
+        "collection_7U6HTV": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/vetsak-u-shape-sofa-377x241-herringbone-dark-grey-02_jpg.webp",
+            "subheading": "",
+            "title": "Sectionals",
+            "cta_text": "",
+            "url": "",
+            "heading_tag": "h6",
+            "text_position": "place-self-end-start text-start",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 5
+          }
+        },
+        "collection_9kHVBd": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/vetsak-three-module-sofa-377x136-cord-velours-platinum-02_jpg.webp",
+            "subheading": "",
+            "title": "Recliner",
+            "cta_text": "",
+            "url": "",
+            "heading_tag": "h6",
+            "text_position": "place-self-end-start text-start",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 5
+          }
+        },
+        "collection_wPXEJ9": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/vetsak-lounger-220x105-linen-olive-02_jpg.webp",
+            "subheading": "",
+            "title": "Sofa Bed",
+            "cta_text": "",
+            "url": "",
+            "heading_tag": "h6",
+            "text_position": "place-self-end-start text-start",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 5
+          }
+        },
+        "collection_LHixJN": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/vetsak-four-module-chaise-sofa-314x199-velvet-stone-02_jpg.webp",
+            "subheading": "",
+            "title": "Corner Sofas",
+            "cta_text": "",
+            "url": "",
+            "heading_tag": "h6",
+            "text_position": "place-self-end-start text-start",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "#000000",
+            "overlay_opacity": 5
+          }
+        }
+      },
+      "block_order": [
+        "collection_REyzNB",
+        "collection_Naxwip",
+        "collection_7U6HTV",
+        "collection_9kHVBd",
+        "collection_wPXEJ9",
+        "collection_LHixJN"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "@media only screen and (min-width: 600px) {.collection-card__content-wrapper.text-custom.place-self-end-start.text-start {--text-color: 0 0 0; opacity: 1; margin-bottom: -30px !important; margin-left: -30px !important; }}",
+        "@media screen and (max-width: 1000px) {.collection-list {--collection-list-grid: auto / auto-flow 57vw; } .h6 {font-size: 0.95em !important; }}"
+      ],
+      "settings": {
+        "css_class": "",
+        "styled_slider": false,
+        "full_width": true,
+        "stack_collections": false,
+        "collections_per_row_mobile": "1",
+        "collections_per_row": 5,
+        "show_progress_bar": false,
+        "subheading": "",
+        "title": "{{ collection.title }}",
+        "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>",
+        "content_mobile": "",
+        "link_url": "",
+        "link_text": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "#272727",
+        "heading_color": "#272727",
+        "heading_gradient": "",
+        "media_ratio": ""
+      }
+    },
+    "collection_list_b8tLK3": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_wQRTjq": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/Armchairs.jpg",
+            "subheading": "",
+            "title": "All Add-ons",
+            "cta_text": "",
+            "url": "shopify://collections/luxury-accessories",
+            "heading_tag": "h5",
+            "text_position": "place-self-center text-center",
+            "text_color": "#000000",
+            "overlay_color": "#e1deda",
+            "overlay_opacity": 100
+          }
+        },
+        "collection_mpJ63V": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/Armchairs.jpg",
+            "subheading": "",
+            "title": "Armchairs",
+            "cta_text": "",
+            "url": "shopify://collections/luxury-sofa-armchairs-leather-and-fabric",
+            "heading_tag": "h5",
+            "text_position": "place-self-center text-center",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "{{ shop.brand.colors.secondary[0].foreground }}",
+            "overlay_opacity": 80
+          }
+        },
+        "collection_HNBCrq": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/coffeetables.jpg",
+            "subheading": "",
+            "title": "Coffee Tables",
+            "cta_text": "",
+            "url": "shopify://collections/luxury-coffeetables",
+            "heading_tag": "h5",
+            "text_position": "place-self-center text-center",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "{{ shop.brand.colors.secondary[0].foreground }}",
+            "overlay_opacity": 80
+          }
+        },
+        "collection_gGmjhY": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/Ottomans.jpg",
+            "subheading": "",
+            "title": "Ottomans",
+            "cta_text": "",
+            "url": "shopify://collections/modern-luxury-ottomans-stools",
+            "heading_tag": "h5",
+            "text_position": "place-self-center text-center",
+            "text_color": "#272727",
+            "overlay_color": "{{ shop.brand.colors.secondary[0].foreground }}",
+            "overlay_opacity": 80
+          }
+        },
+        "collection_4hyREF": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/wooden-tray-long.jpg",
+            "subheading": "",
+            "title": "Trays & Cupholders",
+            "cta_text": "",
+            "url": "shopify://collections/sofa-trays-cupholder-arms",
+            "heading_tag": "h5",
+            "text_position": "place-self-center text-center",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "{{ shop.brand.colors.secondary[0].foreground }}",
+            "overlay_opacity": 85
+          }
+        },
+        "collection_cqzi6r": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/dummy1.jpg",
+            "subheading": "",
+            "title": "Throw Pillows",
+            "cta_text": "",
+            "url": "shopify://collections/throw-pillows-leather-fabric-cushions",
+            "heading_tag": "h5",
+            "text_position": "place-self-center text-center",
+            "text_color": "rgba(0,0,0,0)",
+            "overlay_color": "{{ shop.brand.colors.secondary[0].foreground }}",
+            "overlay_opacity": 100
+          }
+        }
+      },
+      "block_order": [
+        "collection_wQRTjq",
+        "collection_mpJ63V",
+        "collection_HNBCrq",
+        "collection_gGmjhY",
+        "collection_4hyREF",
+        "collection_cqzi6r"
+      ],
+      "settings": {
+        "css_class": "",
+        "styled_slider": false,
+        "full_width": true,
+        "stack_collections": false,
+        "collections_per_row_mobile": "1",
+        "collections_per_row": 5,
+        "show_progress_bar": false,
+        "subheading": "",
+        "title": "{{ collection.title }}",
+        "content": "<p>Complete your sectional or sofa with luxury accessories that blend function and style. From sofa trays and cupholder arms to ottomans and cushions, each piece is crafted to enhance comfort and elevate your living space.</p>",
+        "content_mobile": "",
+        "link_url": "",
+        "link_text": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "#272727",
+        "heading_color": "#272727",
+        "heading_gradient": "",
+        "media_ratio": ""
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "blocks": {
+        "promotion_image_YahG3L": {
+          "type": "promotion_image",
+          "settings": {
+            "position": 7,
+            "column_span": "1",
+            "image": "shopify://shop_images/swatches-1b.jpg",
+            "title": "Get Your Free Swatches",
+            "content": "",
+            "link_url": "shopify://pages/free-swatches",
+            "link_text": "Order Now",
+            "heading_tag": "h4",
+            "text_position": "place-self-end-start text-start",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "promotion_image_RNwxDi": {
+          "type": "promotion_image",
+          "settings": {
+            "position": 14,
+            "column_span": "1",
+            "image": "shopify://shop_images/Custom-Made-4.jpg",
+            "title": "Custom-Made ? New Sofa in Your Dimensions.",
+            "content": "",
+            "link_url": "shopify://pages/custom-made-sofas",
+            "link_text": "Request a Sketch & Offer",
+            "heading_tag": "h4",
+            "text_position": "place-self-end-start text-start",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "promotion_image_Uqhkyc": {
+          "type": "promotion_image",
+          "settings": {
+            "position": 17,
+            "column_span": "1",
+            "image": "shopify://shop_images/Elegant-Woman-Sofa-4b.jpg",
+            "title": "Get Relaxed with our Recliners",
+            "content": "",
+            "link_url": "shopify://collections/reclining-sectionals",
+            "link_text": "Discover Recliners",
+            "heading_tag": "h4",
+            "text_position": "place-self-end-start text-start",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 20
+          }
+        }
+      },
+      "block_order": [
+        "promotion_image_YahG3L",
+        "promotion_image_RNwxDi",
+        "promotion_image_Uqhkyc"
+      ],
+      "settings": {
+        "products_per_page": 36,
+        "products_per_row_mobile": "1",
+        "products_per_row_desktop": 3,
+        "popular_types_filter_options": "Leather,Fabric",
+        "styles_filter_options": "",
+        "styles_filter_info": "Tailored to your taste: Choose Refined for sleek elegance or Statement Style for bold sophistication. Compare & customize →",
+        "filter_layout": "drawer",
+        "show_sort_by": true,
+        "show_filters": true,
+        "show_filter_group_name": true,
+        "show_filter_values_count": true,
+        "open_first_filter_group": true
+      }
+    },
+    "rich_text_UaL9db": {
+      "type": "rich-text",
+      "blocks": {
+        "richtext_9XLEFe": {
+          "type": "richtext",
+          "settings": {
+            "css_class": "",
+            "content": "<p>Abhängig von der </p>"
+          }
+        },
+        "button_xHtxiw": {
+          "type": "button",
+          "settings": {
+            "css_class": "",
+            "style": "fill",
+            "size": "xl",
+            "text": "Modern Line",
+            "url": "",
+            "background": "",
+            "text_color": ""
+          }
+        },
+        "button_FACyPw": {
+          "type": "button",
+          "settings": {
+            "css_class": "",
+            "style": "fill",
+            "size": "xl",
+            "text": "Exclusive Line",
+            "url": "",
+            "background": "",
+            "text_color": ""
+          }
+        },
+        "button_ztyjM3": {
+          "type": "button",
+          "settings": {
+            "css_class": "",
+            "style": "fill",
+            "size": "xl",
+            "text": "Build your own sectional",
+            "url": "",
+            "background": "",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "richtext_9XLEFe",
+        "button_xHtxiw",
+        "button_FACyPw",
+        "button_ztyjM3"
+      ],
+      "disabled": true,
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "content_width": "small",
+        "text_position": "center",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "enable_side_space": false
+      }
+    },
+    "media_grid_f6Xera": {
+      "type": "media-grid",
+      "blocks": {
+        "image_UiUgeh": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/b3915d0b-4210-42ec-920e-7e8cf6b541f0.jpg",
+            "title": "EXPLORE OUR MODERN STYLE",
+            "heading_tag": "h5",
+            "link_url": "",
+            "link_text": "",
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_column_span": 2,
+            "desktop_row_span": 1,
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "background": "#000000",
+            "background_gradient": "",
+            "text_color": "#ffffff",
+            "text_gradient": "",
+            "button_background": "#000000",
+            "button_text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 40
+          }
+        },
+        "image_6xwdQP": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "title": "EXPLORE OUR EXCLUSIVE STYLE",
+            "heading_tag": "h4",
+            "link_url": "",
+            "link_text": "",
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_column_span": 2,
+            "desktop_row_span": 2,
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "background": "#000000",
+            "background_gradient": "",
+            "text_color": "#ffffff",
+            "text_gradient": "",
+            "button_background": "#000000",
+            "button_text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "image_zdN3rg": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Bildschirmfoto_2024-10-07_um_10.36.29.png",
+            "title": "BUILD YOUR OWN SECTIONAL",
+            "heading_tag": "h5",
+            "link_url": "",
+            "link_text": "",
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_column_span": 2,
+            "desktop_row_span": 1,
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "background": "#000000",
+            "background_gradient": "",
+            "text_color": "#ffffff",
+            "text_gradient": "",
+            "button_background": "#000000",
+            "button_text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 42
+          }
+        }
+      },
+      "block_order": [
+        "image_UiUgeh",
+        "image_6xwdQP",
+        "image_zdN3rg"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "reduce_width": false,
+        "desktop_row_height": 150,
+        "mobile_row_height": 120,
+        "background": "",
+        "background_gradient": ""
+      }
+    },
+    "rich_text_xphVwb": {
+      "type": "rich-text",
+      "blocks": {
+        "button_D3Ta3d": {
+          "type": "button",
+          "settings": {
+            "css_class": "",
+            "style": "fill",
+            "size": "xl",
+            "text": "Discover Custom-Made Service",
+            "url": "shopify://pages/custom-made-sofas",
+            "background": "#f1e4af",
+            "text_color": "#000000"
+          }
+        }
+      },
+      "block_order": [
+        "button_D3Ta3d"
+      ],
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "content_width": "small",
+        "text_position": "center",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "enable_side_space": false
+      }
+    },
+    "text_with_icons_MFjKiH": {
+      "type": "text-with-icons",
+      "blocks": {
+        "item_BwAH8h": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-truck",
+            "mobile_icon_width": 24,
+            "icon_width": 32,
+            "icon_background_type": "none",
+            "icon_background": "",
+            "icon_color": "",
+            "title": "Free White Glove Delivery",
+            "content": "<p>Just sit back and relax with our Free White Glove Delivery.</p>"
+          }
+        },
+        "item_j3dMeq": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-gift",
+            "mobile_icon_width": 24,
+            "icon_width": 32,
+            "icon_background_type": "none",
+            "icon_background": "",
+            "icon_color": "",
+            "title": "Get Free Swatches",
+            "content": "<p>Order your Free Swatches and choose your perfect color with confidence.</p>"
+          }
+        },
+        "item_fgEn8a": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-like",
+            "mobile_icon_width": 24,
+            "icon_width": 32,
+            "icon_background_type": "none",
+            "icon_background": "",
+            "icon_color": "",
+            "title": "Try it risk free",
+            "content": "<p>Risk-Free 100 Day Trial. Love it or return it, it’s that simple.</p>"
+          }
+        },
+        "item_L9KqKt": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-tree",
+            "mobile_icon_width": 24,
+            "icon_width": 32,
+            "icon_background_type": "none",
+            "icon_background": "",
+            "icon_color": "",
+            "title": "Made to last",
+            "content": "<p>Crafted with care to stand the test of time. Quality you can rely on, year after year.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_BwAH8h",
+        "item_j3dMeq",
+        "item_fgEn8a",
+        "item_L9KqKt"
+      ],
+      "settings": {
+        "full_width": true,
+        "stack_on_mobile": true,
+        "title": "",
+        "heading_tag": "h5",
+        "text_alignment": "start",
+        "icon_spacing": "medium",
+        "background": "#f9f8f5",
+        "background_gradient": "",
+        "text_color": "",
+        "mobile_autoplay": false
+      }
+    },
+    "multi_column_jhgbyK": {
+      "type": "multi-column",
+      "blocks": {
+        "item_P4teRG": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-19.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Chloe N. (PA)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles</strong> I Recliner I Custom-Sized</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://collections/los-angeles-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_BNWfXq": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-8.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@James L. (UT)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/oversized-leather-sectional-los-angeles-large",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_kiEK3W": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Special-Custom-CA-1.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Carter A. (NC)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>California</strong> I Leather I Custom-Sized</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://collections/california-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover California➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_Rh43Xx": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-2-LA_38b56f7f-0baa-41e6-a93d-cd7f196d76df.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@ Selina K. (NY)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles</strong> I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_JftjKL": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-3b.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Brian J. (MA)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_qDj9he": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-7.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Zoey D. (NC)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles LG</strong> I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_eycBDw": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA3-27.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Michael K. (NY)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Statement I Fabric+Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/leather-sectional-couch-los-angeles-iii-lg",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_QWDExC": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-6.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Chloe N. (PA)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles</strong> I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://collections/los-angeles-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_Bm9CFQ": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-5.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@JJ. (NY)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_9pKVYM": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA3-11.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Tomas S. (TX)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles L</strong> I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/leather-sectional-couch-los-angeles-iii-lg",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_eekPfG": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-10.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Mia K. (AL)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_M6C6LM": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/CG-LA-4.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Henry N. (ND)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Recliner I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_b46ztV": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/CG-LA-1.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Olivia S. (VA)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_PLWytz": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-9.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Joe G. (MD)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Fabric+Leather I Custom</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_XnqU3D": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/CG-LA-3.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Tracy U. (VZ)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles</strong> I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_bE73WM": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/CG-LA-2.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Joseph P. (TX)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles</strong> I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/leather-sectional-sofa-l-shape-los-angeles-ii",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_c4Aj6w": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/CG-LA-5.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Gina M. (RI)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles</strong> I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/leather-sectional-sofa-l-shape-los-angeles-ii",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        }
+      },
+      "block_order": [
+        "item_P4teRG",
+        "item_BNWfXq",
+        "item_kiEK3W",
+        "item_Rh43Xx",
+        "item_JftjKL",
+        "item_qDj9he",
+        "item_eycBDw",
+        "item_QWDExC",
+        "item_Bm9CFQ",
+        "item_9pKVYM",
+        "item_eekPfG",
+        "item_M6C6LM",
+        "item_b46ztV",
+        "item_PLWytz",
+        "item_XnqU3D",
+        "item_bE73WM",
+        "item_c4Aj6w"
+      ],
+      "settings": {
+        "css_class": "customer-reviews-columns",
+        "full_width": true,
+        "enable_slides_autoplay": true,
+        "autoplay_speed": 3,
+        "stack_on_mobile": false,
+        "sliding_on_desktop": true,
+        "gap": "small",
+        "text_alignment": "start",
+        "subheading": "Inspiration",
+        "title": "PREMIUM SOFAS, IN REAL LIFE",
+        "content": "<p>We love seeing how you style your new sofa.</p>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "desktop_slides_per_view": "4.5"
+      }
+    },
+    "multi_column_tfCMJB": {
+      "type": "multi-column",
+      "blocks": {
+        "item_97CALL": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/grid-content-footer-7_png.webp",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@customername",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p>Sofa: <a href=\"https://f7b97b-79.myshopify.com/#\" title=\"#\">Los Angeles</a><br/>Table: <a href=\"https://f7b97b-79.myshopify.com/#\" title=\"#\">Marble Top</a></p>",
+            "content_dynamic": "",
+            "link_url": "",
+            "link_url_dynamic": "",
+            "link_text": "DISCOVER Los Angeles",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        },
+        "item_kirdqT": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/grid-content-footer-3_png.webp",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@customername",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p>Sofa: <a href=\"https://f7b97b-79.myshopify.com/#\" title=\"#\">Los Angeles</a><br/>Table: <a href=\"https://f7b97b-79.myshopify.com/#\" title=\"#\">Marble Top</a></p>",
+            "content_dynamic": "",
+            "link_url": "",
+            "link_url_dynamic": "",
+            "link_text": "DISCOVER Los Angeles",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        },
+        "item_6U8rUh": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/homepage-small-space-2_png.webp",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@customername",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p>Sofa: <a href=\"https://f7b97b-79.myshopify.com/#\" title=\"#\">Los Angeles</a><br/>Table: <a href=\"https://f7b97b-79.myshopify.com/#\" title=\"#\">Marble Top</a></p>",
+            "content_dynamic": "",
+            "link_url": "",
+            "link_url_dynamic": "",
+            "link_text": "DISCOVER Los Angeles",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        },
+        "item_9mR9mr": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/homepage-small-space-1_png.webp",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@customername",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p>Sofa: <a href=\"https://f7b97b-79.myshopify.com/#\" title=\"#\">Los Angeles</a><br/>Table: <a href=\"https://f7b97b-79.myshopify.com/#\" title=\"#\">Marble Top</a></p>",
+            "content_dynamic": "",
+            "link_url": "",
+            "link_url_dynamic": "",
+            "link_text": "DISCOVER Los Angeles",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_97CALL",
+        "item_kirdqT",
+        "item_6U8rUh",
+        "item_9mR9mr"
+      ],
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "enable_slides_autoplay": false,
+        "stack_on_mobile": false,
+        "sliding_on_desktop": false,
+        "gap": "medium",
+        "text_alignment": "start",
+        "subheading": "Inspiration",
+        "title": "PREMIUM SOFAS, IN REAL LIFE.",
+        "content": "<p>We love seeing how you style your new soda. Use #premiumsofa on Instagram and get the chance to be featured.</p>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "desktop_slides_per_view": ""
+      }
+    },
+    "rich_text_pXwCk7": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_XMw8Ug": {
+          "type": "heading",
+          "settings": {
+            "css_class": "",
+            "text": "What our customers are saying about us",
+            "heading_tag": "h2",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "button_HAqD6w": {
+          "type": "button",
+          "settings": {
+            "css_class": "",
+            "style": "fill",
+            "size": "xl",
+            "text": "Read all reviews",
+            "url": "shopify://pages/customer-reviews",
+            "background": "{{ shop.brand.colors.secondary[0].foreground }}",
+            "text_color": "#272727"
+          }
+        },
+        "richtext_WqTNQR": {
+          "type": "richtext",
+          "disabled": true,
+          "settings": {
+            "css_class": "",
+            "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
+          }
+        },
+        "divider_NfVnHL": {
+          "type": "divider",
+          "settings": {}
+        },
+        "subheading_MbYKWh": {
+          "type": "subheading",
+          "settings": {
+            "css_class": "",
+            "text": "Stunning, Lovely Couch."
+          }
+        },
+        "richtext_K4XcQx": {
+          "type": "richtext",
+          "settings": {
+            "css_class": "",
+            "content": "<h5>\"Love this sofa! Perfect color and very comfortable. Seriously this couch is even better in person.\" </h5>"
+          }
+        },
+        "image_4eKY6d": {
+          "type": "image",
+          "settings": {
+            "show_if_slider_images_exist": true,
+            "css_class": "",
+            "image": "shopify://shop_images/Stars_-_rating_-reviews_-_bewertung_PS.svg",
+            "width_mode": "custom",
+            "max_width": 100,
+            "mobile_max_width": 100
+          }
+        },
+        "richtext_PdNC4D": {
+          "type": "richtext",
+          "settings": {
+            "css_class": "",
+            "content": "<p>Tina D.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_XMw8Ug",
+        "button_HAqD6w",
+        "richtext_WqTNQR",
+        "divider_NfVnHL",
+        "subheading_MbYKWh",
+        "richtext_K4XcQx",
+        "image_4eKY6d",
+        "richtext_PdNC4D"
+      ],
+      "custom_css": [
+        "img {margin-top: 20px; margin-bottom: 10px;}"
+      ],
+      "settings": {
+        "css_class": "",
+        "full_width": false,
+        "content_width": "small",
+        "text_position": "start",
+        "background": "{{ shop.brand.colors.secondary[0].background }}",
+        "background_gradient": "",
+        "text_color": "",
+        "enable_side_space": false
+      }
+    },
+    "collection_list_RFEic6": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_dfdHTG": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/Collection-Sectionals-F3.jpg",
+            "subheading": "",
+            "title": "Sectionals",
+            "cta_text": "",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-end-start text-start",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 20
+          }
+        },
+        "collection_z9tHwX": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/Collection-Sectionals-F11.jpg",
+            "subheading": "",
+            "title": "Recliners",
+            "cta_text": "",
+            "url": "shopify://collections/recliners",
+            "heading_tag": "h2",
+            "text_position": "place-self-end-start text-start",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 20
+          }
+        },
+        "collection_RUdmzw": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/Collection-Sectionals-F4.jpg",
+            "subheading": "",
+            "title": "Sofas",
+            "cta_text": "",
+            "url": "shopify://collections/luxury-sofas",
+            "heading_tag": "h2",
+            "text_position": "place-self-end-start text-start",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 25
+          }
+        },
+        "collection_dgkRXx": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/Collection-Sectionals-F12.jpg",
+            "subheading": "",
+            "title": "Sleepers",
+            "cta_text": "",
+            "url": "shopify://collections/sleepers",
+            "heading_tag": "h2",
+            "text_position": "place-self-end-start text-start",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 25
+          }
+        },
+        "collection_HCPjGn": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/Collection-Sectionals-F10.jpg",
+            "subheading": "",
+            "title": "Accessoires",
+            "cta_text": "",
+            "url": "shopify://collections/luxury-accessories",
+            "heading_tag": "h2",
+            "text_position": "place-self-end-start text-start",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 20
+          }
+        }
+      },
+      "block_order": [
+        "collection_dfdHTG",
+        "collection_z9tHwX",
+        "collection_RUdmzw",
+        "collection_dgkRXx",
+        "collection_HCPjGn"
+      ],
+      "settings": {
+        "css_class": "",
+        "styled_slider": false,
+        "full_width": true,
+        "stack_collections": false,
+        "collections_per_row_mobile": "1",
+        "collections_per_row": 4,
+        "show_progress_bar": false,
+        "subheading": "",
+        "title": "Select your category",
+        "content": "",
+        "content_mobile": "",
+        "link_url": "shopify://collections",
+        "link_text": "View all",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "media_ratio": ""
+      }
+    },
+    "press_BNJp4g": {
+      "type": "press",
+      "blocks": {
+        "quote_qLHYQh": {
+          "type": "quote",
+          "settings": {
+            "logo_width": 100,
+            "author": "Amanda F.",
+            "content": "Write some content about what they says about your store. Share what your customers are saying about your products, customer service or shipping rates.",
+            "show_rating": true,
+            "rating": 5
+          }
+        },
+        "quote_EfVhih": {
+          "type": "quote",
+          "settings": {
+            "logo_width": 100,
+            "author": "",
+            "content": "Write some content about what they says about your store.",
+            "show_rating": true,
+            "rating": 4
+          }
+        },
+        "quote_hX7Wfj": {
+          "type": "quote",
+          "settings": {
+            "logo_width": 100,
+            "author": "",
+            "content": "Write some content about what they says about your store.",
+            "show_rating": true,
+            "rating": 4
+          }
+        }
+      },
+      "block_order": [
+        "quote_qLHYQh",
+        "quote_EfVhih",
+        "quote_hX7Wfj"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": false,
+        "content_size": "medium",
+        "background": "{{ shop.brand.colors.secondary[0].background }}",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "logo_item_background": "",
+        "logo_item_border": ""
+      }
+    },
+    "featured_collection_FDx8Cd": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "css_class": "",
+        "collection": "frontpage",
+        "products": [],
+        "full_width": true,
+        "stack_products": false,
+        "show_progress_bar": true,
+        "products_count": 26,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "subheading": "",
+        "title": "Explore our new collection",
+        "content": "",
+        "link_url": "",
+        "link_text": "View all",
+        "background": "rgba(0,0,0,0)",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "product_card_background": "",
+        "product_card_text_color": ""
+      }
+    },
+    "rich_text_n7aCp3": {
+      "type": "rich-text",
+      "blocks": {
+        "richtext_xehYB3": {
+          "type": "richtext",
+          "settings": {
+            "css_class": "",
+            "content": "{{ collection.metafields.custom.seo_text_1 | metafield_tag }}"
+          }
+        },
+        "divider_ELmCyk": {
+          "type": "divider",
+          "settings": {}
+        },
+        "richtext_bg6kHe": {
+          "type": "richtext",
+          "settings": {
+            "css_class": "",
+            "content": "{{ collection.metafields.custom.seo_text_2 | metafield_tag }}"
+          }
+        }
+      },
+      "block_order": [
+        "richtext_xehYB3",
+        "divider_ELmCyk",
+        "richtext_bg6kHe"
+      ],
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "content_width": "large",
+        "text_position": "start",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "enable_side_space": false
+      }
+    }
+  },
+  "order": [
+    "image_link_blocks_AndVFM",
+    "multi_column_hF6FwH",
+    "banner",
+    "collection_list_GUBKdH",
+    "collection_list_b8tLK3",
+    "main",
+    "rich_text_UaL9db",
+    "media_grid_f6Xera",
+    "rich_text_xphVwb",
+    "text_with_icons_MFjKiH",
+    "multi_column_jhgbyK",
+    "multi_column_tfCMJB",
+    "rich_text_pXwCk7",
+    "collection_list_RFEic6",
+    "press_BNJp4g",
+    "featured_collection_FDx8Cd",
+    "rich_text_n7aCp3"
+  ]
+}

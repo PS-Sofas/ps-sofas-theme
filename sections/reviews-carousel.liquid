@@ -1,0 +1,268 @@
+{%- if section.blocks.size > 0 -%}
+  {%- render 'section-spacing-collapsing' -%}
+
+  {%- comment -%}
+  ------------------------------------------------------------------------------------------------------------------------
+  CSS
+  ------------------------------------------------------------------------------------------------------------------------
+  {%- endcomment -%}
+
+  <style>
+    #shopify-section-{{ section.id }} {
+      --press-items-border: {{ section.settings.logo_item_border.rgb }} / {{ section.settings.logo_item_border.alpha }};
+    }
+  </style>
+
+  {%- comment -%}
+  ------------------------------------------------------------------------------------------------------------------------
+  LIQUID
+  ------------------------------------------------------------------------------------------------------------------------
+  {%- endcomment -%}
+
+  <div {% render 'section-properties', class: section.settings.css_class %}>
+    <div class="section-stack section-stack--horizontal">
+      {%- if section.settings.title != blank or section.settings.content != blank or section.settings.link_text != blank -%}
+        <div class="section-stack__intro h-stack gap-6 lg:grid">
+          <div class="section-stack__intro-header prose">
+            {%- if section.settings.title != blank -%}
+              <h2 class="h2">
+                {%- render 'styled-text', content: section.settings.title, text_color: section.settings.heading_color, gradient: section.settings.heading_gradient -%}
+              </h2>
+            {%- endif -%}
+
+            {{ section.settings.content }}
+          </div>
+          
+          {%- if section.settings.link_text != blank -%}
+            <div class="section-stack__intro-cta shrink-0">
+              <a href="{{ section.settings.link_url }}" class="link">{{ section.settings.link_text }}</a>
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      <div class="press reviews-carousel floating-controls-container">
+        <press-carousel id="carousel-{{ section.id }}" class="press__list full-bleed sm:unbleed is-scrollable" role="region">
+          {%- for block in section.blocks -%}
+            <div id="block-{{ section.id }}-{{ block.id }}" class="press__list-item gap-4 sm:gap-6 snap-center {% if forloop.first %}is-selected{% endif %}" role="group" aria-label="{{ 'general.accessibility.item_nth_of_count' | t: index: forloop.index, count: section.blocks.size }}" {{ block.shopify_attributes }}>
+              {%- if block.settings.subheading != blank -%}
+                <div class="press__subheading text-sm">
+                  {{ block.settings.subheading }}
+                </div>
+              {%- endif -%}
+
+              {%- if block.settings.content != blank -%}
+                <blockquote class="h5">
+                  {%- render 'styled-text', content: block.settings.content, text_color: section.settings.heading_color, gradient: section.settings.heading_gradient -%}
+                </blockquote>
+              {%- endif -%}
+
+              {%- if block.settings.show_rating -%}
+                <div class="reviews-carousel--rating">
+                  <div class="h-stack gap-1" role="img" aria-label="{{ 'general.rating.info' | t: rating_value: block.settings.rating, rating_max: 5 }}">
+                    {%- for i in (1..5) -%}
+                      {%- if i <= block.settings.rating -%}
+                        {%- render 'icon' with 'rating-star', class: 'rating__star' -%}
+                      {%- else -%}
+                        {%- render 'icon' with 'rating-star', class: 'rating__star rating__star--empty' -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+                </div>
+              {%- endif -%}
+
+              {%- if block.settings.logo != blank or block.settings.author != blank -%}
+                <div class="v-stack gap-4 sm:gap-6">
+                  {%- if block.settings.logo != blank -%}
+                    {%- liquid
+                      assign loading_strategy = nil
+            
+                      if section.index > 3 or forloop.first == false
+                        assign loading_strategy = 'lazy'
+                      endif
+                    -%}
+
+                    <div {% render 'surface', class: 'press__logo rounded', background: section.settings.logo_item_background %}>
+                      {%- capture sizes -%}{{ block.settings.logo_width }}px{%- endcapture -%}
+                      {%- capture widths -%}{{ block.settings.logo_width }}, {{ block.settings.logo_width | times: 2 | at_most: block.settings.logo.width }}{%- endcapture -%}
+                      {%- capture max_width -%}--press-image-max-width: {{ block.settings.logo_width }}px{%- endcapture -%}
+                      {{- block.settings.logo | image_url: width: block.settings.logo.width | image_tag: style: max_width, loading: loading_strategy, widths: widths, class: 'press__image', sizes: sizes -}}
+                    </div>
+                  {%- endif -%}
+
+                  {%- if block.settings.author != blank -%}
+                    <p class="press__author text-subdued">{{ block.settings.author }}</p>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </press-carousel>
+
+        <button class="circle-button circle-button--sm ring group" is="prev-button" aria-controls="carousel-{{ section.id }}">
+          <span class="sr-only">{{ 'general.accessibility.previous' | t }}</span>
+          <span class="animated-arrow animated-arrow--reverse"></span>
+        </button>
+
+        <button class="circle-button circle-button--sm ring group" is="next-button" aria-controls="carousel-{{ section.id }}">
+          <span class="sr-only">{{ 'general.accessibility.next' | t }}</span>
+          <span class="animated-arrow"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Reviews carousel",
+  "class": "shopify-section--reviews-carousel",
+  "tag": "section",
+  "disabled_on": {
+    "templates": ["password"],
+    "groups": ["header", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "css_class",
+      "label": "CSS class"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content"
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Button text"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "header",
+      "content": "Colors",
+      "info": "Gradient replaces solid colors when set."
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "Background gradient"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color"
+    },
+    {
+      "type": "color_background",
+      "id": "heading_gradient",
+      "label": "Heading gradient"
+    },
+    {
+      "type": "color",
+      "id": "logo_item_background",
+      "label": "Logo background"
+    },
+    {
+      "type": "color",
+      "id": "logo_item_border",
+      "label": "Logo border"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo",
+          "info": "300 x 90px .jpg recommended"
+        },
+        {
+          "type": "range",
+          "id": "logo_width",
+          "min": 50,
+          "max": 350,
+          "unit": "px",
+          "step": 5,
+          "label": "Logo width",
+          "default": 100
+        },
+        {
+          "type": "text",
+          "id": "subheading",
+          "label": "Subheading"
+        },
+        {
+          "type": "textarea",
+          "id": "content",
+          "label": "Quote"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_rating",
+          "label": "Show rating",
+          "default": true
+        },
+        {
+          "type": "range",
+          "min": 0,
+          "max": 5,
+          "id": "rating",
+          "label": "Rating",
+          "default": 4
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Reviews carousel",
+      "blocks": [
+        {
+          "type": "review"
+        },
+        {
+          "type": "review"
+        },
+        {
+          "type": "review"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

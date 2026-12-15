@@ -1,0 +1,710 @@
+{%- render 'section-spacing-collapsing' -%}
+
+{%- liquid
+  assign text_position = section.settings.text_position
+  assign editorial_layout = false
+
+  if section.settings.layout_style == 'editorial'
+    assign editorial_layout = true
+  endif
+-%}
+
+<style>
+  #shopify-section-{{ section.id }} {
+    --section-stack-intro: {% if text_position == 'center' %}60%{% else %}50%{% endif %};
+    --section-stack-main: {% if text_position == 'center' %}60%{% else %}50%{% endif %};
+  }
+
+  #shopify-section-{{ section.id }} .faq-layout {
+    width: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .faq-layout :is(.accordion__content, .faq-layout__footer) {
+    font-size: var(--text-base);
+  }
+
+  {%- if editorial_layout -%}
+    #shopify-section-{{ section.id }} .faq-layout--editorial {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      justify-items: stretch;
+    }
+
+    #shopify-section-{{ section.id }} .faq-layout--editorial :is(.section-stack__intro, .section-stack__main) {
+      width: 100%;
+      max-width: none;
+    }
+
+    #shopify-section-{{ section.id }} .faq-layout--editorial .section-stack__intro > .v-stack {
+      gap: 0;
+    }
+
+    #shopify-section-{{ section.id }} .faq-layout--editorial .section-stack__intro .prose {
+      text-align: start;
+    }
+
+    #shopify-section-{{ section.id }} .faq-layout--editorial .subheading {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: {{ section.settings.editorial_accent_color }};
+      font-family: var(--text-font-family);
+      font-size: var(--text-sm);
+      font-style: var(--text-font-style);
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    #shopify-section-{{ section.id }} .faq-layout--editorial .subheading::before {
+      content: "";
+      width: 40px;
+      height: 1px;
+      flex: 0 0 auto;
+      background: currentColor;
+    }
+
+    #shopify-section-{{ section.id }} .faq-layout--editorial .subheading + .h2 {
+      max-width: 16ch;
+      margin-block-start: {{ section.settings.editorial_intro_spacing_compact }}px;
+      font-size: var(--text-h2);
+      line-height: 1.02;
+    }
+
+    #shopify-section-{{ section.id }} .faq-layout--editorial .section-stack__main {
+      margin-block-start: {{ section.settings.editorial_header_to_items_spacing_compact }}px;
+    }
+
+    #shopify-section-{{ section.id }} .faq-layout--editorial .accordion-box {
+      padding: 0;
+      border-radius: 0;
+      background: transparent !important;
+      box-shadow: none;
+    }
+
+    #shopify-section-{{ section.id }} .faq-layout--editorial .accordion {
+      --accordion-spacing: {{ section.settings.editorial_item_vertical_spacing_compact }}px;
+      border-color: {{ section.settings.editorial_divider_color }};
+    }
+
+    #shopify-section-{{ section.id }} .faq-layout--editorial .accordion-box > :first-child {
+      border-block-start-width: 1px;
+    }
+
+    #shopify-section-{{ section.id }} .faq-layout--editorial .accordion-box > :last-child {
+      border-block-end-width: 1px;
+    }
+
+    #shopify-section-{{ section.id }} .faq-layout--editorial .accordion__toggle {
+      gap: 24px;
+      font-family: var(--text-font-family);
+      font-size: var(--text-base);
+      font-style: var(--text-font-style);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    #shopify-section-{{ section.id }} .faq-layout--editorial .circle-chevron,
+    #shopify-section-{{ section.id }} .faq-layout--editorial .group[aria-expanded="true"] .circle-chevron {
+      width: 20px;
+      height: 20px;
+      color: {{ section.settings.editorial_accent_color }};
+      background: transparent;
+    }
+
+    #shopify-section-{{ section.id }} .faq-layout--editorial .circle-chevron svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    #shopify-section-{{ section.id }} .faq-layout--editorial .circle-chevron .icon-plus,
+    #shopify-section-{{ section.id }} .faq-layout--editorial .circle-chevron .icon-plus path {
+      stroke-width: 1;
+    }
+
+    #shopify-section-{{ section.id }} .faq-layout--editorial .circle-chevron .icon-plus path {
+      stroke-linecap: square;
+      vector-effect: non-scaling-stroke;
+    }
+
+    #shopify-section-{{ section.id }} .faq-layout--editorial .accordion__content {
+      max-width: 80ch;
+      padding-inline-end: 44px;
+    }
+
+    #shopify-section-{{ section.id }} .faq-layout--editorial .faq-layout__footer {
+      width: 100%;
+      margin-block-start: {{ section.settings.editorial_footer_spacing_compact }}px;
+      color: rgb(var(--text-color) / 0.78);
+    }
+
+    @media screen and (max-width: 699px) {
+      #shopify-section-{{ section.id }} .faq-layout--editorial .subheading {
+        gap: 12px;
+        font-size: var(--text-xs);
+      }
+
+      #shopify-section-{{ section.id }} .faq-layout--editorial .subheading::before {
+        width: 30px;
+      }
+
+      #shopify-section-{{ section.id }} .faq-layout--editorial .subheading + .h2 {
+        margin-block-start: {{ section.settings.editorial_intro_spacing_mobile_compact }}px;
+        font-size: var(--text-h2);
+      }
+
+      #shopify-section-{{ section.id }} .faq-layout--editorial .section-stack__main {
+        margin-block-start: {{ section.settings.editorial_header_to_items_spacing_mobile_compact }}px;
+      }
+
+      #shopify-section-{{ section.id }} .faq-layout--editorial .accordion {
+        --accordion-spacing: {{ section.settings.editorial_item_vertical_spacing_mobile_compact }}px;
+      }
+
+      #shopify-section-{{ section.id }} .faq-layout--editorial .accordion__toggle {
+        gap: 16px;
+        font-size: var(--text-base);
+      }
+
+      #shopify-section-{{ section.id }} .faq-layout--editorial .accordion__content {
+        padding-inline-end: 32px;
+      }
+
+      #shopify-section-{{ section.id }} .faq-layout--editorial .faq-layout__footer {
+        margin-block-start: {{ section.settings.editorial_footer_spacing_mobile_compact }}px;
+      }
+    }
+  {%- endif -%}
+</style>
+
+<div {% render 'section-properties', class: section.settings.css_class %}>
+  <div class="section-stack faq-layout {% if editorial_layout %}faq-layout--editorial{% endif %} {% if text_position != 'center' %}section-stack--horizontal{% else %}section-stack--center{% endif %} {% if text_position == 'end' %}section-stack--reverse{% endif %}">
+    {%- capture content -%}
+      {%- if section.settings.subheading != blank -%}
+        <p class="subheading"{% if editorial_layout == false and section.settings.subheading_color != blank %} style="color: {{ section.settings.subheading_color }};"{% endif %}>{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.title != blank -%}
+        <h2 class="h2">
+          {%- render 'styled-text', content: section.settings.title, text_color: section.settings.heading_color, gradient: section.settings.heading_gradient -%}
+        </h2>
+      {%- endif -%}
+
+      {%- unless editorial_layout -%}
+        {{- section.settings.content -}}
+      {%- endunless -%}
+    {%- endcapture -%}
+
+    {%- capture subcontent -%}
+      {%- if section.settings.team_avatar != blank or section.settings.support_hours != blank or section.settings.answer_time != blank or section.settings.button_text != blank -%}
+      <div class="faq-availability">
+        {%- if section.settings.team_avatar != blank or section.settings.support_hours != blank or section.settings.answer_time != blank -%}
+          <div class="v-stack gap-4">
+            {%- if section.settings.team_avatar != blank -%}
+              {%- capture sizes -%}{{ section.settings.team_avatar_width }}px{%- endcapture -%}
+              {%- capture widths -%}{{ section.settings.team_avatar_width }}, {{ section.settings.team_avatar_width | times: 2 | at_most: section.settings.team_avatar.width }}{%- endcapture -%}
+              {%- capture style -%}max-width: {{ section.settings.team_avatar_width }}px{%- endcapture -%}
+              {{- section.settings.team_avatar | image_url: width: section.settings.team_avatar.width | image_tag: style: style, sizes: sizes, widths: widths -}}
+            {%- endif -%}
+
+            {%- if section.settings.support_hours != blank or section.settings.answer_time != blank -%}
+              <div class="v-stack">
+                {{- section.settings.support_hours -}}
+
+                {%- if section.settings.answer_time != blank -%}
+                  <span class="text-subdued">{{ section.settings.answer_time }}</span>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.button_text != blank -%}
+          {% render 'button', content: section.settings.button_text, href: section.settings.button_url, size: 'xl', background: section.settings.button_background, text_color: section.settings.button_text_color %}
+        {%- endif -%}
+      </div>
+      {%- endif -%}
+    {%- endcapture -%}
+
+    {%- if content != blank or text_position != 'center' and subcontent != blank -%}
+      <div class="section-stack__intro">
+        <div class="v-stack gap-10">
+          {%- if content != blank -%}
+            <div class="prose {% if text_position == 'center' %}text-center{% endif %}">
+              {{- content -}}
+            </div>
+          {%- endif -%}
+
+          {%- if editorial_layout == false and text_position != 'center' and subcontent != blank -%}
+            <div class="hidden lg:block">
+              {{- subcontent -}}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="section-stack__main" >
+        <div {% render 'surface', class: 'accordion-box rounded', background: section.settings.accordion_background, text_color: section.settings.accordion_text_color, background_fallback: 'bg-secondary' %}>
+          {%- for block in section.blocks -%}
+            
+            {%- assign content = block.settings.content -%}
+            {%- assign is_comfort_tab = block.settings.is_comfort_tab -%}
+            {%- assign font_size = block.settings.font_size -%}
+            {%- assign font_size_text = block.settings.font_size_text -%}
+
+            {%- capture font_styles -%}
+              {%- liquid
+                if is_comfort_tab == true
+                assign styles = ""
+                assign styles = styles | append: '--font-heading-size: [value]px;' | replace: '[value]', font_size
+                assign styles = styles | append: '--font-body-size: [value]px;' | replace: '[value]', font_size_text
+                echo styles
+                endif
+              -%}
+            {%- endcapture -%}
+
+            {%- assign content = block.settings.content -%}
+            {%- if block.settings.custom_content != blank -%}
+              {%- assign content = block.settings.custom_content -%}
+            {%- endif -%}
+            {%- if block.settings.title != blank and content != blank -%}
+              {%- capture accordion_content -%}
+                <div class="prose" {% if font_styles != blank  %}style="{{ font_styles | strip_newlines }}"{% endif %} >{{ content }}</div>
+              {%- endcapture -%}
+
+              {%- render 'accordion', id: block.settings.unique_id, title: block.settings.title, content: accordion_content, withPlus: editorial_layout, block: block -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if editorial_layout and section.settings.content != blank -%}
+      <div class="faq-layout__footer prose">
+        {{- section.settings.content -}}
+      </div>
+    {%- endif -%}
+
+    {%- if editorial_layout == false and subcontent != blank -%}
+      <div {% if text_position != 'center' %}class="lg:hidden"{% endif %}>
+        {{- subcontent -}}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{%- comment -%}On the FAQ page, we also output the content with JSON microdata for SEO{%- endcomment -%}
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {%- for block in section.blocks -%}
+        {%- assign content = block.settings.content -%}
+        {%- if block.settings.custom_content != blank -%}
+          {%- assign content = block.settings.custom_content -%}
+        {%- endif -%}
+        {
+          "@type": "Question",
+          "name": {{ block.settings.title | json }},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {{ content | json }}
+          }
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  }
+</script>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "class": "shopify-section--faq",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "custom.overlay"]
+  },
+  "blocks": [
+    {
+      "name": "Item",
+      "type": "item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "unique_id",
+          "label": "Unique ID"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Question",
+          "default": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Answer",
+          "default": "<p>Write content to answer to common questions your customers may have about your products, shipping policies..</p>"
+        },
+        {
+          "type": "liquid",
+          "id": "custom_content",
+          "label": "Custom content"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_comfort_tab",
+          "label": "Is this the comfort tab?",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Typography",
+          "info": "Work only for the comfort tab",
+          "visible_if": "{{ block.settings.is_comfort_tab == true }}"
+        },
+        {
+          "type": "paragraph",
+          "content": "Setting for heading(h1-h6)",
+          "visible_if": "{{ block.settings.is_comfort_tab == true }}"
+        },
+        {
+          "type": "range",
+          "id": "font_size",
+          "min": 10,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Font-size",
+          "default": 18,
+          "visible_if": "{{ block.settings.is_comfort_tab == true }}"
+        },
+        {
+          "type": "paragraph",
+          "content": "Setting for body",
+          "visible_if": "{{ block.settings.is_comfort_tab == true }}"
+        },
+        {
+          "type": "range",
+          "id": "font_size_text",
+          "min": 10,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "label": "Font-size",
+          "default": 18,
+          "visible_if": "{{ block.settings.is_comfort_tab == true }}"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "css_class",
+      "label": "CSS class"
+    },
+    {
+      "type": "paragraph",
+      "content": "Structured data is automatically created on FAQ page to improve SEO. [Learn more](https://developers.google.com/search/docs/advanced/structured-data/faqpage)"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "layout_style",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "standard",
+          "label": "Standard"
+        },
+        {
+          "value": "editorial",
+          "label": "Editorial full width"
+        }
+      ],
+      "default": "standard",
+      "info": "The editorial layout shows the content below the accordion and uses plus icons."
+    },
+    {
+      "type": "header",
+      "content": "Editorial spacing — desktop",
+      "visible_if": "{{ section.settings.layout_style == 'editorial' }}"
+    },
+    {
+      "type": "range",
+      "id": "editorial_intro_spacing_compact",
+      "label": "Subheading to heading",
+      "min": 8,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 24,
+      "visible_if": "{{ section.settings.layout_style == 'editorial' }}"
+    },
+    {
+      "type": "range",
+      "id": "editorial_header_to_items_spacing_compact",
+      "label": "Heading to questions",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "visible_if": "{{ section.settings.layout_style == 'editorial' }}"
+    },
+    {
+      "type": "range",
+      "id": "editorial_item_vertical_spacing_compact",
+      "label": "Question vertical spacing",
+      "min": 12,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 24,
+      "visible_if": "{{ section.settings.layout_style == 'editorial' }}"
+    },
+    {
+      "type": "range",
+      "id": "editorial_footer_spacing_compact",
+      "label": "Space above footer",
+      "min": 16,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "default": 40,
+      "visible_if": "{{ section.settings.layout_style == 'editorial' }}"
+    },
+    {
+      "type": "header",
+      "content": "Editorial spacing — mobile",
+      "visible_if": "{{ section.settings.layout_style == 'editorial' }}"
+    },
+    {
+      "type": "range",
+      "id": "editorial_intro_spacing_mobile_compact",
+      "label": "Subheading to heading",
+      "min": 8,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 24,
+      "visible_if": "{{ section.settings.layout_style == 'editorial' }}"
+    },
+    {
+      "type": "range",
+      "id": "editorial_header_to_items_spacing_mobile_compact",
+      "label": "Heading to questions",
+      "min": 12,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.layout_style == 'editorial' }}"
+    },
+    {
+      "type": "range",
+      "id": "editorial_item_vertical_spacing_mobile_compact",
+      "label": "Question vertical spacing",
+      "min": 12,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 20,
+      "visible_if": "{{ section.settings.layout_style == 'editorial' }}"
+    },
+    {
+      "type": "range",
+      "id": "editorial_footer_spacing_mobile_compact",
+      "label": "Space above footer",
+      "min": 12,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.layout_style == 'editorial' }}"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "FAQ"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content",
+      "default": "<p>Use this text to share information about your product or shipping policies.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "team_avatar",
+      "label": "Team avatar",
+      "info": "700 x 160px .jpg recommended"
+    },
+    {
+      "type": "range",
+      "id": "team_avatar_width",
+      "min": 50,
+      "max": 350,
+      "step": 10,
+      "unit": "px",
+      "label": "Team avatar width",
+      "default": 160
+    },
+    {
+      "type": "text",
+      "id": "support_hours",
+      "label": "Support operating hours",
+      "default": "Our customer support is available Monday to Friday: 8am-8:30pm."
+    },
+    {
+      "type": "text",
+      "id": "answer_time",
+      "label": "Average answer time",
+      "default": "Average answer time: 24h"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button link"
+    },
+    {
+      "type": "select",
+      "id": "text_position",
+      "label": "Text position",
+      "options": [
+        {
+          "value": "start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "end",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Colors",
+      "info": "Gradient replaces solid colors when set."
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "Background gradient"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text"
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Subheading"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color"
+    },
+    {
+      "type": "color",
+      "id": "editorial_accent_color",
+      "label": "Editorial accent",
+      "default": "#AC894C"
+    },
+    {
+      "type": "color",
+      "id": "editorial_divider_color",
+      "label": "Editorial dividers",
+      "default": "#DED5C5"
+    },
+    {
+      "type": "color_background",
+      "id": "heading_gradient",
+      "label": "Heading gradient"
+    },
+    {
+      "type": "color",
+      "id": "button_background",
+      "label": "Button background"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text"
+    },
+    {
+      "type": "color",
+      "id": "accordion_background",
+      "label": "Accordion background"
+    },
+    {
+      "type": "color",
+      "id": "accordion_text_color",
+      "label": "Accordion text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "title": "Do you ship overseas?",
+            "content": "<p>Yes, we ship all over the world. Shipping costs will apply, and will be added at checkout. We run discounts and promotions all year, so stay tuned for exclusive deals.</p>"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "title": "How long will it take to get my orders?",
+            "content": "<p>It depends on where you are. Orders processed here will take 5-7 business days to arrive. Overseas deliveries can take anywhere from 7-16 days. Delivery details will be provided in your confirmation email.</p>"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "title": "Any question?",
+            "content": "<p>You can contact us through our contact page! We will be happy to assist you.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

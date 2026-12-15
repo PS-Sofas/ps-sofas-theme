@@ -1,0 +1,1623 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "content_width": "80ch"
+      }
+    },
+    "custom_liquid_p6keMC": {
+      "type": "custom-liquid",
+      "name": "Custom Liquid",
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false,
+        "liquid": "{%- comment -%}\n  Page-specific sticky header for use inside a Custom Liquid section.\n\n  Example:\n  {% render 'sticky-page-header',\n    benefits_url: '#shopify-section-template--28896683721076__multi_column_843cgN',\n    how_it_works_url: '#shopify-section-template--28896683721076__rich_text_KejnVA',\n    faq_url: '#shopify-section-template--28896683721076__rich_text_NxnMC6',\n    swatches_url: 'https://www.premium-sofas.com/pages/free-swatches',\n    apply_url: '#apply-now'\n  %}\n\n  Place the Custom Liquid section at the very top of the page template. The\n  regular theme header and announcement bar are hidden only while this snippet\n  exists on the rendered page.\n{%- endcomment -%}\n\n{%- liquid\n  assign sticky_header_logo_first = logo_first | default: 'PREMIUM'\n  assign sticky_header_logo_second = logo_second | default: 'SOFAS'\n  assign sticky_header_benefits_label = benefits_label | default: 'Benefits'\n  assign sticky_header_how_label = how_it_works_label | default: 'How it works'\n  assign sticky_header_faq_label = faq_label | default: 'FAQ'\n  assign sticky_header_swatches_label = swatches_label | default: 'Free swatches'\n  assign sticky_header_apply_label = apply_label | default: 'APPLY NOW'\n  assign sticky_header_benefits_url = benefits_url | default: '#shopify-section-template--28896683721076__multi_column_843cgN'\n  assign sticky_header_how_url = how_it_works_url | default: '#shopify-section-template--28896683721076__rich_text_KejnVA'\n  assign sticky_header_faq_url = faq_url | default: '#shopify-section-template--28896683721076__rich_text_NxnMC6'\n  assign sticky_header_swatches_url = swatches_url | default: 'https://www.premium-sofas.com/pages/free-swatches'\n  assign sticky_header_apply_url = apply_url | default: '#apply-now'\n  assign sticky_header_background = background_color | default: '#F5F1E9'\n  assign sticky_header_text = text_color | default: '#302D28'\n  assign sticky_header_dom_id = 'ps-sticky-page-header-' | append: section.id\n  assign sticky_header_nav_id = 'ps-sticky-page-nav-' | append: section.id\n-%}\n\n<style>\n  body:has(#{{ sticky_header_dom_id }}) #shopify-section-group-header-group,\n  body:has(#{{ sticky_header_dom_id }}) .shopify-section--header,\n  body:has(#{{ sticky_header_dom_id }}) .shopify-section--announcement-bar,\n  body.ps-sticky-page-header-active #shopify-section-group-header-group,\n  body.ps-sticky-page-header-active .shopify-section--header,\n  body.ps-sticky-page-header-active .shopify-section--announcement-bar {\n    display: none !important;\n  }\n\n  #shopify-section-{{ section.id }} {\n    --section-spacing-block: 0px;\n    --section-spacing-inline: 0px;\n    position: sticky !important;\n    top: 0;\n    z-index: 50;\n    margin: 0 !important;\n    overflow: visible;\n  }\n\n  #shopify-section-{{ section.id }} > .section {\n    width: 100%;\n    max-width: none;\n    margin: 0 !important;\n    padding: 0 !important;\n    overflow: visible;\n  }\n\n  #{{ sticky_header_dom_id }},\n  #{{ sticky_header_dom_id }} * {\n    box-sizing: border-box;\n  }\n\n  #{{ sticky_header_dom_id }} {\n    position: relative;\n    width: 100%;\n    color: {{ sticky_header_text }};\n    background: {{ sticky_header_background }};\n    box-shadow: 0 1px 0 rgb(25 24 20 / 8%);\n  }\n\n  #{{ sticky_header_dom_id }} .ps-sticky-page-header__inner {\n    display: grid;\n    grid-template-columns: minmax(220px, 1fr) auto minmax(220px, 1fr);\n    align-items: center;\n    gap: clamp(32px, 4vw, 72px);\n    min-height: 88px;\n    padding-inline: max(var(--container-gutter, 20px), calc(50% - var(--container-max-width, 1600px) / 2));\n  }\n\n  #{{ sticky_header_dom_id }} .ps-sticky-page-header__logo,\n  #{{ sticky_header_dom_id }} .ps-sticky-page-header__nav-link {\n    color: inherit;\n    background-image: none !important;\n    border-bottom: 0 !important;\n    text-decoration: none !important;\n  }\n\n  #{{ sticky_header_dom_id }} .ps-sticky-page-header__nav-link:hover,\n  #{{ sticky_header_dom_id }} .ps-sticky-page-header__nav-link:focus,\n  #{{ sticky_header_dom_id }} .ps-sticky-page-header__nav-link:focus-visible {\n    background-image: none !important;\n    border-bottom: 0 !important;\n    text-decoration: none !important;\n  }\n\n  #{{ sticky_header_dom_id }} .ps-sticky-page-header__logo {\n    justify-self: start;\n    font-family: var(--text-font-family);\n    font-size: 27px;\n    font-style: normal;\n    font-weight: 400;\n    letter-spacing: .14em;\n    line-height: 1;\n    white-space: nowrap;\n  }\n\n  #{{ sticky_header_dom_id }} .ps-sticky-page-header__logo strong {\n    font-weight: 700;\n  }\n\n  #{{ sticky_header_dom_id }} .ps-sticky-page-header__nav {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    gap: clamp(32px, 3.25vw, 62px);\n  }\n\n  #{{ sticky_header_dom_id }} .ps-sticky-page-header__nav-link {\n    font-family: var(--text-font-family);\n    font-size: var(--text-sm);\n    font-style: normal;\n    font-weight: 600;\n    letter-spacing: .14em;\n    line-height: 1.2;\n    text-transform: uppercase;\n    white-space: nowrap;\n  }\n\n  #{{ sticky_header_dom_id }} .ps-sticky-page-header__nav-link {\n    position: relative;\n    padding-block: 12px;\n  }\n\n  #{{ sticky_header_dom_id }} .ps-sticky-page-header__nav-link::before,\n  #{{ sticky_header_dom_id }} .ps-sticky-page-header__nav-link::after {\n    content: none !important;\n    display: none !important;\n  }\n\n  #{{ sticky_header_dom_id }} .ps-sticky-page-header__apply {\n    justify-self: end;\n    height: auto !important;\n    min-height: 0 !important;\n    margin: 0;\n    padding: 16px 26px !important;\n    line-height: 1.1;\n    white-space: nowrap;\n  }\n\n  #{{ sticky_header_dom_id }} :is(a, button):focus-visible {\n    outline: 1px solid currentColor;\n    outline-offset: 4px;\n  }\n\n  @media screen and (max-width: 1249px) {\n    #{{ sticky_header_dom_id }} .ps-sticky-page-header__inner {\n      grid-template-columns: minmax(0, 1fr) auto;\n      gap: 12px;\n      min-height: 76px;\n    }\n\n    #{{ sticky_header_dom_id }} .ps-sticky-page-header__logo {\n      font-size: clamp(16px, 4.6vw, 26px);\n      letter-spacing: .11em;\n      overflow: hidden;\n      text-overflow: ellipsis;\n    }\n\n    #{{ sticky_header_dom_id }} .ps-sticky-page-header__nav {\n      display: none !important;\n    }\n\n    #{{ sticky_header_dom_id }} .ps-sticky-page-header__apply {\n      padding: 16px 18px !important;\n    }\n  }\n\n  @media screen and (max-width: 419px) {\n    #{{ sticky_header_dom_id }} .ps-sticky-page-header__inner {\n      gap: 6px;\n    }\n\n    #{{ sticky_header_dom_id }} .ps-sticky-page-header__logo {\n      font-size: 18px;\n      letter-spacing: .08em;\n    }\n  }\n\n  @media (prefers-reduced-motion: reduce) {\n    #{{ sticky_header_dom_id }} *,\n    #{{ sticky_header_dom_id }} *::before,\n    #{{ sticky_header_dom_id }} *::after {\n      scroll-behavior: auto !important;\n      transition-duration: .01ms !important;\n    }\n  }\n</style>\n\n<header id=\"{{ sticky_header_dom_id }}\" class=\"ps-sticky-page-header\" data-ps-sticky-page-header>\n  <div class=\"ps-sticky-page-header__inner\">\n    <a class=\"ps-sticky-page-header__logo\" href=\"{{ routes.root_url }}\" aria-label=\"{{ shop.name | escape }}\">\n      <span>{{ sticky_header_logo_first | escape }}</span><strong>{{ sticky_header_logo_second | escape }}</strong>\n    </a>\n\n    <nav id=\"{{ sticky_header_nav_id }}\" class=\"ps-sticky-page-header__nav\" aria-label=\"Page navigation\">\n      <a class=\"ps-sticky-page-header__nav-link\" href=\"{{ sticky_header_benefits_url }}\">{{ sticky_header_benefits_label | escape }}</a>\n      <a class=\"ps-sticky-page-header__nav-link\" href=\"{{ sticky_header_how_url }}\">{{ sticky_header_how_label | escape }}</a>\n      <a class=\"ps-sticky-page-header__nav-link\" href=\"{{ sticky_header_faq_url }}\">{{ sticky_header_faq_label | escape }}</a>\n      <a class=\"ps-sticky-page-header__nav-link\" href=\"{{ sticky_header_swatches_url }}\">{{ sticky_header_swatches_label | escape }}</a>\n    </nav>\n\n    <a class=\"button button--xl ps-sticky-page-header__apply\" href=\"{{ sticky_header_apply_url }}\">{{ sticky_header_apply_label | escape }}</a>\n  </div>\n</header>\n\n<script>\n  (() => {\n    const header = document.getElementById({{ sticky_header_dom_id | json }});\n\n    if (!header || header.dataset.initialized === 'true') return;\n\n    header.dataset.initialized = 'true';\n\n    const root = document.documentElement;\n    const originalVariables = {\n      headerHeight: root.style.getPropertyValue('--header-height'),\n      announcementHeight: root.style.getPropertyValue('--announcement-bar-height'),\n      stickyHeader: root.style.getPropertyValue('--sticky-header-enabled'),\n      stickyAnnouncement: root.style.getPropertyValue('--sticky-announcement-bar-enabled')\n    };\n\n    document.body.classList.add('ps-sticky-page-header-active');\n\n    const updateHeaderHeight = () => {\n      root.style.setProperty('--header-height', `${Math.ceil(header.getBoundingClientRect().height)}px`);\n      root.style.setProperty('--announcement-bar-height', '0px');\n      root.style.setProperty('--sticky-header-enabled', '1');\n      root.style.setProperty('--sticky-announcement-bar-enabled', '0');\n    };\n\n    const prepareAnchorTargets = () => {\n      header.querySelectorAll('a[href^=\"#\"]').forEach((link) => {\n        const targetName = link.getAttribute('href').slice(1);\n\n        if (!targetName || document.getElementById(targetName)) return;\n\n        const classTarget = document.querySelector(`.${CSS.escape(targetName)}`);\n        if (classTarget) classTarget.id = targetName;\n      });\n    };\n\n    window.addEventListener('resize', () => {\n      updateHeaderHeight();\n    }, { passive: true });\n\n    const resizeObserver = new ResizeObserver(updateHeaderHeight);\n    resizeObserver.observe(header);\n    prepareAnchorTargets();\n    updateHeaderHeight();\n\n    document.addEventListener('shopify:section:unload', (event) => {\n      if (event.detail.sectionId !== {{ section.id | json }}) return;\n\n      resizeObserver.disconnect();\n      document.body.classList.remove('ps-sticky-page-header-active');\n\n      const restoreVariable = (name, value) => {\n        if (value) root.style.setProperty(name, value);\n        else root.style.removeProperty(name);\n      };\n\n      restoreVariable('--header-height', originalVariables.headerHeight);\n      restoreVariable('--announcement-bar-height', originalVariables.announcementHeight);\n      restoreVariable('--sticky-header-enabled', originalVariables.stickyHeader);\n      restoreVariable('--sticky-announcement-bar-enabled', originalVariables.stickyAnnouncement);\n    }, { once: true });\n  })();\n</script>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "image_with_text_overlay_xfjkcj": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "subheading_b4xw9e": {
+          "type": "subheading",
+          "settings": {
+            "text": "BULLHOFF TRADE PROGRAM",
+            "subheading_color": "#ffffff"
+          }
+        },
+        "heading_Y7CUwB": {
+          "type": "heading",
+          "settings": {
+            "text": "Your vision. Our craft.",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_H9kWM6": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Exclusive trade pricing, priority service, and white-glove support - created for the professionals who shape beautiful spaces.</p>"
+          }
+        },
+        "liquid_tCxG7m": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "<div class=\"custom-buttons\">\n  <a href=\"/collections/all\" class=\"custom-btn custom-btn--dark\">\n    APPLY NOW\n  </a>\n\n  <a href=\"/pages/kontakt\" class=\"custom-btn custom-btn--outline\">\n    EXPLORE BENEFITS\n  </a>\n</div>\n\n<style>\n  .custom-buttons {\n    display: flex;\n    flex-direction: row;\n    gap: 16px;\n    justify-content: flex-start;\n    align-items: center;\n  }\n\n  .custom-buttons .custom-btn {\n    width: 220px;\n    height: 60px;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    padding: 0;\n    box-sizing: border-box;\n    border-radius: 8px;\n    font-size: 18px;\n    font-weight: 500;\n    white-space: nowrap;\n    text-decoration: none !important;\n    box-shadow: none !important;\n    background-image: none !important;\n  }\n\n  .custom-buttons .custom-btn--dark {\n    color: #ffffff !important;\n    background-color: #272727 !important;\n    border: 1px solid #272727;\n  }\n\n  .custom-buttons .custom-btn--outline {\n    color: #ffffff !important;\n    background-color: transparent !important;\n    border: 1px solid #ffffff;\n  }\n\n  .custom-buttons .custom-btn:hover,\n  .custom-buttons .custom-btn:focus,\n  .custom-buttons .custom-btn:active,\n  .custom-buttons .custom-btn:visited {\n    text-decoration: none !important;\n  }\n\n  .custom-buttons .custom-btn::before,\n  .custom-buttons .custom-btn::after {\n    content: none !important;\n    display: none !important;\n  }\n\n  @media screen and (max-width: 749px) {\n    .custom-buttons {\n      flex-direction: column;\n      align-items: flex-start;\n      justify-content: flex-start;\n      gap: 10px;\n    }\n\n    .custom-buttons .custom-btn {\n      width: fit-content !important;\n      min-width: 0;\n      max-width: 100%;\n      height: 50px;\n      padding: 0 24px;\n    }\n  }\n</style>"
+          }
+        },
+        "liquid_dGyhJ8": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "{%- liquid\n  assign item_1 = 'Free to join'\n  assign item_2 = 'No minimums'\n  assign item_3 = 'Approval within 1–2 business days'\n\n  assign bullet_color = '#FFFFFF'\n-%}\n\n<style>\n  #benefits-{{ section.id }} {\n    box-sizing: border-box;\n    width: 100%;\n    padding: 24px clamp(24px, 5.5vw, 56px) 24px 0;\n    color: inherit;\n  }\n\n  #benefits-{{ section.id }} .custom-benefits__list {\n    display: grid;\n    grid-template-columns: max-content max-content;\n    column-gap: clamp(36px, 5vw, 52px);\n    row-gap: 20px;\n    width: fit-content;\n    max-width: 100%;\n    margin: 0;\n    padding: 0;\n    list-style: none;\n  }\n\n  #benefits-{{ section.id }} .custom-benefits__item {\n    display: flex;\n    align-items: center;\n    gap: 17px;\n    margin: 0;\n    color: inherit;\n    font-family: var(--text-font-family);\n    font-size: var(--text-base);\n    font-style: var(--text-font-style);\n    font-weight: var(--text-font-weight);\n    line-height: 1.6;\n    letter-spacing: 0.04em;\n  }\n\n  #benefits-{{ section.id }} .custom-benefits__item::before {\n    content: \"\";\n    flex: 0 0 auto;\n    width: 8px;\n    height: 8px;\n    border-radius: 50%;\n    background: {{ bullet_color }};\n  }\n\n  #benefits-{{ section.id }} .custom-benefits__item:nth-child(3) {\n    grid-column: 1 / -1;\n  }\n\n  @media screen and (max-width: 699px) {\n    #benefits-{{ section.id }} {\n      padding: 24px 24px 24px 0;\n    }\n\n    #benefits-{{ section.id }} .custom-benefits__list {\n      grid-template-columns: max-content max-content;\n      column-gap: clamp(18px, 5vw, 28px);\n      row-gap: 16px;\n      width: fit-content;\n      max-width: 100%;\n    }\n\n    #benefits-{{ section.id }} .custom-benefits__item {\n      gap: 13px;\n      letter-spacing: 0.025em;\n    }\n\n    #benefits-{{ section.id }} .custom-benefits__item:nth-child(3) {\n      grid-column: 1 / -1;\n    }\n\n    #benefits-{{ section.id }} .custom-benefits__item::before {\n      width: 7px;\n      height: 7px;\n    }\n  }\n</style>\n\n<div id=\"benefits-{{ section.id }}\" class=\"custom-benefits\">\n  <ul class=\"custom-benefits__list\">\n    <li class=\"custom-benefits__item\">{{ item_1 | escape }}</li>\n    <li class=\"custom-benefits__item\">{{ item_2 | escape }}</li>\n    <li class=\"custom-benefits__item\">{{ item_3 | escape }}</li>\n  </ul>\n</div>"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_b4xw9e",
+        "heading_Y7CUwB",
+        "richtext_H9kWM6",
+        "liquid_tCxG7m",
+        "liquid_dGyhJ8"
+      ],
+      "custom_css": [
+        "@media (max-width: 768px) {.content-over-media {padding-top: 60px; } .prose {padding-bottom: 40px; }}"
+      ],
+      "name": "Image with text overlay",
+      "settings": {
+        "full_width": true,
+        "classname": "",
+        "allow_transparent_header": false,
+        "enable_parallax": false,
+        "image_size": "lg",
+        "image": "shopify://shop_images/0004_NewYork-Modern-HighFeet-Leather-U-Chaise-Sofa-Left_0004_ecru_00000_jpg_jpg.jpg",
+        "mobile_text_position": "place-self-center-start text-start",
+        "desktop_text_position": "sm:place-self-center-start sm:text-start",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 50
+      }
+    },
+    "impact_text_wYEMkE": {
+      "type": "impact-text",
+      "blocks": {
+        "item_apCaxp": {
+          "type": "item",
+          "settings": {
+            "title": "15%",
+            "subheading": "",
+            "content": "<p>STANDARD TRADE DISCOUNT</p>",
+            "button_text": "",
+            "button_url": "",
+            "animate_impact_text": false,
+            "animate_impact_text_duration": 2
+          }
+        },
+        "item_hfryLE": {
+          "type": "item",
+          "settings": {
+            "title": "48H",
+            "subheading": "",
+            "content": "<p>PRIORITY SWATCH DISPATCH</p>",
+            "button_text": "",
+            "button_url": "",
+            "animate_impact_text": false,
+            "animate_impact_text_duration": 2
+          }
+        },
+        "item_zdm8zA": {
+          "type": "item",
+          "settings": {
+            "title": "10-Year",
+            "subheading": "",
+            "content": "<p>WARRANTY ON EVERY PIECE</p>",
+            "button_text": "",
+            "button_url": "",
+            "animate_impact_text": false,
+            "animate_impact_text_duration": 2
+          }
+        },
+        "item_RBJUhp": {
+          "type": "item",
+          "settings": {
+            "title": "30,000+",
+            "subheading": "",
+            "content": "<p>CUSTOMER WORLDWIDE</p>",
+            "button_text": "",
+            "button_url": "",
+            "animate_impact_text": false,
+            "animate_impact_text_duration": 2
+          }
+        }
+      },
+      "block_order": [
+        "item_apCaxp",
+        "item_hfryLE",
+        "item_zdm8zA",
+        "item_RBJUhp"
+      ],
+      "custom_css": [
+        ".section-full {padding-top: 40px; padding-bottom: 40px; border-bottom: 2px solid #dcd4c2;}",
+        ".impact-text__content {font-size: 15px !important;}",
+        ".shape-line {background-color: #dcd4c2 !important;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "stack_mobile": true,
+        "mobile_layout": "metrics_grid",
+        "text_alignment": "start",
+        "impact_text_style": "fill",
+        "text_divider": "line",
+        "impact_text_size_ratio": 1,
+        "background": "#f6f1e9",
+        "background_gradient": "",
+        "heading_text_color": "{{ shop.brand.colors.primary[0].foreground }}",
+        "heading_gradient": "",
+        "text_color": "",
+        "mobile_grid_divider_color": "#d8d0bf",
+        "button_background": "",
+        "button_text_color": ""
+      }
+    },
+    "multi_column_843cgN": {
+      "type": "multi-column",
+      "blocks": {
+        "item_8qPYbX": {
+          "type": "item",
+          "settings": {
+            "image_dynamic": "",
+            "column_size": "3",
+            "eyebrow": "Pricing",
+            "title": "",
+            "title_dynamic": "",
+            "heading_tag": "h4",
+            "content": "<p><strong>Exclusive Trade Pricing</strong></p><p>A 15% trade discount on every order - plus enhanced pricing for volume, contract, and hospitality projects.</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "",
+            "link_url_dynamic": "",
+            "link_text": "",
+            "link_style": "link",
+            "whole_block_link": false,
+            "btn_background": "#f6f1e9",
+            "btn_text_color": ""
+          }
+        },
+        "item_DrUbVy": {
+          "type": "item",
+          "settings": {
+            "image_dynamic": "",
+            "column_size": "3",
+            "eyebrow": "",
+            "title": "Service",
+            "title_dynamic": "",
+            "heading_tag": "h4",
+            "content": "<p><strong>Dedicated Trade Concierge</strong></p><p>One point of contact from first sketch to final delivery. Direct line, fast answers, real product expertise.</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "",
+            "link_url_dynamic": "",
+            "link_text": "",
+            "link_style": "link",
+            "whole_block_link": false,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        },
+        "item_GpKaXY": {
+          "type": "item",
+          "settings": {
+            "image_dynamic": "",
+            "column_size": "3",
+            "eyebrow": "",
+            "title": "Materials",
+            "title_dynamic": "",
+            "heading_tag": "h4",
+            "content": "<p><strong>Priority Swatches & Sampling</strong></p><p>A complete material library for your studio - and expedited client swatches, shipped within 48 hours.</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "",
+            "link_url_dynamic": "",
+            "link_text": "",
+            "link_style": "link",
+            "whole_block_link": false,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        },
+        "item_BjnmmP": {
+          "type": "item",
+          "settings": {
+            "image_dynamic": "",
+            "column_size": "3",
+            "eyebrow": "",
+            "title": "Custom",
+            "title_dynamic": "",
+            "heading_tag": "h4",
+            "content": "<p><strong>Custom, Down to the Inch</strong></p><p>Made-to-order dimensions, 17 Italian leathers, 30+ performance fabrics. Send us a floor plan - we’ll confirm the fit.</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "",
+            "link_url_dynamic": "",
+            "link_text": "",
+            "link_style": "link",
+            "whole_block_link": false,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        },
+        "item_F4GzAb": {
+          "type": "item",
+          "settings": {
+            "image_dynamic": "",
+            "column_size": "3",
+            "eyebrow": "",
+            "title": "Resources",
+            "title_dynamic": "",
+            "heading_tag": "h4",
+            "content": "<p><strong>Specs, Renders & 3D Files</strong></p><p>Spec sheets, high-resolution imagery, and 3D models for client presentations that close the deal.</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "",
+            "link_url_dynamic": "",
+            "link_text": "",
+            "link_style": "link",
+            "whole_block_link": false,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        },
+        "item_DQKCKk": {
+          "type": "item",
+          "settings": {
+            "image_dynamic": "",
+            "column_size": "3",
+            "eyebrow": "",
+            "title": "Delivery",
+            "title_dynamic": "",
+            "heading_tag": "h4",
+            "content": "<p><strong>Client-Ready White Glove</strong></p><p>Free in-home white-glove delivery with sidemarks and PO numbers - to your client, your studio, or the job site.</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "",
+            "link_url_dynamic": "",
+            "link_text": "",
+            "link_style": "link",
+            "whole_block_link": false,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_8qPYbX",
+        "item_DrUbVy",
+        "item_GpKaXY",
+        "item_BjnmmP",
+        "item_F4GzAb",
+        "item_DQKCKk"
+      ],
+      "custom_css": [
+        ".section-full {padding-top: 80px !important; padding-bottom: 80px !important;}",
+        "@media (max-width: 768px) {.section-full {padding-top: 50px !important; padding-bottom: 50px !important; }}"
+      ],
+      "name": "Multi-column",
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "layout_style": "bordered_cards",
+        "enable_slides_autoplay": false,
+        "stack_on_mobile": true,
+        "sliding_on_desktop": false,
+        "gap": "small",
+        "text_alignment": "start",
+        "subheading": "WHY JOIN?",
+        "subheading_color": "#ac894c",
+        "title": "Benefits that work as hard as you do.",
+        "content": "<p>From the first swatch to the final installation - the Trade Program is built around your workflow, not the other way around.</p>",
+        "card_columns_desktop": "3",
+        "card_columns_mobile": "1",
+        "card_padding": 40,
+        "card_padding_mobile": 24,
+        "card_element_spacing": 10,
+        "custom_html_top_spacing": 20,
+        "card_background": "#f6f1e9",
+        "card_border_color": "#d8d0bf",
+        "card_border_width": 1,
+        "card_border_radius": 10,
+        "card_eyebrow_color": "#946b19",
+        "card_divider_color": "#d8d0bf",
+        "card_divider_width": 1,
+        "background": "#fcfaf5",
+        "background_gradient": "",
+        "text_color": "",
+        "desktop_slides_per_view": ""
+      }
+    },
+    "who_its_for_jMhBU7": {
+      "type": "who-its-for",
+      "blocks": {
+        "audience_CQTAkt": {
+          "type": "audience",
+          "settings": {
+            "title": "Interior Designers",
+            "text": "<p>Statement pieces your clients will love living with - and living on.</p>"
+          }
+        },
+        "audience_afDgxR": {
+          "type": "audience",
+          "settings": {
+            "title": "Architects",
+            "text": "<p>Furniture that honors your lines, with exact dimensions and full spec data.</p>"
+          }
+        },
+        "audience_mKjmp9": {
+          "type": "audience",
+          "settings": {
+            "title": "Home Stagers",
+            "text": "<p>Reliable timelines and finishes that photograph beautifully.</p>"
+          }
+        },
+        "audience_63KBYY": {
+          "type": "audience",
+          "settings": {
+            "title": "Real Estate & Developers",
+            "text": "<p>Consistent quality across units, with coordinated per-project deliveries.</p>"
+          }
+        },
+        "audience_gTygbR": {
+          "type": "audience",
+          "settings": {
+            "title": "Hospitality & Contract",
+            "text": "<p>Performance materials and contract pricing built for volume.</p>"
+          }
+        },
+        "audience_M66CFX": {
+          "type": "audience",
+          "settings": {
+            "title": "Media & Set Design",
+            "text": "<p>Sculptural silhouettes made for the camera.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "audience_CQTAkt",
+        "audience_afDgxR",
+        "audience_mKjmp9",
+        "audience_63KBYY",
+        "audience_gTygbR",
+        "audience_M66CFX"
+      ],
+      "custom_css": [
+        ".section-full {padding-top: 80px !important; padding-bottom: 80px !important;}",
+        "@media (max-width: 768px) {.section-full {padding-top: 50px !important; padding-bottom: 50px !important; }}"
+      ],
+      "name": "Who it's for – editorial",
+      "settings": {
+        "full_width": true,
+        "layout_style": "editorial-grid",
+        "show_header": true,
+        "eyebrow": "WHO IT'S FOR",
+        "heading": "Made for the people who make spaces beautiful.",
+        "show_items": true,
+        "show_footer": true,
+        "footer_text": "<p>Somewhere in between? <a href=\"/pages/contact\">Apply anyway</a> - every application is reviewed personally.</p>",
+        "footer_link_label": "",
+        "footer_link": "",
+        "background_color": "#14110d",
+        "text_color": "#f3eddf",
+        "item_text_color": "#c8c0b2",
+        "accent_color": "#ac894c",
+        "line_color": "#3a342a",
+        "line_width": 1,
+        "eyebrow_size": 14,
+        "eyebrow_letter_spacing": 14,
+        "eyebrow_uppercase": true,
+        "item_heading_size": 16,
+        "item_heading_size_mobile": 16,
+        "item_heading_line_height": 115,
+        "item_heading_letter_spacing": 12,
+        "item_heading_uppercase": true,
+        "body_line_height": 155,
+        "header_max_width": 1100,
+        "item_vertical_spacing_compact": 32,
+        "item_horizontal_spacing_compact": 48,
+        "item_title_column_width_compact": 150,
+        "item_column_gap_compact": 20,
+        "item_title_bottom_spacing": 14,
+        "eyebrow_bottom_spacing": 24,
+        "footer_top_spacing": 48,
+        "footer_alignment": "flex-start",
+        "item_vertical_spacing_mobile_compact": 24,
+        "item_title_spacing_mobile_compact": 8,
+        "item_horizontal_spacing_mobile_compact": 0
+      }
+    },
+    "media_with_text_yTiQke": {
+      "type": "media-with-text",
+      "blocks": {
+        "image_T3VAU6": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/bild0.jpg",
+            "media_custom_liquid": "",
+            "media_caption": "",
+            "media_caption_color": "",
+            "media_width": 45,
+            "media_position": "start",
+            "media_vertical_alignment": "center",
+            "text_position": "place-self-center-start text-start",
+            "icon": "none",
+            "icon_width": 48,
+            "subheading": "THE BULLHOFF STANDARD",
+            "subheading_color": "#ac894c",
+            "title": "Quality your clients will feel - for years.",
+            "place_heading_first": false,
+            "quote": "",
+            "quote_text_color": "",
+            "quote_mark_color": "#ac894c",
+            "quote_font_size": 32,
+            "quote_font_size_mobile": 24,
+            "quote_line_height": 145,
+            "content": "<p>Every Bullhoff sofa is handbuilt to order by masters of their craft: solid hardwood frames, certified Italian leathers, and performance fabrics selected for real life. It’s why we back every piece - trade or retail - with the same promise.</p><ul><li>Handbuilt to order - ships in 10–14 weeks</li><li>Certified Italian leathers & performance fabrics</li><li>10-year warranty on every sofa</li><li>100-day trial & free returns</li><li>Free white-glove delivery</li></ul>",
+            "attribution_name": "",
+            "attribution_role": "",
+            "attribution_name_color": "",
+            "attribution_role_color": "",
+            "bullet_icon": "shopify://shop_images/Check_a2b1e234-e0c7-494e-8b5f-4477d8763c53.svg",
+            "bullet_icon_width": 24,
+            "show_list_dividers": true,
+            "list_divider_color": "#dcd4c2",
+            "list_divider_width": 1,
+            "list_item_spacing": 20,
+            "link_text": "EXPLORE CRAFTMANSHIP",
+            "link_url": "shopify://pages/quality-and-craftsmanship",
+            "button_style": "underline",
+            "button_background": "#272727",
+            "button_text_color": "#272727",
+            "button_border_color": "",
+            "button_border_width": 0,
+            "button_underline_color": "#272727",
+            "link_text_2": "",
+            "link_url_2": "",
+            "button_2_style": "background",
+            "button_2_background": "",
+            "button_2_text_color": "",
+            "button_2_border_color": "",
+            "button_2_border_width": 0,
+            "button_2_underline_color": "",
+            "bottom_text": "",
+            "bottom_text_color": "",
+            "background": "#f6f1e9",
+            "background_gradient": "",
+            "text_color": "#272727",
+            "text_gradient": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_T3VAU6"
+      ],
+      "custom_css": [
+        ".section-full {padding-top: 80px !important; padding-bottom: 80px !important; background-color: #f6f1e9; border-bottom: 1px solid #dcd4c2;}",
+        "@media (max-width: 768px) {.section-full {padding-top: 50px !important; padding-bottom: 10px !important; } .media-with-text__content {padding-top: 20px; padding-left: 0px !important; }}",
+        ".media-with-text__buttons {margin-top: 0 !important; padding-top: 0 !important;}"
+      ],
+      "name": "Media with text",
+      "settings": {
+        "css_class": "",
+        "alternate_media_position": false,
+        "spacing": "small",
+        "full_width": false,
+        "mobile_full_width": false,
+        "content_spacing": 24,
+        "content_spacing_mobile": 24,
+        "button_spacing": 24,
+        "button_spacing_mobile": 24,
+        "action_spacing_adjustment": 12,
+        "action_spacing_adjustment_mobile": 8,
+        "mobile_media_position": "above",
+        "media_ratio": "8/9",
+        "mobile_media_ratio": "4/3",
+        "media_scale": 100
+      }
+    },
+    "multiple_images_with_text_4XFw4T": {
+      "type": "multiple-images-with-text",
+      "blocks": {
+        "item_QXXqbz": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Check_q4.jpg",
+            "free_position_mode": "auto",
+            "free_image_ratio": "4/5",
+            "free_image_ratio_mobile": "",
+            "free_image_layer": 1,
+            "free_image_width": 60,
+            "free_image_x": 20,
+            "free_image_y": 0,
+            "free_image_width_mobile": 60,
+            "free_image_x_mobile": 10,
+            "free_image_y_mobile": 0,
+            "image_rotation_degrees": -15,
+            "subheading": "TOOLS FOR YOUR STUDIO",
+            "subheading_color": "#ac894c",
+            "title": "Everything you need to present, specify, and sell.",
+            "content": "<p>From the first client meeting to the final walkthrough: build your material library with complete swatch kits, pull spec sheets and high-res imagery, and request 3D files for your renders. Working to a tricky floor plan? Send it over - you’ll get a sketch and a quote, down to the inch.</p><ul><li>Complete material library, free for your studio</li><li>Spec sheets, imagery & 3D models on request</li><li>Floor-plan check with sketch & offer</li></ul>",
+            "detail_heading_color": "#ac894c",
+            "detail_text_color": "#272727",
+            "detail_divider_color": "#ac894c",
+            "detail_divider_width": 1,
+            "detail_row_spacing": 18,
+            "detail_1_heading": "",
+            "detail_1_text": "",
+            "detail_2_heading": "",
+            "detail_2_text": "",
+            "detail_3_heading": "",
+            "detail_3_text": "",
+            "detail_4_heading": "",
+            "detail_4_text": "",
+            "bullet_icon": "shopify://shop_images/Check_a2b1e234-e0c7-494e-8b5f-4477d8763c53.svg",
+            "bullet_icon_width": 24,
+            "show_list_dividers": true,
+            "list_divider_color": "#dcd4c2",
+            "list_divider_width": 1,
+            "list_item_spacing": 20,
+            "hide_list_markers": false,
+            "style_list_labels": false,
+            "list_label_color": "",
+            "button_url": "shopify://pages/free-swatches",
+            "button_text": "GET FREE SWATCHES",
+            "button_style": "underline",
+            "button_text_color": "#272727",
+            "button_underline_color": "#272727",
+            "button_2_url": "#",
+            "button_2_text": "",
+            "button_2_text_color": "",
+            "button_2_underline_color": "#272727",
+            "buttons_layout": "stacked",
+            "text_position_mobile": "center",
+            "enable_side_space": false
+          }
+        },
+        "item_XjMjcE": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/years_ahead.jpg",
+            "free_position_mode": "auto",
+            "free_image_ratio": "1/1",
+            "free_image_ratio_mobile": "",
+            "free_image_layer": 1,
+            "free_image_width": 40,
+            "free_image_x": 20,
+            "free_image_y": 0,
+            "free_image_width_mobile": 40,
+            "free_image_x_mobile": 10,
+            "free_image_y_mobile": 0,
+            "image_rotation_degrees": 1.5,
+            "subheading": "",
+            "subheading_color": "",
+            "title": "",
+            "content": "",
+            "detail_heading_color": "",
+            "detail_text_color": "",
+            "detail_divider_color": "#d8d0bf",
+            "detail_divider_width": 1,
+            "detail_row_spacing": 18,
+            "detail_1_heading": "",
+            "detail_1_text": "",
+            "detail_2_heading": "",
+            "detail_2_text": "",
+            "detail_3_heading": "",
+            "detail_3_text": "",
+            "detail_4_heading": "",
+            "detail_4_text": "",
+            "bullet_icon_width": 16,
+            "show_list_dividers": false,
+            "list_divider_color": "#d8d0bf",
+            "list_divider_width": 1,
+            "list_item_spacing": 20,
+            "hide_list_markers": false,
+            "style_list_labels": false,
+            "list_label_color": "",
+            "button_url": "",
+            "button_text": "",
+            "button_style": "background",
+            "button_text_color": "",
+            "button_underline_color": "",
+            "button_2_url": "",
+            "button_2_text": "",
+            "button_2_text_color": "",
+            "button_2_underline_color": "",
+            "buttons_layout": "stacked",
+            "text_position_mobile": "center",
+            "enable_side_space": false
+          }
+        }
+      },
+      "block_order": [
+        "item_QXXqbz",
+        "item_XjMjcE"
+      ],
+      "custom_css": [
+        ".section-full {padding-top: 80px !important; padding-bottom: 80px !important; border-bottom: 1px solid #dcd4c2;}",
+        "@media (max-width: 768px) {.section-full {padding-top: 50px !important; padding-bottom: 50px !important; } .media-with-text__content {padding-top: 20px; padding-left: 10px !important; }}"
+      ],
+      "settings": {
+        "css_class": "about-page-mupltiple-images-w-text",
+        "full_width": true,
+        "layout_style": "free_position",
+        "editorial_primary_width": 60,
+        "editorial_secondary_width": 40,
+        "editorial_secondary_offset": 200,
+        "editorial_image_radius": 10,
+        "free_canvas_height": 600,
+        "free_canvas_height_mobile": 280,
+        "images_layout": "stacked",
+        "image_ratio": "1/1",
+        "image_ratio_mobile": "",
+        "text_position": "multiple-images-with-text-left-text",
+        "collage_images_alignment": "shifted",
+        "button_spacing": 24,
+        "button_spacing_mobile": 24,
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "button_background": "#272727",
+        "button_text_color": "#ffffff"
+      }
+    },
+    "multiple_images_with_text_KiFxnf": {
+      "type": "multiple-images-with-text",
+      "blocks": {
+        "item_UYGEym": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Los-Angeles_0001_oyster.black-right.jpg",
+            "free_position_mode": "auto",
+            "free_image_ratio": "3/4",
+            "free_image_ratio_mobile": "",
+            "free_image_layer": 1,
+            "free_image_width": 70,
+            "free_image_x": 20,
+            "free_image_y": 0,
+            "free_image_width_mobile": 78,
+            "free_image_x_mobile": 10,
+            "free_image_y_mobile": 0,
+            "image_rotation_degrees": -15,
+            "subheading": "TOOLS FOR YOUR STUDIO",
+            "subheading_color": "",
+            "title": "Everything you need to present, specify, and sell.",
+            "content": "<p>From the first client meeting to the final walkthrough: build your material library with complete swatch kits, pull spec sheets and high-res imagery, and request 3D files for your renders. Working to a tricky floor plan? Send it over - you’ll get a sketch and a quote, down to the inch.</p><ul><li>Complete material library, free for your studio</li><li>Spec sheets, imagery & 3D models on request</li><li>Floor-plan check with sketch & offer</li></ul>",
+            "detail_heading_color": "",
+            "detail_text_color": "",
+            "detail_divider_color": "#d8d0bf",
+            "detail_divider_width": 1,
+            "detail_row_spacing": 18,
+            "detail_1_heading": "",
+            "detail_1_text": "",
+            "detail_2_heading": "",
+            "detail_2_text": "",
+            "detail_3_heading": "",
+            "detail_3_text": "",
+            "detail_4_heading": "",
+            "detail_4_text": "",
+            "bullet_icon": "shopify://shop_images/check-icon.svg",
+            "bullet_icon_width": 16,
+            "show_list_dividers": true,
+            "list_divider_color": "#dddddd",
+            "list_divider_width": 1,
+            "list_item_spacing": 20,
+            "hide_list_markers": false,
+            "style_list_labels": false,
+            "list_label_color": "",
+            "button_url": "shopify://pages/free-swatches",
+            "button_text": "Get Free Swatches",
+            "button_style": "background",
+            "button_text_color": "",
+            "button_underline_color": "",
+            "button_2_url": "",
+            "button_2_text": "",
+            "button_2_text_color": "",
+            "button_2_underline_color": "",
+            "buttons_layout": "stacked",
+            "text_position_mobile": "center",
+            "enable_side_space": false
+          }
+        },
+        "item_c3fVzN": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Square_0012_Leather-Conf-Big_White2b-comfort.jpg",
+            "free_position_mode": "auto",
+            "free_image_ratio": "3/4",
+            "free_image_ratio_mobile": "",
+            "free_image_layer": 1,
+            "free_image_width": 70,
+            "free_image_x": 20,
+            "free_image_y": 0,
+            "free_image_width_mobile": 78,
+            "free_image_x_mobile": 10,
+            "free_image_y_mobile": 0,
+            "image_rotation_degrees": 1.5,
+            "subheading": "",
+            "subheading_color": "",
+            "title": "",
+            "content": "",
+            "detail_heading_color": "",
+            "detail_text_color": "",
+            "detail_divider_color": "#d8d0bf",
+            "detail_divider_width": 1,
+            "detail_row_spacing": 18,
+            "detail_1_heading": "",
+            "detail_1_text": "",
+            "detail_2_heading": "",
+            "detail_2_text": "",
+            "detail_3_heading": "",
+            "detail_3_text": "",
+            "detail_4_heading": "",
+            "detail_4_text": "",
+            "bullet_icon_width": 16,
+            "show_list_dividers": false,
+            "list_divider_color": "#d8d0bf",
+            "list_divider_width": 1,
+            "list_item_spacing": 20,
+            "hide_list_markers": false,
+            "style_list_labels": false,
+            "list_label_color": "",
+            "button_url": "",
+            "button_text": "",
+            "button_style": "background",
+            "button_text_color": "",
+            "button_underline_color": "",
+            "button_2_url": "",
+            "button_2_text": "",
+            "button_2_text_color": "",
+            "button_2_underline_color": "",
+            "buttons_layout": "stacked",
+            "text_position_mobile": "center",
+            "enable_side_space": false
+          }
+        }
+      },
+      "block_order": [
+        "item_UYGEym",
+        "item_c3fVzN"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "a {padding: 0 !important; text-decoration: underline; background-color: #ffffff;}",
+        ".section-full {padding-top: 80px; padding-bottom: 80px;}"
+      ],
+      "settings": {
+        "css_class": "about-page-mupltiple-images-w-text",
+        "full_width": true,
+        "layout_style": "standard",
+        "editorial_primary_width": 58,
+        "editorial_secondary_width": 52,
+        "editorial_secondary_offset": 96,
+        "editorial_image_radius": 14,
+        "free_canvas_height": 760,
+        "free_canvas_height_mobile": 560,
+        "images_layout": "collage",
+        "image_ratio": "",
+        "image_ratio_mobile": "",
+        "text_position": "multiple-images-with-text-left-text",
+        "collage_images_alignment": "shifted",
+        "button_spacing": 24,
+        "button_spacing_mobile": 24,
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "button_background": "#ffffff",
+        "button_text_color": "#222222"
+      }
+    },
+    "rich_text_KejnVA": {
+      "type": "rich-text",
+      "blocks": {
+        "subheading_8U7J7h": {
+          "type": "subheading",
+          "settings": {
+            "css_class": "",
+            "text": "HOW IT WORKS",
+            "subheading_color": "#ac894c"
+          }
+        },
+        "heading_3bWpXg": {
+          "type": "heading",
+          "settings": {
+            "css_class": "",
+            "text": "Three steps. Two minutes.",
+            "heading_tag": "h1",
+            "text_color": "",
+            "gradient": ""
+          }
+        }
+      },
+      "block_order": [
+        "subheading_8U7J7h",
+        "heading_3bWpXg"
+      ],
+      "custom_css": [
+        ".section-full {padding-top: 80px !important; padding-bottom: 60px !important;}",
+        "@media (max-width: 768px) {.section-full {padding-top: 50px !important; padding-bottom: 40px !important; }}"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "content_width": "small",
+        "text_position": "start",
+        "background": "#f5f1e8",
+        "background_gradient": "",
+        "text_color": "",
+        "enable_side_space": false
+      }
+    },
+    "how_it_works_FMzNzq": {
+      "type": "how-it-works",
+      "blocks": {
+        "step_DyE4nd": {
+          "type": "step",
+          "settings": {
+            "number": "01",
+            "label": "Apply online",
+            "description": "<p>Tell us about your studio and share one professional credential. It takes about two minutes.</p>"
+          }
+        },
+        "step_VBgTTz": {
+          "type": "step",
+          "settings": {
+            "number": "02",
+            "label": "Get approved",
+            "description": "<p>We review every application personally and respond within 1–2 business days.</p>"
+          }
+        },
+        "step_47mR33": {
+          "type": "step",
+          "settings": {
+            "number": "03",
+            "label": "Start creating",
+            "description": "<p>Your trade pricing goes live, your concierge reaches out, and your material library ships.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "step_DyE4nd",
+        "step_VBgTTz",
+        "step_47mR33"
+      ],
+      "name": "How it works",
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "subheading": "",
+        "heading": "",
+        "heading_size": "h1",
+        "header_max_width": 1100,
+        "subheading_bottom_spacing_compact": 24,
+        "subheading_uppercase": true,
+        "subheading_letter_spacing": 18,
+        "columns_desktop": 3,
+        "columns_mobile": "1",
+        "column_gap_compact": 32,
+        "row_gap_compact": 32,
+        "heading_to_steps_spacing_compact": 48,
+        "step_top_padding_compact": 24,
+        "number_italic": true,
+        "number_size": 68,
+        "number_bottom_spacing_compact": 16,
+        "label_bottom_spacing_compact": 8,
+        "description_line_height": 155,
+        "heading_to_steps_spacing_mobile_compact": 32,
+        "column_gap_mobile_compact": 16,
+        "row_gap_mobile_compact": 32,
+        "step_top_padding_mobile_compact": 24,
+        "number_size_mobile": 52,
+        "number_bottom_spacing_mobile_compact": 12,
+        "background": "#f5f1e8",
+        "background_gradient": "",
+        "text_color": "#171612",
+        "heading_color": "#171612",
+        "subheading_color": "#9a6e17",
+        "number_color": "#9a6e17",
+        "label_color": "#171612",
+        "description_color": "#554f46",
+        "line_color": "#272727",
+        "line_width": 1.5
+      }
+    },
+    "multi_column_LTLrXb": {
+      "type": "multi-column",
+      "blocks": {
+        "item_W7AU9z": {
+          "type": "item",
+          "settings": {
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "15%",
+            "title_dynamic": "",
+            "heading_tag": "h4",
+            "content": "<p>STANDARD TRADE DISCOUNT</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "",
+            "link_url_dynamic": "",
+            "link_text": "",
+            "link_style": "link",
+            "whole_block_link": false,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        },
+        "item_rMaYCN": {
+          "type": "item",
+          "settings": {
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "48h",
+            "title_dynamic": "",
+            "heading_tag": "h4",
+            "content": "<p>PRIORITY SWATCH DISPATCH</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "",
+            "link_url_dynamic": "",
+            "link_text": "",
+            "link_style": "link",
+            "whole_block_link": false,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        },
+        "item_ixQhtW": {
+          "type": "item",
+          "settings": {
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "10-Year",
+            "title_dynamic": "",
+            "heading_tag": "h4",
+            "content": "<p>WARRANTY ON EVERY PIECE</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "",
+            "link_url_dynamic": "",
+            "link_text": "",
+            "link_style": "link",
+            "whole_block_link": false,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        },
+        "item_znJWBX": {
+          "type": "item",
+          "settings": {
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "30,000+",
+            "title_dynamic": "",
+            "heading_tag": "h4",
+            "content": "<p>CUSTOMER WORLDWIDE</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "",
+            "link_url_dynamic": "",
+            "link_text": "",
+            "link_style": "link",
+            "whole_block_link": false,
+            "btn_background": "",
+            "btn_text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_W7AU9z",
+        "item_rMaYCN",
+        "item_ixQhtW",
+        "item_znJWBX"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".h4 {font-size: 4vw !important; font-weight: 1000;}",
+        ".multi-column__item {border-right: 1px solid #dddddd;}",
+        ".multi-column__item:nth-child(4) {border: none !important;}",
+        ".section-full {padding: 60px 40px;}"
+      ],
+      "name": "Multi-column",
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "layout_style": "standard",
+        "enable_slides_autoplay": false,
+        "stack_on_mobile": true,
+        "sliding_on_desktop": false,
+        "gap": "small",
+        "text_alignment": "start",
+        "subheading": "",
+        "subheading_color": "",
+        "title": "",
+        "content": "",
+        "card_columns_desktop": "3",
+        "card_columns_mobile": "1",
+        "card_padding": 40,
+        "card_padding_mobile": 24,
+        "card_element_spacing": 4,
+        "custom_html_top_spacing": 20,
+        "card_background": "#f5f1e8",
+        "card_border_color": "#d8d0bf",
+        "card_border_width": 1,
+        "card_border_radius": 2,
+        "card_eyebrow_color": "#946b19",
+        "card_divider_color": "#d8d0bf",
+        "card_divider_width": 1,
+        "background": "#f9f9f9",
+        "background_gradient": "",
+        "text_color": "",
+        "desktop_slides_per_view": ""
+      }
+    },
+    "rich_text_pzRENk": {
+      "type": "rich-text",
+      "blocks": {
+        "subheading_QatfJK": {
+          "type": "subheading",
+          "settings": {
+            "css_class": "",
+            "text": "TRADE VOICES",
+            "subheading_color": "#ac894c"
+          }
+        },
+        "heading_P9WfxV": {
+          "type": "heading",
+          "settings": {
+            "css_class": "",
+            "text": "Partners who create with us.",
+            "heading_tag": "h1",
+            "text_color": "",
+            "gradient": ""
+          }
+        }
+      },
+      "block_order": [
+        "subheading_QatfJK",
+        "heading_P9WfxV"
+      ],
+      "custom_css": [
+        ".section-full {padding-top: 80px !important; padding-bottom: 20px !important;}",
+        "@media (max-width: 768px) {.section-full {padding-top: 50px !important; padding-bottom: 20px !important; }}"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "content_width": "small",
+        "text_position": "start",
+        "background": "#ede6d8",
+        "background_gradient": "",
+        "text_color": "",
+        "enable_side_space": false
+      }
+    },
+    "testimonials_ge4qLD": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial_B8JrM8": {
+          "type": "testimonial",
+          "settings": {
+            "show_rating": true,
+            "rating": 5,
+            "rating_label": "",
+            "author": "Sarah M.",
+            "author_details": "Interior Designer, Austin, TX",
+            "show_author_below": true,
+            "date": "",
+            "title": "",
+            "content": "<p>The 48-hour swatches and custom sizing have made Bullhoff my first call for client living rooms. Their team even coordinates directly with my receiver.</p>"
+          }
+        },
+        "testimonial_rkdpaB": {
+          "type": "testimonial",
+          "settings": {
+            "show_rating": true,
+            "rating": 5,
+            "rating_label": "",
+            "author": "Daniel R.",
+            "author_details": "Developer, Miami, FL",
+            "show_author_below": true,
+            "date": "",
+            "title": "",
+            "content": "<p>Eight units, one contact. Specs, finishes, and delivery windows - all handled without a single follow-up email from my side.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_B8JrM8",
+        "testimonial_rkdpaB"
+      ],
+      "custom_css": [
+        ".section-full {padding-top: 20px !important; padding-bottom: 80px !important;}",
+        ".testimonial {min-height: 220px !important; border: 1px solid #dcd4c2;}",
+        "@media (max-width: 768px) {.section-full {padding-top: 20px !important; padding-bottom: 50px !important; } .testimonial {min-height: 100px !important; }}"
+      ],
+      "name": "Testimonials",
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "stack_testimonials": true,
+        "stretch_cards_desktop": false,
+        "align_cards_left_desktop": true,
+        "card_max_width": 500,
+        "stack_on_mobile": true,
+        "readmore_text": "",
+        "attribution_text_size": "small",
+        "attribution_uppercase": true,
+        "attribution_letter_spacing": 10,
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "link_url": "",
+        "link_text": "",
+        "background": "#ede6d8",
+        "background_gradient": "",
+        "text_color": "",
+        "star_color": "#ac894c",
+        "heading_color": "",
+        "heading_gradient": "",
+        "testimonial_card_background": "#fcfaf5",
+        "testimonial_card_text_color": "",
+        "attribution_name_color": "",
+        "attribution_details_color": ""
+      }
+    },
+    "b2b_signup_form_NbUQLe": {
+      "type": "b2b-signup-form",
+      "blocks": {
+        "forms_inline_tUFQHW": {
+          "type": "shopify://apps/forms/blocks/inline/8744a304-fcb1-4347-b211-bb6b4759a76a",
+          "settings": {
+            "form_id": "1124403",
+            "text_color": "#272727",
+            "button_background_color": "#272727",
+            "button_label_color": "#ffffff",
+            "links_color": "#272727",
+            "errors_color": "#aa2826",
+            "text_alignment": "center",
+            "form_alignment": "center",
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "padding_right": 0,
+            "padding_left": 0
+          }
+        },
+        "powerful_form_builder_app_block_ifd7ag": {
+          "type": "shopify://apps/powerful-form-builder/blocks/app-block/e4bcb1eb-35b2-42e6-bc37-bfe0e1542c9d",
+          "disabled": true,
+          "settings": {
+            "shortcode": "<div class=\"globo-formbuilder\" data-id=\"MTYxOTEx\"></div>"
+          }
+        }
+      },
+      "block_order": [
+        "forms_inline_tUFQHW",
+        "powerful_form_builder_app_block_ifd7ag"
+      ],
+      "name": "B2B-SignUp-Form",
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "content_max_width": 1200,
+        "subheading": "JOIN THE PROGRAM",
+        "heading": "Apply in two\nminutes.",
+        "heading_size": "h1",
+        "content": "<p>Free to join, no minimums, no annual targets. Just better pricing - and a partner who makes you look good.</p>",
+        "content_spacing": 24,
+        "content_spacing_mobile": 24,
+        "benefit_1": "15% trade discount on every order",
+        "benefit_2": "Dedicated trade concierge",
+        "benefit_3": "Priority swatches within 48 hours",
+        "benefit_4": "Net-30 terms & tax-exempt processing available",
+        "benefit_5": "Sidemarks, PO numbers & job-site delivery",
+        "benefit_6": "",
+        "bullet_icon": "shopify://shop_images/Check_a2b1e234-e0c7-494e-8b5f-4477d8763c53.svg",
+        "bullet_icon_width": 16,
+        "show_list_dividers": true,
+        "list_divider_color": "#d8d0bf",
+        "list_divider_width": 1,
+        "list_item_spacing": 20,
+        "show_contact_card": true,
+        "contact_heading": "PREFER TO TALK IT THROUGH?",
+        "phone": "+1 (302) 532-2563",
+        "email": "trade@premium-sofas.com",
+        "contact_hours": "Mon–Fri 9am–8pm (ET) · Sat 10am–5pm (ET)",
+        "form_source": "app",
+        "form_embed": "",
+        "business_type_placeholder": "Select your field",
+        "business_type_options": "Interior designer,Architect,Home stager,Real estate developer,Hospitality,Media or set designer,Other",
+        "certificate_note": "Optional — you can also email documents after applying.",
+        "privacy_policy_url": "",
+        "submit_label": "SUBMIT APPLICATION",
+        "response_note": "We typically respond within 1–2 business days.",
+        "success_message": "Thank you. We have received your application and will be in touch shortly.",
+        "background": "#f5f1e8",
+        "background_gradient": "",
+        "text_color": "#272727",
+        "form_background": "#fbfaf7",
+        "border_color": "#d8d0bf",
+        "accent_color": "#AC894C",
+        "button_background": "#272727",
+        "button_text_color": "#ffffff",
+        "button_border_radius": 0
+      }
+    },
+    "178749180672905582": {
+      "type": "apps",
+      "blocks": {
+        "forms_inline_TzjRKk": {
+          "type": "shopify://apps/forms/blocks/inline/8744a304-fcb1-4347-b211-bb6b4759a76a",
+          "settings": {
+            "form_id": "1124403",
+            "text_color": "#202020",
+            "button_background_color": "#202020",
+            "button_label_color": "#ffffff",
+            "links_color": "#1878b9",
+            "errors_color": "#e02229",
+            "text_alignment": "center",
+            "form_alignment": "center",
+            "padding_top": 0,
+            "padding_bottom": 24,
+            "padding_right": 0,
+            "padding_left": 0
+          }
+        }
+      },
+      "block_order": [
+        "forms_inline_TzjRKk"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false,
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "1788086911aa7fc9fd": {
+      "type": "apps",
+      "blocks": {
+        "powerful_form_builder_app_block_WhFkMA": {
+          "type": "shopify://apps/powerful-form-builder/blocks/app-block/e4bcb1eb-35b2-42e6-bc37-bfe0e1542c9d",
+          "settings": {
+            "shortcode": "<div class=\"globo-formbuilder\" data-id=\"MTYxOTEx\"></div>"
+          }
+        }
+      },
+      "block_order": [
+        "powerful_form_builder_app_block_WhFkMA"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false,
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "rich_text_NxnMC6": {
+      "type": "rich-text",
+      "blocks": {
+        "subheading_ygNkwk": {
+          "type": "subheading",
+          "settings": {
+            "css_class": "",
+            "text": "Good to know",
+            "subheading_color": "#ac894c"
+          }
+        },
+        "heading_9xnBkp": {
+          "type": "heading",
+          "settings": {
+            "css_class": "",
+            "text": "Questions, answered.",
+            "heading_tag": "h1",
+            "text_color": "",
+            "gradient": ""
+          }
+        }
+      },
+      "block_order": [
+        "subheading_ygNkwk",
+        "heading_9xnBkp"
+      ],
+      "custom_css": [
+        ".section-full {padding-top: 80px !important; padding-bottom: 0 !important;}",
+        "@media (max-width: 768px) {.section-full {padding-top: 50px !important; padding-bottom: 0px !important; }}"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "content_width": "small",
+        "text_position": "start",
+        "background": "#fcfaf5",
+        "background_gradient": "",
+        "text_color": "",
+        "enable_side_space": false
+      }
+    },
+    "faq_fLB69W": {
+      "type": "faq",
+      "blocks": {
+        "item_czpY4k": {
+          "type": "item",
+          "settings": {
+            "unique_id": "",
+            "title": "Who qualifies for the Trade Program?",
+            "content": "<p>Practicing professionals in interior design, architecture, home staging, real estate development, hospitality, and media or set design. One business credential is all we need - an EIN, resale certificate, professional license, or a membership such as ASID, AIA, IIDA, or NKBA.</p>",
+            "custom_content": "",
+            "is_comfort_tab": false,
+            "font_size": 18,
+            "font_size_text": 18
+          }
+        },
+        "item_jxMEqh": {
+          "type": "item",
+          "settings": {
+            "unique_id": "",
+            "title": "How much is the trade discount?",
+            "content": "<p>Approved partners receive a 15% trade discount on all orders, including fully custom configurations. For volume, contract, and hospitality projects, enhanced project pricing is available on request.</p>",
+            "custom_content": "",
+            "is_comfort_tab": false,
+            "font_size": 18,
+            "font_size_text": 18
+          }
+        },
+        "item_XHknQt": {
+          "type": "item",
+          "settings": {
+            "unique_id": "",
+            "title": "Can trade pricing be combined with promotions?",
+            "content": "<p>Trade pricing applies to our everyday prices. During sitewide promotions, we’ll always honor whichever price is better for you - you never lose out by being a member.</p>",
+            "custom_content": "",
+            "is_comfort_tab": false,
+            "font_size": 18,
+            "font_size_text": 18
+          }
+        },
+        "item_P3tqTp": {
+          "type": "item",
+          "settings": {
+            "unique_id": "",
+            "title": "Do you offer net terms or tax-exempt purchasing?",
+            "content": "<p>Yes. Established partners can request Net-30 payment terms, and we process tax-exempt orders with a valid resale certificate on file.</p>",
+            "custom_content": "",
+            "is_comfort_tab": false,
+            "font_size": 18,
+            "font_size_text": 18
+          }
+        },
+        "item_798mAP": {
+          "type": "item",
+          "settings": {
+            "unique_id": "",
+            "title": "Can you deliver to job sites or receivers?",
+            "content": "<p>Absolutely. Our free white-glove service delivers to your client’s home, your studio, a receiving warehouse, or the job site - with sidemarks and PO numbers on every order and delivery.</p>",
+            "custom_content": "",
+            "is_comfort_tab": false,
+            "font_size": 18,
+            "font_size_text": 18
+          }
+        },
+        "item_TgdU8B": {
+          "type": "item",
+          "settings": {
+            "unique_id": "",
+            "title": "What about custom dimensions or special requests?",
+            "content": "<p>Every Bullhoff is made to order, and we build down to the inch. Send us a floor plan or your specs and you’ll receive a sketch and a quote. Special configurations, finishes, and COM inquiries are welcome.</p>",
+            "custom_content": "",
+            "is_comfort_tab": false,
+            "font_size": 18,
+            "font_size_text": 18
+          }
+        },
+        "item_EArkFk": {
+          "type": "item",
+          "settings": {
+            "unique_id": "",
+            "title": "Do the 100-Day Trial and 10-Year Warranty apply to trade orders?",
+            "content": "<p>Yes - every Bullhoff sofa ships with the same guarantees, whether it’s a retail or a trade order: a 100-day trial, free returns, and our 10-year warranty.</p>",
+            "custom_content": "",
+            "is_comfort_tab": false,
+            "font_size": 18,
+            "font_size_text": 18
+          }
+        }
+      },
+      "block_order": [
+        "item_czpY4k",
+        "item_jxMEqh",
+        "item_XHknQt",
+        "item_P3tqTp",
+        "item_798mAP",
+        "item_TgdU8B",
+        "item_EArkFk"
+      ],
+      "custom_css": [
+        ".section-full {padding-top: 20px !important; padding-bottom: 80px !important;}",
+        "@media (max-width: 768px) {.section-full {padding-top: 20px !important; padding-bottom: 50px !important; }}"
+      ],
+      "name": "FAQ",
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "layout_style": "editorial",
+        "editorial_intro_spacing_compact": 8,
+        "editorial_header_to_items_spacing_compact": 16,
+        "editorial_item_vertical_spacing_compact": 24,
+        "editorial_footer_spacing_compact": 40,
+        "editorial_intro_spacing_mobile_compact": 8,
+        "editorial_header_to_items_spacing_mobile_compact": 12,
+        "editorial_item_vertical_spacing_mobile_compact": 20,
+        "editorial_footer_spacing_mobile_compact": 32,
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "team_avatar_width": 50,
+        "support_hours": "",
+        "answer_time": "",
+        "button_text": "",
+        "button_url": "",
+        "text_position": "center",
+        "background": "#fcfaf5",
+        "background_gradient": "",
+        "text_color": "",
+        "subheading_color": "#ac894c",
+        "heading_color": "",
+        "editorial_accent_color": "#ac894c",
+        "editorial_divider_color": "#ded5c5",
+        "heading_gradient": "",
+        "button_background": "",
+        "button_text_color": "",
+        "accordion_background": "",
+        "accordion_text_color": ""
+      }
+    },
+    "rich_text_xVRiXm": {
+      "type": "rich-text",
+      "blocks": {
+        "richtext_aqnfBg": {
+          "type": "richtext",
+          "settings": {
+            "css_class": "",
+            "content": "<p>Anything else? Write us at <a href=\"mailto:trade@premium-sofas.com\">trade@premium-sofas.com</a> - a real person answers or welcome customers to your store.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "richtext_aqnfBg"
+      ],
+      "custom_css": [
+        ".section-full {margin-top: 0px !important; padding-top: 0px !important; padding-bottom: 80px !important;}"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "content_width": "small",
+        "text_position": "center",
+        "background": "#fcfaf5",
+        "background_gradient": "",
+        "text_color": "",
+        "enable_side_space": false
+      }
+    },
+    "image_with_text_overlay_cfLUWN": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "subheading_VKqx44": {
+          "type": "subheading",
+          "settings": {
+            "text": "BULLHOFF TRADE PROGRAMM",
+            "subheading_color": "#ffffff"
+          }
+        },
+        "heading_PgVUAD": {
+          "type": "heading",
+          "settings": {
+            "text": "Let’s make your next project feel like Sunday.",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_WXxHJ3": {
+          "type": "richtext",
+          "settings": {
+            "content": "<p>Join today - free, fast, and built around the way you work.</p>"
+          }
+        },
+        "liquid_3yL86w": {
+          "type": "liquid",
+          "disabled": true,
+          "settings": {
+            "liquid": "<div style=\"display:flex; gap:16px; justify-content:flex-start;\">\n  <a href=\"/collections/all\"\n     style=\"display:inline-block; padding:14px 40px; background:#2b2b2b; color:#fff; text-decoration:none; border-radius:8px;\">\n    APPLY NOW\n  </a>\n\n  <a href=\"/pages/kontakt\"\n     style=\"display:inline-block; padding:14px 40px; background: transparent; color:#FFFFFF; text-decoration:none; border-radius:8px;\nborder: 1px solid #FFFFFF;\">\n    EXPLORE BENEFITS\n  </a>\n</div>\n\n<style>\n.custom-buttons{\n  display:flex;\n  gap:20px;\n  justify-content:flex-start;\n}\n\n.custom-btn{\n  width:220px;\n  height:60px;\n\n  display:flex;\n  align-items:center;\n  justify-content:center;\n\n  text-decoration:none;\n  border-radius:8px;\n\n  font-size:18px;\n  font-weight:500;\n\n  box-sizing:border-box;\n}\n\n.custom-btn.dark{\n  background:#2d2d2d;\n  color:#fff;\n}\n\n.custom-btn.light{\n  background:#e9e2d8;\n  color:#2d2d2d;\n}\n\n@media (max-width:749px){\n  .custom-buttons{\n    flex-direction:column;\n  }\n\n  .custom-btn{\n    width:100%;\n  }\n}\n</style>"
+          }
+        },
+        "button_D9CpKJ": {
+          "type": "button",
+          "settings": {
+            "style": "fill",
+            "size": "lg",
+            "text": "Apply Now",
+            "url": "#",
+            "background": "",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "subheading_VKqx44",
+        "heading_PgVUAD",
+        "richtext_WXxHJ3",
+        "liquid_3yL86w",
+        "button_D9CpKJ"
+      ],
+      "name": "Image with text overlay",
+      "settings": {
+        "full_width": true,
+        "classname": "",
+        "allow_transparent_header": false,
+        "enable_parallax": false,
+        "image_size": "md",
+        "image": "shopify://shop_images/New-York-Leather-Large-Chaise-Sofa_0014_ecru_00000_jpg.jpg",
+        "mobile_text_position": "place-self-center text-center",
+        "desktop_text_position": "sm:place-self-center sm:text-center",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 60
+      }
+    }
+  },
+  "order": [
+    "main",
+    "custom_liquid_p6keMC",
+    "image_with_text_overlay_xfjkcj",
+    "impact_text_wYEMkE",
+    "multi_column_843cgN",
+    "who_its_for_jMhBU7",
+    "media_with_text_yTiQke",
+    "multiple_images_with_text_4XFw4T",
+    "multiple_images_with_text_KiFxnf",
+    "rich_text_KejnVA",
+    "how_it_works_FMzNzq",
+    "multi_column_LTLrXb",
+    "rich_text_pzRENk",
+    "testimonials_ge4qLD",
+    "b2b_signup_form_NbUQLe",
+    "178749180672905582",
+    "1788086911aa7fc9fd",
+    "rich_text_NxnMC6",
+    "faq_fLB69W",
+    "rich_text_xVRiXm",
+    "image_with_text_overlay_cfLUWN"
+  ]
+}

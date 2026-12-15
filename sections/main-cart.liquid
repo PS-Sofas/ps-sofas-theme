@@ -1,0 +1,1105 @@
+{% comment %} {% capture promocode_input_label %}
+  <button>Any word: </button>
+{% endcapture %} {% endcomment %}
+
+{%- liquid
+  assign has_affirm_block = false
+  assign affirm_block = section.blocks | where: 'type', 'affirm_block' | first
+  if affirm_block != blank and affirm_block.settings.is_place_button == true
+     assign has_affirm_block = true
+  endif
+  assign affirm_logo = affirm_block.settings.image
+  assign image_text = affirm_block.settings.image_text 
+  assign bolded_text = affirm_block.settings.bolded_text
+  assign full_text = image_text
+  if affirm_logo != blank
+    assign logo = affirm_logo | image_url: width: 200 | image_tag: width: 48, class: 'main-cart-affirm-inline-img', loading: "lazy"
+    assign full_text = full_text | append: '<span>' | append: logo | append: '<span>'
+  endif
+-%}
+
+{%- capture affirm_block_markup -%}
+  {%- if has_affirm_block == true -%}
+    <div class="main-cart-affirm-block main-cart-affirm-block--checkout" docapp-has-injected="|docapp-cart-with-coupon-summary">
+      {%- if full_text != blank -%}
+        <p class="main-cart-affirm-text-with-image">
+          {{- full_text -}}
+        </p>
+      {%- endif -%}
+      {%- if bolded_text -%}
+        <p class="main-cart-affirm-accent-text">{{- bolded_text -}}</p> 
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- endcapture -%}
+
+<div class="container">
+  {%- if cart.item_count == 0 -%}
+    <div class="empty-state">
+      <div class="empty-state__icon-wrapper">
+        {%- render 'icon' with 'cart', width: 32, height: 32, stroke_width: 1 -%}
+        <span class="count-bubble count-bubble--lg">0</span>
+      </div>
+
+      <div class="prose">
+        <p class="h4">{{ 'cart.general.empty' | t }}</p>
+
+        {%- assign button_content = 'cart.general.continue_shopping' | t -%}
+        {%- render 'button', href: settings.cart_empty_button_link, size: 'xl', content: button_content -%}
+      </div>
+    </div>
+  {%- else -%}
+    <div class="page-spacer">
+      <div class="cart">
+        <div class="cart-header">
+          <h1 class="h2">{{ 'cart.general.title' | t }}</h1>
+
+          {%- if settings.cart_show_free_shipping_threshold -%}
+            {%- render 'free-shipping-bar' -%}
+          {%- endif -%}
+        </div>
+
+        <div class="cart-order">
+          <div class="cart-order__summary">
+            {%- comment -%}
+            ----------------------------------------------------------------------------------------------------------------
+            ORDER SUMMARY
+            ----------------------------------------------------------------------------------------------------------------
+            {%- endcomment -%}
+            <table class="order-summary">
+              <thead class="order-summary__header">
+                <tr>
+                  <th>{{ 'customer.order.product' | t }}</th>
+                  <th class="w-0">{{ 'customer.order.quantity' | t }}</th>
+                  <th class="text-end">{{ 'customer.order.total' | t }}</th>
+                </tr>
+              </thead>
+
+              {% assign used_cart_line_item_ids = "" %}
+              <tbody class="order-summary__body">
+                {%- for line_item in cart.items -%}
+                   {% assign used_cart_line_item_ids = used_cart_line_item_ids | append: "#ID" | append: line_item.variant.id %}
+                  {% liquid
+                    assign max_quantity = nil
+                  
+                    if line_item.variant.inventory_management != blank and line_item.variant.inventory_policy == 'deny'
+                      assign current_quantity_for_variant = cart | item_count_for_variant: line_item.variant.id
+                      assign max_quantity = line_item.variant.inventory_quantity | minus: current_quantity_for_variant | plus: line_item.quantity
+                    endif
+                  
+                    if line_item.variant.quantity_rule.max != nil
+                      assign max_quantity = max_quantity | default: 999999 | at_most: line_item.variant.quantity_rule.max
+                    endif
+                  %}
+
+                  <tr class="{% if line_item.product == settings.item_personalization %} hidden{% endif %}">
+                    <td>{%- render 'line-item', line_item: line_item -%}</td>
+
+                    <td class="hidden align-center text-center text-subdued sm:table-cell">
+
+                      <line-item-quantity class="v-stack justify-center gap-2">
+
+                        <quantity-selector class="quantity-selector">
+                          <button type="button" class="quantity-selector__button" aria-label="{{ 'product.quantity.decrease_quantity' | t }}">{% render 'icon' with 'minus', width: 10, height: 2 %}</button>
+                          <input
+                            type="number"
+                            is="quantity-input"
+                            inputmode="numeric"
+                            class="quantity-selector__input"
+                            name="quantity"
+                            value="{{ line_item.quantity }}"
+                            step="{{ variant.quantity_rule.increment }}"
+                            min="{{ line_item.variant.quantity_rule.min }}"
+                            {% if max_quantity != nil %}max="{{ max_quantity }}"{% endif %}
+                            data-line-key="{{ line_item.variant_id }}"
+                          >
+                          <button type="button" class="quantity-selector__button" aria-label="{{ 'product.quantity.increase_quantity' | t }}">{% render 'icon' with 'plus', width: 10, height: 10 %}</button>
+                        </quantity-selector>
+
+                        {% comment %}
+                        <input
+                          class="quantity-input"
+                          type="number"
+                          is="quantity-input"
+                          inputmode="numeric"
+                          min="{{ line_item.variant.quantity_rule.min }}"
+                          step="{{ line_item.variant.quantity_rule.increment }}"
+                          {% if max_quantity != nil %}max="{{ max_quantity }}"{% endif %}
+                          data-line-key="{{ line_item.variant_id }}"
+                          aria-label="{{ 'cart.order.change_quantity' | t | escape }}"
+                          value="{{ line_item.quantity }}"
+                        >
+                        {% endcomment %}
+
+                        <span class="text-xs">
+                          <a href="{{routes.cart_change_url}}?id={{line_item.variant_id}}&quantity=0" class="link" aria-label="{{ 'cart.order.remove_with_title' | t: title: line_item.title | escape }}">
+                            {{- 'cart.order.remove' | t -}}
+                          </a>
+                        </span>
+                      </line-item-quantity>
+                    </td>
+
+                    <td class="hidden align-center text-subdued text-end sm:table-cell"><span data-ymq-item-key="{{ line_item.variant_id }}" class='ymq_item_final_line_price'>{{ line_item.final_line_price | money }}</span></td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+
+            {%- comment -%}
+            ----------------------------------------------------------------------------------------------------------------
+            SHIPPING ESTIMATOR
+            ----------------------------------------------------------------------------------------------------------------
+            {%- endcomment -%}
+
+            {%- if section.settings.show_shipping_estimator and cart.requires_shipping -%}
+              {%- assign accordion_title = 'cart.shipping_estimator.estimate_shipping' | t -%}
+              {%- capture accordion_content -%}{%- render 'shipping-estimator' -%}{%- endcapture -%}
+
+              {%- render 'accordion', title: accordion_title, icon: 'picto-box', content: accordion_content, size: 'lg' -%}
+            {%- endif -%}
+
+
+            {%- for block in section.blocks -%}
+                {%- case block.type -%}
+                  {%- when 'support_bar' -%}
+                    <div class="main-cart-support-bar">
+                      <div class="main-cart-support-bar-left">
+                        <div class="main-cart-support-bar-icon">
+                          {{- block.settings.icon | image_url: width: 100 | image_tag -}}
+                        </div>
+                        <p class="main-cart-support-bar-title h5">
+                          {{- block.settings.title -}}
+                        </p>
+                      </div>
+                      <div class="main-cart-support-bar-right">
+                        <p class="main-cart-support-bar-description">
+                          {{- block.settings.description -}}
+                        </p>
+                        <a href="tel:+{{- block.settings.phone_num -}}" class="main-cart-support-bar-phone">{{- block.settings.phone_num -}}</a>
+                      </div>
+                    </div>
+                  {%- when 'cross_sell_product' -%}
+                    <form method="post" action="/cart/add">
+                    <input type="hidden" name="id" value="{{block.settings.product.selected_or_first_available_variant.id}}">
+                    <input type="hidden" name="quantity" value="1">
+                    
+                    <table class="order-summary cross-sell-product-container">
+                      <tbody class="order-summary__body">
+                          <tr>
+                            <td>
+                              <div class="line-item">
+                                <div class="line-item__media-wrapper">
+                                  <div class="cross-sell-badge">
+                                    <span>{{block.settings.badge_text}}</span>
+                                  </div>
+                                </div>
+
+                                <div class="v-stack gap-0.5">
+                                  <div class="cross-sell-text-wrapper">
+                                    <div class="cross-sell-text-icon">
+                                        {{block.settings.icon | image_url: width: 50 | image_tag }}
+                                    </div>
+                                    <span>
+                                    {% if block.settings.link != blank %}
+                                      <a href="{{block.settings.link}}">{{block.settings.link_text}}</a>
+                                    {% endif %}
+                                    {{block.settings.text_desc}}
+                                    </span>
+                                  </div>
+                                  <button type="submit" class='ymq_item_final_line_price cross-sell-add-to-cart cross-sell-add-to-cart-mobile'><span class="cross-sell-add-to-cart-text">Add</span> {% render 'icon' with 'cart' %}</button>
+                                </div>
+                              </div>
+                            </td>
+
+                            <td class="hidden align-center text-subdued text-end sm:table-cell"><button type="submit" class='ymq_item_final_line_price cross-sell-add-to-cart'><span class="cross-sell-add-to-cart-text">Add</span> {% render 'icon' with 'cart' %}</button></td>
+                          </tr>
+                      </tbody>
+                    </table>
+                    </form>
+                {%- endcase -%}
+            {%- endfor -%}
+
+            <div class="main-cart-upsell-block">
+              {% assign used_upsell_ids = "" %}
+              <div class="es-upsell-items-container">
+                {%- for line_item in cart.items -%}
+                  {% assign upsell_products = line_item.product.metafields.custom.cart_cross_sells.value %}
+                  {% if upsell_products.count > 0 %}
+                    {% for upsell_product in upsell_products %}
+                        {% assign id_unique_string = "" | append: "#ID" | append: upsell_product.variants.first.id %}
+                        {% if used_upsell_ids contains id_unique_string or used_cart_line_item_ids contains id_unique_string %}
+                          {% continue %}
+                        {% else %}
+                        {% assign used_upsell_ids = used_upsell_ids | append: id_unique_string %}
+                          <form class="es-upsell-form" method="post" action="/cart/add">
+                            <div class="es-upsell-form__image">
+                              {{upsell_product.featured_image | image_url: width: 200 | image_tag }}
+                            </div>
+                            <div class="es-upsell-form__details">
+                                <div class="es-upsell-form__info">
+                                  {% if upsell_product.title != blank %}
+                                    <span class="es-upsell-form__title">{{upsell_product.title}}</span>
+                                  {% endif %}
+                                    <span class="es-upsell-form__description">{{ upsell_product.price | money }}</span>
+                                </div>
+                                <div class="es-upsell-form__controls">
+                                  <input type="hidden" name="id" value="{{ upsell_product.variants.first.id }}" />
+                                  <input type="hidden" min="1" type="number" id="quantity" name="quantity" value="1"/>
+                                  <input type="submit" value="Add to Cart" class="btn" />
+                                </div>
+                              </div>
+                          </form>
+                        {% endif %}
+                    {% endfor %}
+                  {% endif %}
+                {%- endfor -%}
+              </div>
+              {%- if used_upsell_ids != blank -%}
+                <p class="es-upsell-items-title h5">You may also need</p>
+              {% else %}
+                <span data-no-items></span>
+              {%- endif -%}
+            </div>
+          </div>
+
+          <safe-sticky class="cart-order__recap v-stack gap-6">
+            <form action="{{ routes.cart_url }}" method="POST" class="cart-form rounded">
+              {%- for block in section.blocks -%}
+                {%- case block.type -%}
+                  {%- when '@app' -%}
+                    {%- render block -%}
+
+                  {%- when 'totals' -%}
+                    <p class="h5 cart-form__totals-title">Summary</p>
+                    <div class="cart-form__totals v-stack gap-2" {{ block.shopify_attributes }}>
+                      {%- if block.settings.show_order_weight -%}
+                        <div class="h-stack gap-4 justify-between">
+                          <span class="text-subdued">{{ 'cart.general.weight' | t }}</span>
+                          <span class="text-subdued">{{ cart.total_weight | weight_with_unit }}</span>
+                        </div>
+                      {%- endif -%}
+
+                      <div class="h-stack gap-4 justify-between">
+                        <span class="text-subdued">{{ 'cart.general.subtotal' | t }}</span>
+                        <span class="text-subdued"><span  class='ymq_cart_total_price'>{{ cart.items_subtotal_price | money }}</span></span>
+                      </div>
+
+                      {% for discount_application in cart.cart_level_discount_applications %}
+                        <div class="h-stack gap-4 justify-between">
+                          <div class="badge">
+                            {%- render 'icon' with 'discount' -%} {{- discount_application.title -}}
+                          </div>
+
+                          <span class="text-subdued">-{{ discount_application.total_allocated_amount | money }}</span>
+                        </div>
+                      {% endfor %}
+
+                      <div class="h-stack gap-4 justify-between">
+                        <span class="h5">{{ 'cart.general.grand_total' | t }}</span>
+                        <span class="h5"><span  class='ymq_cart_total_price'>{{- cart.total_price | money -}}</span></span>
+                      </div>
+
+                      <div class="h-stack gap-4 justify-between">
+                        <span class="text-subdued">Estimated Tax</span>
+                        <span class="text-subdued"><span>{{- 0 | money -}}</span></span>
+                      </div>
+
+                      {%- liquid
+                        assign cart_has_swatch = false
+                        assign cart_has_furniture = false
+                        for item in cart.items
+                          if item.product.tags contains 'Swatch'
+                            assign cart_has_swatch = true
+                          else
+                            assign cart_has_furniture = true
+                          endif
+                        endfor
+                      -%}
+
+                      {%- if cart_has_furniture -%}
+                        <div class="h-stack gap-4 justify-between main-cart-shipping-line">
+                          <span class="text-subdued">
+                            <span>Furniture Shipping</span>
+                            <span>+White Glove Service</span>
+                          </span>
+                          <span class="text-subdued"><span>FREE</span></span>
+                        </div>
+                      {%- endif -%}
+
+                      {%- if cart_has_swatch -%}
+                        <div class="h-stack gap-4 justify-between main-cart-shipping-line">
+                          <span class="text-subdued"><span>Swatch Shipping</span></span>
+                          <span class="text-subdued"><span>$3.00</span></span>
+                        </div>
+                      {%- endif -%}
+
+
+
+                      {% comment %} {%- if block.settings.show_shipping_text -%}
+                        {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
+                          <span class="text-subdued text-sm">{{ 'cart.general.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url }}</span>
+                        {%- elsif cart.taxes_included -%}
+                          <span class="text-subdued text-sm">{{ 'cart.general.taxes_included_but_shipping_at_checkout' | t }}</span>
+                        {%- elsif shop.shipping_policy.body != blank -%}
+                          <span class="text-subdued text-sm">{{ 'cart.general.taxes_and_shipping_policy_at_checkout_html' | t: link: shop.shipping_policy.url }}</span>
+                        {%- else -%}
+                          <span class="text-subdued text-sm">{{ 'cart.general.taxes_and_shipping_at_checkout' | t }}</span>
+                        {%- endif -%}
+                      {%- endif -%} {% endcomment %}
+                    </div>
+
+                  {%- when 'cart_note' -%}
+                    <cart-note class="cart-form__note block" {{ block.shopify_attributes }}>
+                      {%- assign order_note = 'cart.general.order_note' | t -%}
+                      {%- render 'input', name: 'note', multiline: 3, label: order_note, value: cart.note, maxlength: block.settings.maxlength -%}
+                    </cart-note>
+
+                  {%- when 'text' -%}
+                    {%- if block.settings.content != blank -%}
+                      <div class="prose text-subdued" {{ block.shopify_attributes }}>
+                        {{- block.settings.content -}}
+                      </div>
+                    {%- endif -%}
+
+                  {%- when 'offer' -%}
+                    {%- assign previous_block_index = forloop.index0 | minus: 1 -%}
+                    {%- assign next_block_index = forloop.index0 | plus: 1 -%}
+
+                    {%- if section.blocks[next_block_index].type == 'offer' -%}
+                      <div class="v-stack gap-4">
+                    {%- endif -%}
+
+                    {%- render 'offer', block: block -%}
+
+                    {%- if section.blocks[previous_block_index].type == 'offer' -%}
+                      </div>
+                    {%- endif -%}
+
+                  {%- when 'accelerated_buttons' -%}
+                    {% if additional_checkout_buttons %}
+                      <div class="additional-checkout-buttons additional-checkout-buttons--vertical" {{ block.shopify_attributes }}>
+                        {{- content_for_additional_checkout_buttons -}}
+                      </div>
+                    {% endif %}
+                    
+                  {%- when 'checkout_button' -%}
+                    {%- if affirm_block_markup != blank -%}
+                      {{ affirm_block_markup }}
+                    {%- endif -%}
+                    {% comment %} {%- render 'accordion', title: 'ANY WORD', content: promocode_input_label -%} {% endcomment %}
+                    {%- assign checkout_button = 'cart.general.checkout' | t -%}
+
+                    {%- render 'button', type: 'submit', icon: 'picto-lock', content: checkout_button, size: 'xl', name: 'checkout', stretch: true, block: block -%}
+                    
+                  {%- when 'deposit' -%}
+                    {%- assign card__button_label = block.settings.button_label -%}
+
+                    {%- if card__button_label != blank -%}
+                      {%- assign card__drawer_id = 'CartDepositPopup' -%}
+                      {%- assign card_title = block.settings.popup_title -%}
+                      {%- assign card_text = block.settings.popup_text -%}
+
+                      <button
+                        type="button"
+                        {% comment %} id="customPopupButton" {% endcomment %}
+                        class="cart-deposit__button"
+                        aria-controls="{{ card__drawer_id }}"
+                        aria-expanded="false"
+                      >
+                        {{ card__button_label }}
+                      </button>
+
+                      <x-drawer
+                        id="{{ card__drawer_id }}"
+                        class="drawer cart-deposit-drawer"
+                      >
+                        <span class="h5" slot="header">
+                          {{ card_title }}
+                        </span>
+                        <button is="close-button" aria-label="{{ 'general.accessibility.close' | t | escape }}">
+                          {%- render 'icon' with 'close' -%}
+                        </button>
+                        <div class="prose">
+                          {{- card_text -}}
+                        </div>
+
+                        <div class="downpay"></div>
+                        <div class="downpay-cart-deposit"></div>
+
+                      </x-drawer>
+                    {%- endif -%}
+
+                {%- endcase -%}
+              {%- endfor -%}
+
+            {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+              <div class="v-stack gap-4">
+                {% comment %} <span class="text-xs text-subdued text-center">{{ 'cart.general.we_accept' | t }}</span> {% endcomment %}
+
+                <ul class="h-stack gap-2 wrap justify-center">
+                  {%- for type in shop.enabled_payment_types -%}
+                    <li data-payment="{{type }}" class="contents">
+                      {% if type == 'amazon_pay'  %}
+                        <svg xmlns="http://www.w3.org/2000/svg" width="38" height="24" viewBox="0 0 38 24" fill="none">
+                          <rect x="0.5" y="0.5" widt`h="37" height="23" rx="1.5" fill="white"/>
+                          <rect x="0.5" y="0.5" width="37" height="23" rx="1.5" stroke="#D9D9D9"/>
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M5.09912 16.7278C4.70339 16.7278 4.50179 16.535 4.50179 16.2182C4.50179 15.6272 5.16781 15.4285 6.38262 15.3008C6.38262 16.0882 5.84428 16.7278 5.09538 16.7278H5.09912ZM5.62178 12.2996C4.75341 12.2996 3.75513 12.7037 3.21306 13.1314L3.70809 14.1655C4.14265 13.7718 4.84525 13.4349 5.47917 13.4349C6.08172 13.4349 6.41473 13.6344 6.41473 14.0362C6.41473 14.3058 6.19447 14.4425 5.77783 14.4964C4.2203 14.6958 2.99951 15.1213 2.99951 16.3083C2.99951 17.2493 3.67673 17.8188 4.73475 17.8188C5.49037 17.8188 6.16236 17.4037 6.48193 16.8586V17.6711H7.89013V14.2667C7.89013 12.8632 6.90529 12.2967 5.62253 12.2967L5.62178 12.2996Z" fill="#101820"/>
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M19.7554 12.4525V17.6644H21.2621V15.153C21.2621 13.9601 21.9924 13.6092 22.5008 13.6092C22.7297 13.6075 22.954 13.673 23.1452 13.7976L23.4207 12.42C23.2072 12.3355 22.9786 12.2945 22.7487 12.2996C21.9744 12.2996 21.4876 12.6387 21.1666 13.3285V12.4525H19.7554Z" fill="#101820"/>
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M30.4035 12.2996C29.6068 12.2996 29.011 12.765 28.7011 13.2141C28.4136 12.6342 27.8051 12.2996 27.0734 12.2996C26.2775 12.2996 25.7257 12.7369 25.4711 13.2407V12.4525H24.0181V17.6644H25.5263V14.9809C25.5263 14.0207 26.0363 13.5561 26.5119 13.5561C26.9427 13.5561 27.3385 13.8316 27.3385 14.5429V17.6644H28.8437V14.9809C28.8437 14.0066 29.341 13.5561 29.839 13.5561C30.2377 13.5561 30.6603 13.8427 30.6603 14.5325V17.6644H32.1656V14.0613C32.1656 12.8905 31.3689 12.2996 30.4065 12.2996" fill="#101820"/>
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M16.0885 12.4525H14.7236V11.9229C14.7236 11.233 15.1216 11.0365 15.4643 11.0365C15.6983 11.0396 15.9284 11.0965 16.1363 11.2027L16.6007 10.1516C16.6007 10.1516 16.1295 9.84732 15.2731 9.84732C14.3107 9.84732 13.2153 10.3843 13.2153 12.0692V12.4525H10.9343V11.9229C10.9343 11.233 11.3315 11.0365 11.675 11.0365C11.9094 11.0365 12.1402 11.0936 12.347 11.2027L12.8114 10.1516C12.5344 9.99136 12.0886 9.84732 11.4846 9.84732C10.5221 9.84732 9.42679 10.3843 9.42679 12.0692V12.4525H8.55469V13.6018H9.42903V17.6644H10.9343V13.6018H13.2183V17.6644H14.7236V13.6018H16.0885V12.4525Z" fill="#101820"/>
+                          <path d="M18.4911 12.4525H16.9873V17.6622H18.4911V12.4525Z" fill="#101820"/>
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M17.0427 11.5669H18.5159C19.3753 8.89375 22.291 6.54412 25.7585 6.54412C29.9756 6.54412 33.6201 9.72029 33.6201 14.6648C33.6329 15.6797 33.4919 16.6908 33.2019 17.6644H34.6318L34.646 17.6157C34.8869 16.6518 35.0058 15.6621 34.9999 14.6692C34.9999 9.15523 30.9381 5.18649 25.7615 5.18649C21.6952 5.18649 18.0709 7.97857 17.0435 11.5684L17.0427 11.5669Z" fill="#4A4AF4"/>
+                        </svg>
+                      {% else %}
+                      {{ type | payment_type_svg_tag }}
+                      {%endif %}
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
+            </form>
+             {%- for block in section.blocks -%}
+                {%- case block.type -%}
+                  {% when 'affirm_block'%}
+                    {% if has_affirm_block == false %}
+                      <div class="main-cart-affirm-block">
+                        <p class="main-cart-affirm-text-with-image">{{block.settings.image_text}}  {{block.settings.image | image_url: width: 100 | image_tag: class: 'main-cart-affirm-inline-img' }}</p>
+                        <p class="main-cart-affirm-accent-text">{{block.settings.bolded_text}}</p>
+                    </div>
+                    {% endif %}
+                  {% when 'returns_block'%}
+                   <div class="main-cart-returns-block">
+                      <p class="main-cart-returns-block-title">{% if block.settings.icon != blank %}{{block.settings.icon | image_url: width: 18 | image_tag: class: 'main-cart-returns-icon' }}{% endif %} {{block.settings.title}}</p>
+                      <p class="main-cart-returns-block-desc">{{block.settings.description}}</p>
+                      <a class="main-cart-returns-link" href="{{block.settings.link}}">{{block.settings.link_text}}</a>
+                   </div>
+                {% endcase%}
+             {%- endfor -%}
+          </safe-sticky>
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+</div>
+
+
+
+
+
+              {% comment %} <!-- Popup Overlay -->
+              <div id="customPopupOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.5); justify-content:center; align-items:center; z-index:10000;">
+                <div style="background:white; padding:20px; border-radius:8px; max-width:400px; text-align:center; position:relative;">
+                  <span id="customClosePopup" style="position:absolute; top:10px; right:15px; cursor:pointer; font-weight:bold;">×</span>
+                  <h2>Popup Titel</h2>
+                  <div class="downpay"></div>
+                  <div class="cart-deposit-button"></div>
+                </div>
+              </div>
+
+              <!-- JavaScript für Popup -->
+              <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                  const button = document.getElementById('customPopupButton');
+                  const overlay = document.getElementById('customPopupOverlay');
+                  const closeBtn = document.getElementById('customClosePopup');
+
+                  button.addEventListener('click', () => overlay.style.display = 'flex');
+                  closeBtn.addEventListener('click', () => overlay.style.display = 'none');
+                  overlay.addEventListener('click', (e) => { if(e.target === overlay) overlay.style.display = 'none'; });
+                });
+              </script> {% endcomment %}
+
+
+
+
+
+{% schema %}
+{
+  "name": "Cart",
+  "class": "shopify-section--main-cart",
+  "tag": "section",
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "totals",
+      "name": "Totals",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_order_weight",
+          "label": "Show order weight",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "show_shipping_text",
+          "label": "Show shipping/taxes text",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "cart_note",
+      "name": "Cart note",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "number",
+          "id": "max_length",
+          "label": "Maximum number of characters"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        }
+      ]
+    },
+    {
+      "type": "checkout_button",
+      "name": "Checkout button",
+      "limit": 1
+    },
+    {
+      "type": "accelerated_buttons",
+      "name": "Accelerated buttons",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Configure accelerated payment buttons in your [payment settings](https://www.shopify.com/admin/settings/payments)."
+        }
+      ]
+    },
+    {
+      "type": "returns_block",
+      "name": "Returns policy",
+      "limit": 1, 
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "30-Day Returns"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Title Icon",
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Not loving it? We offer returns for most most days of delivery for a refund or store crore cr"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "Link text",
+          "default": "Learn More"
+        }
+      ]
+    },
+    {
+      "type": "affirm_block",
+      "name": "Affirm block",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "is_place_button",
+          "label": "Place next to the checkout button",
+          "default": true
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Affirm inline logo",
+        },
+        {
+          "type": "text",
+          "id": "image_text",
+          "label": "Image Text",
+          "default": "Starting at $250/mo or 0% APR with"
+        },
+        {
+          "type": "text",
+          "id": "bolded_text",
+          "label": "Bold text",
+          "default": "Check your purchasing power"
+        }
+      ]
+    },
+    {
+      "type": "support_bar",
+      "name": "Support Bar",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Shopping Assistance"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "Have questions before you checkout?"
+        },
+        {
+          "type": "text",
+          "id": "phone_num",
+          "label": "Phone number",
+          "default": "844-867-7462"
+        }
+      ]
+    },
+    {
+      "type": "cross_sell_product",
+      "name": "Cross Sell Product",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "badge_text",
+          "label": "Badge text"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "Link text"
+        },
+        {
+          "type": "text",
+          "id": "text_desc",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "offer",
+      "name": "Offer",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "select",
+          "id": "text_alignment",
+          "label": "Text alignment",
+          "options": [
+            {
+              "value": "start",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            }
+          ],
+          "default": "start"
+        },
+        {
+          "type": "select",
+          "id": "icon_position",
+          "label": "Icon position",
+          "options": [
+            {
+              "value": "aligned",
+              "label": "Aligned horizontally"
+            },
+            {
+              "value": "stacked",
+              "label": "Stacked"
+            }
+          ],
+          "default": "aligned"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "picto-coupon",
+              "label": "Coupon",
+              "group": "Shop"
+            },
+            {
+              "value": "picto-percent",
+              "label": "Percent",
+              "group": "Shop"
+            },
+            {
+              "value": "picto-gift",
+              "label": "Gift",
+              "group": "Shop"
+            },
+            {
+              "value": "picto-star",
+              "label": "Star",
+              "group": "Shop"
+            },
+            {
+              "value": "picto-like",
+              "label": "Like",
+              "group": "Shop"
+            },
+            {
+              "value": "picto-building",
+              "label": "Building",
+              "group": "Shop"
+            },
+            {
+              "value": "picto-love",
+              "label": "Love",
+              "group": "Shop"
+            },
+            {
+              "value": "picto-award-gift",
+              "label": "Award gift",
+              "group": "Shop"
+            },
+            {
+              "value": "picto-happy",
+              "label": "Happy",
+              "group": "Shop"
+            },
+            {
+              "value": "picto-box",
+              "label": "Box",
+              "group": "Shipping"
+            },
+            {
+              "value": "picto-pin",
+              "label": "Pin",
+              "group": "Shipping"
+            },
+            {
+              "value": "picto-timer",
+              "label": "Timer",
+              "group": "Shipping"
+            },
+            {
+              "value": "picto-validation",
+              "label": "Validation",
+              "group": "Shipping"
+            },
+            {
+              "value": "picto-truck",
+              "label": "Truck",
+              "group": "Shipping"
+            },
+            {
+              "value": "picto-return",
+              "label": "Return",
+              "group": "Shipping"
+            },
+            {
+              "value": "picto-earth",
+              "label": "Earth",
+              "group": "Shipping"
+            },
+            {
+              "value": "picto-plane",
+              "label": "Plane",
+              "group": "Shipping"
+            },
+            {
+              "value": "picto-credit-card",
+              "label": "Credit card",
+              "group": "Payment & Security"
+            },
+            {
+              "value": "picto-lock",
+              "label": "Lock",
+              "group": "Payment & Security"
+            },
+            {
+              "value": "picto-shield",
+              "label": "Shield",
+              "group": "Payment & Security"
+            },
+            {
+              "value": "picto-secure-profile",
+              "label": "Secure profile",
+              "group": "Payment & Security"
+            },
+            {
+              "value": "picto-money",
+              "label": "Money",
+              "group": "Payment & Security"
+            },
+            {
+              "value": "picto-recycle",
+              "label": "Recycle",
+              "group": "Ecology"
+            },
+            {
+              "value": "picto-leaf",
+              "label": "Leaf",
+              "group": "Ecology"
+            },
+            {
+              "value": "picto-tree",
+              "label": "Tree",
+              "group": "Ecology"
+            },
+            {
+              "value": "picto-mobile-phone",
+              "label": "Mobile phone",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-phone",
+              "label": "Phone",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-chat",
+              "label": "Chat",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-customer-support",
+              "label": "Customer support",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-operator",
+              "label": "Operator",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-mailbox",
+              "label": "Mailbox",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-envelope",
+              "label": "Envelope",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-comment",
+              "label": "Comment",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-question",
+              "label": "Question",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-send",
+              "label": "Send",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-at-sign",
+              "label": "At sign",
+              "group": "Tech"
+            },
+            {
+              "value": "picto-camera",
+              "label": "Camera",
+              "group": "Tech"
+            },
+            {
+              "value": "picto-wifi",
+              "label": "WiFi",
+              "group": "Tech"
+            },
+            {
+              "value": "picto-bluetooth",
+              "label": "Bluetooth",
+              "group": "Tech"
+            },
+            {
+              "value": "picto-printer",
+              "label": "Printer",
+              "group": "Tech"
+            },
+            {
+              "value": "picto-smart-watch",
+              "label": "Smart watch",
+              "group": "Tech"
+            },
+            {
+              "value": "picto-coffee",
+              "label": "Coffee",
+              "group": "Food & Drink"
+            },
+            {
+              "value": "picto-burger",
+              "label": "Burger",
+              "group": "Food & Drink"
+            },
+            {
+              "value": "picto-beer",
+              "label": "Beer",
+              "group": "Food & Drink"
+            },
+            {
+              "value": "picto-target",
+              "label": "Target",
+              "group": "Other"
+            },
+            {
+              "value": "picto-document",
+              "label": "Document",
+              "group": "Other"
+            },
+            {
+              "value": "picto-jewelry",
+              "label": "Jewelry",
+              "group": "Other"
+            },
+            {
+              "value": "picto-music",
+              "label": "Music",
+              "group": "Other"
+            },
+            {
+              "value": "picto-file",
+              "label": "File",
+              "group": "Other"
+            },
+            {
+              "value": "picto-mask",
+              "label": "Mask",
+              "group": "Other"
+            },
+            {
+              "value": "picto-stop",
+              "label": "Stop",
+              "group": "Other"
+            }
+          ],
+          "default": "picto-coupon"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_icon",
+          "label": "Custom icon",
+          "info": "240 x 240px .png recommended"
+        },
+        {
+          "type": "range",
+          "id": "icon_width",
+          "min": 20,
+          "max": 100,
+          "step": 4,
+          "unit": "px",
+          "label": "Icon width",
+          "default": 24
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Shipping"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Short content about your shipping rates or discounts.</p>"
+        },
+        {
+          "type": "color",
+          "id": "background",
+          "label": "Background"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "deposit",
+      "name": "Deposit",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Button"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "button_label",
+          "label": "Button label"
+        },
+        {
+          "type": "header",
+          "content": "Popup"
+        },
+        {
+          "type": "text",
+          "id": "popup_title",
+          "label": "Popup title"
+        },
+        {
+          "type": "richtext",
+          "id": "popup_text",
+          "label": "Popup text"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_shipping_estimator",
+      "label": "Show shipping estimator",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show payment icons",
+      "default": true
+    }
+  ]
+}
+{% endschema %}{% comment %}<!-- ymq option done -->{% endcomment %}

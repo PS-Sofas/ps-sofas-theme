@@ -1,0 +1,54 @@
+{%- comment -%}
+  ----------------------------------------------------------------------------------------------------------------------
+  PDP FIT TEXT
+  ----------------------------------------------------------------------------------------------------------------------
+
+  Defines the <fit-text> custom element (once per page). Wrap text in it to shrink the
+  font-size until the content fits on a single line; if it can't fit above a minimum
+  size it falls back to normal wrapping. Re-fits on resize and on custom element upgrade
+  (so it survives product re-renders).
+
+  Usage:
+    {%- render 'pdp-fit-text' -%}            {%- comment -%} ensure the element is defined {%- endcomment -%}
+    <fit-text>{{ product.title }}</fit-text>
+{%- endcomment -%}
+
+{%- unless pdp_fit_text_rendered -%}
+  {%- assign pdp_fit_text_rendered = true -%}
+  <style>
+    fit-text {
+      display: block;
+      overflow: hidden;
+    }
+  </style>
+  <script>
+    if (!customElements.get('fit-text')) {
+      customElements.define('fit-text', class extends HTMLElement {
+        connectedCallback() {
+          this._fit = this._fit.bind(this);
+          requestAnimationFrame(this._fit);
+          if (document.fonts && document.fonts.ready) { document.fonts.ready.then(this._fit); }
+          window.addEventListener('resize', this._fit, { passive: true });
+        }
+        disconnectedCallback() {
+          window.removeEventListener('resize', this._fit);
+        }
+        _fit() {
+          this.style.whiteSpace = 'nowrap';
+          this.style.fontSize = '';
+          var base = parseFloat(getComputedStyle(this).fontSize) || 16;
+          var min = base * 0.55;
+          var size = base;
+          var guard = 80;
+          while (this.scrollWidth > this.clientWidth && size > min && guard-- > 0) {
+            size -= 1;
+            this.style.fontSize = size + 'px';
+          }
+          if (this.scrollWidth > this.clientWidth) {
+            this.style.whiteSpace = 'normal';
+          }
+        }
+      });
+    }
+  </script>
+{%- endunless -%}

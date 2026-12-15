@@ -1,0 +1,198 @@
+{%- doc -%}
+  @param {product} product - A product object.
+  @param {object} section - A section object.
+  @param {variant} variant - A variant object.
+{%- enddoc -%}
+
+{%- assign variant = variant | default: product.selected_or_first_available_variant -%}
+
+{% stylesheet %}
+  .product-mobile-content {
+    display: none;
+  }
+
+  .product-mobile-content__price {
+    display: flex;
+    gap: var(--spacing-3);
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 700px) {
+    .product-mobile-content {
+      display: block;
+    }
+
+    .product-mobile-content__title {
+      margin: 0;
+    }
+
+    .product-mobile-content__price .text-lg {
+      line-height: 1.1;
+    }
+
+    .product-info {
+      div[data-block-type='title'],
+      div[data-block-type='text'],
+      div[data-block-type='@app']:has(.ruk_rating_snippet),
+      div[data-block-type='icon-link'],
+      div[data-block-type='price'] {
+        display: none;
+      }
+    }
+  }
+{% endstylesheet %}
+
+<div class="product-mobile-content product-mobile-content--{{section.id}}">
+  {%- comment -%} 1. Promo timer {%- endcomment -%}
+  {%- assign promo_block = section.blocks | where: 'type', 'promo_timer' | first -%}
+  {%- comment -%} Source toggle: global theme settings vs this block's own settings {%- endcomment -%}
+  {%- liquid
+    if promo_block.settings.use_global_promo
+      assign pt_first_load = settings.promo_timer_first_load
+      assign pt_text = settings.promo_timer_text
+      assign pt_discount_code = settings.promo_timer_discount_code
+      assign pt_timer_text = settings.promo_timer_timer_text
+      assign pt_end_date = settings.promo_timer_end_date
+      assign pt_background_image = settings.promo_timer_background_image
+      assign pt_background_gradient = settings.promo_timer_background_gradient
+      assign pt_text_color = settings.promo_timer_text_color
+      assign pt_values_text_color = settings.promo_timer_values_text_color
+    else
+      assign pt_first_load = promo_block.settings.first_load
+      assign pt_text = promo_block.settings.text
+      assign pt_discount_code = promo_block.settings.discount_code
+      assign pt_timer_text = promo_block.settings.timer_text
+      assign pt_end_date = promo_block.settings.timer_end_date
+      assign pt_background_image = promo_block.settings.background_image
+      assign pt_background_gradient = promo_block.settings.background_gradient
+      assign pt_text_color = promo_block.settings.text_color
+      assign pt_values_text_color = promo_block.settings.values_text_color
+    endif
+  -%}
+  {%- assign show_promo_timer = true -%}
+  {%- if pt_end_date != blank -%}
+    {%- assign current_timestamp = 'now' | date: '%s' | plus: 0 -%}
+    {%- assign timer_end_timestamp = pt_end_date | date: '%s' | plus: 0 -%}
+    {%- if timer_end_timestamp > 0 and timer_end_timestamp <= current_timestamp -%}
+      {%- assign show_promo_timer = false -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- if promo_block != blank and variant != nil and show_promo_timer -%}
+  <div class="product-mobile-content__promo-timer mb-4">
+    {%- assign content_class = 'product-info__promo-timer relative countdown-timer-container' -%}
+    {% if pt_first_load == true %}
+      {%- assign content_class = 'product-info__promo-timer relative countdown-timer-container product-info__promo-timer--load' -%}
+    {% endif %}
+    <div {% render 'surface',
+      class: content_class,
+      background_gradient: pt_background_gradient,
+      text_color: pt_text_color
+    %}>
+      {%- if pt_background_image != blank -%}
+        <img
+          class="object-fill"
+          src="{{ pt_background_image | img_url: 'master' }}"
+          alt="{{ pt_background_image.alt }}"
+          loading="lazy">
+      {%- endif -%}
+
+      <div class="product-info__promo-timer-inner relative z-index-1 v-stack gap-4">
+        {%- if pt_text != blank -%}
+          <div class="product-info__promo-timer-text">
+            {{ pt_text }}
+          </div>
+        {%- endif -%}
+
+        {%- if pt_discount_code != blank or pt_timer_text != blank -%}
+          <div class="product-info__promo-timer-footer h-stack justify-between gap-2">
+            {%- if pt_discount_code != blank -%}
+              <div class="product-info__promo-timer-dcode h5">
+                {{ pt_discount_code }}
+              </div>
+            {%- endif -%}
+
+            {%- if pt_timer_text != blank -%}
+              <div class="product-info__promo-timer-timer h-stack" style="color: {{ pt_values_text_color }}">
+                {{ pt_timer_text }}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+  {%- comment -%} 2. Title {%- endcomment -%}
+  {%- assign title_block = section.blocks | where: 'type', 'title' | first -%}
+  <div class="product-mobile-content__title">
+    {%- capture title_name -%}
+        {%- if title_block.settings.fit_one_line -%}
+          {%- render 'pdp-fit-text' -%}
+          <fit-text>{{- product.title -}}</fit-text>
+        {%- else -%}
+          {{- product.title -}}
+        {%- endif -%}
+    {%- endcapture -%}
+    {%- capture title_content -%}
+        {{- title_name -}}
+        {%- if product.metafields.custom.style != blank -%}
+            <span class="product-info__title-style">[ {{ product.metafields.custom.style.value }} ]</span>
+        {%- endif -%}
+    {%- endcapture -%}
+    <h1 class="product-info__title h5" style="margin-top: {{ title_block.settings.margin_top_mobile | default: 10 }}px !important; margin-bottom: {{ title_block.settings.margin_bottom_mobile | default: 10 }}px !important;">
+      {{- title_content -}}
+    </h1>
+  </div>
+
+  {%- comment -%} 3. Rating {%- endcomment -%}
+  <div class="product-mobile-content__review">
+    <div
+      class="ruk_rating_snippet"
+      data-sku="
+        {%- for variant in product.variants -%}{{ variant.sku }} {%- unless forloop.last -%};{%- endunless -%}{%- endfor -%}
+      "
+    ></div>
+  </div>
+
+<!-- Start of Judge.me code -->
+  <div class='jdgm-widget jdgm-preview-badge' data-id='{{ product.id }}'>
+    {{ product.metafields.judgeme.badge }}
+  </div>
+<!-- End of Judge.me code -->
+
+  {%- comment -%} 4. Icon link {%- endcomment -%}
+  {%- assign icon_link_block = section.blocks | where: 'type', 'icon_link' | first -%}
+  {%- if icon_link_block != blank -%}
+    <div class="product-mobile-content__icon-link">
+      {%- render 'pdp-buybox-icon-link', block: icon_link_block -%}
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} 5. Price {%- endcomment -%}
+  <div class="product-mobile-content__price">
+    {%- render 'price-list', variant: variant, size: 'lg' -%}
+    {%- render 'product-badges',
+      types: 'sold_out, discount',
+      product: product,
+      context: 'product',
+      class: 'product-info__badge-list'
+    -%}
+  </div>
+
+  {%- comment -%} Custom badges (usually empty; kept below the visible sequence) {%- endcomment -%}
+  {% assign badge_block = section.blocks | where: 'type', 'badges' | first %}
+  {% if badge_block != blank %}
+  {%- render 'product-badges', product: product, context: 'product', types: 'custom', class: 'product-info__badge-list' -%}
+  {% endif %}
+
+  {%- if product.metafields.custom.subtitle != blank -%}
+    <div class="product-mobile-content__text">
+      <div class="product-info__text">
+        <div class="prose">
+          {{- product.metafields.custom.subtitle | metafield_tag -}}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+</div>

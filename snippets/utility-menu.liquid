@@ -1,0 +1,119 @@
+{%- liquid
+  # Buttons
+  assign label_1 = section.settings.label_1
+  assign link_1 = section.settings.link_1
+  assign background_1 = section.settings.background_1
+  assign color_1 = section.settings.color_1
+  assign border_1 = section.settings.border_1
+
+  assign label_2 = section.settings.label_2
+  assign link_2 = section.settings.link_2
+  assign background_2 = section.settings.background_2
+  assign color_2 = section.settings.color_2
+  assign border_2 = section.settings.border_2
+
+  # USP
+  assign text_1 = section.settings.text_1
+  assign icon_1 = section.settings.icon_1
+
+  assign text_2 = section.settings.text_2
+  assign icon_2 = section.settings.icon_2
+-%}
+
+{%- assign style_placeholder = '--background: [background]; --color: [color]; --border-color: [border];' -%}
+
+{%- stylesheet -%}
+  .utility-menu {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    row-gap: 10px;
+    &:empty {
+      display: none;
+    }
+
+    & > *:first-child {
+      margin-bottom: 10px;
+    }
+  }
+  
+  .utility-menu__link {
+    display: flex;
+    width: 100%;
+    a {
+      background-color: var(--background);
+      color: var(--color);
+      border: 2px solid var(--border-color);
+
+      width: 100%;
+      text-align: center;
+      padding: 10px 15px;
+      display: block;
+      border-radius: 25px;
+    }
+    span {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      justify-items: center;
+      column-gap: 10px;
+      margin: 0 auto;
+
+      strong {
+        font-weight: 700;
+      }
+    }
+  }
+{%- endstylesheet -%}
+
+<ul class="utility-menu unstyled-list" role="list">
+  {%- if link_1 != blank and label_1 != blank -%}
+    <li class="utility-menu__link">
+      <a
+        style="{{- style_placeholder | replace: '[background]', background_1 | replace: '[color]', color_1 | replace: '[border]', border_1 | strip_newlines -}}"
+        href="{{- link_1 -}}"
+      >
+        {{- label_1 -}}
+      </a>
+    </li>
+  {%- endif -%}
+  {%- if text_1 != blank -%}
+    <li class="utility-menu__link">
+      <span>
+        {%- if icon_1 != blank -%}
+          {{
+            icon_1
+            | image_url: width: 60, height: 60
+            | image_tag: width: 30, height: 30, sizes: '100vw', preload: true, loading: 'lazy'
+          }}
+        {%- endif -%}
+        <strong>{{- text_1 -}}</strong>
+      </span>
+    </li>
+  {%- endif -%}
+  {%- if text_2 != blank -%}
+    <li class="utility-menu__link">
+      <span>
+        {%- if icon_2 != blank -%}
+          {{
+            icon_2
+            | image_url: width: 60, height: 60
+            | image_tag: width: 30, height: 30, sizes: '100vw', preload: true, loading: 'lazy'
+          }}
+        {%- endif -%}
+        <strong>{{- text_2 -}}</strong>
+      </span>
+    </li>
+  {%- endif -%}
+
+  {%- if link_2 != blank and label_2 != blank -%}
+    <li class="utility-menu__link">
+      <a
+        style="{{- style_placeholder | replace: '[background]', background_2 | replace: '[color]', color_2 | replace: '[border]', border_2  | strip_newlines -}}"
+        href="{{- link_2 -}}"
+      >
+        {{- label_2 -}}
+      </a>
+    </li>
+  {%- endif -%}
+</ul>

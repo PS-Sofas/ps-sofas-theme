@@ -1,0 +1,929 @@
+{%- if section.blocks.size > 0 -%}
+  {%- render 'section-spacing-collapsing' -%}
+
+  {%- liquid
+    assign use_slides_autoplay = section.settings.enable_slides_autoplay
+    assign effective_layout_style = section.settings.layout_style | default: 'standard'
+    assign item_blocks = section.blocks | where: 'type', 'item'
+    assign first_item_title = item_blocks.first.settings.title | strip | downcase
+    assign card_columns_desktop = section.settings.card_columns_desktop | default: '3'
+    assign card_columns_mobile = section.settings.card_columns_mobile | default: '1'
+    assign card_padding = section.settings.card_padding | default: 40
+    assign card_padding_mobile = section.settings.card_padding_mobile | default: 24
+    assign card_element_spacing = section.settings.card_element_spacing | default: 4
+    assign custom_html_top_spacing = section.settings.custom_html_top_spacing | default: 20
+    assign card_border_width = section.settings.card_border_width | default: 1
+    assign card_border_radius = section.settings.card_border_radius | default: 2
+    assign card_divider_width = section.settings.card_divider_width | default: 1
+    assign card_border_color = section.settings.card_border_color | default: '#D8D0BF'
+    assign card_eyebrow_color = section.settings.card_eyebrow_color | default: '#946B19'
+    assign card_divider_color = section.settings.card_divider_color | default: '#D8D0BF'
+
+    unless card_columns_desktop == '2' or card_columns_desktop == '3' or card_columns_desktop == '4'
+      assign card_columns_desktop = '3'
+    endunless
+
+    unless card_columns_mobile == '1' or card_columns_mobile == '2'
+      assign card_columns_mobile = '1'
+    endunless
+
+    if effective_layout_style != 'bordered_cards' and item_blocks.size == 6 and first_item_title == 'pricing'
+      assign effective_layout_style = 'bordered_cards'
+    endif
+
+    if effective_layout_style == 'bordered_cards'
+      assign use_slides_autoplay = false
+    endif
+
+    assign layout_style_class = effective_layout_style | replace: '_', '-'
+  -%}
+
+  <style>
+    #shopify-section-{{ section.id }} {
+      --multi-column-grid: {% if section.settings.stack_on_mobile %}none{% else %}auto / auto-flow 73vw{% endif %};
+      --multi-column-list-gap: {% if section.settings.gap == 'small' %}var(--grid-gutter){% elsif section.settings.gap == 'medium' %}var(--spacing-12){% elsif section.settings.gap == 'large' %}var(--spacing-20){% else %}var(--spacing-28){% endif %};
+    }
+
+    {%- if section.settings.subheading_color != blank -%}
+      #shopify-section-{{ section.id }} .section-header .subheading {
+        color: {{ section.settings.subheading_color }};
+      }
+    {%- endif -%}
+
+    {%- if effective_layout_style == 'bordered_cards' -%}
+      #shopify-section-{{ section.id }} {
+        --multi-column-card-background: {{ section.settings.card_background | default: '#F5F1E8' }};
+      }
+
+      #shopify-section-{{ section.id }} .multi-column.multi-column--bordered-cards {
+        grid-template-columns: repeat({{ card_columns_mobile }}, minmax(0, 1fr)) !important;
+        grid-auto-flow: row !important;
+        grid-auto-rows: 1fr !important;
+        align-items: stretch;
+        width: 100%;
+        margin-inline: 0;
+        padding-inline: 0;
+        scroll-padding-inline: 0;
+        overflow: visible;
+        display: grid !important;
+      }
+
+      #shopify-section-{{ section.id }} .multicolumn-swiper.multi-column--bordered-cards .swiper {
+        overflow: visible !important;
+      }
+
+      #shopify-section-{{ section.id }} .multicolumn-swiper.multi-column--bordered-cards .swiper-wrapper {
+        display: grid !important;
+        grid-template-columns: repeat({{ card_columns_mobile }}, minmax(0, 1fr)) !important;
+        grid-auto-flow: row !important;
+        grid-auto-rows: 1fr !important;
+        align-items: stretch;
+        gap: var(--multi-column-list-gap) !important;
+        width: 100% !important;
+        height: auto !important;
+        transform: none !important;
+      }
+
+      #shopify-section-{{ section.id }} .multicolumn-swiper.multi-column--bordered-cards .swiper-slide {
+        width: auto !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+      }
+
+      #shopify-section-{{ section.id }} .multicolumn-swiper.multi-column--bordered-cards > .circle-button {
+        display: none !important;
+      }
+
+      #shopify-section-{{ section.id }} .multi-column__item--bordered-card {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        grid-column: auto !important;
+        flex: none !important;
+        min-height: 0 !important;
+        padding: {{ card_padding }}px;
+        border: {{ card_border_width }}px solid {{ card_border_color }};
+        border-radius: {{ card_border_radius }}px;
+        background-color: var(--multi-column-card-background) !important;
+        background-image: none !important;
+        position: relative;
+      }
+
+      #shopify-section-{{ section.id }} .multi-column__item--bordered-card .multi-column__item-content {
+        gap: 0;
+      }
+
+      #shopify-section-{{ section.id }} .multi-column__item--bordered-card .multi-column__item-content > * + * {
+        margin-block-start: {{ card_element_spacing }}px;
+      }
+
+      #shopify-section-{{ section.id }} .multi-column__item--bordered-card .multi-column__item-eyebrow + *,
+      #shopify-section-{{ section.id }} .multi-column__item--legacy-card .multi-column__item-content > :is(.h1, .h2, .h3, .h4, .h5, .h6) + * {
+        margin-block-start: {{ card_element_spacing }}px;
+      }
+
+      #shopify-section-{{ section.id }} .multi-column__item--bordered-card .multi-column__item-content > :is(.h1, .h2, .h3, .h4, .h5, .h6) {
+        margin: 0;
+        font-family: var(--heading-font-family);
+        font-size: var(--text-base);
+        font-style: var(--heading-font-style);
+        font-weight: var(--heading-font-weight);
+        line-height: 1.4;
+        letter-spacing: var(--heading-letter-spacing);
+        text-transform: var(--heading-text-transform);
+        color: currentColor;
+      }
+
+      #shopify-section-{{ section.id }} .multi-column__item--bordered-card .prose {
+        font-family: var(--text-font-family);
+        font-size: var(--text-base);
+        font-style: var(--text-font-style);
+        font-weight: var(--text-font-weight);
+        line-height: 1.6;
+      }
+
+      #shopify-section-{{ section.id }} .multi-column__item--bordered-card .multi-column__item-eyebrow,
+      #shopify-section-{{ section.id }} .multi-column__item--legacy-card .multi-column__item-content > :is(.h1, .h2, .h3, .h4, .h5, .h6) {
+        width: 100%;
+        margin: 0;
+        padding-block-end: {{ card_element_spacing }}px;
+        border-block-end: {{ card_divider_width }}px solid {{ card_divider_color }};
+        color: {{ card_eyebrow_color }};
+        font-family: var(--heading-font-family);
+        font-style: var(--heading-font-style);
+        font-weight: var(--heading-font-weight);
+        font-size: var(--text-base);
+        line-height: 1.2;
+        letter-spacing: var(--heading-letter-spacing);
+        text-transform: var(--heading-text-transform);
+      }
+
+      #shopify-section-{{ section.id }} .multi-column__item--legacy-card .prose > p:first-child {
+        margin: 0;
+      }
+
+      #shopify-section-{{ section.id }} .multi-column__item--legacy-card .prose > p:first-child strong {
+        font-family: var(--heading-font-family);
+        font-size: var(--text-base);
+        font-style: var(--heading-font-style);
+        font-weight: var(--heading-font-weight);
+        line-height: 1.4;
+        letter-spacing: var(--heading-letter-spacing);
+        text-transform: var(--heading-text-transform);
+        color: currentColor;
+      }
+
+      #shopify-section-{{ section.id }} .multi-column__item--legacy-card .prose > p:first-child + p {
+        margin-block-start: {{ card_element_spacing }}px;
+      }
+
+      #shopify-section-{{ section.id }} .multi-column__item--bordered-card .multi-column__custom-html {
+        width: 100%;
+        margin-block-start: {{ custom_html_top_spacing }}px;
+      }
+
+      @media screen and (max-width: 699px) {
+        #shopify-section-{{ section.id }} .multi-column__item--bordered-card {
+          padding: {{ card_padding_mobile }}px;
+        }
+      }
+
+      @media screen and (min-width: 700px) and (max-width: 999px) {
+        #shopify-section-{{ section.id }} .multi-column.multi-column--bordered-cards,
+        #shopify-section-{{ section.id }} .multicolumn-swiper.multi-column--bordered-cards .swiper-wrapper {
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        }
+      }
+
+      @media screen and (min-width: 1000px) {
+        #shopify-section-{{ section.id }} .multi-column.multi-column--bordered-cards,
+        #shopify-section-{{ section.id }} .multicolumn-swiper.multi-column--bordered-cards .swiper-wrapper {
+          grid-template-columns: repeat({{ card_columns_desktop }}, minmax(0, 1fr)) !important;
+        }
+      }
+    {%- endif -%}
+  </style>
+
+  <div {% render 'section-properties', class: section.settings.css_class %}>
+    <div class="section-stack">
+      {%- render 'section-header', subheading: section.settings.subheading, heading: section.settings.title, content: section.settings.content, text_alignment: section.settings.text_alignment -%}
+
+      {%- capture section_blocks -%}
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign loading_strategy = nil
+  
+            if section.index > 3 or forloop.index > 3
+              assign loading_strategy = 'lazy'
+            endif
+          -%}
+
+          {%- case block.type -%}
+            {%- when 'item' -%}
+              <div class="{% if use_slides_autoplay %}swiper-slide {% endif %}multi-column__item{% if effective_layout_style == 'bordered_cards' %} multi-column__item--bordered-card{% if block.settings.eyebrow == blank %} multi-column__item--legacy-card{% endif %}{% endif %} justify-{{ section.settings.text_alignment }} snap-start{% if forloop.index > 8 and request.path contains 'customer-reviews' %} hidden-item{% endif %}" style="--multi-column-item-column-count: span {{ 12.0 | divided_by: block.settings.column_size | round }};--col-width: {{ 100.00 | divided_by: block.settings.column_size }}%" {{ block.shopify_attributes }}>
+                {%- if block.settings.video != blank -%}
+                  <video-media autoplay style="--aspect-ratio: {{ block.settings.video.aspect_ratio }}">
+                    {{ block.settings.video | video_tag: playsinline: true, muted: true, loop: true, preload: 'metadata', class: 'rounded' }}
+                  </video-media>
+                {%- elsif block.settings.image != blank -%}
+                  {%- capture sizes -%}(max-width: 699px) calc(73vw - 40px), (max-width: 999px) calc(38vw - 64px), calc(min({{ settings.page_width }}px, 100vw) / {{ block.settings.column_size }}){%- endcapture -%}
+                  {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: loading: loading_strategy, sizes: sizes, widths: '300,400,500,600,800,1000,1200,1400,1600,1800', class: 'rounded' -}}
+                {%- elsif block.settings.image_dynamic != blank -%}
+                  <img src="{{ block.settings.image_dynamic }}" width="1000" height="560" class="rounded">
+                {%- endif -%}
+
+                {%- assign block_title = block.settings.title -%}
+                {%- assign block_content = block.settings.content -%}
+                {%- assign block_link_url = block.settings.link_url -%}
+                {%- if block.settings.title_dynamic != blank -%}
+                  {%- assign block_title = block.settings.title_dynamic -%}
+                {%- endif -%}
+                {%- if block.settings.content_dynamic != blank -%}
+                  {%- assign block_content = block.settings.content_dynamic -%}
+                {%- endif -%}
+                {%- if block.settings.link_url_dynamic != blank -%}
+                  {%- assign block_link_url = block.settings.link_url_dynamic -%}
+                {%- endif -%}
+
+                {%- if block.settings.eyebrow != blank or block_title != blank or block_content != blank or block.settings.custom_html != blank or block.settings.link_text != blank -%}
+                  <div class="multi-column__item-content v-stack gap-4 text-{{ section.settings.text_alignment }}">
+                    {%- if block.settings.eyebrow != blank -%}
+                      <p class="multi-column__item-eyebrow">{{ block.settings.eyebrow | escape }}</p>
+                    {%- endif -%}
+
+                    {%- if block_title != blank -%}
+                      <p class="{{ block.settings.heading_tag }}">{{ block_title | escape }}</p>
+                    {%- endif -%}
+
+                    {%- if block_content != blank or block.settings.custom_html != blank or block.settings.link_text != blank -%}
+                      <div class="prose">
+                        {{- block_content -}}
+
+                        {%- if block.settings.custom_html != blank -%}
+                          <div class="multi-column__custom-html">
+                            {{- block.settings.custom_html -}}
+                          </div>
+                        {%- endif -%}
+
+                        {%- if block.settings.link_text != blank -%}
+                          <div class="multi-column__item-cta">
+                            {%- if block.settings.link_style == 'link' -%}
+                              <a href="{{ block_link_url }}" class="link">{{ block.settings.link_text | escape }}</a>
+                            {%- else -%}
+                              {%- assign button_background = settings.primary_button_background -%}
+                              {%- assign button_text_color = settings.primary_button_text_color -%}
+                              {%- if block.settings.btn_background != blank -%}
+                                {%- assign button_background = block.settings.btn_background -%}
+                              {%- endif -%}
+                              {%- if block.settings.btn_text_color != blank -%}
+                                {%- assign button_text_color = block.settings.btn_text_color -%}
+                              {%- endif -%}
+                              {%- render 'button', 
+                                background: button_background,
+                                text_color: button_text_color,
+                                href: block_link_url, 
+                                content: block.settings.link_text, 
+                                size: 'lg'
+                              -%}
+                            {%- endif -%}
+                          </div>
+                        {%- endif -%}
+                      </div>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+
+                {%- if block.settings.whole_block_link and block_link_url != blank -%}
+                  <a href="{{ block_link_url }}" class="object-fill"></a>
+                {%- endif -%}
+              </div>
+
+            {%- when 'spacer' -%}
+              {%- unless use_slides_autoplay -%}
+                <div class="multi-column__item hidden md:block" style="--multi-column-item-column-count: span {{ 12.0 | divided_by: block.settings.column_size | round }}" {{ block.shopify_attributes }}></div>
+              {%- endunless -%}
+          {%- endcase -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+
+      {%- if use_slides_autoplay -%}
+        <div class="multicolumn-swiper multicolumnSwiper multi-column--{{ layout_style_class }} relative floating-controls-container">
+          <div class="swiper" autoplay-speed="{{ section.settings.autoplay_speed | default: 5 }}">
+            <div class="swiper-wrapper">
+              {% assign items_size = 0 %}
+              {%- for block in section.blocks -%}
+                {% if block.type == 'item '%}
+                  {% assign items_size = items_size | plus: 1 %}
+                {% endif %}
+              {% endfor %}
+
+              {% if section.settings.autoplay_speed != blank and section.settings.autoplay_speed > 0 %}
+                {% assign slides_per_view_number = section.settings.desktop_slides_per_view | default: 4 | times: 1.0 %}
+                {% if slides_per_view_number > items_size %}
+                  {{- section_blocks -}}
+                  {{- section_blocks -}}
+                  {{- section_blocks -}}
+                  {{- section_blocks -}}
+                {% endif %}
+              {% endif %}
+              {{- section_blocks -}}
+            </div>
+          </div>
+
+          <button class="circle-button circle-button--lg circle-button--fill border group arrowPrev">
+            <span class="sr-only">{{ 'general.accessibility.previous' | t }}</span>
+            <span class="animated-arrow animated-arrow--reverse"></span>
+          </button>
+
+          <button class="circle-button circle-button--lg circle-button--fill border group arrowNext">
+            <span class="sr-only">{{ 'general.accessibility.next' | t }}</span>
+            <span class="animated-arrow"></span>
+          </button>
+        </div>
+      {%- else -%}
+        <div class="multi-column multi-column--{{ layout_style_class }} scroll-area bleed{% if section.settings.sliding_on_desktop %} md:flex multi-column--sliding{% else %} md:unbleed{% endif %}">
+          {{- section_blocks -}}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 8 and request.path contains 'customer-reviews' -%}
+    <div style="text-align: right;">
+      <a href="#" id="show-all-multicolumn" class="text-with-icon group show-all-button">
+        <span class="reversed-link">View all</span>
+        <span class="circle-chevron group-hover:colors">
+        <svg role="presentation" focusable="false" width="8" height="5" class="icon icon-chevron-down-small reverse-icon" viewBox="0 0 8 5">
+          <path d="M1 1 L4 4 L7 1" fill="none" stroke="currentColor" stroke-width="1.5"></path>
+        </svg>
+      </span>
+      </a>
+    </div>
+    {%- endif -%}
+
+  </div>
+
+  {%- if use_slides_autoplay -%}
+    {%- assign section_id = section.id | camelize -%}
+    <script>
+      function initSwiper_{{ section_id }}() {
+        let swiperWrapper = document.querySelector('#shopify-section-{{ section.id }} .multicolumnSwiper');
+        let swiperEl = document.querySelector('#shopify-section-{{ section.id }} .multicolumnSwiper .swiper');
+        let autoplaySpeed = Number(swiperEl.getAttribute('autoplay-speed') || 5) * 1000;
+        let arrowPrev = swiperWrapper.querySelector('.arrowPrev');
+        let arrowNext = swiperWrapper.querySelector('.arrowNext');
+        if (window.Swiper) {
+          const swiper = new Swiper(swiperEl, {
+            slidesPerView: 1,
+            slidesPerGroup: 1,
+            spaceBetween: 12,
+            loop: true,
+            {% comment %} loopAdditionalSlides: 20, {% endcomment %}
+            slideToClickedSlide: true,
+            autoplay: {
+              delay: autoplaySpeed,
+            },
+            breakpoints: {
+              700: {
+                slidesPerView: 2
+              },
+              1000: {
+                slidesPerView: 3
+              },
+              1150: {
+                slidesPerView: {% if section.settings.desktop_slides_per_view != blank %} {{section.settings.desktop_slides_per_view}} {% else %} 4 {% endif %} 
+              }
+            },
+            navigation: {
+              nextEl: arrowNext,
+              prevEl: arrowPrev,
+            }
+          });
+        } else {
+          setTimeout(initSwiper_{{ section_id }}, 50); // Retry every 50ms until Swiper is available
+        }
+      }
+    
+      initSwiper_{{ section_id }}();
+    </script>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Multi-column",
+  "class": "shopify-section--multi-column",
+  "tag": "section",
+  "disabled_on": {
+    "templates": ["password"],
+    "groups": ["header", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "css_class",
+      "label": "CSS class"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "layout_style",
+      "label": "Layout style",
+      "options": [
+        {
+          "value": "standard",
+          "label": "Standard"
+        },
+        {
+          "value": "bordered_cards",
+          "label": "Bordered cards"
+        }
+      ],
+      "default": "standard"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_slides_autoplay",
+      "label": "Enable auto sliding?",
+      "default": false,
+      "info": "Slides will automatically change after a few seconds. This setting will disable 'Stack on mobile' setting and enable slider on all screen sizes. Will show 4 slides per row on desktop."
+    },
+    {
+      "type": "number",
+      "id": "autoplay_speed",
+      "label": "Autoplay speed (seconds)"
+    },
+    {
+      "type": "checkbox",
+      "id": "stack_on_mobile",
+      "label": "Stack on mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "sliding_on_desktop",
+      "label": "Sliding on desktop",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "gap",
+      "label": "Gap spacing",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        },
+        {
+        "value": "x-large",
+        "label": "X-Large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "end",
+          "label": "Right"
+        }
+      ],
+      "default": "start"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "About"
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Subheading color"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Featured content"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content",
+      "default": "<p>Organize content into multiple columns to share useful information to your customers about your products, values...</p>"
+    },
+    {
+      "type": "header",
+      "content": "Bordered cards",
+      "visible_if": "{{ section.settings.layout_style == 'bordered_cards' }}"
+    },
+    {
+      "type": "select",
+      "id": "card_columns_desktop",
+      "label": "Cards per row on desktop",
+      "options": [
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        }
+      ],
+      "default": "3",
+      "info": "In the bordered-card layout, all cards use the same width.",
+      "visible_if": "{{ section.settings.layout_style == 'bordered_cards' }}"
+    },
+    {
+      "type": "select",
+      "id": "card_columns_mobile",
+      "label": "Cards per row on mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ],
+      "default": "1",
+      "visible_if": "{{ section.settings.layout_style == 'bordered_cards' }}"
+    },
+    {
+      "type": "range",
+      "id": "card_padding",
+      "label": "Card padding on desktop",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 40,
+      "visible_if": "{{ section.settings.layout_style == 'bordered_cards' }}"
+    },
+    {
+      "type": "range",
+      "id": "card_padding_mobile",
+      "label": "Card padding on mobile",
+      "min": 12,
+      "max": 56,
+      "step": 2,
+      "unit": "px",
+      "default": 24,
+      "visible_if": "{{ section.settings.layout_style == 'bordered_cards' }}"
+    },
+    {
+      "type": "range",
+      "id": "card_element_spacing",
+      "label": "Space between card elements",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 4,
+      "visible_if": "{{ section.settings.layout_style == 'bordered_cards' }}"
+    },
+    {
+      "type": "range",
+      "id": "custom_html_top_spacing",
+      "label": "Space above custom HTML",
+      "min": 0,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 20,
+      "visible_if": "{{ section.settings.layout_style == 'bordered_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background",
+      "default": "#F5F1E8",
+      "visible_if": "{{ section.settings.layout_style == 'bordered_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card border",
+      "default": "#D8D0BF",
+      "visible_if": "{{ section.settings.layout_style == 'bordered_cards' }}"
+    },
+    {
+      "type": "range",
+      "id": "card_border_width",
+      "label": "Card border width",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "default": 1,
+      "visible_if": "{{ section.settings.layout_style == 'bordered_cards' }}"
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "label": "Card corner radius",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 2,
+      "visible_if": "{{ section.settings.layout_style == 'bordered_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "card_eyebrow_color",
+      "label": "Card label",
+      "default": "#946B19",
+      "visible_if": "{{ section.settings.layout_style == 'bordered_cards' }}"
+    },
+    {
+      "type": "color",
+      "id": "card_divider_color",
+      "label": "Card divider",
+      "default": "#D8D0BF",
+      "visible_if": "{{ section.settings.layout_style == 'bordered_cards' }}"
+    },
+    {
+      "type": "range",
+      "id": "card_divider_width",
+      "label": "Card divider width",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "default": 1,
+      "visible_if": "{{ section.settings.layout_style == 'bordered_cards' }}"
+    },
+    {
+      "type": "header",
+      "content": "Colors",
+      "info": "Gradient replaces solid colors when set."
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "Background gradient"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "desktop_slides_per_view",
+      "label": "Desktop slides per view"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "1400 x 1400px .jpg recommended"
+        },
+        {
+          "type": "liquid",
+          "id": "image_dynamic",
+          "label": "Image dynamic"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video",
+          "info": "Video are muted automatically and will autoplay."
+        },
+        {
+          "type": "select",
+          "id": "column_size",
+          "label": "Desktop item size",
+          "options": [
+            {
+              "value": "4",
+              "label": "25%"
+            },
+            {
+              "value": "3",
+              "label": "33%"
+            },
+            {
+              "value": "2",
+              "label": "50%"
+            },
+            {
+              "value": "1.5",
+              "label": "66%"
+            }
+          ],
+          "default": "3"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Card label",
+          "info": "Optional text shown above the card heading."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Column title"
+        },
+        {
+          "type": "liquid",
+          "id": "title_dynamic",
+          "label": "Heading dynamic"
+        },
+        {
+          "type": "select",
+          "id": "heading_tag",
+          "label": "Heading style",
+          "options": [
+            {
+              "value": "h1",
+              "label": "X-Large"
+            },
+            {
+              "value": "h2",
+              "label": "Large"
+            },
+            {
+              "value": "h3",
+              "label": "Medium"
+            },
+            {
+              "value": "h4",
+              "label": "Small"
+            },
+            {
+              "value": "h5",
+              "label": "X-Small"
+            },
+            {
+              "value": "h6",
+              "label": "XX-Small"
+            }
+          ],
+          "default": "h4"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>"
+        },
+        {
+          "type": "liquid",
+          "id": "content_dynamic",
+          "label": "Content dynamic"
+        },
+        {
+          "type": "liquid",
+          "id": "custom_html",
+          "label": "Custom Liquid / HTML below content",
+          "info": "Rendered directly below the regular item content."
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link URL"
+        },
+        {
+          "type": "liquid",
+          "id": "link_url_dynamic",
+          "label": "Link URL dynamic"
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "Link text"
+        },
+        {
+          "type": "select",
+          "id": "link_style",
+          "label": "Link style",
+          "options": [
+            {
+              "value": "link",
+              "label": "Link"
+            },
+            {
+              "value": "button",
+              "label": "Button"
+            }
+          ],
+          "default": "link"
+        },
+        {
+          "type": "checkbox",
+          "id": "whole_block_link",
+          "label": "Whole block clickable"
+        },
+        {
+          "type": "color",
+          "id": "btn_background",
+          "label": "Button background color"
+        },
+        {
+          "type": "color",
+          "id": "btn_text_color",
+          "label": "Button text color"
+        }
+      ]
+    },
+    {
+      "type": "spacer",
+      "name": "Spacer",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Add extra space between columns. Ignored on mobile and tablets."
+        },
+        {
+          "type": "select",
+          "id": "column_size",
+          "label": "Desktop item size",
+          "options": [
+            {
+              "value": "12",
+              "label": "8%"
+            },
+            {
+              "value": "6",
+              "label": "16%"
+            },
+            {
+              "value": "4",
+              "label": "25%"
+            },
+            {
+              "value": "3",
+              "label": "33%"
+            }
+          ],
+          "default": "12"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Multi-column",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {}
+        },
+        {
+          "type": "item",
+          "settings": {}
+        },
+        {
+          "type": "item",
+          "settings": {}
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

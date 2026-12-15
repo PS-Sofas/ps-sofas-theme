@@ -1,0 +1,36 @@
+{%- assign color_label_list = 'general.label.color' | t | replace: ', ', ',' | downcase | split: ',' -%}
+{%- assign option_name = option_name | strip -%}
+{%- assign option_downcase = option_name | downcase -%}
+{%- assign found_metaobject = false -%}
+{%- assign shop_options_details = shop.metaobjects.shop_product_options_details['shop-product-options-details']['product_options'].value -%}
+{%- if shop_options_details != blank -%}
+  {%- for option_details in shop_options_details -%}
+    {%- assign possible_option_names = option_details.eligible_option_names -%}
+    {%- assign possible_option_names_split = possible_option_names | split: ',' -%}
+    {%- if possible_option_names != blank -%}
+      {%- for poss_option_name in possible_option_names_split -%}
+        {%- assign poss_option_name = poss_option_name | strip -%}
+        {%- if poss_option_name == option_name -%}
+          {%- assign found_metaobject = option_details -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+
+{%- if found_metaobject != blank and found_metaobject.option_details != blank -%}
+  {%- capture drawer_id -%}product-option-details-{{ option_downcase | handle }}{%- endcapture -%}
+
+  <button type="button" title="{{ 'product.options.option_details' | t: option_name: option_name }}" class="product-option__info-btn" aria-controls="{{ drawer_id | escape }}" aria-expanded="false">
+    {% render 'icon' with 'info-solid-accent' %}
+  </button>
+
+  <x-drawer id="{{ drawer_id }}" data-color-option-key="{{ drawer_key }}" class="drawer drawer--lg">
+    <span class="h5" slot="header">{{ '' }}</span>
+
+    <div class="prose">
+      {{- found_metaobject.option_details | metafield_tag -}}
+    </div>
+  </x-drawer>
+{%- endif -%}

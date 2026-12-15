@@ -1,0 +1,134 @@
+{%- if show -%}
+  {%- assign card__active_option__name = block.settings.option_name -%}
+  
+  {%- if card__active_option__name != blank -%}
+    {%- liquid
+      assign card_color_group__handle = card__active_option__name | handle
+
+      assign card_colors = nil
+      assign card_color_group =  shop.metaobjects.product_color_group[card_color_group__handle]
+
+      if card_color_group != blank
+        assign card_colors =  card_color_group['colors'].value
+      endif
+    -%}
+              
+    {%- assign card__active_option__handle = card__active_option__name | handle -%}
+    {%- for card_option in product.options_with_values -%}
+      {%- assign card_option__handle = card_option.name | downcase | handleize -%}
+
+      {%- if card_option__handle == card__active_option__handle -%}
+        {%- assign card_option__groups = '' -%}
+        {%- assign card_values = card_option.values -%}
+        
+        {%- for card_value in card_values -%}
+          {%- assign card_value__group = card_value.name | split: ' I ' | first | strip -%}
+          {%- assign card_value__name = card_value.name | split: ' I ' | last | strip -%}
+          
+          {%- assign card_option__groups_array = card_option__groups | split: ',' -%}
+    
+          {%- if card_option__groups_array contains card_value__group -%}
+          {%- else -%}
+            {%- unless card_option__groups == '' -%}
+              {%- assign card_option__groups = card_option__groups | append: ',' -%}
+            {%- endunless -%}
+            {%- assign card_option__groups = card_option__groups | append: card_value__group -%}
+          {%- endif -%}
+        {%- endfor -%}
+        
+        {%- assign card_option__groups_array = card_option__groups | split: ',' -%}
+        {%- if card_option__groups_array != blank -%}
+          <color-picker>
+            {%- assign card__active_value__color = nil -%}
+
+            {%- capture card_colors_html -%}
+              {%- assign card_option__group_index = 0 -%}
+              {%- for card_option__group in card_option__groups_array -%}
+    
+                {%- capture card_html -%}
+                  {%- for card_value in card_values -%}
+                    {%- assign card_value__group = card_value.name | split: ' I ' | first | strip -%}
+                    {%- assign card_value__name = card_value.name | split: ' I ' | last | strip -%}
+    
+                    {%- if card_option__handle == card__active_option__handle and card_value__group == card_option__group -%}
+                      {%- assign card_value__image = nil -%}
+
+                      {%- for card_color in card_colors -%}
+                        {%- if card_color.name == card_value__name and card_value__group == card_color.color_family -%}
+                          {%- assign card_value__image = card_color.small_image -%}
+                        {%- endif -%}
+                      {%- endfor -%}
+                      
+                      {%- assign card_value__parameter_name = form_id | append: '-option' | append: card_option.position -%}
+                      {%- capture card_value__id -%}option-value-{{ forloop.index }}-{{ section.id }}-{{ card_value__parameter_name }}-{{ card_value.id | handle }}{%- endcapture -%}
+                      
+                      {%- if card_value.selected -%}
+                        {%- assign card__active_value__color = card_value__name -%}
+                      {%- endif -%}
+
+                      <button
+                        type="button"
+                        form-id="{{ form_id }}"
+                        title="{{ card_value__name }}"
+                        data-id="{{ card_value__id }}"
+                        class="color-picker__group-option{% if card_value__image != blank %} has-image{% endif %}{% if card_value.selected %} is-active{% endif %}"
+                        {% if card_value__image != blank %}
+                          style="--image-url: url({{ card_value__image | image_url: width: 72, height: 72 }})"
+                        {% endif %}
+                      >
+                        <span class="hidden">
+                          {{ card_value__name }}
+                        </span>
+                      </button>
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- endcapture -%}
+    
+                <div class="color-picker__group">
+                  <div class="h-stack gap-2 w-full">
+                    <legend class="text-subdued">{{ card_option__group }}</legend>
+                  </div>
+                  <div class="color-picker__group-options">
+                    {{ card_html }}
+                  </div>
+                </div>
+                {%- assign card_option__group_index = card_option__group_index | plus: 1 -%}
+              {%- endfor -%}
+            {%- endcapture -%}
+            
+            <div class="h-stack gap-2 w-full">
+              <legend class="fw-600">{{ card__active_option__name }} |</legend>
+              <span class="text-subdued">{{ card__active_value__color }}</span>
+              <button class="color-picker-drawer-btn text-with-icon group" aria-controls="color-picker-menu">
+                <span class="reversed-link" style="color: #121212b2">DETAILS</span>
+                <span class="circle-chevron group-hover:colors">{%- render 'icon' with 'chevron-right-small' -%}</span>
+              </button>
+  
+              {%- capture card_popup_html -%}
+                {% render 'product-option-details-popup', option_name: card__active_option__name %}
+              {%- endcapture -%}
+  
+              {%- if card_popup_html != blank -%}
+                {{- card_popup_html -}}
+              {%- endif -%}
+            </div>
+            <div class="color-picker__groups">
+              {{ card_colors_html }}
+              {%- assign card_show_text = block.settings.show_button_label -%}
+              {%- assign card_hide_text = block.settings.hide_button_label -%}
+              {%- if card_show_text != blank and card_hide_text != blank -%}
+                <button type="button" class="color-picker__group-more">
+                  <i>
+                    {%- render 'icon' with 'plus' -%}
+                  </i>
+                  <span>{{ card_show_text }}</span>
+                  <span>{{ card_hide_text }}</span>
+                </button>
+              {%- endif -%}
+            </div>
+          </color-picker>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endif -%}

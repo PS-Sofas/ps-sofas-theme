@@ -1,0 +1,907 @@
+{%- render 'section-spacing-collapsing' -%}
+
+{%- liquid
+  assign section_dom_id = 'TradeApplication-' | append: section.id
+  assign form_source = section.settings.form_source
+  assign business_types = section.settings.business_type_options | split: ','
+-%}
+
+{% style %}
+  #{{ section_dom_id }} {
+    --trade-accent: {{ section.settings.accent_color }};
+    --trade-border: {{ section.settings.border_color }};
+    --trade-form-background: {{ section.settings.form_background }};
+    --trade-content-spacing: {{ section.settings.content_spacing | default: 24 }}px;
+    --trade-bullet-icon-width: {{ section.settings.bullet_icon_width | default: 16 }}px;
+    {%- if section.settings.bullet_icon != blank -%}
+      --trade-bullet-icon: url('{{ section.settings.bullet_icon | image_url: width: 100 }}');
+    {%- endif -%}
+    width: 100%;
+    max-width: {{ section.settings.content_max_width }}px;
+    margin-inline: auto;
+  }
+
+  #{{ section_dom_id }} .trade-application__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    align-items: start;
+    gap: clamp(48px, 7vw, 96px);
+  }
+
+  #{{ section_dom_id }} .trade-application__content,
+  #{{ section_dom_id }} .trade-application__form-column {
+    min-width: 0;
+  }
+
+  #{{ section_dom_id }} .trade-application__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--trade-content-spacing);
+  }
+
+  #{{ section_dom_id }} .trade-application__content > * {
+    margin-block: 0 !important;
+  }
+
+  #{{ section_dom_id }} .trade-application__eyebrow {
+    margin: 0;
+    color: var(--trade-accent);
+  }
+
+  #{{ section_dom_id }} .trade-application__heading {
+    margin: 0;
+  }
+
+  #{{ section_dom_id }} .trade-application__intro {
+    margin: 0;
+  }
+
+  #{{ section_dom_id }} .trade-application__intro > :first-child {
+    margin-block-start: 0 !important;
+  }
+
+  #{{ section_dom_id }} .trade-application__intro > :last-child {
+    margin-block-end: 0 !important;
+  }
+
+  #{{ section_dom_id }} .trade-application__benefits {
+    display: grid;
+    row-gap: 0.6em;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    {%- if section.settings.show_list_dividers -%}
+      row-gap: 0;
+      border-block-start: {{ section.settings.list_divider_width }}px solid {{ section.settings.list_divider_color }};
+      border-block-end: {{ section.settings.list_divider_width }}px solid {{ section.settings.list_divider_color }};
+    {%- endif -%}
+  }
+
+  #{{ section_dom_id }} .trade-application__benefit {
+    position: relative;
+    margin: 0;
+    padding-inline-start: calc(var(--trade-bullet-icon-width) + 0.5em);
+    list-style: none;
+    {%- if section.settings.show_list_dividers -%}
+      padding-block: {{ section.settings.list_item_spacing }}px;
+    {%- endif -%}
+  }
+
+  #{{ section_dom_id }} .trade-application__benefit::before {
+    position: absolute;
+    inset-inline-start: 0;
+    top: 50%;
+    width: var(--trade-bullet-icon-width);
+    height: var(--trade-bullet-icon-width);
+    transform: translateY(-50%);
+    {%- if section.settings.bullet_icon != blank -%}
+      content: "";
+      background-image: var(--trade-bullet-icon);
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+    {%- else -%}
+      content: "✓";
+      color: var(--trade-accent);
+      font-size: var(--trade-bullet-icon-width);
+      font-weight: 700;
+      line-height: 1;
+      text-align: center;
+    {%- endif -%}
+  }
+
+  {%- if section.settings.show_list_dividers -%}
+    #{{ section_dom_id }} .trade-application__benefit + .trade-application__benefit {
+      border-block-start: {{ section.settings.list_divider_width }}px solid {{ section.settings.list_divider_color }};
+    }
+  {%- endif -%}
+
+  #{{ section_dom_id }} .trade-application__benefit::marker {
+    content: "";
+  }
+
+  #{{ section_dom_id }} .trade-application__contact-card {
+    margin: 0;
+    padding: 26px;
+    border: 1px solid var(--trade-border);
+    border-radius: 10px;
+    background: var(--trade-form-background);
+  }
+
+  #{{ section_dom_id }} .trade-application__contact-heading {
+    margin: 0 0 14px;
+    color: var(--trade-accent);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  #{{ section_dom_id }} .trade-application__contact-card a {
+    display: block;
+    width: fit-content;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #{{ section_dom_id }} .trade-application__contact-card a + a {
+    margin-block-start: 4px;
+  }
+
+  #{{ section_dom_id }} .trade-application__contact-hours {
+    margin: 14px 0 0;
+    color: rgb(var(--text-color) / 0.72);
+    font-size: var(--text-sm);
+  }
+
+  #{{ section_dom_id }} .trade-application__form-panel {
+    width: 100%;
+    padding: clamp(28px, 4vw, 50px);
+    border: 1px solid var(--trade-border);
+    border-radius: 10px;
+    background: var(--trade-form-background);
+  }
+
+  #{{ section_dom_id }} .trade-application__status {
+    margin-block-end: 24px;
+    padding: 14px 16px;
+    border: 1px solid currentColor;
+    font-size: var(--text-sm);
+  }
+
+  #{{ section_dom_id }} .trade-application__status--success {
+    color: #49643f;
+  }
+
+  #{{ section_dom_id }} .trade-application__status--error {
+    color: #8f2727;
+  }
+
+  #{{ section_dom_id }} .trade-application__status--error ul {
+    margin: 8px 0 0;
+    padding-inline-start: 20px;
+  }
+
+  #{{ section_dom_id }} .trade-application__fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 18px;
+  }
+
+  #{{ section_dom_id }} .trade-application__field {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  #{{ section_dom_id }} .trade-application__field--full {
+    grid-column: 1 / -1;
+  }
+
+  #{{ section_dom_id }} .trade-application__label {
+    color: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  #{{ section_dom_id }} .trade-application__required {
+    color: var(--trade-accent);
+  }
+
+  #{{ section_dom_id }} :is(.trade-application__input, .trade-application__select, .trade-application__textarea) {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--trade-border);
+    border-radius: 0;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    box-shadow: none;
+  }
+
+  #{{ section_dom_id }} :is(.trade-application__input, .trade-application__select) {
+    height: 52px;
+    padding-inline: 16px;
+  }
+
+  #{{ section_dom_id }} .trade-application__textarea {
+    min-height: 120px;
+    padding: 14px 16px;
+    resize: vertical;
+  }
+
+  #{{ section_dom_id }} :is(.trade-application__input, .trade-application__select, .trade-application__textarea):focus {
+    border-color: var(--trade-accent);
+    box-shadow: 0 0 0 1px var(--trade-accent);
+  }
+
+  #{{ section_dom_id }} .trade-application__field-note {
+    margin: 0;
+    color: rgb(var(--text-color) / 0.68);
+    font-size: var(--text-xs);
+    line-height: 1.45;
+  }
+
+  #{{ section_dom_id }} .trade-application__consent {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin-block-start: 2px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.55;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  #{{ section_dom_id }} .trade-application__consent input {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+    margin: 1px 0 0;
+    accent-color: var(--trade-accent);
+  }
+
+  #{{ section_dom_id }} .trade-application__consent a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  #{{ section_dom_id }} .trade-application__form-footer {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-block-start: 6px;
+    text-align: center;
+  }
+
+  #{{ section_dom_id }} .trade-application__submit {
+    width: fit-content;
+    min-width: 0;
+    min-height: 48px;
+    padding: 11px 30px;
+    border: 1px solid {{ section.settings.button_background }};
+    border-radius: {{ section.settings.button_border_radius }}px;
+    background: {{ section.settings.button_background }};
+    color: {{ section.settings.button_text_color }};
+    font-family: var(--text-font-family);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1.3;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  #{{ section_dom_id }} .trade-application__response-note {
+    margin: 0;
+    color: rgb(var(--text-color) / 0.72);
+    font-size: var(--text-sm);
+  }
+
+  #{{ section_dom_id }} .trade-application__app-block + .trade-application__app-block {
+    margin-block-start: 24px;
+  }
+
+  #{{ section_dom_id }} .trade-application__empty {
+    margin: 0;
+    padding: 24px;
+    border: 1px dashed var(--trade-border);
+    color: rgb(var(--text-color) / 0.72);
+    text-align: center;
+  }
+
+  #{{ section_dom_id }} .trade-application__embed,
+  #{{ section_dom_id }} .trade-application__embed > *,
+  #{{ section_dom_id }} .trade-application__app-block,
+  #{{ section_dom_id }} .trade-application__app-block > * {
+    max-width: 100%;
+  }
+
+  @media screen and (max-width: 899px) {
+    #{{ section_dom_id }} {
+      --trade-content-spacing: {{ section.settings.content_spacing_mobile | default: 24 }}px;
+    }
+
+    #{{ section_dom_id }} .trade-application__layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+  }
+
+  @media screen and (max-width: 599px) {
+    #{{ section_dom_id }} .trade-application__form-panel {
+      padding: 24px 18px;
+    }
+
+    #{{ section_dom_id }} .trade-application__fields {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    #{{ section_dom_id }} .trade-application__field--full,
+    #{{ section_dom_id }} .trade-application__consent,
+    #{{ section_dom_id }} .trade-application__form-footer {
+      grid-column: auto;
+    }
+
+    #{{ section_dom_id }} .trade-application__contact-card {
+      padding: 22px 18px;
+    }
+  }
+{% endstyle %}
+
+<div {% render 'section-properties', class: section.settings.css_class %}>
+  <div id="{{ section_dom_id }}" class="trade-application">
+    <div class="trade-application__layout">
+      <div class="trade-application__content prose">
+        {%- if section.settings.subheading != blank -%}
+          <p class="subheading trade-application__eyebrow">{{ section.settings.subheading | escape }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h2 class="trade-application__heading {{ section.settings.heading_size }}">
+            {{- section.settings.heading | escape | newline_to_br -}}
+          </h2>
+        {%- endif -%}
+
+        {%- if section.settings.content != blank -%}
+          <div class="trade-application__intro">{{ section.settings.content }}</div>
+        {%- endif -%}
+
+        {%- capture benefits -%}
+          {%- for index in (1..6) -%}
+            {%- assign benefit_key = 'benefit_' | append: index -%}
+            {%- assign benefit = section.settings[benefit_key] -%}
+            {%- if benefit != blank -%}
+              <li class="trade-application__benefit">{{ benefit | escape }}</li>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+
+        {%- if benefits != blank -%}
+          <ul class="trade-application__benefits">{{ benefits }}</ul>
+        {%- endif -%}
+
+        {%- if section.settings.show_contact_card -%}
+          <div class="trade-application__contact-card">
+            {%- if section.settings.contact_heading != blank -%}
+              <p class="trade-application__contact-heading">{{ section.settings.contact_heading | escape }}</p>
+            {%- endif -%}
+
+            {%- if section.settings.phone != blank -%}
+              <a href="tel:{{ section.settings.phone | replace: ' ', '' | escape }}">{{ section.settings.phone | escape }}</a>
+            {%- endif -%}
+
+            {%- if section.settings.email != blank -%}
+              <a href="mailto:{{ section.settings.email | escape }}">{{ section.settings.email | escape }}</a>
+            {%- endif -%}
+
+            {%- if section.settings.contact_hours != blank -%}
+              <p class="trade-application__contact-hours">{{ section.settings.contact_hours | escape }}</p>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="trade-application__form-column">
+        <div class="trade-application__form-panel trade-application__form-panel--{{ form_source }}">
+          {%- case form_source -%}
+            {%- when 'app' -%}
+              {%- if section.blocks.size > 0 -%}
+                {%- for block in section.blocks -%}
+                  <div class="trade-application__app-block" {{ block.shopify_attributes }}>
+                    {%- render block -%}
+                  </div>
+                {%- endfor -%}
+              {%- elsif request.design_mode -%}
+                <p class="trade-application__empty">Add the form app as an app block inside this section.</p>
+              {%- endif -%}
+
+            {%- when 'custom_liquid' -%}
+              {%- if section.settings.form_embed != blank -%}
+                <div class="trade-application__embed">{{ section.settings.form_embed }}</div>
+              {%- elsif request.design_mode -%}
+                <p class="trade-application__empty">Paste the embed code supplied by the form app into “Form embed code”.</p>
+              {%- endif -%}
+
+            {%- else -%}
+              {%- capture contact_form_id -%}trade-application-form-{{ section.id }}{%- endcapture -%}
+
+              {%- form 'contact', id: contact_form_id, class: 'trade-application__form' -%}
+                <input type="hidden" name="contact[Application type]" value="Trade Program">
+
+                {%- if form.posted_successfully? -%}
+                  <div class="trade-application__status trade-application__status--success" role="status">
+                    {{- section.settings.success_message | escape -}}
+                  </div>
+                {%- endif -%}
+
+                {%- if form.errors -%}
+                  <div class="trade-application__status trade-application__status--error" role="alert">
+                    {{- form.errors | default_errors -}}
+                  </div>
+                {%- endif -%}
+
+                <div class="trade-application__fields">
+                  <div class="trade-application__field">
+                    <label class="trade-application__label" for="{{ contact_form_id }}-first-name">
+                      First name <span class="trade-application__required" aria-hidden="true">*</span>
+                    </label>
+                    <input class="trade-application__input" id="{{ contact_form_id }}-first-name" type="text" name="contact[First name]" autocomplete="given-name" required>
+                  </div>
+
+                  <div class="trade-application__field">
+                    <label class="trade-application__label" for="{{ contact_form_id }}-last-name">
+                      Last name <span class="trade-application__required" aria-hidden="true">*</span>
+                    </label>
+                    <input class="trade-application__input" id="{{ contact_form_id }}-last-name" type="text" name="contact[Last name]" autocomplete="family-name" required>
+                  </div>
+
+                  <div class="trade-application__field trade-application__field--full">
+                    <label class="trade-application__label" for="{{ contact_form_id }}-company">
+                      Company or studio <span class="trade-application__required" aria-hidden="true">*</span>
+                    </label>
+                    <input class="trade-application__input" id="{{ contact_form_id }}-company" type="text" name="contact[Company or studio]" autocomplete="organization" required>
+                  </div>
+
+                  <div class="trade-application__field trade-application__field--full">
+                    <label class="trade-application__label" for="{{ contact_form_id }}-business-type">
+                      Business type <span class="trade-application__required" aria-hidden="true">*</span>
+                    </label>
+                    <select class="trade-application__select" id="{{ contact_form_id }}-business-type" name="contact[Business type]" required>
+                      <option value="" selected disabled>{{ section.settings.business_type_placeholder | escape }}</option>
+                      {%- for option in business_types -%}
+                        {%- assign stripped_option = option | strip -%}
+                        {%- if stripped_option != blank -%}
+                          <option value="{{ stripped_option | escape }}">{{ stripped_option | escape }}</option>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </select>
+                  </div>
+
+                  <div class="trade-application__field">
+                    <label class="trade-application__label" for="{{ contact_form_id }}-email">
+                      Work email <span class="trade-application__required" aria-hidden="true">*</span>
+                    </label>
+                    <input class="trade-application__input" id="{{ contact_form_id }}-email" type="email" name="contact[email]" value="{{ customer.email | escape }}" autocomplete="email" required>
+                  </div>
+
+                  <div class="trade-application__field">
+                    <label class="trade-application__label" for="{{ contact_form_id }}-phone">Phone</label>
+                    <input class="trade-application__input" id="{{ contact_form_id }}-phone" type="tel" name="contact[Phone]" autocomplete="tel">
+                  </div>
+
+                  <div class="trade-application__field trade-application__field--full">
+                    <label class="trade-application__label" for="{{ contact_form_id }}-portfolio">
+                      Website, Instagram or portfolio <span class="trade-application__required" aria-hidden="true">*</span>
+                    </label>
+                    <input class="trade-application__input" id="{{ contact_form_id }}-portfolio" type="text" name="contact[Website, Instagram or portfolio]" placeholder="yourstudio.com or @yourstudio" required>
+                  </div>
+
+                  <div class="trade-application__field">
+                    <label class="trade-application__label" for="{{ contact_form_id }}-location">City &amp; state</label>
+                    <input class="trade-application__input" id="{{ contact_form_id }}-location" type="text" name="contact[City and state]" placeholder="Austin, TX" autocomplete="address-level2">
+                  </div>
+
+                  <div class="trade-application__field">
+                    <label class="trade-application__label" for="{{ contact_form_id }}-certificate">EIN or resale certificate no.</label>
+                    <input class="trade-application__input" id="{{ contact_form_id }}-certificate" type="text" name="contact[EIN or resale certificate number]">
+                    {%- if section.settings.certificate_note != blank -%}
+                      <p class="trade-application__field-note">{{ section.settings.certificate_note | escape }}</p>
+                    {%- endif -%}
+                  </div>
+
+                  <div class="trade-application__field trade-application__field--full">
+                    <label class="trade-application__label" for="{{ contact_form_id }}-projects">Tell us about your projects</label>
+                    <textarea class="trade-application__textarea" id="{{ contact_form_id }}-projects" name="contact[Projects]" placeholder="Residential, staging, hospitality — whatever you're working on."></textarea>
+                  </div>
+
+                  <label class="trade-application__consent" for="{{ contact_form_id }}-consent">
+                    <input id="{{ contact_form_id }}-consent" type="checkbox" name="contact[Consent]" value="Accepted" required>
+                    <span>
+                      I agree to be contacted about my application and accept the
+                      {%- if section.settings.privacy_policy_url != blank -%}
+                        <a href="{{ section.settings.privacy_policy_url }}">privacy policy</a>
+                      {%- else -%}
+                        privacy policy
+                      {%- endif -%}.
+                      <span class="trade-application__required" aria-hidden="true">*</span>
+                    </span>
+                  </label>
+
+                  <div class="trade-application__form-footer">
+                    <button class="trade-application__submit" type="submit">{{ section.settings.submit_label | escape }}</button>
+
+                    {%- if section.settings.response_note != blank -%}
+                      <p class="trade-application__response-note">{{ section.settings.response_note | escape }}</p>
+                    {%- endif -%}
+                  </div>
+                </div>
+              {%- endform -%}
+          {%- endcase -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "B2B-SignUp-Form",
+  "class": "shopify-section--trade-application-form",
+  "tag": "section",
+  "disabled_on": {
+    "templates": ["password"],
+    "groups": ["header", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "css_class",
+      "label": "CSS class"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "content_max_width",
+      "label": "Content maximum width",
+      "min": 900,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "default": 1200
+    },
+    {
+      "type": "header",
+      "content": "Left content"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "JOIN THE PROGRAM"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Apply in two\nminutes."
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        { "value": "h2", "label": "Small" },
+        { "value": "h1", "label": "Medium" },
+        { "value": "h0", "label": "Large" }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Text",
+      "default": "<p>Free to join, no minimums, no annual targets. Just better pricing — and a partner who makes you look good.</p>"
+    },
+    {
+      "type": "range",
+      "id": "content_spacing",
+      "label": "Content spacing",
+      "info": "Equal spacing between subheading, heading, text, benefits and contact card.",
+      "min": 8,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "content_spacing_mobile",
+      "label": "Mobile content spacing",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "text",
+      "id": "benefit_1",
+      "label": "Benefit 1",
+      "default": "15% trade discount on every order"
+    },
+    {
+      "type": "text",
+      "id": "benefit_2",
+      "label": "Benefit 2",
+      "default": "Dedicated trade concierge"
+    },
+    {
+      "type": "text",
+      "id": "benefit_3",
+      "label": "Benefit 3",
+      "default": "Priority swatches within 48 hours"
+    },
+    {
+      "type": "text",
+      "id": "benefit_4",
+      "label": "Benefit 4",
+      "default": "Net-30 terms & tax-exempt processing available"
+    },
+    {
+      "type": "text",
+      "id": "benefit_5",
+      "label": "Benefit 5",
+      "default": "Sidemarks, PO numbers & job-site delivery"
+    },
+    {
+      "type": "text",
+      "id": "benefit_6",
+      "label": "Benefit 6"
+    },
+    {
+      "type": "header",
+      "content": "Bullet points"
+    },
+    {
+      "type": "image_picker",
+      "id": "bullet_icon",
+      "label": "Bullet point icon",
+      "info": "Optional. Replaces the default checkmark."
+    },
+    {
+      "type": "range",
+      "id": "bullet_icon_width",
+      "label": "Bullet icon size",
+      "min": 8,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "checkbox",
+      "id": "show_list_dividers",
+      "label": "Show dividers between bullet points",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "list_divider_color",
+      "label": "Divider color",
+      "default": "#D8D0BF",
+      "visible_if": "{{ section.settings.show_list_dividers }}"
+    },
+    {
+      "type": "range",
+      "id": "list_divider_width",
+      "label": "Divider width",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "default": 1,
+      "visible_if": "{{ section.settings.show_list_dividers }}"
+    },
+    {
+      "type": "range",
+      "id": "list_item_spacing",
+      "label": "Bullet vertical spacing",
+      "min": 8,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 20,
+      "visible_if": "{{ section.settings.show_list_dividers }}"
+    },
+    {
+      "type": "header",
+      "content": "Contact card"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_contact_card",
+      "label": "Show contact card",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "contact_heading",
+      "label": "Heading",
+      "default": "PREFER TO TALK IT THROUGH?"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone",
+      "default": "+1 (302) 532-2563"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email",
+      "default": "trade@premium-sofas.com"
+    },
+    {
+      "type": "text",
+      "id": "contact_hours",
+      "label": "Opening hours",
+      "default": "Mon–Fri 9am–8pm (ET) · Sat 10am–5pm (ET)"
+    },
+    {
+      "type": "header",
+      "content": "Form source"
+    },
+    {
+      "type": "select",
+      "id": "form_source",
+      "label": "Form source",
+      "options": [
+        { "value": "native", "label": "Shopify contact form" },
+        { "value": "app", "label": "Form app block" },
+        { "value": "custom_liquid", "label": "Custom Liquid embed" }
+      ],
+      "default": "native"
+    },
+    {
+      "type": "liquid",
+      "id": "form_embed",
+      "label": "Form embed code",
+      "info": "Used only when Form source is set to Custom Liquid embed."
+    },
+    {
+      "type": "header",
+      "content": "Shopify contact form"
+    },
+    {
+      "type": "text",
+      "id": "business_type_placeholder",
+      "label": "Business type placeholder",
+      "default": "Select your field"
+    },
+    {
+      "type": "textarea",
+      "id": "business_type_options",
+      "label": "Business type options",
+      "info": "Separate options with commas.",
+      "default": "Interior designer,Architect,Home stager,Real estate developer,Hospitality,Media or set designer,Other"
+    },
+    {
+      "type": "text",
+      "id": "certificate_note",
+      "label": "Certificate note",
+      "default": "Optional — you can also email documents after applying."
+    },
+    {
+      "type": "url",
+      "id": "privacy_policy_url",
+      "label": "Privacy policy link"
+    },
+    {
+      "type": "text",
+      "id": "submit_label",
+      "label": "Submit button",
+      "default": "SUBMIT APPLICATION"
+    },
+    {
+      "type": "text",
+      "id": "response_note",
+      "label": "Text below button",
+      "default": "We typically respond within 1–2 business days."
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "Thank you. We have received your application and will be in touch shortly."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Section background",
+      "default": "#F5F1E8"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "Section background gradient"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#272727"
+    },
+    {
+      "type": "color",
+      "id": "form_background",
+      "label": "Form background",
+      "default": "#FBFAF7"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Borders",
+      "default": "#D8D0BF"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#946B19"
+    },
+    {
+      "type": "color",
+      "id": "button_background",
+      "label": "Button background",
+      "default": "#272727"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "Button corner radius",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "B2B-SignUp-Form"
+    }
+  ]
+}
+{% endschema %}

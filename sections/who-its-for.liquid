@@ -1,0 +1,373 @@
+{%- render 'section-spacing-collapsing', background: section.settings.background_color -%}
+
+{% liquid
+  assign section_id = 'WhoItsFor-' | append: section.id
+%}
+
+{% style %}
+  #{{ section_id }} {
+    --wif-text: {{ section.settings.text_color }};
+    --wif-accent: {{ section.settings.accent_color | default: section.settings.text_color }};
+    --wif-item-text: {{ section.settings.item_text_color | default: section.settings.text_color }};
+    --wif-line: {{ section.settings.line_color }};
+    --wif-line-width: {{ section.settings.line_width }}px;
+    --wif-eyebrow-size: {{ section.settings.eyebrow_size }}px;
+    --wif-item-heading-size: {{ section.settings.item_heading_size }}px;
+    --wif-body-size: var(--text-base);
+    --wif-header-bottom: var(--section-stack-spacing-block);
+    --wif-item-y: {{ section.settings.item_vertical_spacing_compact }}px;
+    --wif-item-x: {{ section.settings.item_horizontal_spacing_compact }}px;
+    --wif-item-title-column: {{ section.settings.item_title_column_width_compact }}px;
+    --wif-item-column-gap: {{ section.settings.item_column_gap_compact }}px;
+    --wif-footer-top: {{ section.settings.footer_top_spacing }}px;
+    color: var(--wif-text);
+    width: 100%;
+  }
+
+  #{{ section_id }} .wif__inner {
+    width: 100%;
+  }
+
+  #{{ section_id }} .wif__header {
+    max-width: {{ section.settings.header_max_width }}px;
+    margin-bottom: var(--wif-header-bottom);
+  }
+
+  #{{ section_id }} .wif__eyebrow {
+    margin: 0 0 {{ section.settings.eyebrow_bottom_spacing }}px;
+    font-family: var(--text-font-family);
+    font-style: var(--text-font-style);
+    font-weight: bold;
+    font-size: var(--wif-eyebrow-size);
+    line-height: 1.2;
+    letter-spacing: {{ section.settings.eyebrow_letter_spacing | divided_by: 100.0 }}em;
+    text-transform: {% if section.settings.eyebrow_uppercase %}uppercase{% else %}none{% endif %};
+  }
+
+  #{{ section_id }} .wif__heading {
+    margin: 0;
+  }
+
+  #{{ section_id }} .wif__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #{{ section_id }} .wif__item {
+    min-width: 0;
+    padding: var(--wif-item-y) var(--wif-item-x);
+  }
+
+  #{{ section_id }} .wif__item:nth-child(even) {
+    border-left: var(--wif-line-width) solid var(--wif-line);
+  }
+
+  #{{ section_id }} .wif__item:nth-child(n + 3) {
+    border-top: var(--wif-line-width) solid var(--wif-line);
+  }
+
+  #{{ section_id }} .wif__item-title {
+    margin: 0 0 {{ section.settings.item_title_bottom_spacing }}px;
+    font-family: var(--heading-font-family);
+    font-style: var(--heading-font-style);
+    font-weight: var(--heading-font-weight);
+    font-size: var(--wif-item-heading-size);
+    line-height: {{ section.settings.item_heading_line_height | divided_by: 100.0 }};
+  }
+
+  #{{ section_id }} .wif__item-text,
+  #{{ section_id }} .wif__footer {
+    font-family: var(--text-font-family);
+    font-style: var(--text-font-style);
+    font-weight: var(--text-font-weight);
+    font-size: var(--wif-body-size);
+    line-height: {{ section.settings.body_line_height | divided_by: 100.0 }};
+  }
+
+  #{{ section_id }} .wif__item-text > :first-child,
+  #{{ section_id }} .wif__footer-text > :first-child { margin-top: 0; }
+  #{{ section_id }} .wif__item-text > :last-child,
+  #{{ section_id }} .wif__footer-text > :last-child { margin-bottom: 0; }
+
+  #{{ section_id }} .wif__footer {
+    display: flex;
+    justify-content: {{ section.settings.footer_alignment }};
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin-top: var(--wif-footer-top);
+  }
+
+  #{{ section_id }} .wif__footer-link,
+  #{{ section_id }} .wif__footer-text a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  #{{ section_id }}.wif--editorial-grid .wif__eyebrow,
+  #{{ section_id }}.wif--editorial-grid .wif__item-title {
+    color: var(--wif-accent);
+  }
+
+  #{{ section_id }}.wif--editorial-grid .wif__grid {
+    border-top: var(--wif-line-width) solid var(--wif-line);
+    border-bottom: var(--wif-line-width) solid var(--wif-line);
+  }
+
+  #{{ section_id }}.wif--editorial-grid .wif__item {
+    display: grid;
+    grid-template-columns: minmax(0, var(--wif-item-title-column)) minmax(0, 1fr);
+    align-items: start;
+    column-gap: var(--wif-item-column-gap);
+  }
+
+  #{{ section_id }}.wif--editorial-grid .wif__item:nth-child(odd) {
+    padding-inline-start: 0;
+  }
+
+  #{{ section_id }}.wif--editorial-grid .wif__item:nth-child(even) {
+    padding-inline-end: 0;
+  }
+
+  #{{ section_id }}.wif--editorial-grid .wif__item-title {
+    margin: 0;
+    font-family: var(--text-font-family);
+    font-style: var(--text-font-style);
+    font-weight: 700;
+    letter-spacing: {{ section.settings.item_heading_letter_spacing | divided_by: 100.0 }}em;
+    text-transform: {% if section.settings.item_heading_uppercase %}uppercase{% else %}none{% endif %};
+  }
+
+  #{{ section_id }}.wif--editorial-grid .wif__item-text,
+  #{{ section_id }}.wif--editorial-grid .wif__footer {
+    color: var(--wif-item-text);
+  }
+
+  @media screen and (max-width: 749px) {
+    #{{ section_id }} {
+      --wif-item-heading-size: {{ section.settings.item_heading_size_mobile }}px;
+      --wif-item-y: {{ section.settings.item_vertical_spacing_mobile_compact }}px;
+      --wif-item-x: {{ section.settings.item_horizontal_spacing_mobile_compact }}px;
+    }
+
+    #{{ section_id }} .wif__grid { grid-template-columns: minmax(0, 1fr); }
+    #{{ section_id }} .wif__item:nth-child(even) { border-left: 0; }
+    #{{ section_id }} .wif__item:nth-child(n + 2) {
+      border-top: var(--wif-line-width) solid var(--wif-line);
+    }
+
+    #{{ section_id }}.wif--editorial-grid .wif__item {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: {{ section.settings.item_title_spacing_mobile_compact }}px;
+      padding-inline: var(--wif-item-x);
+    }
+  }
+{% endstyle %}
+
+<div {% render 'section-properties', background: section.settings.background_color, text_color: section.settings.text_color, full_width: section.settings.full_width %}>
+  <section id="{{ section_id }}" class="wif wif--{{ section.settings.layout_style }}" data-section-id="{{ section.id }}">
+    <div class="wif__inner">
+    {% if section.settings.show_header %}
+      <header class="wif__header">
+        {% if section.settings.eyebrow != blank %}
+          <p class="wif__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {% endif %}
+        {% if section.settings.heading != blank %}
+          <h2 class="wif__heading h2">{{ section.settings.heading | escape }}</h2>
+        {% endif %}
+      </header>
+    {% endif %}
+
+    {% if section.settings.show_items and section.blocks.size > 0 %}
+      <div class="wif__grid">
+        {% for block in section.blocks %}
+          <article class="wif__item" {{ block.shopify_attributes }}>
+            {% if block.settings.title != blank %}
+              <h3 class="wif__item-title">{{ block.settings.title | escape }}</h3>
+            {% endif %}
+            {% if block.settings.text != blank %}
+              <div class="wif__item-text rte">{{ block.settings.text }}</div>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if section.settings.show_footer %}
+      {% if section.settings.footer_text != blank or section.settings.footer_link_label != blank %}
+        <footer class="wif__footer">
+          {% if section.settings.footer_text != blank %}
+            <div class="wif__footer-text">{{ section.settings.footer_text }}</div>
+          {% endif %}
+          {% if section.settings.footer_link_label != blank %}
+            <a class="wif__footer-link" href="{{ section.settings.footer_link | default: '#' }}">
+              {{ section.settings.footer_link_label | escape }}
+            </a>
+          {% endif %}
+        </footer>
+      {% endif %}
+    {% endif %}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Who it's for",
+  "tag": "section",
+  "class": "section-who-its-for",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "header", "content": "Content" },
+    { "type": "checkbox", "id": "full_width", "label": "Full width", "default": true },
+    { "type": "select", "id": "layout_style", "label": "Layout style", "default": "standard", "options": [
+      { "value": "standard", "label": "Standard" },
+      { "value": "editorial-grid", "label": "Editorial split grid" }
+    ] },
+    { "type": "checkbox", "id": "show_header", "label": "Show header", "default": true },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "WHO IT’S FOR" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Made for the people who make spaces beautiful." },
+    { "type": "checkbox", "id": "show_items", "label": "Show items", "default": true },
+    { "type": "checkbox", "id": "show_footer", "label": "Show footer", "default": true },
+    { "type": "richtext", "id": "footer_text", "label": "Footer text", "default": "<p>Have a different kind of project?</p>" },
+    { "type": "text", "id": "footer_link_label", "label": "Footer link label", "default": "Get in touch" },
+    { "type": "url", "id": "footer_link", "label": "Footer link" },
+
+    { "type": "header", "content": "Colors and lines" },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#F2EFE8" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#24231F" },
+    { "type": "color", "id": "item_text_color", "label": "Item and footer text" },
+    { "type": "color", "id": "accent_color", "label": "Eyebrow and item titles" },
+    { "type": "color", "id": "line_color", "label": "Lines", "default": "#A6A198" },
+    { "type": "range", "id": "line_width", "label": "Line thickness", "min": 1, "max": 4, "step": 1, "unit": "px", "default": 1 },
+
+    { "type": "header", "content": "Typography" },
+    { "type": "range", "id": "eyebrow_size", "label": "Eyebrow size", "min": 9, "max": 24, "step": 1, "unit": "px", "default": 12 },
+    { "type": "range", "id": "eyebrow_letter_spacing", "label": "Eyebrow letter spacing", "min": 0, "max": 30, "step": 1, "unit": "%", "default": 14 },
+    { "type": "checkbox", "id": "eyebrow_uppercase", "label": "Uppercase eyebrow", "default": true },
+    { "type": "range", "id": "item_heading_size", "label": "Item heading — desktop", "min": 14, "max": 48, "step": 1, "unit": "px", "default": 30 },
+    { "type": "range", "id": "item_heading_size_mobile", "label": "Item heading — mobile", "min": 14, "max": 40, "step": 1, "unit": "px", "default": 26 },
+    { "type": "range", "id": "item_heading_line_height", "label": "Item heading line height", "min": 90, "max": 160, "step": 5, "unit": "%", "default": 115 },
+    { "type": "range", "id": "item_heading_letter_spacing", "label": "Item heading letter spacing", "min": 0, "max": 30, "step": 1, "unit": "%", "default": 12 },
+    { "type": "checkbox", "id": "item_heading_uppercase", "label": "Uppercase item headings", "default": true },
+    { "type": "range", "id": "body_line_height", "label": "Body line height", "min": 100, "max": 200, "step": 5, "unit": "%", "default": 155 },
+
+    { "type": "header", "content": "Layout — desktop" },
+    { "type": "range", "id": "header_max_width", "label": "Header maximum width", "min": 400, "max": 1200, "step": 20, "unit": "px", "default": 900 },
+    { "type": "range", "id": "item_vertical_spacing_compact", "label": "Item vertical spacing", "min": 16, "max": 64, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "item_horizontal_spacing_compact", "label": "Item horizontal spacing", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "item_title_column_width_compact", "label": "Item title column width", "min": 120, "max": 300, "step": 10, "unit": "px", "default": 150 },
+    { "type": "range", "id": "item_column_gap_compact", "label": "Title and text gap", "min": 12, "max": 60, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "item_title_bottom_spacing", "label": "Space below item heading", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 14 },
+    { "type": "range", "id": "eyebrow_bottom_spacing", "label": "Space below eyebrow", "min": 8, "max": 60, "step": 2, "unit": "px", "default": 24 },
+    { "type": "range", "id": "footer_top_spacing", "label": "Space above footer", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
+    { "type": "select", "id": "footer_alignment", "label": "Footer alignment", "default": "space-between", "options": [
+      { "value": "flex-start", "label": "Left" },
+      { "value": "center", "label": "Center" },
+      { "value": "space-between", "label": "Split" },
+      { "value": "flex-end", "label": "Right" }
+    ] },
+
+    { "type": "header", "content": "Layout — mobile" },
+    { "type": "range", "id": "item_vertical_spacing_mobile_compact", "label": "Item vertical spacing", "min": 12, "max": 48, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "item_title_spacing_mobile_compact", "label": "Title and text gap", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 8 },
+    { "type": "range", "id": "item_horizontal_spacing_mobile_compact", "label": "Item horizontal spacing", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 0 }
+  ],
+  "blocks": [
+    {
+      "type": "audience",
+      "name": "Audience item",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Interior Designers" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Add a short description for this audience.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Who it's for",
+      "blocks": [
+        { "type": "audience", "settings": { "title": "Interior Designers" } },
+        { "type": "audience", "settings": { "title": "Architects" } },
+        { "type": "audience", "settings": { "title": "Home Stagers" } },
+        { "type": "audience", "settings": { "title": "Real Estate & Developers" } },
+        { "type": "audience", "settings": { "title": "Hospitality & Contract" } },
+        { "type": "audience", "settings": { "title": "Media & Set Design" } }
+      ]
+    },
+    {
+      "name": "Who it's for – editorial",
+      "settings": {
+        "layout_style": "editorial-grid",
+        "eyebrow": "WHO IT’S FOR",
+        "heading": "Made for the people who make spaces beautiful.",
+        "footer_text": "<p>Somewhere in between? <a href=\"/pages/contact\">Apply anyway.</a> — every application is reviewed personally.</p>",
+        "footer_link_label": "",
+        "background_color": "#12100D",
+        "text_color": "#F3ECDD",
+        "item_text_color": "#C8C0B2",
+        "accent_color": "#F0BA3E",
+        "line_color": "#3A352B",
+        "eyebrow_size": 14,
+        "item_heading_size": 18,
+        "item_heading_size_mobile": 22,
+        "header_max_width": 1100,
+        "item_vertical_spacing_compact": 32,
+        "item_horizontal_spacing_compact": 48,
+        "item_title_column_width_compact": 150,
+        "item_column_gap_compact": 20,
+        "footer_alignment": "flex-start",
+        "item_vertical_spacing_mobile_compact": 24,
+        "item_title_spacing_mobile_compact": 8,
+        "item_horizontal_spacing_mobile_compact": 0
+      },
+      "blocks": [
+        {
+          "type": "audience",
+          "settings": {
+            "title": "Interior Designers",
+            "text": "<p>Statement pieces your clients will love living with — and living on.</p>"
+          }
+        },
+        {
+          "type": "audience",
+          "settings": {
+            "title": "Architects",
+            "text": "<p>Furniture that honors your lines, with exact dimensions and full spec data.</p>"
+          }
+        },
+        {
+          "type": "audience",
+          "settings": {
+            "title": "Home Stagers",
+            "text": "<p>Reliable timelines and finishes that photograph beautifully.</p>"
+          }
+        },
+        {
+          "type": "audience",
+          "settings": {
+            "title": "Real Estate & Developers",
+            "text": "<p>Consistent quality across units, with coordinated per-project deliveries.</p>"
+          }
+        },
+        {
+          "type": "audience",
+          "settings": {
+            "title": "Hospitality & Contract",
+            "text": "<p>Performance materials and contract pricing built for volume.</p>"
+          }
+        },
+        {
+          "type": "audience",
+          "settings": {
+            "title": "Media & Set Design",
+            "text": "<p>Sculptural silhouettes made for the camera.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

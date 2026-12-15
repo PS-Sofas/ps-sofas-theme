@@ -1,0 +1,118 @@
+<style>
+    .modal {
+    display: none; 
+    position: fixed; 
+    z-index: 99999999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100vh; 
+    height: 100dvh; 
+    overflow: auto; 
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    }
+
+    /* Modal content */
+    .zepto-modal-content {
+      background-color: #fff;
+      padding: 35px 50px;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 770px;
+      height: 70%;
+      position: relative;
+      box-shadow: 0 0 10px rgba(0,0,0,0.25);
+      animation: fadeIn 0.3s ease-in-out;
+      display: flex;
+      flex-direction: column;
+      height: 70%;
+      gap: 10px;
+    }
+
+    .zepto-modal-static-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 30px; 
+      border-bottom: 1px solid #2727271F;
+    }
+
+    .zepto-modal-title {
+      font-weight: 600;
+      font-size: 20px;
+      line-height: 25.6px;
+      letter-spacing: -0.16px;
+      vertical-align: middle;
+      color: #434343;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .zepto-modal-title svg {
+      flex-shrink: 0;
+    }
+
+    .zepto-modal-body {
+      flex-grow: 1; 
+      overflow-y: auto;
+    }
+
+    .close-btn {
+      color: #aaa;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .close-btn:hover {
+      color: #272727;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media screen and (max-width: 767px) {
+      .zepto-modal-content {
+        margin-left: 20px;
+        margin-right: 20px;
+        padding: 35px 20px;
+      }
+    }
+</style>
+
+<div id="zepto-custom-modal" class="modal">
+  <div class="zepto-modal-content">
+    <div class="zepto-modal-static-header">
+          <div class="zepto-modal-title">
+            <svg class="icon icon-info-solid-accent" width="20" height="20" viewBox="0 0 20 20" role="presentation">
+              <circle cx="10" cy="10" r="10" fill="#F1E4AF"></circle>
+              <path d="M9.41896 7.6H11.019V14H9.41896V7.6ZM9.19229 5.42667C9.19229 5.16889 9.28563 4.94667 9.47229 4.76C9.66785 4.56444 9.91229 4.46667 10.2056 4.46667C10.499 4.46667 10.7434 4.56 10.939 4.74667C11.1434 4.92444 11.2456 5.15111 11.2456 5.42667C11.2456 5.70222 11.1434 5.93333 10.939 6.12C10.7434 6.29778 10.499 6.38667 10.2056 6.38667C9.91229 6.38667 9.66785 6.29333 9.47229 6.10667C9.28563 5.91111 9.19229 5.68444 9.19229 5.42667Z" fill="#272727"></path><path d="M0 256C0 114.6 114.6 0 256 0C397.4 0 512 114.6 512 256C512 397.4 397.4 512 256 512C114.6 512 0 397.4 0 256zM371.8 211.8C382.7 200.9 382.7 183.1 371.8 172.2C360.9 161.3 343.1 161.3 332.2 172.2L224 280.4L179.8 236.2C168.9 225.3 151.1 225.3 140.2 236.2C129.3 247.1 129.3 264.9 140.2 275.8L204.2 339.8C215.1 350.7 232.9 350.7 243.8 339.8L371.8 211.8z" fill="currentColor"></path>
+            </svg>
+            <span>More information</span>
+          </div>
+          <span class="close-btn">&times;</span>
+    </div>
+    <div class="zepto-modal-body" zepto-custom-modal-body></div>
+  </div>
+</div>
+
+
+<script>
+
+const modal = document.getElementById("zepto-custom-modal");
+const closeBtn = modal.querySelector(".close-btn");
+
+closeBtn.addEventListener("click", () => {
+  modal.style.display = "none";
+});
+
+window.addEventListener("click", (event) => {
+  if (event.target === modal) {
+    modal.style.display = "none";
+  }
+});
+</script>

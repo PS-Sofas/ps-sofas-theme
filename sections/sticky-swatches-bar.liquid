@@ -1,0 +1,241 @@
+<div class="sticky-swatches-bar-container">
+    <p class="sticky-swatches-bar-title">Add up to 3 Swatches KITs</p>
+
+    <div class="sticky-swatches-bar-list">
+        {% for num in (1..3)%}
+            {% render 'sticky-swatch-item' %}
+        {% endfor %}
+    </div>
+
+    <button class="button button--sm" add-swatches-to-cart-btn>Order now</button>
+</div>
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+
+    const stickySquares = document.querySelectorAll('[data-swatch-square]');
+    const swatchCards = document.querySelectorAll('.free-swatch-product-card');
+    const swatchBtns = document.querySelectorAll('[data-swatch-btn-product-id]');
+    const addToCartBtn = document.querySelector('[add-swatches-to-cart-btn]');
+
+    addToCartBtn?.addEventListener('click',() => {
+      if(!window.elsSwatchesSelectedIds.length) return;
+
+      const items = window.elsSwatchesSelectedIds.map(id => ({
+        id: window.elsSwatchesProductsList[id].variantId,
+        quantity: 1
+      }));
+
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ items })
+      })
+      .then(res => res.json())
+      .then(data => {
+        console.log('Products added to cart:', data);
+        window.location.href = '/cart';
+      })
+      .catch(error => {
+        console.error('Error adding to cart:', error);
+      });
+    })
+
+    stickySquares.forEach(square => {
+      square.addEventListener('click', () => {
+        const productId = square.getAttribute('swatch-product-id');
+        if(!productId) return; 
+        window.elsSwatchesSelectedIds = window.elsSwatchesSelectedIds.filter(id => id !== productId);
+        const btns = Array.from(swatchBtns).filter(btn => btn.dataset.swatchBtnProductId === productId);
+        const cards = Array.from(swatchCards).filter(card => card.dataset.freeSwatchProductId === productId);
+        btns.length && btns.forEach(btn => btn.classList.toggle('is-active-choice'));
+        cards.length && cards.forEach(card => card.classList.toggle('is-active-choice'))
+        const selectedSquareImage = square.querySelector(`[data-swatch-img-container]`);
+        selectedSquareImage.innerHTML = '';
+      })
+    })
+
+
+    function updateSwatchesStickyBar(productId) {
+      const bar = document.querySelector('.sticky-swatches-bar-section');
+      const squares = bar?.querySelectorAll('[data-swatch-square]');
+      const emptySquare = Array.from(squares).find(square => !!square.querySelector('[data-swatch-img-container]:empty'))
+
+      const isAlreadySelected = window.elsSwatchesSelectedIds.includes(productId);
+
+      if(!isAlreadySelected) {
+        if(!emptySquare) return;
+        window.elsSwatchesSelectedIds.push(productId);
+        emptySquare.setAttribute('swatch-product-id', productId);
+        emptySquare.querySelector('[data-swatch-img-container]').innerHTML = `<img src="${elsSwatchesProductsList[productId].imgUrl}" />`
+        return;
+      }
+
+      window.elsSwatchesSelectedIds = window.elsSwatchesSelectedIds.filter(id => id !== productId);
+      console.log(window.elsSwatchesSelectedIds, 'window.elsSwatchesSelectedIds')
+      const selectedSquareImage = bar?.querySelector(`[swatch-product-id="${productId}"] [data-swatch-img-container]`);
+      if(!selectedSquareImage) return;
+      selectedSquareImage.innerHTML = '';
+      return;
+    }
+
+    function showToast(message, options = {}) {
+      const {
+        duration = 2000,
+        close = true,
+        gravity = "top",
+        position = "right",
+        background = "linear-gradient(to right, rgb(30,30,30), rgb(28,28,28))",
+      } = options;
+
+      let container = document.querySelector(`.toast-container-${gravity}`);
+
+      if (!container) {
+        container = document.createElement("div");
+        container.className = `toast-container-${gravity}`;
+        container.style.position = "fixed";
+        container.style[gravity] = "1rem";
+        container.style.zIndex = "9999";
+        container.style.display = "flex";
+        container.style.flexDirection = "column";
+        container.style.gap = "10px";
+        container.style.width = "auto";
+
+        if (position === "left") container.style.left = "1rem";
+        else if (position === "right") container.style.right = "1rem";
+        else container.style.left = "50%", container.style.transform = "translateX(-50%)";
+
+        document.body.appendChild(container);
+      }
+
+      const toast = document.createElement("div");
+      toast.textContent = message;
+      toast.style.background = background;
+      toast.style.color = "white";
+      toast.style.padding = "10px 16px";
+      toast.style.borderRadius = "0px";
+      toast.style.boxShadow = "0 2px 6px rgba(0,0,0,0.3)";
+      toast.style.fontSize = "14px";
+      toast.style.display = "flex";
+      toast.style.alignItems = "center";
+      toast.style.justifyContent = "space-between";
+      toast.style.minWidth = "180px";
+      toast.style.animation = "fadeIn 0.3s ease";
+
+      if (close) {
+        const closeBtn = document.createElement("span");
+        closeBtn.textContent = "×";
+        closeBtn.style.marginLeft = "12px";
+        closeBtn.style.cursor = "pointer";
+        closeBtn.style.fontWeight = "bold";
+        closeBtn.onclick = () => container.removeChild(toast);
+        toast.appendChild(closeBtn);
+      }
+
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        if (toast.parentNode === container) {
+          toast.style.animation = "fadeOut 0.3s ease";
+          setTimeout(() => toast.remove(), 300);
+        }
+      }, duration);
+    }
+
+    if (!document.getElementById("toast-animations")) {
+      const style = document.createElement("style");
+      style.id = "toast-animations";
+      style.textContent = `
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeOut { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-10px); } }
+      `;
+      document.head.appendChild(style);
+}
+
+
+    function fireToast() {
+      showToast("{{section.settings.error_text}}", {
+        duration: 2000,
+        close: true,
+        gravity: "top",
+        position: "right",
+        background: "linear-gradient(to right, rgb(30,30,30), rgb(28,28,28))"
+      });
+    }
+
+  swatchCards.forEach(card => {
+    card.addEventListener('click', () => {
+      const productId = card.dataset.freeSwatchProductId;
+      if(!productId) return;
+      
+      if(window.elsSwatchesSelectedIds.length >= 3 && !card.classList.contains('is-active-choice')) {
+        fireToast();
+        return ;
+      }
+      updateSwatchesStickyBar(productId);
+      const cards = Array.from(swatchCards).filter(card => card.dataset.freeSwatchProductId === productId);
+      cards.length && cards.forEach(card => card.classList.toggle('is-active-choice'))
+      const btns = Array.from(swatchBtns).filter(btn => btn.dataset.swatchBtnProductId === productId);
+      btns.length && btns.forEach(btn => btn.classList.toggle('is-active-choice'));
+    })
+  })
+
+
+  swatchBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const productId = btn.dataset.swatchBtnProductId;
+      if(!productId) return;
+
+      if(window.elsSwatchesSelectedIds.length >= 3 && !btn.classList.contains('is-active-choice')) {
+        fireToast();
+        return ;
+      }
+
+      updateSwatchesStickyBar(productId);
+      const btns = Array.from(swatchBtns).filter(btn => btn.dataset.swatchBtnProductId === productId);
+      btns.length && btns.forEach(btn => btn.classList.toggle('is-active-choice'));
+      const cards = Array.from(swatchCards).filter(card => card.dataset.freeSwatchProductId === productId);
+      cards.length && cards.forEach(card => card.classList.toggle('is-active-choice'))
+    })
+  })
+
+  })
+
+
+
+
+ 
+
+  
+ 
+</script>
+
+
+
+
+{% schema %}
+{
+  "name": "Sticky Swatches Bar",
+  "class": "sticky-swatches-bar-section",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "error_text",
+      "label": "Error text", 
+      "default": "You can choose a maximum of 3 fabric samples"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sticky Swatches Bar",
+    }
+  ]
+}
+{% endschema %}

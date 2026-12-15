@@ -1,0 +1,388 @@
+{%- assign default_media = product.featured_media -%}
+{%- capture product_gallery_id -%}product-gallery-{{ product.id }}-{{ section.id }}{%- endcapture -%}
+
+{%- liquid
+  assign default_gallery = false
+  assign variant = variant | default: product.selected_or_first_available_variant
+  assign enable_side_arrows_on_desktop = section.settings.enable_side_arrows_on_desktop
+  assign non_variant_images_list = product.images | where: 'attached_to_variant?', false
+  assign non_variant_media = '' | split: ''
+  assign first_available_variant = variant
+  assign variant_media = first_available_variant.metafields.product.list_of_media.value
+  assign variant_media_ids = variant_media | map: 'id' | join: ', '
+  assign variant_media_names = ''
+  assign variant_media_metafild = product.selected_or_first_available_variant.metafields.custom.gallery_video.value
+  assign variant_media_metafild_type = variant_media_metafild.type_media | downcase
+  assign variant_media_metafild_video = variant_media_metafild.video.value
+  assign variant_media_metafild_image = variant_media_metafild.gallery_image.value
+  assign variant_media_metafild_current = variant_media_metafild_video
+  if variant_media_metafild_type == "image"
+    assign variant_media_metafild_current = variant_media_metafild_image
+  endif
+
+
+  for media in variant_media
+    assign filename = ''
+
+    if media.media_type == 'image'
+      assign filename = media.src | split: '/' | last | split: '?' | first | split: '.' | first
+    elsif media.media_type == 'video' or media.media_type == 'external_video' or media.media_type == 'model'
+      assign filename = media.preview_image.src | split: '/' | last | split: '?' | first | split: '.' | first
+    endif
+
+    if filename != '' and filename contains '_logic'
+      assign filename_parts = filename | split: '_logic'
+      assign filename = filename_parts | first
+
+      assign variant_media_names = variant_media_names | append: ',' | append: filename
+    endif
+  endfor
+
+  assign variant_media_names = variant_media_names | downcase | split: ',' | uniq
+
+  if variant_media != blank
+    for variant_media_item in variant_media
+      assign media_item = variant_media_item | uniq
+      assign non_variant_media = non_variant_media | concat: media_item
+    endfor
+    if variant_media_metafild_current != blank
+      assign item_variant_video = variant_media_metafild_current | uniq
+      assign non_variant_media = non_variant_media | concat: item_variant_video
+    endif
+  else
+    for media in product.media
+      assign media_item = media | uniq
+      assign is_not_attached_to_variant = false
+      if non_variant_images_list contains media
+        assign is_not_attached_to_variant = true
+      endif
+      if media.media_type == 'image' and is_not_attached_to_variant == true
+        assign non_variant_media = non_variant_media | concat: media_item
+      elsif media.media_type != 'image'
+        assign non_variant_media = non_variant_media | concat: media_item
+      endif
+    endfor
+  endif
+
+  if variant_media != blank
+    for media in product.media
+      assign filename = ''
+
+      if media.media_type == 'image'
+        assign filename = media.src | split: '/' | last | split: '?' | first | split: '.' | first
+      elsif media.media_type == 'video' or media.media_type == 'external_video' or media.media_type == 'model'
+        assign filename = media.preview_image.src | split: '/' | last | split: '?' | first | split: '.' | first
+      endif
+
+      assign filename = filename | downcase
+      assign skip_image = false
+      for variant_media_name in variant_media_names
+        if variant_media_name != blank and filename contains variant_media_name
+          assign skip_image = true
+          break
+        endif
+      endfor
+      if variant_media_ids contains media.id or skip_image == true
+        continue
+      endif
+
+      assign media_item = media | uniq
+      assign is_not_attached_to_variant = false
+      if non_variant_images_list contains media
+        assign is_not_attached_to_variant = true
+      endif
+      if media.media_type == 'image' and is_not_attached_to_variant == true
+        assign non_variant_media = non_variant_media | concat: media_item
+      elsif media.media_type != 'image'
+        assign non_variant_media = non_variant_media | concat: media_item
+      endif
+    endfor
+  endif
+
+  assign filtered_indexes = null | sort
+
+  if product.variants.size > 1
+    for media in non_variant_media
+      if media.alt contains '#' and media.alt != product.title
+        assign alt_parts = media.alt | split: '#'
+
+        assign media_group_parts = alt_parts.last | split: '_'
+        assign option = product.options_by_name[media_group_parts.first]
+        assign option_value = option.selected_value | downcase
+
+        assign downcase_group_value = media_group_parts.last | strip | downcase
+
+        if option_value != downcase_group_value and media != default_media
+          assign media_position = media.position | sort
+          assign filtered_indexes = filtered_indexes | concat: media_position
+        endif
+      endif
+    endfor
+  endif
+
+  if variant_media == blank
+    assign current_variant_media = '' | split | sort
+    assign variant_image = product.selected_or_first_available_variant.featured_media
+
+    if default_media != blank and product.metafields.gallery.has_image == true
+      assign item_default_image = default_media | uniq
+      assign current_variant_media = current_variant_media | concat: item_default_image
+    endif
+
+    if variant_image != blank
+      assign item_variant_image = variant_image | uniq
+      assign current_variant_media = current_variant_media | concat: item_variant_image
+    endif
+
+    if variant_media_metafild_current != blank
+      assign item_variant_video = variant_media_metafild_current | uniq
+      assign current_variant_media = current_variant_media | concat: item_variant_video
+    endif
+
+    for image in non_variant_media
+      assign non_variant_media = product.media | where: 'src', image.preview_image.src | first
+      if non_variant_media.id == default_media.id
+        continue
+      endif
+      assign item_rest_image = image | uniq
+      assign current_variant_media = current_variant_media | concat: item_rest_image
+    endfor
+
+    if current_variant_media.size != 0
+      assign default_gallery = true
+      assign non_variant_media = current_variant_media
+    endif
+  endif
+-%}
+<product-gallery
+  data-block-type="main-product-gallery"
+  data-block-id="main-product-gallery"
+  form="{{ product_form_id }}"
+  filtered-indexes="{{ filtered_indexes | json }}"
+  {%- if section.settings.enable_image_zoom -%}
+    allow-zoom="{{ section.settings.max_image_zoom_level }}"
+  {% endif %}
+  class="product-gallery {% if section.settings.mobile_carousel_control contains 'dots' %}product-gallery--mobile-dots{% endif %} {% if section.settings.desktop_media_layout contains 'grid' %}product-gallery--desktop-grid{% else %}product-gallery--desktop-carousel{% endif %} {% if section.settings.desktop_media_layout == 'carousel_thumbnails_left' %}product-gallery--desktop-thumbnails-left{% endif %} {% if section.settings.mobile_media_size == 'expanded' %}product-gallery--mobile-expanded{% endif %}"
+>
+  {%- capture page_dots -%}
+    <page-dots class="page-dots {% if section.settings.mobile_carousel_control == 'floating_dots' %}page-dots--blurred{% endif %} md:hidden" aria-controls="{{ product_gallery_id }}">
+      {%- for media in non_variant_media -%}
+        <button type="button" class="tap-area" {% if filtered_indexes contains media.position %}hidden{% endif %} aria-current="{% if media == default_media %}true{% else %}false{% endif %}">
+          <span class="sr-only">{{ 'general.accessibility.go_to_item' | t: index: media.position }}</span>
+        </button>
+      {%- endfor -%}
+    </page-dots>
+  {%- endcapture -%}
+
+  <div class="product-gallery__ar-wrapper">
+    <div class="product-gallery__media-list-wrapper">
+      {%- if section.settings.desktop_media_layout contains 'carousel' and non_variant_media.size > 1 -%}
+        {%- if section.settings.desktop_media_layout == 'carousel_thumbnails_bottom'
+          and enable_side_arrows_on_desktop
+        -%}
+          <button
+            is="prev-button"
+            class="product-gallery__arrow circle-button circle-button--fill hidden md:grid"
+            aria-controls="{{ product_gallery_id }}"
+          >
+            <span class="sr-only">{{ 'general.accessibility.previous' | t }}</span>
+            <span class="animated-arrow animated-arrow--reverse"></span>
+          </button>
+
+          <button
+            is="next-button"
+            class="product-gallery__arrow circle-button circle-button--fill hidden md:grid"
+            aria-controls="{{ product_gallery_id }}"
+          >
+            <span class="sr-only">{{ 'general.accessibility.next' | t }}</span>
+            <span class="animated-arrow"></span>
+          </button>
+        {%- else -%}
+          <custom-cursor
+            class="product-gallery__cursor"
+            {% if default_media.media_type != 'image' %}
+              hidden
+            {% endif %}
+          >
+            <div class="circle-button circle-button--fill circle-button--lg">
+              {%- render 'icon' with 'chevron-right' -%}
+            </div>
+          </custom-cursor>
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- comment -%}
+        --------------------------------------------------------------------------------------------------------------------
+        MEDIA LIST
+        --------------------------------------------------------------------------------------------------------------------
+      {%- endcomment -%}
+      <media-carousel-custom
+        desktop-mode="{{ section.settings.desktop_media_layout }}"
+        adaptive-height
+        initial-index="0"
+        scroll-behaviour="instant"
+        {% comment %} instant | auto | smooth {% endcomment %}
+        {% if section.settings.enable_video_autoplay %}
+          autoplay-stop
+          autoplay
+        {% endif %}
+        {% unless enable_side_arrows_on_desktop %}
+          enable-side-click-control
+        {% endunless %}
+        id="{{ product_gallery_id }}"
+        class="product-gallery__media-list {% if section.settings.mobile_media_size == 'expanded' %}full-bleed{% else %}bleed{% endif %} scroll-area md:unbleed"
+      >
+        {%- assign media_attached_to_variant = product.images | where: 'attached_to_variant?', true | map: 'src' -%}
+
+        {%- case section.settings.desktop_media_layout -%}
+          {%- when 'carousel_thumbnails_bottom' -%}
+            {%- capture sizes -%}(max-width: 740px) calc(100vw - 40px), (max-width: 999px) calc(100vw - 64px), 60vw{%- endcapture -%}
+
+          {%- when 'carousel_thumbnails_left' -%}
+            {%- capture sizes -%}(max-width: 740px) calc(100vw - 40px), (max-width: 999px) calc(100vw - 64px), min(730px, 40vw){%- endcapture -%}
+
+          {%- when 'grid_one' -%}
+            {%- capture sizes -%}(max-width: 740px) calc(100vw - 40px), (max-width: 999px) calc(100vw - 64px), min(1200px, 60vw){%- endcapture -%}
+
+          {%- when 'grid' -%}
+            {%- capture sizes -%}(max-width: 740px) calc(100vw - 40px), (max-width: 999px) calc(100vw - 64px), min(580px, 30vw){%- endcapture -%}
+
+          {% when 'grid_highlight' %}
+            {%- capture sizes -%}(max-width: 740px) calc(100vw - 40px), (max-width: 999px) calc(100vw - 64px), {% if forloop.first or media_attached_to_variant contains media.src %}min(1200px, 60vw){% else %}min(580px, 30vw){% endif %}{%- endcapture -%}
+        {%- endcase -%}
+        {% for media in non_variant_media %}
+          <div
+            class="product-gallery__media {% if forloop.index0 == 0 %}product-gallery__media--featured-image{% endif %} {% if media.alt contains '@expand' %}product-gallery__media--expand{% endif %} {% if section.settings.mobile_carousel_control != 'free_scroll' %}snap-center{% endif %}"
+            {% if forloop.first and product.metafields.gallery.has_image == true %}
+              data-main-product-image="true"
+              {%- if default_gallery == true -%}
+                data-main-product-pinned
+              {%- endif -%}
+            {% else %}
+              data-featured-variant-image="true"
+            {% endif %}
+            {% if media.id == variant.featured_media.id %}
+              data-current-variant-id="{{variant.id}}"
+            {%- endif -%}
+            data-variant-id="{{variant.id}}"
+            data-media-type="{{ media.media_type }}"
+            data-media-id="{{ media.id }}"
+          >
+            {%- if forloop.first -%}
+              {%- assign preload = true -%}
+            {%- else -%}
+              {%- assign preload = false -%}
+            {%- endif -%}
+
+            {%- render 'media',
+              media: media,
+              sizes: sizes,
+              widths: '600,1000,1500',
+              preload: preload,
+              autoplay: section.settings.enable_video_autoplay,
+              loop: section.settings.enable_video_looping,
+              group: 'product'
+            -%}
+
+            {%- if section.settings.enable_image_zoom
+              and section.settings.desktop_media_layout contains 'grid'
+              and media.media_type == 'image'
+            -%}
+              <div class="product-gallery__zoom hidden md:block">
+                <button type="button" is="product-zoom-button" class="circle-button circle-button--fill ring">
+                  <span class="sr-only">{{ 'product.gallery.zoom' | t }}</span>
+                  {%- render 'icon' with 'image-zoom' -%}
+                </button>
+              </div>
+            {%- endif -%}
+          </div>
+        {% endfor %}
+      </media-carousel-custom>
+
+      {%- if section.settings.enable_image_zoom -%}
+        <div class="product-gallery__zoom {% if section.settings.desktop_media_layout contains 'grid' %}md:hidden{% endif %}">
+          <button type="button" is="product-zoom-button" class="circle-button circle-button--fill ring">
+            <span class="sr-only">{{ 'product.gallery.zoom' | t }}</span>
+            {%- render 'icon' with 'image-zoom' -%}
+          </button>
+        </div>
+      {%- endif -%}
+
+      {%- if non_variant_media.size > 1 and section.settings.mobile_carousel_control == 'floating_dots' -%}
+        {{- page_dots -}}
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if non_variant_media.size > 1 -%}
+    {%- if section.settings.mobile_carousel_control == 'dots' -%}
+      {{- page_dots -}}
+    {%- endif -%}
+
+    {%- if section.settings.mobile_carousel_control == 'thumbnails'
+      or section.settings.desktop_media_layout contains 'thumbnails'
+    -%}
+      <div class="product-gallery__thumbnails{% if enable_side_arrows_on_desktop %} no-pointer-events{% endif %}">
+        <scroll-shadow class="product-gallery__thumbnail-list-wrapper">
+          <page-dots-custom
+            align-selected
+            class="product-gallery__thumbnail-list scroll-area bleed md:unbleed"
+            aria-controls="{{ product_gallery_id }}"
+          >
+            {% for media in non_variant_media %}
+              <button
+                type="button"
+                class="product-gallery__thumbnail"
+                data-size="{{ non_variant_media.size }}"
+                aria-current="false"
+                data-is-variant-thumbnail="true"
+                data-variant-id="{{variant.id}}"
+                {% if forloop.first and product.metafields.gallery.has_image == true %}
+                  data-main-product-image="true"
+                  {%- if default_gallery == true -%}
+                    data-main-product-pinned
+                  {%- endif -%}
+                {% endif %}
+                aria-current="{% if forloop.first and product.metafields.gallery.has_image == true %}true{% else %}false{% endif %}"
+              >
+                {{-
+                  media
+                  | image_url: width: media.preview_image.width
+                  | image_tag: loading: 'lazy', widths: '100,200', class: 'object-contain rounded-sm'
+                -}}
+
+                {%- unless media.media_type == 'image' -%}
+                  <div class="product-gallery__media-badge">
+                    {%- if media.media_type == 'model' -%}
+                      {%- render 'icon' with 'play-model', width: 10, height: 12 -%}
+                    {%- else -%}
+                      {%- render 'icon' with 'play-video', width: 7, height: 9 -%}
+                    {%- endif -%}
+                  </div>
+                {% endunless %}
+              </button>
+            {%- endfor -%}
+          </page-dots-custom>
+        </scroll-shadow>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+  <template data-variant-image>
+    {%- assign variant_image = variant.featured_media | default: product_variant.product.featured_media -%}
+    {%- if variant_image != blank -%}
+      {{-
+        variant_image
+        | image_url: width: 400
+        | image_tag: loading: 'lazy', class: 'quick-buy-drawer__media rounded-xs'
+      -}}
+    {%- endif -%}
+  </template>
+  {% if variant_image != blank %}
+    <input
+      type="hidden"
+      form="{{ product_form_id }}"
+      name="[properties][_custom_image]"
+      value="{{variant_image | image_url: width: 400 }}"
+    >
+  {% endif %}
+</product-gallery>

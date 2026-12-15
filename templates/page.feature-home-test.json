@@ -1,0 +1,2204 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "content_width": "80ch"
+      }
+    },
+    "image_with_text_overlay_J9ew4c": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "subheading_nkK9AW": {
+          "type": "subheading",
+          "settings": {
+            "text": "Bullhoff · Feature Your Home"
+          }
+        },
+        "heading_PGdPCK": {
+          "type": "heading",
+          "settings": {
+            "text": "Share your Bullhoff at home. Get rewarded — and enter to win $1,000.",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_g78XGV": {
+          "type": "richtext",
+          "disabled": true,
+          "settings": {
+            "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_nkK9AW",
+        "heading_PGdPCK",
+        "richtext_g78XGV"
+      ],
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "full_width": true,
+        "classname": "",
+        "allow_transparent_header": false,
+        "enable_parallax": false,
+        "image_size": "sm",
+        "image": "shopify://shop_images/Lifestyle-LosAngelesIIILG-Statement-Leather_4.jpg",
+        "mobile_image": "shopify://shop_images/Lifestyle-LosAngelesIIILG-Statement-Leather_4.jpg",
+        "mobile_text_position": "place-self-center text-center",
+        "desktop_text_position": "sm:place-self-center sm:text-center",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 35
+      }
+    },
+    "impact_text_CdPmHX": {
+      "type": "impact-text",
+      "blocks": {
+        "item_dcX6gV": {
+          "type": "item",
+          "settings": {
+            "title": "$50",
+            "subheading": "For photos or a short clip",
+            "content": "",
+            "button_text": "",
+            "button_url": "",
+            "animate_impact_text": false,
+            "animate_impact_text_duration": 2
+          }
+        },
+        "item_xaGcxL": {
+          "type": "item",
+          "settings": {
+            "title": "$250",
+            "subheading": "For an authentic sofa video",
+            "content": "",
+            "button_text": "",
+            "button_url": "",
+            "animate_impact_text": false,
+            "animate_impact_text_duration": 2
+          }
+        },
+        "item_fdYMeN": {
+          "type": "item",
+          "settings": {
+            "title": "$1,000",
+            "subheading": "Home Feature Prize",
+            "content": "",
+            "button_text": "",
+            "button_url": "",
+            "animate_impact_text": false,
+            "animate_impact_text_duration": 2
+          }
+        }
+      },
+      "block_order": [
+        "item_dcX6gV",
+        "item_xaGcxL",
+        "item_fdYMeN"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": false,
+        "stack_mobile": false,
+        "text_alignment": "start",
+        "impact_text_style": "fill",
+        "text_divider": "line",
+        "impact_text_size_ratio": 1,
+        "background": "rgba(0,0,0,0)",
+        "background_gradient": "",
+        "heading_text_color": "{{ shop.brand.colors.primary[0].foreground }}",
+        "heading_gradient": "",
+        "text_color": "",
+        "button_background": "",
+        "button_text_color": ""
+      }
+    },
+    "press_rFpmDR": {
+      "type": "press",
+      "blocks": {
+        "quote_zJ6ify": {
+          "type": "quote",
+          "settings": {
+            "logo_width": 100,
+            "author": "",
+            "content": "Send photos, a short video, or an authentic sofa video from your home. Receive a $50 Gift Card or custom throw pillow, a $250 Gift Card or custom armpad, and every submission is entered for a chance to win $1,000 plus a complimentary professional in-home photo shoot.",
+            "show_rating": false,
+            "rating": 4
+          }
+        }
+      },
+      "block_order": [
+        "quote_zJ6ify"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "content_size": "medium",
+        "background": "#f9f8f4",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "logo_item_background": "",
+        "logo_item_border": ""
+      }
+    },
+    "text_with_icons_zLbfKj": {
+      "type": "text-with-icons",
+      "blocks": {
+        "item_VMnk3T": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-coupon",
+            "mobile_icon_width": 24,
+            "icon_width": 24,
+            "icon_background_type": "none",
+            "icon_background": "",
+            "icon_color": "",
+            "title": "Send us Images / Video",
+            "content": "<p>xxxxx</p>"
+          }
+        },
+        "item_i3ATMU": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-coupon",
+            "mobile_icon_width": 24,
+            "icon_width": 24,
+            "icon_background_type": "none",
+            "icon_background": "",
+            "icon_color": "",
+            "title": "Send us a UGC",
+            "content": "<p>xxxxx</p>"
+          }
+        },
+        "item_P6NaYJ": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-coupon",
+            "mobile_icon_width": 24,
+            "icon_width": 24,
+            "icon_background_type": "none",
+            "icon_background": "",
+            "icon_color": "",
+            "title": "Win $1000 and professional Shooting",
+            "content": "<p>xxxxx</p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_VMnk3T",
+        "item_i3ATMU",
+        "item_P6NaYJ"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "@media screen and (min-width: 1000px) {.text-with-icons__item {display: flex; } .section-full.bg-custom {padding-top: 10px !important; padding-bottom: 0px !important; margin-top: 0px !important; padding-bottom: 10px !important; }}",
+        "@media screen and (max-width: 999px) {.text-with-icons__item {gap: 5px; } .section-full.bg-custom {padding-top: 10px !important; padding-bottom: 0px !important; margin-top: 0px !important; padding-bottom: 10px !important; }}",
+        ".section-full.bg-custom {padding-top: 20px;}"
+      ],
+      "settings": {
+        "full_width": true,
+        "stack_on_mobile": false,
+        "title": "",
+        "heading_tag": "h5",
+        "text_alignment": "center",
+        "icon_spacing": "small",
+        "background": "#ffffff",
+        "background_gradient": "",
+        "text_color": "",
+        "mobile_autoplay": false
+      }
+    },
+    "rich_text_WdAhEE": {
+      "type": "rich-text",
+      "blocks": {
+        "richtext_q4nKpf": {
+          "type": "richtext",
+          "settings": {
+            "css_class": "",
+            "content": "<h6>Send us photos, a short video, or an authentic sofa video from your home. You can receive a $50 Gift Card, a custom throw pillow, or $250 — and every submission enters you for a chance to win $1,000 plus a complimentary professional in-home photo shoot.</h6>"
+          }
+        },
+        "divider_igkMDV": {
+          "type": "divider",
+          "disabled": true,
+          "settings": {}
+        },
+        "richtext_8NqWqG": {
+          "type": "richtext",
+          "disabled": true,
+          "settings": {
+            "css_class": "",
+            "content": "<p>Open to all Bullhoff owners Reward offer within 5 business day. You always keep the credit<br/><br/></p>"
+          }
+        }
+      },
+      "block_order": [
+        "richtext_q4nKpf",
+        "divider_igkMDV",
+        "richtext_8NqWqG"
+      ],
+      "disabled": true,
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "content_width": "small",
+        "text_position": "start",
+        "background": "#f9f8f4",
+        "background_gradient": "",
+        "text_color": "",
+        "enable_side_space": false
+      }
+    },
+    "rich_text_xwKrCg": {
+      "type": "rich-text",
+      "blocks": {
+        "richtext_ia4Lkt": {
+          "type": "richtext",
+          "settings": {
+            "css_class": "",
+            "content": "<h5>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</h5>"
+          }
+        }
+      },
+      "block_order": [
+        "richtext_ia4Lkt"
+      ],
+      "disabled": true,
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "content_width": "small",
+        "text_position": "start",
+        "background": "{{ shop.brand.colors.secondary[0].background }}",
+        "background_gradient": "",
+        "text_color": "",
+        "enable_side_space": false
+      }
+    },
+    "media_with_text_iwTTp4": {
+      "type": "media-with-text",
+      "blocks": {
+        "image_kdPipC": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Elegant-Woman-Sofa.jpg",
+            "media_width": 40,
+            "media_position": "end",
+            "text_position": "place-self-center-start text-start",
+            "icon": "none",
+            "icon_width": 48,
+            "subheading": "Designed and Crafted",
+            "title": "The Art of Craftsmanship",
+            "place_heading_first": false,
+            "content": "<p>We build with intention, combining skilled hands and thoughtful design at every step. Each piece is tailored with care, using only materials that meet our highest standards. This is craftsmanship that values quality over shortcuts, and it shows in every detail.</p>",
+            "link_text": "",
+            "link_url": "shopify://pages/about-us",
+            "background": "#ffffff",
+            "background_gradient": "",
+            "text_color": "{{ shop.brand.colors.primary[0].foreground }}",
+            "text_gradient": "",
+            "button_background": "",
+            "button_text_color": ""
+          }
+        },
+        "image_jzrzJh": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/about-us-image-grid-2_png.webp",
+            "media_width": 55,
+            "media_position": "end",
+            "text_position": "place-self-center-start text-start",
+            "icon": "none",
+            "icon_width": 48,
+            "subheading": "Premium Quality",
+            "title": "About us Heading",
+            "place_heading_first": false,
+            "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>",
+            "link_text": "",
+            "link_url": "",
+            "background": "{{ shop.brand.colors.secondary[0].background }}",
+            "background_gradient": "",
+            "text_color": "{{ shop.brand.colors.primary[0].foreground }}",
+            "text_gradient": "",
+            "button_background": "",
+            "button_text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_kdPipC",
+        "image_jzrzJh"
+      ],
+      "disabled": true,
+      "settings": {
+        "css_class": "",
+        "alternate_media_position": false,
+        "spacing": "small",
+        "full_width": false,
+        "mobile_full_width": false,
+        "media_ratio": "",
+        "media_scale": 100
+      }
+    },
+    "custom_liquid_8UPRVm": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "Custom Liquid",
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false,
+        "liquid": "{% comment %}\n  FEATURE YOUR HOME — Full Width Intro + Statement + Options\n  Replace the three image URLs below with your Shopify CDN image URLs.\n{% endcomment %}\n\n{% assign fyh_img_1 = 'PASTE_IMAGE_URL_1_HERE' %}\n{% assign fyh_img_2 = 'PASTE_IMAGE_URL_2_HERE' %}\n{% assign fyh_img_3 = 'PASTE_IMAGE_URL_3_HERE' %}\n\n<section class=\"fyh-options\" id=\"feature-your-home-options\">\n  <div class=\"fyh-options__inner\">\n\n    <div class=\"fyh-options__top\">\n\n      <div class=\"fyh-options__copy\">\n        <p class=\"fyh-options__eyebrow\">Three ways to join</p>\n\n        <h2>Choose the way you want to share your Bullhoff.</h2>\n\n        <p>\n          Whether you want to send a few photos, record a natural phone video,\n          or simply enter your home for a professional shoot, we’d love to see\n          how your Bullhoff lives in your space.\n        </p>\n      </div>\n\n      <div class=\"fyh-options__benefits\">\n\n        <article class=\"fyh-benefit\">\n          <div class=\"fyh-benefit__icon\" aria-hidden=\"true\">\n            <svg viewBox=\"0 0 48 48\" fill=\"none\">\n              <rect x=\"8\" y=\"13\" width=\"32\" height=\"24\" rx=\"2.5\" stroke=\"currentColor\" stroke-width=\"1.7\"/>\n              <circle cx=\"19\" cy=\"22\" r=\"3.2\" stroke=\"currentColor\" stroke-width=\"1.7\"/>\n              <path d=\"M10 34L20 27L26 31L31 25L40 34\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n            </svg>\n          </div>\n          <div>\n            <h3>No professional camera needed</h3>\n            <p>Your phone is all you need. Natural, real-life photos and videos work best.</p>\n          </div>\n        </article>\n\n        <article class=\"fyh-benefit\">\n          <div class=\"fyh-benefit__icon\" aria-hidden=\"true\">\n            <svg viewBox=\"0 0 48 48\" fill=\"none\">\n              <circle cx=\"24\" cy=\"24\" r=\"15\" stroke=\"currentColor\" stroke-width=\"1.7\"/>\n              <path d=\"M24 15V24L30 29\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n              <path d=\"M18 8H30\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"/>\n            </svg>\n          </div>\n          <div>\n            <h3>Takes just a few minutes</h3>\n            <p>Upload your files, choose your option, and tell us a little about your sofa.</p>\n          </div>\n        </article>\n\n        <article class=\"fyh-benefit\">\n          <div class=\"fyh-benefit__icon\" aria-hidden=\"true\">\n            <svg viewBox=\"0 0 48 48\" fill=\"none\">\n              <path d=\"M17 12H31V19C31 25 28 30 24 32C20 30 17 25 17 19V12Z\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\"/>\n              <path d=\"M17 16H10V19C10 24 13 27 18.5 27\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n              <path d=\"M31 16H38V19C38 24 35 27 29.5 27\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n              <path d=\"M24 32V38\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"/>\n              <path d=\"M18.5 38H29.5\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"/>\n            </svg>\n          </div>\n          <div>\n            <h3>Every submission enters to win</h3>\n            <p>Every entry is included for a chance to win $1,000 plus a professional in-home photo shoot.</p>\n          </div>\n        </article>\n\n      </div>\n    </div>\n\n    <div class=\"fyh-options__statement\">\n      <p>\n        Every Bullhoff tells a story — not in a showroom, but in the way it becomes part of your everyday home.\n      </p>\n    </div>\n\n    <div class=\"fyh-options__cards\">\n\n      <!-- Card 1 -->\n      <article class=\"fyh-option-card\">\n        <div class=\"fyh-option-card__image-wrap\">\n          <span class=\"fyh-option-card__number\">1</span>\n\n          {% if fyh_img_1 contains 'PASTE_IMAGE_URL' or fyh_img_1 == blank %}\n            <div class=\"fyh-option-card__placeholder\">\n              <span>Image 1</span>\n            </div>\n          {% else %}\n            <img\n              src=\"{{ fyh_img_1 }}\"\n              alt=\"Bullhoff sofa in a bright living room\"\n              loading=\"lazy\"\n              class=\"fyh-option-card__image\"\n            >\n          {% endif %}\n        </div>\n\n        <div class=\"fyh-option-card__body\">\n          <p class=\"fyh-option-card__label\">Option 1</p>\n\n          <h3>Send Photos or a Short Video</h3>\n\n          <p class=\"fyh-option-card__reward\">\n            $50 Gift Card or Custom Throw Pillow\n          </p>\n\n          <p class=\"fyh-option-card__plus\">\n            Plus entry to win $1,000 and a professional in-home photo shoot\n          </p>\n\n          <p class=\"fyh-option-card__text\">\n            Share a few photos or a quick 10–15 second video of your Bullhoff sofa\n            in your living room.\n          </p>\n\n          <ul class=\"fyh-option-card__list\">\n            <li>2–5 photos or one short video</li>\n            <li>Phone camera is perfectly fine</li>\n            <li>Show your real home and your favorite angle</li>\n          </ul>\n        </div>\n      </article>\n\n      <!-- Card 2 -->\n      <article class=\"fyh-option-card\">\n        <div class=\"fyh-option-card__image-wrap\">\n          <span class=\"fyh-option-card__number\">2</span>\n\n          {% if fyh_img_2 contains 'PASTE_IMAGE_URL' or fyh_img_2 == blank %}\n            <div class=\"fyh-option-card__placeholder\">\n              <span>Image 2</span>\n            </div>\n          {% else %}\n            <img\n              src=\"{{ fyh_img_2 }}\"\n              alt=\"Person sitting on a Bullhoff sofa at home\"\n              loading=\"lazy\"\n              class=\"fyh-option-card__image\"\n            >\n          {% endif %}\n        </div>\n\n        <div class=\"fyh-option-card__body\">\n          <p class=\"fyh-option-card__label\">Option 2</p>\n\n          <h3>Create an Authentic Sofa Video</h3>\n\n          <p class=\"fyh-option-card__reward\">\n            $250 Reward\n          </p>\n\n          <p class=\"fyh-option-card__plus\">\n            Plus entry to win $1,000 and a professional in-home photo shoot\n          </p>\n\n          <p class=\"fyh-option-card__text\">\n            Record a natural phone video with one person on the sofa. Show how you\n            use it, what you love, and even what could be improved.\n          </p>\n\n          <ul class=\"fyh-option-card__list\">\n            <li>One person visible on the sofa</li>\n            <li>Show features like comfort or recline</li>\n            <li>Honest feedback is welcome</li>\n          </ul>\n        </div>\n      </article>\n\n      <!-- Card 3 -->\n      <article class=\"fyh-option-card\">\n        <div class=\"fyh-option-card__image-wrap\">\n          <span class=\"fyh-option-card__number\">3</span>\n\n          {% if fyh_img_3 contains 'PASTE_IMAGE_URL' or fyh_img_3 == blank %}\n            <div class=\"fyh-option-card__placeholder\">\n              <span>Image 3</span>\n            </div>\n          {% else %}\n            <img\n              src=\"{{ fyh_img_3 }}\"\n              alt=\"Premium living room with Bullhoff sofa\"\n              loading=\"lazy\"\n              class=\"fyh-option-card__image\"\n            >\n          {% endif %}\n        </div>\n\n        <div class=\"fyh-option-card__body\">\n          <p class=\"fyh-option-card__label\">Option 3</p>\n\n          <h3>Enter the Home Feature Prize</h3>\n\n          <p class=\"fyh-option-card__reward\">\n            Win $1,000 + Professional In-Home Photo Shoot\n          </p>\n\n          <p class=\"fyh-option-card__plus\">\n            No self-made content required\n          </p>\n\n          <p class=\"fyh-option-card__text\">\n            Send us 1–2 photos of your Bullhoff sofa in your living room for a\n            chance to win a complimentary professional shoot and our $1,000\n            Home Feature Prize.\n          </p>\n\n          <ul class=\"fyh-option-card__list\">\n            <li>Send 1–2 current room photos</li>\n            <li>No special styling needed</li>\n            <li>Selected homes will be contacted directly</li>\n          </ul>\n        </div>\n      </article>\n\n    </div>\n\n  </div>\n</section>\n\n<style>\n  .fyh-options {\n    position: relative;\n    left: 50%;\n    right: 50%;\n    width: 100vw;\n    max-width: 100vw;\n    margin-left: -50vw;\n    margin-right: -50vw;\n\n    background: #f7f6f2;\n    color: #171717;\n    padding: clamp(34px, 4vw, 58px) 0 clamp(40px, 5vw, 68px);\n    font-family: var(--font-body-family, inherit);\n    font-style: var(--font-body-style, normal);\n    font-weight: var(--font-body-weight, 400);\n    overflow: hidden;\n  }\n\n  .fyh-options * {\n    box-sizing: border-box;\n  }\n\n  .fyh-options__inner {\n    width: min(1200px, calc(100% - 40px));\n    margin: 0 auto;\n  }\n\n  .fyh-options__top {\n    display: grid;\n    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);\n    gap: clamp(28px, 5vw, 72px);\n    align-items: start;\n  }\n\n  .fyh-options__copy {\n    max-width: 520px;\n  }\n\n  .fyh-options__eyebrow {\n    margin: 0 0 12px;\n    font-size: 12px;\n    line-height: 1.2;\n    font-weight: 600;\n    letter-spacing: 0.12em;\n    text-transform: uppercase;\n    color: #8d7854;\n  }\n\n  .fyh-options__copy h2 {\n    margin: 0;\n    font-family: var(--font-body-family, inherit);\n    font-style: normal;\n    font-weight: 500;\n    font-size: clamp(28px, 3vw, 42px);\n    line-height: 1.2;\n    letter-spacing: 0.005em;\n    color: #171717;\n  }\n\n  .fyh-options__copy > p:not(.fyh-options__eyebrow) {\n    margin: 16px 0 0;\n    font-size: clamp(15.5px, 1.25vw, 17px);\n    line-height: 1.65;\n    color: #3f3f3f;\n  }\n\n  .fyh-options__benefits {\n    display: grid;\n    gap: 14px;\n  }\n\n  .fyh-benefit {\n    display: grid;\n    grid-template-columns: auto 1fr;\n    gap: 16px;\n    align-items: flex-start;\n    background: rgba(255, 255, 255, 0.68);\n    border: 1px solid #ded6c8;\n    border-radius: 5px;\n    padding: 18px 20px;\n  }\n\n  .fyh-benefit__icon {\n    width: 46px;\n    height: 46px;\n    border-radius: 999px;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    background: #ece7dd;\n    color: #8d7854;\n    flex: 0 0 auto;\n  }\n\n  .fyh-benefit__icon svg {\n    width: 28px;\n    height: 28px;\n    display: block;\n  }\n\n  .fyh-benefit h3 {\n    margin: 0;\n    font-family: var(--font-body-family, inherit);\n    font-weight: 500;\n    font-size: 17px;\n    line-height: 1.3;\n    color: #171717;\n  }\n\n  .fyh-benefit p {\n    margin: 6px 0 0;\n    font-size: 14.5px;\n    line-height: 1.55;\n    color: #3f3f3f;\n  }\n\n  .fyh-options__statement {\n    max-width: 920px;\n    margin: clamp(34px, 5vw, 62px) auto clamp(34px, 5vw, 58px);\n    padding: clamp(22px, 3vw, 34px) clamp(22px, 4vw, 52px);\n    text-align: center;\n    border-top: 1px solid #ded6c8;\n    border-bottom: 1px solid #ded6c8;\n  }\n\n  .fyh-options__statement p {\n    margin: 0;\n    font-family: var(--font-body-family, inherit);\n    font-size: clamp(20px, 2.1vw, 30px);\n    line-height: 1.35;\n    font-weight: 500;\n    letter-spacing: 0.005em;\n    color: #1f1f1f;\n  }\n\n  .fyh-options__cards {\n    display: grid;\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n    gap: clamp(18px, 2vw, 28px);\n    align-items: stretch;\n  }\n\n  .fyh-option-card {\n    display: flex;\n    flex-direction: column;\n    min-height: 100%;\n    background: #ffffff;\n    border: 1px solid #ded6c8;\n    border-radius: 5px;\n    overflow: hidden;\n    box-shadow: 0 12px 28px rgba(26, 23, 18, 0.045);\n  }\n\n  .fyh-option-card__image-wrap {\n    position: relative;\n    overflow: hidden;\n    background: #ede6d8;\n    aspect-ratio: 16 / 10;\n  }\n\n  .fyh-option-card__image {\n    width: 100%;\n    height: 100%;\n    display: block;\n    object-fit: cover;\n    transition: transform 500ms ease;\n  }\n\n  .fyh-option-card:hover .fyh-option-card__image {\n    transform: scale(1.025);\n  }\n\n  .fyh-option-card__placeholder {\n    width: 100%;\n    height: 100%;\n    min-height: 220px;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    background:\n      linear-gradient(135deg, rgba(184, 160, 106, 0.12), rgba(26, 23, 18, 0.06)),\n      #ede6d8;\n    color: #8d7854;\n    font-size: 13px;\n    letter-spacing: 0.1em;\n    text-transform: uppercase;\n  }\n\n  .fyh-option-card__number {\n    position: absolute;\n    top: 18px;\n    left: 18px;\n    z-index: 2;\n    width: 46px;\n    height: 46px;\n    border-radius: 999px;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    background: #b8a06a;\n    color: #fffaf2;\n    font-family: var(--font-body-family, inherit);\n    font-weight: 500;\n    font-size: 22px;\n    line-height: 1;\n    border: 1px solid rgba(255, 255, 255, 0.34);\n    box-shadow: 0 6px 14px rgba(26, 23, 18, 0.12);\n  }\n\n  .fyh-option-card__body {\n    display: flex;\n    flex-direction: column;\n    flex: 1;\n    padding: clamp(22px, 2.3vw, 30px);\n  }\n\n  .fyh-option-card__label {\n    margin: 0 0 9px;\n    font-size: 11px;\n    line-height: 1.2;\n    font-weight: 600;\n    letter-spacing: 0.12em;\n    text-transform: uppercase;\n    color: #8d7854;\n  }\n\n  .fyh-option-card h3 {\n    margin: 0;\n    font-family: var(--font-body-family, inherit);\n    font-style: normal;\n    font-weight: 500;\n    font-size: clamp(21px, 1.65vw, 26px);\n    line-height: 1.25;\n    letter-spacing: 0.005em;\n    color: #171717;\n  }\n\n  .fyh-option-card__reward {\n    margin: 12px 0 0;\n    font-family: var(--font-body-family, inherit);\n    font-size: clamp(16px, 1.25vw, 18px);\n    line-height: 1.4;\n    font-weight: 600;\n    color: #8d7854;\n  }\n\n  .fyh-option-card__plus {\n    margin: 9px 0 0;\n    font-family: var(--font-body-family, inherit);\n    font-size: 14.5px;\n    line-height: 1.5;\n    font-weight: 500;\n    color: #171717;\n  }\n\n  .fyh-option-card__text {\n    margin: 17px 0 0;\n    font-family: var(--font-body-family, inherit);\n    font-size: 15px;\n    line-height: 1.62;\n    font-weight: 400;\n    color: #3f3f3f;\n  }\n\n  .fyh-option-card__list {\n    list-style: none;\n    padding: 22px 0 0;\n    margin: auto 0 0;\n  }\n\n  .fyh-option-card__list li {\n    position: relative;\n    margin: 0 0 10px;\n    padding-left: 28px;\n    font-family: var(--font-body-family, inherit);\n    font-size: 14.5px;\n    line-height: 1.45;\n    color: #3f3f3f;\n  }\n\n  .fyh-option-card__list li:last-child {\n    margin-bottom: 0;\n  }\n\n  .fyh-option-card__list li::before {\n    content: \"\";\n    position: absolute;\n    left: 0;\n    top: 0.14em;\n    width: 17px;\n    height: 17px;\n    border: 1.5px solid #b8a06a;\n    border-radius: 50%;\n  }\n\n  .fyh-option-card__list li::after {\n    content: \"\";\n    position: absolute;\n    left: 5px;\n    top: 0.46em;\n    width: 7px;\n    height: 4px;\n    border-left: 1.5px solid #b8a06a;\n    border-bottom: 1.5px solid #b8a06a;\n    transform: rotate(-45deg);\n  }\n\n  @media screen and (max-width: 989px) {\n    .fyh-options__top {\n      grid-template-columns: 1fr;\n      max-width: 680px;\n      margin-left: auto;\n      margin-right: auto;\n    }\n\n    .fyh-options__cards {\n      grid-template-columns: 1fr;\n      max-width: 680px;\n      margin: 0 auto;\n    }\n\n    .fyh-options__copy {\n      max-width: none;\n    }\n\n    .fyh-option-card:hover .fyh-option-card__image {\n      transform: none;\n    }\n  }\n\n  @media screen and (max-width: 640px) {\n    .fyh-options {\n      padding: 30px 0 38px;\n    }\n\n    .fyh-options__inner {\n      width: min(100% - 32px, 1200px);\n    }\n\n    .fyh-options__top {\n      gap: 22px;\n    }\n\n    .fyh-options__copy h2 {\n      font-size: 27px;\n      line-height: 1.22;\n    }\n\n    .fyh-options__copy > p:not(.fyh-options__eyebrow) {\n      font-size: 15px;\n      line-height: 1.6;\n    }\n\n    .fyh-benefit {\n      grid-template-columns: 1fr;\n      gap: 12px;\n      padding: 20px;\n    }\n\n    .fyh-benefit__icon {\n      width: 48px;\n      height: 48px;\n    }\n\n    .fyh-benefit h3 {\n      font-size: 17px;\n    }\n\n    .fyh-benefit p {\n      font-size: 14.5px;\n    }\n\n    .fyh-options__statement {\n      margin: 30px auto 30px;\n      padding: 22px 0;\n      text-align: left;\n    }\n\n    .fyh-options__statement p {\n      font-size: 21px;\n      line-height: 1.38;\n    }\n\n    .fyh-options__cards {\n      gap: 18px;\n    }\n\n    .fyh-option-card__image-wrap {\n      aspect-ratio: 4 / 3;\n    }\n\n    .fyh-option-card__number {\n      width: 42px;\n      height: 42px;\n      top: 14px;\n      left: 14px;\n      font-size: 20px;\n    }\n\n    .fyh-option-card__body {\n      padding: 22px 20px 24px;\n    }\n\n    .fyh-option-card h3 {\n      font-size: 23px;\n      line-height: 1.25;\n    }\n\n    .fyh-option-card__reward {\n      font-size: 16.5px;\n    }\n\n    .fyh-option-card__plus,\n    .fyh-option-card__text,\n    .fyh-option-card__list li {\n      font-size: 14.5px;\n    }\n  }\n</style>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "custom_liquid_iamVwE": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "Custom Liquid",
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false,
+        "liquid": "{% comment %}\n  FEATURE YOUR HOME — Intro + Benefits Above Options\n  Replace the three image URLs below with your Shopify CDN image URLs.\n{% endcomment %}\n\n{% assign fyh_img_1 = 'PASTE_IMAGE_URL_1_HERE' %}\n{% assign fyh_img_2 = 'PASTE_IMAGE_URL_2_HERE' %}\n{% assign fyh_img_3 = 'PASTE_IMAGE_URL_3_HERE' %}\n\n<section class=\"fyh-options\" id=\"feature-your-home-options\">\n  <div class=\"fyh-options__inner\">\n\n    <div class=\"fyh-options__top\">\n\n      <div class=\"fyh-options__copy\">\n        <p class=\"fyh-options__eyebrow\">Three ways to join</p>\n\n        <h2>Choose the way you want to share your Bullhoff.</h2>\n\n        <p>\n          Whether you want to send a few photos, record a natural phone video,\n          or simply enter your home for a professional shoot, we’d love to see\n          how your Bullhoff lives in your space.\n        </p>\n      </div>\n\n      <div class=\"fyh-options__benefits\">\n\n        <article class=\"fyh-benefit\">\n          <div class=\"fyh-benefit__icon\" aria-hidden=\"true\">\n            <svg viewBox=\"0 0 48 48\" fill=\"none\">\n              <rect x=\"8\" y=\"13\" width=\"32\" height=\"24\" rx=\"2.5\" stroke=\"currentColor\" stroke-width=\"1.7\"/>\n              <circle cx=\"19\" cy=\"22\" r=\"3.2\" stroke=\"currentColor\" stroke-width=\"1.7\"/>\n              <path d=\"M10 34L20 27L26 31L31 25L40 34\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n            </svg>\n          </div>\n          <div>\n            <h3>No professional camera needed</h3>\n            <p>Your phone is all you need. Natural, real-life photos and videos work best.</p>\n          </div>\n        </article>\n\n        <article class=\"fyh-benefit\">\n          <div class=\"fyh-benefit__icon\" aria-hidden=\"true\">\n            <svg viewBox=\"0 0 48 48\" fill=\"none\">\n              <circle cx=\"24\" cy=\"24\" r=\"15\" stroke=\"currentColor\" stroke-width=\"1.7\"/>\n              <path d=\"M24 15V24L30 29\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n              <path d=\"M18 8H30\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"/>\n            </svg>\n          </div>\n          <div>\n            <h3>Takes just a few minutes</h3>\n            <p>Upload your files, choose your option, and tell us a little about your sofa.</p>\n          </div>\n        </article>\n\n        <article class=\"fyh-benefit\">\n          <div class=\"fyh-benefit__icon\" aria-hidden=\"true\">\n            <svg viewBox=\"0 0 48 48\" fill=\"none\">\n              <path d=\"M17 12H31V19C31 25 28 30 24 32C20 30 17 25 17 19V12Z\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\"/>\n              <path d=\"M17 16H10V19C10 24 13 27 18.5 27\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n              <path d=\"M31 16H38V19C38 24 35 27 29.5 27\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n              <path d=\"M24 32V38\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"/>\n              <path d=\"M18.5 38H29.5\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"/>\n            </svg>\n          </div>\n          <div>\n            <h3>Every submission enters to win</h3>\n            <p>Every entry is included for a chance to win $1,000 plus a professional in-home photo shoot.</p>\n          </div>\n        </article>\n\n      </div>\n\n    </div>\n\n    <div class=\"fyh-options__cards\">\n\n      <!-- Card 1 -->\n      <article class=\"fyh-option-card\">\n        <div class=\"fyh-option-card__image-wrap\">\n          <span class=\"fyh-option-card__number\">1</span>\n\n          {% if fyh_img_1 contains 'PASTE_IMAGE_URL' or fyh_img_1 == blank %}\n            <div class=\"fyh-option-card__placeholder\">\n              <span>Image 1</span>\n            </div>\n          {% else %}\n            <img\n              src=\"{{ fyh_img_1 }}\"\n              alt=\"Bullhoff sofa in a bright living room\"\n              loading=\"lazy\"\n              class=\"fyh-option-card__image\"\n            >\n          {% endif %}\n        </div>\n\n        <div class=\"fyh-option-card__body\">\n          <p class=\"fyh-option-card__label\">Option 1</p>\n\n          <h3>Send Photos or a Short Video</h3>\n\n          <p class=\"fyh-option-card__reward\">\n            $50 Gift Card or Custom Throw Pillow\n          </p>\n\n          <p class=\"fyh-option-card__plus\">\n            Plus entry to win $1,000 and a professional in-home photo shoot\n          </p>\n\n          <p class=\"fyh-option-card__text\">\n            Share a few photos or a quick 10–15 second video of your Bullhoff sofa\n            in your living room.\n          </p>\n\n          <ul class=\"fyh-option-card__list\">\n            <li>2–5 photos or one short video</li>\n            <li>Phone camera is perfectly fine</li>\n            <li>Show your real home and your favorite angle</li>\n          </ul>\n        </div>\n      </article>\n\n      <!-- Card 2 -->\n      <article class=\"fyh-option-card\">\n        <div class=\"fyh-option-card__image-wrap\">\n          <span class=\"fyh-option-card__number\">2</span>\n\n          {% if fyh_img_2 contains 'PASTE_IMAGE_URL' or fyh_img_2 == blank %}\n            <div class=\"fyh-option-card__placeholder\">\n              <span>Image 2</span>\n            </div>\n          {% else %}\n            <img\n              src=\"{{ fyh_img_2 }}\"\n              alt=\"Person sitting on a Bullhoff sofa at home\"\n              loading=\"lazy\"\n              class=\"fyh-option-card__image\"\n            >\n          {% endif %}\n        </div>\n\n        <div class=\"fyh-option-card__body\">\n          <p class=\"fyh-option-card__label\">Option 2</p>\n\n          <h3>Create an Authentic Sofa Video</h3>\n\n          <p class=\"fyh-option-card__reward\">\n            $250 Reward\n          </p>\n\n          <p class=\"fyh-option-card__plus\">\n            Plus entry to win $1,000 and a professional in-home photo shoot\n          </p>\n\n          <p class=\"fyh-option-card__text\">\n            Record a natural phone video with one person on the sofa. Show how you\n            use it, what you love, and even what could be improved.\n          </p>\n\n          <ul class=\"fyh-option-card__list\">\n            <li>One person visible on the sofa</li>\n            <li>Show features like comfort or recline</li>\n            <li>Honest feedback is welcome</li>\n          </ul>\n        </div>\n      </article>\n\n      <!-- Card 3 -->\n      <article class=\"fyh-option-card\">\n        <div class=\"fyh-option-card__image-wrap\">\n          <span class=\"fyh-option-card__number\">3</span>\n\n          {% if fyh_img_3 contains 'PASTE_IMAGE_URL' or fyh_img_3 == blank %}\n            <div class=\"fyh-option-card__placeholder\">\n              <span>Image 3</span>\n            </div>\n          {% else %}\n            <img\n              src=\"{{ fyh_img_3 }}\"\n              alt=\"Premium living room with Bullhoff sofa\"\n              loading=\"lazy\"\n              class=\"fyh-option-card__image\"\n            >\n          {% endif %}\n        </div>\n\n        <div class=\"fyh-option-card__body\">\n          <p class=\"fyh-option-card__label\">Option 3</p>\n\n          <h3>Enter the Home Feature Prize</h3>\n\n          <p class=\"fyh-option-card__reward\">\n            Win $1,000 + Professional In-Home Photo Shoot\n          </p>\n\n          <p class=\"fyh-option-card__plus\">\n            No self-made content required\n          </p>\n\n          <p class=\"fyh-option-card__text\">\n            Send us 1–2 photos of your Bullhoff sofa in your living room for a\n            chance to win a complimentary professional shoot and our $1,000\n            Home Feature Prize.\n          </p>\n\n          <ul class=\"fyh-option-card__list\">\n            <li>Send 1–2 current room photos</li>\n            <li>No special styling needed</li>\n            <li>Selected homes will be contacted directly</li>\n          </ul>\n        </div>\n      </article>\n\n    </div>\n\n  </div>\n</section>\n\n<style>\n  .fyh-options {\n    background: #f7f6f2;\n    color: #171717;\n    padding: clamp(30px, 4vw, 54px) 0;\n    font-family: var(--font-body-family, inherit);\n    font-style: var(--font-body-style, normal);\n    font-weight: var(--font-body-weight, 400);\n  }\n\n  .fyh-options * {\n    box-sizing: border-box;\n  }\n\n  .fyh-options__inner {\n    width: min(1200px, calc(100% - 40px));\n    margin: 0 auto;\n  }\n\n  .fyh-options__top {\n    display: grid;\n    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);\n    gap: clamp(28px, 5vw, 72px);\n    align-items: start;\n    margin-bottom: clamp(30px, 4vw, 48px);\n  }\n\n  .fyh-options__copy {\n    max-width: 520px;\n  }\n\n  .fyh-options__eyebrow {\n    margin: 0 0 12px;\n    font-size: 12px;\n    line-height: 1.2;\n    font-weight: 600;\n    letter-spacing: 0.12em;\n    text-transform: uppercase;\n    color: #8d7854;\n  }\n\n  .fyh-options__copy h2 {\n    margin: 0;\n    font-family: var(--font-body-family, inherit);\n    font-style: normal;\n    font-weight: 500;\n    font-size: clamp(28px, 3vw, 42px);\n    line-height: 1.2;\n    letter-spacing: 0.005em;\n    color: #171717;\n  }\n\n  .fyh-options__copy > p:not(.fyh-options__eyebrow) {\n    margin: 16px 0 0;\n    font-size: clamp(15.5px, 1.25vw, 17px);\n    line-height: 1.65;\n    color: #3f3f3f;\n  }\n\n  .fyh-options__benefits {\n    display: grid;\n    gap: 14px;\n  }\n\n  .fyh-benefit {\n    display: grid;\n    grid-template-columns: auto 1fr;\n    gap: 16px;\n    align-items: flex-start;\n    background: rgba(255, 255, 255, 0.68);\n    border: 1px solid #ded6c8;\n    border-radius: 5px;\n    padding: 18px 20px;\n  }\n\n  .fyh-benefit__icon {\n    width: 46px;\n    height: 46px;\n    border-radius: 999px;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    background: #ece7dd;\n    color: #8d7854;\n    flex: 0 0 auto;\n  }\n\n  .fyh-benefit__icon svg {\n    width: 28px;\n    height: 28px;\n    display: block;\n  }\n\n  .fyh-benefit h3 {\n    margin: 0;\n    font-family: var(--font-body-family, inherit);\n    font-weight: 500;\n    font-size: 17px;\n    line-height: 1.3;\n    color: #171717;\n  }\n\n  .fyh-benefit p {\n    margin: 6px 0 0;\n    font-size: 14.5px;\n    line-height: 1.55;\n    color: #3f3f3f;\n  }\n\n  .fyh-options__cards {\n    display: grid;\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n    gap: clamp(18px, 2vw, 28px);\n    align-items: stretch;\n  }\n\n  .fyh-option-card {\n    display: flex;\n    flex-direction: column;\n    min-height: 100%;\n    background: #ffffff;\n    border: 1px solid #ded6c8;\n    border-radius: 5px;\n    overflow: hidden;\n    box-shadow: 0 12px 28px rgba(26, 23, 18, 0.045);\n  }\n\n  .fyh-option-card__image-wrap {\n    position: relative;\n    overflow: hidden;\n    background: #ede6d8;\n    aspect-ratio: 16 / 10;\n  }\n\n  .fyh-option-card__image {\n    width: 100%;\n    height: 100%;\n    display: block;\n    object-fit: cover;\n    transition: transform 500ms ease;\n  }\n\n  .fyh-option-card:hover .fyh-option-card__image {\n    transform: scale(1.025);\n  }\n\n  .fyh-option-card__placeholder {\n    width: 100%;\n    height: 100%;\n    min-height: 220px;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    background:\n      linear-gradient(135deg, rgba(184, 160, 106, 0.12), rgba(26, 23, 18, 0.06)),\n      #ede6d8;\n    color: #8d7854;\n    font-size: 13px;\n    letter-spacing: 0.1em;\n    text-transform: uppercase;\n  }\n\n  .fyh-option-card__number {\n    position: absolute;\n    top: 18px;\n    left: 18px;\n    z-index: 2;\n    width: 46px;\n    height: 46px;\n    border-radius: 999px;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    background: #b8a06a;\n    color: #fffaf2;\n    font-family: var(--font-body-family, inherit);\n    font-weight: 500;\n    font-size: 22px;\n    line-height: 1;\n    border: 1px solid rgba(255, 255, 255, 0.34);\n    box-shadow: 0 6px 14px rgba(26, 23, 18, 0.12);\n  }\n\n  .fyh-option-card__body {\n    display: flex;\n    flex-direction: column;\n    flex: 1;\n    padding: clamp(22px, 2.3vw, 30px);\n  }\n\n  .fyh-option-card__label {\n    margin: 0 0 9px;\n    font-size: 11px;\n    line-height: 1.2;\n    font-weight: 600;\n    letter-spacing: 0.12em;\n    text-transform: uppercase;\n    color: #8d7854;\n  }\n\n  .fyh-option-card h3 {\n    margin: 0;\n    font-family: var(--font-body-family, inherit);\n    font-style: normal;\n    font-weight: 500;\n    font-size: clamp(21px, 1.65vw, 26px);\n    line-height: 1.25;\n    letter-spacing: 0.005em;\n    color: #171717;\n  }\n\n  .fyh-option-card__reward {\n    margin: 12px 0 0;\n    font-family: var(--font-body-family, inherit);\n    font-size: clamp(16px, 1.25vw, 18px);\n    line-height: 1.4;\n    font-weight: 600;\n    color: #8d7854;\n  }\n\n  .fyh-option-card__plus {\n    margin: 9px 0 0;\n    font-family: var(--font-body-family, inherit);\n    font-size: 14.5px;\n    line-height: 1.5;\n    font-weight: 500;\n    color: #171717;\n  }\n\n  .fyh-option-card__text {\n    margin: 17px 0 0;\n    font-family: var(--font-body-family, inherit);\n    font-size: 15px;\n    line-height: 1.62;\n    font-weight: 400;\n    color: #3f3f3f;\n  }\n\n  .fyh-option-card__list {\n    list-style: none;\n    padding: 22px 0 0;\n    margin: auto 0 0;\n  }\n\n  .fyh-option-card__list li {\n    position: relative;\n    margin: 0 0 10px;\n    padding-left: 28px;\n    font-family: var(--font-body-family, inherit);\n    font-size: 14.5px;\n    line-height: 1.45;\n    color: #3f3f3f;\n  }\n\n  .fyh-option-card__list li:last-child {\n    margin-bottom: 0;\n  }\n\n  .fyh-option-card__list li::before {\n    content: \"\";\n    position: absolute;\n    left: 0;\n    top: 0.14em;\n    width: 17px;\n    height: 17px;\n    border: 1.5px solid #b8a06a;\n    border-radius: 50%;\n  }\n\n  .fyh-option-card__list li::after {\n    content: \"\";\n    position: absolute;\n    left: 5px;\n    top: 0.46em;\n    width: 7px;\n    height: 4px;\n    border-left: 1.5px solid #b8a06a;\n    border-bottom: 1.5px solid #b8a06a;\n    transform: rotate(-45deg);\n  }\n\n  @media screen and (max-width: 989px) {\n    .fyh-options__top {\n      grid-template-columns: 1fr;\n      max-width: 680px;\n      margin-left: auto;\n      margin-right: auto;\n    }\n\n    .fyh-options__cards {\n      grid-template-columns: 1fr;\n      max-width: 680px;\n      margin: 0 auto;\n    }\n\n    .fyh-options__copy {\n      max-width: none;\n    }\n\n    .fyh-option-card:hover .fyh-option-card__image {\n      transform: none;\n    }\n  }\n\n  @media screen and (max-width: 640px) {\n    .fyh-options {\n      padding: 28px 0 34px;\n    }\n\n    .fyh-options__inner {\n      width: min(100% - 32px, 1200px);\n    }\n\n    .fyh-options__top {\n      gap: 22px;\n      margin-bottom: 28px;\n    }\n\n    .fyh-options__copy h2 {\n      font-size: 27px;\n      line-height: 1.22;\n    }\n\n    .fyh-options__copy > p:not(.fyh-options__eyebrow) {\n      font-size: 15px;\n      line-height: 1.6;\n    }\n\n    .fyh-benefit {\n      grid-template-columns: 1fr;\n      gap: 12px;\n      padding: 20px;\n    }\n\n    .fyh-benefit__icon {\n      width: 48px;\n      height: 48px;\n    }\n\n    .fyh-benefit h3 {\n      font-size: 17px;\n    }\n\n    .fyh-benefit p {\n      font-size: 14.5px;\n    }\n\n    .fyh-options__cards {\n      gap: 18px;\n    }\n\n    .fyh-option-card__image-wrap {\n      aspect-ratio: 4 / 3;\n    }\n\n    .fyh-option-card__number {\n      width: 42px;\n      height: 42px;\n      top: 14px;\n      left: 14px;\n      font-size: 20px;\n    }\n\n    .fyh-option-card__body {\n      padding: 22px 20px 24px;\n    }\n\n    .fyh-option-card h3 {\n      font-size: 23px;\n      line-height: 1.25;\n    }\n\n    .fyh-option-card__reward {\n      font-size: 16.5px;\n    }\n\n    .fyh-option-card__plus,\n    .fyh-option-card__text,\n    .fyh-option-card__list li {\n      font-size: 14.5px;\n    }\n  }\n</style>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "custom_liquid_tdhLTT": {
+      "type": "custom-liquid",
+      "name": "Custom Liquid",
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false,
+        "liquid": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "custom_liquid_D3ppT8": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "Custom Liquid",
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false,
+        "liquid": "{% comment %}\n  FEATURE YOUR HOME — Three Ways To Join\n  Custom Liquid Block for Shopify\n\n  Replace the three image URLs below with your Shopify CDN image URLs.\n{% endcomment %}\n\n{% assign fyh_img_1 = 'PASTE_IMAGE_URL_1_HERE' %}\n{% assign fyh_img_2 = 'PASTE_IMAGE_URL_2_HERE' %}\n{% assign fyh_img_3 = 'PASTE_IMAGE_URL_3_HERE' %}\n\n<section class=\"fyh-ways\" id=\"feature-your-home-options\">\n  <div class=\"fyh-ways__inner\">\n\n    <div class=\"fyh-ways__header\">\n      <p class=\"fyh-ways__eyebrow\">Three ways to join</p>\n\n      <h2>Choose the way you want to share your Bullhoff.</h2>\n\n      <p class=\"fyh-ways__intro\">\n        Whether you want to send a few photos, record a natural phone video,\n        or simply enter your home for a professional shoot, we’d love to see\n        how your Bullhoff lives in your space.\n      </p>\n    </div>\n\n    <div class=\"fyh-ways__grid\">\n\n      <!-- Card 1 -->\n      <article class=\"fyh-card\">\n        <div class=\"fyh-card__image-wrap\">\n          <span class=\"fyh-card__number\">1</span>\n\n          {% if fyh_img_1 contains 'PASTE_IMAGE_URL' or fyh_img_1 == blank %}\n            <div class=\"fyh-card__placeholder\">\n              <span>Image 1</span>\n            </div>\n          {% else %}\n            <img\n              src=\"{{ fyh_img_1 }}\"\n              alt=\"Bullhoff sofa in a bright living room\"\n              loading=\"lazy\"\n              class=\"fyh-card__image\"\n            >\n          {% endif %}\n        </div>\n\n        <div class=\"fyh-card__body\">\n          <h3>Send Photos or a Short Video</h3>\n\n          <p class=\"fyh-card__reward\">\n            $50 Gift Card or Custom Throw Pillow\n          </p>\n\n          <p class=\"fyh-card__plus\">\n            Plus entry to win $1,000 and a professional in-home photo shoot\n          </p>\n\n          <p class=\"fyh-card__text\">\n            Share a few photos or a quick 10–15 second video of your Bullhoff\n            sofa in your living room.\n          </p>\n\n          <ul class=\"fyh-card__list\">\n            <li>2–5 photos or one short video</li>\n            <li>Phone camera is perfectly fine</li>\n            <li>Show your real home and your favorite angle</li>\n          </ul>\n        </div>\n      </article>\n\n      <!-- Card 2 -->\n      <article class=\"fyh-card\">\n        <div class=\"fyh-card__image-wrap\">\n          <span class=\"fyh-card__number\">2</span>\n\n          {% if fyh_img_2 contains 'PASTE_IMAGE_URL' or fyh_img_2 == blank %}\n            <div class=\"fyh-card__placeholder\">\n              <span>Image 2</span>\n            </div>\n          {% else %}\n            <img\n              src=\"{{ fyh_img_2 }}\"\n              alt=\"Person sitting on a Bullhoff sofa at home\"\n              loading=\"lazy\"\n              class=\"fyh-card__image\"\n            >\n          {% endif %}\n        </div>\n\n        <div class=\"fyh-card__body\">\n          <h3>Create a UGC Sofa Video</h3>\n\n          <p class=\"fyh-card__reward\">\n            $250\n          </p>\n\n          <p class=\"fyh-card__plus\">\n            Plus entry to win $1,000 and a professional in-home photo shoot\n          </p>\n\n          <p class=\"fyh-card__text\">\n            Record a natural phone video with one person on the sofa. Show how\n            you use it, what you love, and even what could be improved.\n          </p>\n\n          <ul class=\"fyh-card__list\">\n            <li>One person visible on the sofa</li>\n            <li>Show features like comfort or recline</li>\n            <li>Honest feedback is welcome</li>\n          </ul>\n        </div>\n      </article>\n\n      <!-- Card 3 -->\n      <article class=\"fyh-card\">\n        <div class=\"fyh-card__image-wrap\">\n          <span class=\"fyh-card__number\">3</span>\n\n          {% if fyh_img_3 contains 'PASTE_IMAGE_URL' or fyh_img_3 == blank %}\n            <div class=\"fyh-card__placeholder\">\n              <span>Image 3</span>\n            </div>\n          {% else %}\n            <img\n              src=\"{{ fyh_img_3 }}\"\n              alt=\"Premium living room with Bullhoff sofa\"\n              loading=\"lazy\"\n              class=\"fyh-card__image\"\n            >\n          {% endif %}\n        </div>\n\n        <div class=\"fyh-card__body\">\n          <h3>Enter the Home Feature Prize</h3>\n\n          <p class=\"fyh-card__reward\">\n            Win $1,000 + Professional In-Home Photo Shoot\n          </p>\n\n          <p class=\"fyh-card__plus\">\n            No self-made content required\n          </p>\n\n          <p class=\"fyh-card__text\">\n            Send us 1–2 photos of your Bullhoff sofa in your living room for a\n            chance to win a complimentary professional shoot and our $1,000\n            Home Feature Prize.\n          </p>\n\n          <ul class=\"fyh-card__list\">\n            <li>Send 1–2 current room photos</li>\n            <li>No special styling needed</li>\n            <li>Selected homes will be contacted directly</li>\n          </ul>\n        </div>\n      </article>\n\n    </div>\n  </div>\n</section>\n\n<style>\n  .fyh-ways {\n    background: #f7f6f2;\n    color: #1a1712;\n    padding: clamp(28px, 4vw, 52px) 0;\n    font-family: var(--font-body-family, inherit);\n    font-style: var(--font-body-style, normal);\n    font-weight: var(--font-body-weight, 400);\n  }\n\n  .fyh-ways * {\n    box-sizing: border-box;\n  }\n\n  .fyh-ways__inner {\n    width: min(1200px, calc(100% - 40px));\n    margin: 0 auto;\n  }\n\n  .fyh-ways__header {\n    max-width: 780px;\n    margin-bottom: clamp(22px, 3vw, 34px);\n  }\n\n  .fyh-ways__eyebrow {\n    margin: 0 0 10px;\n    font-family: var(--font-body-family, inherit);\n    font-size: 13px;\n    line-height: 1.2;\n    font-weight: 600;\n    letter-spacing: 0.06em;\n    color: #9a7d4f;\n  }\n\n  .fyh-ways__header h2 {\n    margin: 0;\n    font-family: var(--font-heading-family, var(--font-body-family, inherit));\n    font-style: var(--font-heading-style, normal);\n    font-weight: var(--font-heading-weight, 400);\n    font-size: clamp(32px, 4vw, 52px);\n    line-height: 1.08;\n    letter-spacing: 0.04em;\n    color: #1a1712;\n  }\n\n  .fyh-ways__intro {\n    margin: 18px 0 0;\n    max-width: 740px;\n    font-family: var(--font-body-family, inherit);\n    font-size: clamp(15px, 1.3vw, 18px);\n    line-height: 1.65;\n    color: #4b453c;\n  }\n\n  .fyh-ways__grid {\n    display: grid;\n    grid-template-columns: repeat(3, minmax(0, 1fr));\n    gap: clamp(18px, 2vw, 28px);\n    align-items: stretch;\n  }\n\n  .fyh-card {\n    display: flex;\n    flex-direction: column;\n    min-height: 100%;\n    background: #ffffff;\n    border: 1px solid #ded6c8;\n    border-radius: 6px;\n    overflow: hidden;\n    box-shadow: 0 14px 32px rgba(26, 23, 18, 0.045);\n  }\n\n  .fyh-card__image-wrap {\n    position: relative;\n    overflow: hidden;\n    background: #ede6d8;\n    aspect-ratio: 16 / 10;\n  }\n\n  .fyh-card__image {\n    width: 100%;\n    height: 100%;\n    display: block;\n    object-fit: cover;\n    transition: transform 500ms ease;\n  }\n\n  .fyh-card:hover .fyh-card__image {\n    transform: scale(1.025);\n  }\n\n  .fyh-card__placeholder {\n    width: 100%;\n    height: 100%;\n    min-height: 220px;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    background:\n      linear-gradient(135deg, rgba(184, 160, 106, 0.12), rgba(26, 23, 18, 0.06)),\n      #ede6d8;\n    color: #9a7d4f;\n    font-size: 13px;\n    letter-spacing: 0.12em;\n    text-transform: uppercase;\n  }\n\n  .fyh-card__number {\n    position: absolute;\n    top: 18px;\n    left: 18px;\n    z-index: 2;\n    width: 48px;\n    height: 48px;\n    border-radius: 999px;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    background: #b8a06a;\n    color: #fffaf2;\n    font-family: var(--font-heading-family, var(--font-body-family, inherit));\n    font-style: var(--font-heading-style, normal);\n    font-weight: var(--font-heading-weight, 400);\n    font-size: 24px;\n    line-height: 1;\n    border: 1px solid rgba(255, 255, 255, 0.32);\n    box-shadow: 0 6px 14px rgba(26, 23, 18, 0.12);\n  }\n\n  .fyh-card__body {\n    display: flex;\n    flex-direction: column;\n    flex: 1;\n    padding: clamp(22px, 2.4vw, 32px);\n  }\n\n  .fyh-card h3 {\n    margin: 0;\n    font-family: var(--font-heading-family, var(--font-body-family, inherit));\n    font-style: var(--font-heading-style, normal);\n    font-weight: var(--font-heading-weight, 400);\n    font-size: clamp(23px, 2vw, 30px);\n    line-height: 1.15;\n    letter-spacing: -0.02em;\n    color: #1a1712;\n  }\n\n  .fyh-card__reward {\n    margin: 12px 0 0;\n    font-family: var(--font-body-family, inherit);\n    font-size: clamp(17px, 1.3vw, 20px);\n    line-height: 1.35;\n    font-weight: 600;\n    color: #9a7d4f;\n  }\n\n  .fyh-card__plus {\n    margin: 10px 0 0;\n    font-family: var(--font-body-family, inherit);\n    font-size: 15px;\n    line-height: 1.5;\n    font-weight: 600;\n    color: #1a1712;\n  }\n\n  .fyh-card__text {\n    margin: 18px 0 0;\n    font-family: var(--font-body-family, inherit);\n    font-size: 15.5px;\n    line-height: 1.65;\n    color: #4b453c;\n  }\n\n  .fyh-card__list {\n    list-style: none;\n    padding: 24px 0 0;\n    margin: auto 0 0;\n  }\n\n  .fyh-card__list li {\n    position: relative;\n    margin: 0 0 11px;\n    padding-left: 28px;\n    font-family: var(--font-body-family, inherit);\n    font-size: 15px;\n    line-height: 1.45;\n    color: #3b352d;\n  }\n\n  .fyh-card__list li:last-child {\n    margin-bottom: 0;\n  }\n\n  .fyh-card__list li::before {\n    content: \"\";\n    position: absolute;\n    left: 0;\n    top: 0.16em;\n    width: 17px;\n    height: 17px;\n    border: 1.5px solid #b8a06a;\n    border-radius: 50%;\n  }\n\n  .fyh-card__list li::after {\n    content: \"\";\n    position: absolute;\n    left: 5px;\n    top: 0.48em;\n    width: 7px;\n    height: 4px;\n    border-left: 1.5px solid #b8a06a;\n    border-bottom: 1.5px solid #b8a06a;\n    transform: rotate(-45deg);\n  }\n\n  @media screen and (max-width: 989px) {\n    .fyh-ways__grid {\n      grid-template-columns: 1fr;\n      max-width: 680px;\n      margin: 0 auto;\n    }\n\n    .fyh-ways__header {\n      max-width: 680px;\n      margin-left: auto;\n      margin-right: auto;\n    }\n\n    .fyh-card:hover .fyh-card__image {\n      transform: none;\n    }\n  }\n\n  @media screen and (max-width: 640px) {\n    .fyh-ways {\n      padding: 32px 0;\n    }\n\n    .fyh-ways__inner {\n      width: min(100% - 32px, 1200px);\n    }\n\n    .fyh-ways__header {\n      margin-bottom: 24px;\n    }\n\n    .fyh-ways__eyebrow {\n      font-size: 12px;\n    }\n\n    .fyh-ways__header h2 {\n      font-size: 32px;\n      line-height: 1.12;\n      letter-spacing: -0.025em;\n    }\n\n    .fyh-ways__intro {\n      font-size: 15px;\n      line-height: 1.6;\n      margin-top: 14px;\n    }\n\n    .fyh-card {\n      border-radius: 5px;\n    }\n\n    .fyh-card__image-wrap {\n      aspect-ratio: 4 / 3;\n    }\n\n    .fyh-card__number {\n      width: 42px;\n      height: 42px;\n      top: 14px;\n      left: 14px;\n      font-size: 21px;\n    }\n\n    .fyh-card__body {\n      padding: 22px 20px 24px;\n    }\n\n    .fyh-card h3 {\n      font-size: 26px;\n      line-height: 1.16;\n    }\n\n    .fyh-card__reward {\n      font-size: 18px;\n    }\n\n    .fyh-card__plus,\n    .fyh-card__text,\n    .fyh-card__list li {\n      font-size: 15px;\n    }\n\n    .fyh-card__list {\n      padding-top: 20px;\n    }\n  }\n</style>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "collection_list_about_page_WGeCKH": {
+      "type": "collection-list-about-page",
+      "blocks": {
+        "custom_block_QtCk9U": {
+          "type": "custom_block",
+          "settings": {
+            "title": "Daylight first",
+            "description": "Shoot in the morning or at golden hour. Lamps off, curtains open.",
+            "url": "",
+            "text_color": "#000000",
+            "overlay_color": "#e2dbce",
+            "overlay_opacity": 100,
+            "quoute_color": "#272727",
+            "quoute_opacity": 34
+          }
+        },
+        "custom_block_BVMgzg": {
+          "type": "custom_block",
+          "settings": {
+            "title": "The wide shot",
+            "description": "Step back. Show the sofa in the room, not just the sofa.",
+            "url": "",
+            "text_color": "#000000",
+            "overlay_color": "#e2dbce",
+            "overlay_opacity": 100,
+            "quoute_color": "#272727",
+            "quoute_opacity": 34
+          }
+        },
+        "custom_block_ijBRj9": {
+          "type": "custom_block",
+          "settings": {
+            "title": "People welcome",
+            "description": "You, family, pets — homes with life in them perform best.",
+            "url": "",
+            "text_color": "#000000",
+            "overlay_color": "#e2dbce",
+            "overlay_opacity": 100,
+            "quoute_color": "#272727",
+            "quoute_opacity": 34
+          }
+        },
+        "custom_block_B4hpqH": {
+          "type": "custom_block",
+          "settings": {
+            "title": "Keep it steady",
+            "description": "For video: slow, horizontal moves. 30–60 seconds is plenty.",
+            "url": "",
+            "text_color": "#000000",
+            "overlay_color": "#e2dbce",
+            "overlay_opacity": 100,
+            "quoute_color": "#272727",
+            "quoute_opacity": 34
+          }
+        },
+        "custom_block_43y8mc": {
+          "type": "custom_block",
+          "settings": {
+            "title": "Lived-in, not staged",
+            "description": "A throw, a book, your dog. Real beats perfect.",
+            "url": "",
+            "text_color": "#000000",
+            "overlay_color": "#e2dbce",
+            "overlay_opacity": 100,
+            "quoute_color": "#272727",
+            "quoute_opacity": 34
+          }
+        },
+        "custom_block_fxFEgc": {
+          "type": "custom_block",
+          "settings": {
+            "title": "Details tell stories",
+            "description": "Stitching, leather grain, your favorite corner in the evening light.",
+            "url": "",
+            "text_color": "#000000",
+            "overlay_color": "#e2dbce",
+            "overlay_opacity": 100,
+            "quoute_color": "#272727",
+            "quoute_opacity": 10
+          }
+        }
+      },
+      "block_order": [
+        "custom_block_QtCk9U",
+        "custom_block_BVMgzg",
+        "custom_block_ijBRj9",
+        "custom_block_B4hpqH",
+        "custom_block_43y8mc",
+        "custom_block_fxFEgc"
+      ],
+      "disabled": true,
+      "settings": {
+        "use_custom_blocks": true,
+        "css_class": "",
+        "styled_slider": false,
+        "full_width": true,
+        "stack_collections": false,
+        "collections_per_row_mobile": "1",
+        "collections_per_row": 4,
+        "show_progress_bar": true,
+        "subheading": "Helpful tips - Before you shoot",
+        "title": "What makes a home feature-worthy.",
+        "heading_first": true,
+        "content": "<p>Not sure your shots are good enough? Send what you have — we’ll gladly coach you.</p>",
+        "link_url": "",
+        "link_text": "",
+        "background": "#ffffff",
+        "background_gradient": "",
+        "text_color": "#000000",
+        "heading_color": "",
+        "heading_gradient": ""
+      }
+    },
+    "rich_text_b4wNci": {
+      "type": "rich-text",
+      "blocks": {
+        "richtext_jrgDrh": {
+          "type": "richtext",
+          "settings": {
+            "css_class": "",
+            "content": "<h2>Three steps to your feature.</h2>"
+          }
+        },
+        "divider_3pnCrV": {
+          "type": "divider",
+          "disabled": true,
+          "settings": {}
+        },
+        "richtext_7RHxd4": {
+          "type": "richtext",
+          "disabled": true,
+          "settings": {
+            "css_class": "",
+            "content": "<p>Open to all Bullhoff owners Reward offer within 5 business day. You always keep the credit<br/><br/></p>"
+          }
+        }
+      },
+      "block_order": [
+        "richtext_jrgDrh",
+        "divider_3pnCrV",
+        "richtext_7RHxd4"
+      ],
+      "disabled": true,
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "content_width": "medium",
+        "text_position": "start",
+        "background": "#ffffff",
+        "background_gradient": "",
+        "text_color": "",
+        "enable_side_space": false
+      }
+    },
+    "impact_text_TczHBz": {
+      "type": "impact-text",
+      "blocks": {
+        "item_b8xxyL": {
+          "type": "item",
+          "settings": {
+            "title": "Step 1",
+            "subheading": "Choose your option",
+            "content": "<p>Pick photos, a short clip, a UGC video, or the prize entry route.</p>",
+            "button_text": "",
+            "button_url": "",
+            "animate_impact_text": false,
+            "animate_impact_text_duration": 2
+          }
+        },
+        "item_PXrATq": {
+          "type": "item",
+          "settings": {
+            "title": "Step 2",
+            "subheading": "Upload your content",
+            "content": "<p>Send your files and a few basic details through the form.<br/><br/></p>",
+            "button_text": "",
+            "button_url": "",
+            "animate_impact_text": false,
+            "animate_impact_text_duration": 2
+          }
+        },
+        "item_gmdCKQ": {
+          "type": "item",
+          "settings": {
+            "title": "Step 3",
+            "subheading": "Get rewarded",
+            "content": "<p>We review your submission and follow up with your reward or prize entry.</p>",
+            "button_text": "",
+            "button_url": "",
+            "animate_impact_text": false,
+            "animate_impact_text_duration": 2
+          }
+        }
+      },
+      "block_order": [
+        "item_b8xxyL",
+        "item_PXrATq",
+        "item_gmdCKQ"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": false,
+        "stack_mobile": false,
+        "text_alignment": "start",
+        "impact_text_style": "fill",
+        "text_divider": "line",
+        "impact_text_size_ratio": 1,
+        "background": "rgba(0,0,0,0)",
+        "background_gradient": "",
+        "heading_text_color": "{{ shop.brand.colors.primary[0].foreground }}",
+        "heading_gradient": "",
+        "text_color": "",
+        "button_background": "",
+        "button_text_color": ""
+      }
+    },
+    "rich_text_H68tNh": {
+      "type": "rich-text",
+      "blocks": {
+        "richtext_zLLFYN": {
+          "type": "richtext",
+          "settings": {
+            "css_class": "",
+            "content": "<h1>Three steps to your feature.</h1>"
+          }
+        },
+        "divider_h3XaNe": {
+          "type": "divider",
+          "disabled": true,
+          "settings": {}
+        },
+        "richtext_MiRtja": {
+          "type": "richtext",
+          "disabled": true,
+          "settings": {
+            "css_class": "",
+            "content": "<p>Open to all Bullhoff owners Reward offer within 5 business day. You always keep the credit<br/><br/></p>"
+          }
+        }
+      },
+      "block_order": [
+        "richtext_zLLFYN",
+        "divider_h3XaNe",
+        "richtext_MiRtja"
+      ],
+      "disabled": true,
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "content_width": "medium",
+        "text_position": "start",
+        "background": "#ffffff",
+        "background_gradient": "",
+        "text_color": "",
+        "enable_side_space": false
+      }
+    },
+    "contact_n6m7qy": {
+      "type": "contact",
+      "blocks": {
+        "text_qXFctE": {
+          "type": "text",
+          "settings": {
+            "title": "Order Number:  PS-",
+            "use_long_text": false,
+            "required": true
+          }
+        },
+        "text_qyrXaF": {
+          "type": "text",
+          "settings": {
+            "title": "City & State",
+            "use_long_text": false,
+            "required": true
+          }
+        },
+        "dropdown_NtFX7w": {
+          "type": "dropdown",
+          "settings": {
+            "title": "Your Sofa Collection",
+            "values": "Los Angeles, Texas, Chicago, California, Las Vegas, Florida, Phoenix, New York, Houston, New Jersey"
+          }
+        },
+        "dropdown_rdaHKn": {
+          "type": "dropdown",
+          "settings": {
+            "title": "Which option are you choosing?",
+            "values": "Option 1 — Photos / short video for $50 amazon gift card, Option 1 — Photos / short video for custom pillow, Option 2 — UGC video for $250 amazon gift card,  Option 2 — UGC video for custom armpad with cupholders, Option 3 — Home shoot giveaway only"
+          }
+        },
+        "text_WFMmkA": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "title": "Order Number",
+            "use_long_text": false,
+            "required": true
+          }
+        },
+        "text_JkV9YW": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "title": "Order Number",
+            "use_long_text": false,
+            "required": true
+          }
+        },
+        "text_mPDdFQ": {
+          "type": "text",
+          "settings": {
+            "title": "Upload photos or video",
+            "use_long_text": false,
+            "required": false
+          }
+        },
+        "text_FJRcUq": {
+          "type": "text",
+          "settings": {
+            "title": "Files too large? Paste a share link instead",
+            "use_long_text": false,
+            "required": false
+          }
+        },
+        "text_JXUtDx": {
+          "type": "text",
+          "settings": {
+            "title": "Tell us anything we should know about your sofa, your home, or your video.",
+            "use_long_text": true,
+            "required": false
+          }
+        },
+        "dropdown_CVU3gb": {
+          "type": "dropdown",
+          "settings": {
+            "title": "Preferred reward",
+            "values": ""
+          }
+        },
+        "text_bnQzwa": {
+          "type": "text",
+          "settings": {
+            "title": "1. I confirm that I own or have permission to share this content. 2. I allow Premium Sofas / Bullhoff to review and potentially use my submitted content in marketing.If people appear in the video or photos 3. I confirm they have agreed to be included.I understand that every submission also enters the professional home shoot giveaway. ----- Submit My Home",
+            "use_long_text": true,
+            "required": false
+          }
+        }
+      },
+      "block_order": [
+        "text_qXFctE",
+        "text_qyrXaF",
+        "dropdown_NtFX7w",
+        "dropdown_rdaHKn",
+        "text_WFMmkA",
+        "text_JkV9YW",
+        "text_mPDdFQ",
+        "text_FJRcUq",
+        "text_JXUtDx",
+        "dropdown_CVU3gb",
+        "text_bnQzwa"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "subheading": "Submit your home",
+        "title": "Show us your Bullhoff at home. Share your space, inspire others and get rewarded.",
+        "content": "<h5><br/>The fine print, in plain English<br/></h5><p></p><ul><li>You must own a Bullhoff sofa.<br/></li><li>You can send photos, a short video, or a UGC video.<br/></li><li>Every submission is entered for a chance to win $1,000.<br/></li><li>If selected, we may offer a complimentary professional in-home photo shoot.<strong><br/><br/><br/></strong>Questions first? <br/><a href=\"mailto:feature@premium-sofas.com\">info@premium-sofas.com</a><br/><a href=\"tel:+13025322563\">+1 (302) 532-2563</a></li></ul>",
+        "text_position": "start",
+        "contact_form_size": "large",
+        "background": "#f9f8f4",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "contact_background": "#f9f8f5",
+        "contact_text_color": "#000000",
+        "button_background": "",
+        "button_text_color": ""
+      }
+    },
+    "multi_column_ENCwRd": {
+      "type": "multi-column",
+      "blocks": {
+        "item_P9Mc44": {
+          "type": "item",
+          "repeater": "{{ product.metafields.custom.customer_inspiration.value }}",
+          "settings": {
+            "image": "{{ block.repeater.image.value }}",
+            "image_dynamic": "",
+            "column_size": "2",
+            "title": "{{ block.repeater.customername.value }}",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "{{ block.repeater.product_content | metafield_tag }}",
+            "content_dynamic": "",
+            "link_url": "",
+            "link_url_dynamic": "",
+            "link_text": "{{ block.repeater.button_label.value }}",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        }
+      },
+      "block_order": [
+        "item_P9Mc44"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "img {margin-bottom: 10px;}",
+        ".floating-controls-container .circle-button {top: calc(50% + 26px);}",
+        "@media screen and (max-width: 600px) {.floating-controls-container .circle-button {top: calc(50% + 72px); }}",
+        "img {border-radius: 10px !important; margin-bottom: 4px;}"
+      ],
+      "settings": {
+        "css_class": "customer-reviews-columns",
+        "full_width": true,
+        "enable_slides_autoplay": true,
+        "autoplay_speed": 4,
+        "stack_on_mobile": false,
+        "sliding_on_desktop": true,
+        "gap": "small",
+        "text_alignment": "start",
+        "subheading": "Inspiration",
+        "title": "PREMIUM SOFAS, IN REAL LIFE",
+        "content": "<p>We love seeing how you style your new sofa.</p>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "desktop_slides_per_view": "4.5"
+      }
+    },
+    "collection_list_fYN8VV": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_bhJ8ig": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/Custom-LA-19.jpg",
+            "subheading": "Collection",
+            "title": "Los Angeles",
+            "cta_text": "",
+            "url": "shopify://collections/los-angeles-sofa-collection-bullhoff",
+            "heading_tag": "h4",
+            "text_position": "place-self-end-start text-start",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 8
+          }
+        },
+        "collection_kXJdC7": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/Special-Custom-CA-1.jpg",
+            "subheading": "Collection",
+            "title": "California",
+            "cta_text": "",
+            "url": "shopify://collections/california-sofa-collection-bullhoff",
+            "heading_tag": "h4",
+            "text_position": "place-self-end-start text-start",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "collection_XCY4cr": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/Custom-LA-36.jpg",
+            "subheading": "Collection",
+            "title": "Los Angeles",
+            "cta_text": "",
+            "url": "shopify://collections/los-angeles-sofa-collection-bullhoff",
+            "heading_tag": "h4",
+            "text_position": "place-self-end-start text-start",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 8
+          }
+        },
+        "collection_WyyTtG": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/Custom-LA-8.jpg",
+            "subheading": "Collection",
+            "title": "Los Angeles",
+            "cta_text": "",
+            "url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "heading_tag": "h4",
+            "text_position": "place-self-end-start text-start",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 8
+          }
+        },
+        "collection_8kqD3K": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/Custom-LV-33.jpg",
+            "subheading": "Collection",
+            "title": "Las Vegas",
+            "cta_text": "",
+            "url": "shopify://collections/las-vegas-sofa-collection-bullhoff",
+            "heading_tag": "h4",
+            "text_position": "place-self-end-start text-start",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_AFqGr3": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/Custom-LA-9.jpg",
+            "subheading": "Collection",
+            "title": "Los Angeles",
+            "cta_text": "",
+            "url": "shopify://collections/los-angeles-sofa-collection-bullhoff",
+            "heading_tag": "h4",
+            "text_position": "place-self-end-start text-start",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 8
+          }
+        },
+        "collection_G67TFC": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/image-01_1a809c4a-eb50-47a2-a15f-c41d05537e32_png.webp",
+            "subheading": "",
+            "title": "Name",
+            "cta_text": "",
+            "url": "",
+            "heading_tag": "h4",
+            "text_position": "place-self-end-start text-start",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 8
+          }
+        },
+        "collection_DgaUJH": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/Custom-LA-35.jpg",
+            "subheading": "Collection",
+            "title": "Los Angeles",
+            "cta_text": "",
+            "url": "shopify://collections/los-angeles-sofa-collection-bullhoff",
+            "heading_tag": "h4",
+            "text_position": "place-self-end-start text-start",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        },
+        "collection_rX9pzt": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "subheading": "",
+            "title": "",
+            "cta_text": "",
+            "url": "",
+            "heading_tag": "h2",
+            "text_position": "place-self-center text-center",
+            "text_color": "#ffffff",
+            "overlay_color": "#000000",
+            "overlay_opacity": 30
+          }
+        }
+      },
+      "block_order": [
+        "collection_bhJ8ig",
+        "collection_kXJdC7",
+        "collection_XCY4cr",
+        "collection_WyyTtG",
+        "collection_8kqD3K",
+        "collection_AFqGr3",
+        "collection_G67TFC",
+        "collection_DgaUJH",
+        "collection_rX9pzt"
+      ],
+      "disabled": true,
+      "settings": {
+        "css_class": "",
+        "styled_slider": false,
+        "full_width": true,
+        "stack_collections": false,
+        "collections_per_row_mobile": "1",
+        "collections_per_row": 4,
+        "show_progress_bar": true,
+        "subheading": "",
+        "title": "Homes we can’t stop looking at.",
+        "content": "<p>Take a look at our sofa gallery – every piece you see was custom-built to fit our customers’ homes, styles, and needs. <strong>Your sofa. Your dimensions. Your choice.</strong></p>",
+        "content_mobile": "",
+        "link_url": "",
+        "link_text": "",
+        "background": "#f9f8f5",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "media_ratio": ""
+      }
+    },
+    "accordion_content_nEwGEy": {
+      "type": "accordion-content",
+      "blocks": {
+        "item_8DPJdk": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "title": "Who can participate?",
+            "content": "<p>Any customer with a delivered Bullhoff sofa can participate.</p>",
+            "page": ""
+          }
+        },
+        "item_6KbTCy": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "title": "Do I need professional photos or video?",
+            "content": "<p>No. Phone photos and videos are perfect. Natural light and a steady hand matter more than professional equipment.</p>",
+            "page": ""
+          }
+        },
+        "item_CqGPMq": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "title": "What do I get for photos or a short video?",
+            "content": "<p>You can choose either a $50 gift card or a custom decorative pillow in your preferred color and material.</p>",
+            "page": ""
+          }
+        },
+        "item_M67Cak": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "title": "What do I get for a UGC video?",
+            "content": "<p>If your video includes a person using or talking about the sofa, you can choose either a $250 gift card or an armpad with cupholders in your preferred color and material.</p>",
+            "page": ""
+          }
+        },
+        "item_Fe6rWJ": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "title": "Does the video need to be perfect?",
+            "content": "<p>No. We prefer authentic, natural videos. You can talk about what you love, how you use the sofa, and even what could be improved.</p>",
+            "page": ""
+          }
+        },
+        "item_mWeJX9": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "title": "How do I enter the $1,000 Home Feature Prize?",
+            "content": "<p>Simply upload one photo of your Bullhoff sofa in your living room. Customers who submit photos, short videos, or UGC videos are automatically entered.</p>",
+            "page": ""
+          }
+        },
+        "item_pK8kA4": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "title": "What happens if my home is selected for a shoot?",
+            "content": "<p>We contact you, coordinate the details, and send a professional team to your home. The shoot is complimentary, and you receive the final images as well.</p>",
+            "page": ""
+          }
+        },
+        "item_TDxmc7": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "title": "Can I use the professional photos myself?",
+            "content": "<p>Yes. If your home is selected and photographed, you will receive the images for your own personal use.</p>",
+            "page": ""
+          }
+        },
+        "item_JTzCLi": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "title": "Will you use my content in ads or on the website?",
+            "content": "<p>Only with the permissions confirmed in the submission form. The form should clearly explain how the content may be used.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_8DPJdk",
+        "item_6KbTCy",
+        "item_CqGPMq",
+        "item_M67Cak",
+        "item_Fe6rWJ",
+        "item_mWeJX9",
+        "item_pK8kA4",
+        "item_TDxmc7",
+        "item_JTzCLi"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "subheading": "Good to know",
+        "title": "Questions, answered.",
+        "content": "",
+        "button_text": "",
+        "button_url": "",
+        "text_position": "center",
+        "background": "#ffffff",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "button_background": "",
+        "button_text_color": "",
+        "accordion_background": "#ffffff",
+        "accordion_text_color": ""
+      }
+    },
+    "impact_text_q6agri": {
+      "type": "impact-text",
+      "blocks": {
+        "item_xk8gYA": {
+          "type": "item",
+          "settings": {
+            "title": "100%",
+            "subheading": "Real Homes",
+            "content": "<p>We feature real Bullhoff owners and authentic spaces.</p>",
+            "button_text": "",
+            "button_url": "",
+            "animate_impact_text": false,
+            "animate_impact_text_duration": 2
+          }
+        },
+        "item_VtN8Xt": {
+          "type": "item",
+          "settings": {
+            "title": "100%",
+            "subheading": "Your Choice",
+            "content": "<p>Choose the way — photos, a short video, a UGC video, or the Home Feature Prize entry.</p>",
+            "button_text": "",
+            "button_url": "",
+            "animate_impact_text": false,
+            "animate_impact_text_duration": 2
+          }
+        },
+        "item_Wj87XC": {
+          "type": "item",
+          "settings": {
+            "title": "100%",
+            "subheading": "100% Complimentary",
+            "content": "<p>If your home is selected for a shoot, the experience is arranged and paid for by us.</p>",
+            "button_text": "",
+            "button_url": "",
+            "animate_impact_text": false,
+            "animate_impact_text_duration": 2
+          }
+        }
+      },
+      "block_order": [
+        "item_xk8gYA",
+        "item_VtN8Xt",
+        "item_Wj87XC"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "stack_mobile": false,
+        "text_alignment": "start",
+        "impact_text_style": "fill",
+        "text_divider": "none",
+        "impact_text_size_ratio": 1,
+        "background": "#efeeec",
+        "background_gradient": "",
+        "heading_text_color": "",
+        "heading_gradient": "",
+        "text_color": "",
+        "button_background": "",
+        "button_text_color": ""
+      }
+    },
+    "multiple_images_with_text_Pr3YfT": {
+      "type": "multiple-images-with-text",
+      "blocks": {
+        "item_RgPzbV": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/About-Us-Custom.png",
+            "image_rotation_degrees": 1.5,
+            "subheading": "",
+            "title": "",
+            "content": "",
+            "button_url": "",
+            "button_text": "",
+            "text_position_mobile": "center",
+            "enable_side_space": false
+          }
+        },
+        "item_reyT3D": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-Made-3b.jpg",
+            "image_rotation_degrees": -2,
+            "subheading": "Tailored just for you",
+            "title": "Custom-Made Service",
+            "content": "<p>Every home is different. Your sofa should be too. Our custom-made service lets you design a sofa that fits your style — from dimensions and shape, to upholstery option and color. <br/><br/><strong>100% Custom Sofas: Designed to Fit Your Space. Down to the Inch.</strong><br/>Each sofa is made to order, designed to fit seamlessly into your home and elevate your space. </p>",
+            "button_url": "shopify://pages/custom-made-sofas",
+            "button_text": "MORE ABOUT",
+            "text_position_mobile": "center",
+            "enable_side_space": false
+          }
+        }
+      },
+      "block_order": [
+        "item_RgPzbV",
+        "item_reyT3D"
+      ],
+      "disabled": true,
+      "settings": {
+        "css_class": "about-page-mupltiple-images-w-text",
+        "full_width": true,
+        "images_layout": "collage",
+        "text_position": "multiple-images-with-text-left-text",
+        "collage_images_alignment": "shifted",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "button_background": "",
+        "button_text_color": ""
+      }
+    },
+    "impact_text_cmUtjG": {
+      "type": "impact-text",
+      "blocks": {
+        "item_qCwH6R": {
+          "type": "item",
+          "settings": {
+            "title": "$1,000",
+            "subheading": "Top reward per home",
+            "content": "<p>A relaxed mini-shoot at your place — we arrange the</p>",
+            "button_text": "",
+            "button_url": "",
+            "animate_impact_text": true,
+            "animate_impact_text_duration": 2
+          }
+        },
+        "item_ApbcFK": {
+          "type": "item",
+          "settings": {
+            "title": "100%",
+            "subheading": "Credit stays with you",
+            "content": "<p>A relaxed mini-shoot at your place — we arrange the<br/><br/></p>",
+            "button_text": "",
+            "button_url": "",
+            "animate_impact_text": true,
+            "animate_impact_text_duration": 2
+          }
+        },
+        "item_RBR94Y": {
+          "type": "item",
+          "settings": {
+            "title": "30,000+",
+            "subheading": "Bullhoff homes worldwide",
+            "content": "<p>A relaxed mini-shoot at your place — we arrange the<br/><br/></p>",
+            "button_text": "",
+            "button_url": "",
+            "animate_impact_text": true,
+            "animate_impact_text_duration": 2
+          }
+        }
+      },
+      "block_order": [
+        "item_qCwH6R",
+        "item_ApbcFK",
+        "item_RBR94Y"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": false,
+        "stack_mobile": false,
+        "text_alignment": "center",
+        "impact_text_style": "fill",
+        "text_divider": "none",
+        "impact_text_size_ratio": 1,
+        "background": "#faf7ea",
+        "background_gradient": "",
+        "heading_text_color": "{{ shop.brand.colors.primary[0].foreground }}",
+        "heading_gradient": "",
+        "text_color": "#7e6d2b",
+        "button_background": "",
+        "button_text_color": "rgba(0,0,0,0)"
+      }
+    },
+    "multi_column_4JDL49": {
+      "type": "multi-column",
+      "blocks": {
+        "item_tgJYLm": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-38.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Parker J. (NV)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles</strong> I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://collections/los-angeles-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_9zGkqU": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LV-1.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@John R. (TX)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Las Vegas </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://collections/las-vegas-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover Las Vegas ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_6mwbqm": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-CH-36.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@James D. (NH)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Chicago </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://collections/chicago-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover Chicago ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_JyeeBT": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-36.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Victoria C. (NM)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Recliner I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://collections/los-angeles-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_p8rnLE": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LV-28.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Reese B. (TX)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Las Vegas </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://collections/las-vegas-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover Las Vegas ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_EnYLX4": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Special-Custom-CA-1.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Carter A. (NC)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>California</strong> I Leather I Custom-Sized</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://collections/california-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover California➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_BdHVAQ": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-19.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Chloe N. (PA)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles</strong> I Recliner I Custom-Sized</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://collections/los-angeles-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_BFqzEQ": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-NY-32.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Grace A. (NC)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>New York </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://collections/new-york-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover New York ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_jwrXFq": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-8.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@James L. (UT)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles</strong> <strong>LG </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/oversized-leather-sectional-los-angeles-large",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_n968X6": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-7.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Zoey D. (NC)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles LG</strong> I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_Gb3nXU": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LV-33.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Avery F. (TX)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Las Vegas </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://collections/las-vegas-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover Las Vegas ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_jCxa7z": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/CG-LA-1.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Olivia S. (VA)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_YpJW9m": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-3b.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Brian J. (MA)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p>Los Angeles I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_6jhbVk": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LV-29.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Skyler K. (WA)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Las Vegas </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://collections/las-vegas-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover Las Vegas ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_PMyU7B": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-6.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Chloe N. (PA)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles</strong> I Recliner I Custom-Sized</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://collections/los-angeles-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_APmQTJ": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-5.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@JJ. (NY)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_a9cKt7": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA3-29.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Audrey O. (TN)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://collections/los-angeles-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_GxQjL6": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-NewJersey-1.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Daniel O. (CA)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>New Jersey </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://collections/new-jersey-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover New Jersey ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_r38fhd": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-CAL-30.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Evelyn T. (NJ)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>California </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://collections/california-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover California➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_kPLh8C": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-CAL-33.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Hazel I. (MS)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>California </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://collections/california-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover California➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_LYzTLx": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-CH-35.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Abigail T. (NC)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Chicago </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://collections/chicago-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover Chicago ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_TCT7CC": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/CG-LA-4.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Henry N. (ND)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_YYba8L": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-NY-34.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Benjamin U. (DE)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>New York </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://collections/new-york-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover New York ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_TBxiBA": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-10.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Mia K. (AL)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_MiG7Ar": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA3-27.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Michael K. (NY)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Statement I Fabric+Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/leather-sectional-couch-los-angeles-iii-lg",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_3jGNdW": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-39.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Samuel U. (PA)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Statement I Fabric</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/los-angeles-fabric-u-chaise-sectional",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_kJRVm9": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-2-LA_38b56f7f-0baa-41e6-a93d-cd7f196d76df.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Selina K. (NY)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles</strong> I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_JARApz": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA3-11.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Tomas S. (TX)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles L</strong> I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/leather-sectional-couch-los-angeles-iii-lg",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_HQCDRA": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/CG-LA-3.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Tracy U. (VZ)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles</strong> I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_c7CdWF": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/CG-LA-2.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Joseph P. (TX)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles</strong> I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/leather-sectional-sofa-l-shape-los-angeles-ii",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_C4cbNW": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/CG-LA-1.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Olivia S. (VA)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_KiGAdX": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/CG-LA-5.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Gina M. (RI)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles</strong> I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/leather-sectional-sofa-l-shape-los-angeles-ii",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_7BreVE": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-9.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Joe G. (MD)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Leather I Custom-Sized</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_dGg8fH": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-CAL-32.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Harper E. (MT)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>California </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://collections/california-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover California➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_NjBgRQ": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-37_199fe276-fd64-4220-8796-fce40d5c48b4.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Scarlett C. (NV)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Recliner I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_M6CAQQ": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA3-27.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Michael K. (NY)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Statement I Fabric+Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://products/leather-sectional-couch-los-angeles-iii-lg",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_KNcKh3": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Custom-LV-35.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "title": "@Jordan P. (AZ)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Las Vegas </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "link_url": "shopify://collections/las-vegas-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover Las Vegas ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        }
+      },
+      "block_order": [
+        "item_tgJYLm",
+        "item_9zGkqU",
+        "item_6mwbqm",
+        "item_JyeeBT",
+        "item_p8rnLE",
+        "item_EnYLX4",
+        "item_BdHVAQ",
+        "item_BFqzEQ",
+        "item_jwrXFq",
+        "item_n968X6",
+        "item_Gb3nXU",
+        "item_jCxa7z",
+        "item_YpJW9m",
+        "item_6jhbVk",
+        "item_PMyU7B",
+        "item_APmQTJ",
+        "item_a9cKt7",
+        "item_GxQjL6",
+        "item_r38fhd",
+        "item_kPLh8C",
+        "item_LYzTLx",
+        "item_TCT7CC",
+        "item_YYba8L",
+        "item_TBxiBA",
+        "item_MiG7Ar",
+        "item_3jGNdW",
+        "item_kJRVm9",
+        "item_JARApz",
+        "item_HQCDRA",
+        "item_c7CdWF",
+        "item_C4cbNW",
+        "item_KiGAdX",
+        "item_7BreVE",
+        "item_dGg8fH",
+        "item_NjBgRQ",
+        "item_M6CAQQ",
+        "item_KNcKh3"
+      ],
+      "disabled": true,
+      "settings": {
+        "css_class": "customer-reviews-columns",
+        "full_width": true,
+        "enable_slides_autoplay": false,
+        "stack_on_mobile": false,
+        "sliding_on_desktop": true,
+        "gap": "medium",
+        "text_alignment": "start",
+        "subheading": "",
+        "title": "Get inspired by our customers",
+        "content": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "desktop_slides_per_view": ""
+      }
+    },
+    "image_with_text_overlay_pMghYh": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "subheading_LijXTY": {
+          "type": "subheading",
+          "settings": {
+            "text": ""
+          }
+        },
+        "heading_LknVAT": {
+          "type": "heading",
+          "settings": {
+            "text": "Every home has its Sunday. Show us yours.",
+            "heading_tag": "h0"
+          }
+        },
+        "richtext_zAycTE": {
+          "type": "richtext",
+          "settings": {
+            "content": "<h6><br/>A few minutes to submit. A chance to be featured, rewarded, and win $1,000.</h6>"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_LijXTY",
+        "heading_LknVAT",
+        "richtext_zAycTE"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": true,
+        "classname": "",
+        "allow_transparent_header": false,
+        "enable_parallax": false,
+        "image_size": "lg",
+        "image": "shopify://shop_images/Lifestyle-ChicagoLG-Statement-Leather_4.jpg",
+        "mobile_image": "shopify://shop_images/Lifestyle-ChicagoLG-Statement-Leather_4.jpg",
+        "mobile_text_position": "place-self-start text-start",
+        "desktop_text_position": "sm:place-self-start sm:text-start",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 40
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_overlay_J9ew4c",
+    "impact_text_CdPmHX",
+    "press_rFpmDR",
+    "text_with_icons_zLbfKj",
+    "rich_text_WdAhEE",
+    "rich_text_xwKrCg",
+    "media_with_text_iwTTp4",
+    "custom_liquid_8UPRVm",
+    "custom_liquid_iamVwE",
+    "custom_liquid_tdhLTT",
+    "custom_liquid_D3ppT8",
+    "collection_list_about_page_WGeCKH",
+    "rich_text_b4wNci",
+    "impact_text_TczHBz",
+    "rich_text_H68tNh",
+    "contact_n6m7qy",
+    "multi_column_ENCwRd",
+    "collection_list_fYN8VV",
+    "accordion_content_nEwGEy",
+    "impact_text_q6agri",
+    "multiple_images_with_text_Pr3YfT",
+    "impact_text_cmUtjG",
+    "multi_column_4JDL49",
+    "image_with_text_overlay_pMghYh"
+  ]
+}

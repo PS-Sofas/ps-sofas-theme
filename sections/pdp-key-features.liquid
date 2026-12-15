@@ -1,0 +1,258 @@
+{%- if section.blocks.size > 0 -%}
+  {%- render 'section-spacing-collapsing' -%}
+
+  
+
+  <style>
+    #shopify-section-{{ section.id }} {
+      --multi-column-grid: {% if section.settings.stack_on_mobile %}none{% else %}auto / auto-flow 73vw{% endif %};
+      --multi-column-list-gap: {% if section.settings.gap == 'small' %}var(--grid-gutter){% elsif section.settings.gap == 'medium' %}var(--spacing-12){% elsif section.settings.gap == 'large' %}var(--spacing-20){% else %}var(--spacing-28){% endif %};
+    }
+
+    .pdp-key-features-container .swiper-scrollbar-drag {
+      background-color: red;
+      position: relative;
+    } 
+
+    .pdp-key-features-container .swiper-scrollbar-drag:before {
+      content: '';
+      background-color: red;
+      position: relative;
+      left: -99vw;
+      top: 0;
+      position: absolute;
+      bottom: 0;
+      height: 100%;
+      width: 100vw;
+      z-index: 999;
+    }
+
+  </style>
+
+  {%- capture section_blocks -%}
+        {%- for block in section.blocks -%}
+        <div class="swiper-slide pdp-key-feature">
+            {% if block.settings.icon != blank %}
+                <div class="pdp-key-features-icon" style="{{block.settings.icon_position}}; width: fit-content;">
+                    {%- capture sizes -%}(max-width: 699px) calc(73vw - 40px), (max-width: 999px) calc(38vw - 64px), calc(min({{ settings.page_width }}px, 100vw) / 4){%- endcapture -%}
+                    {{- block.settings.icon | image_url: width: block.settings.icon.width | image_tag:  sizes: sizes, widths: '300,400,500,600,800,1000,1200,1400,1600,1800', class: 'rounded' -}}   
+                </div>
+            {% endif %}
+
+
+            {%- assign block_title = block.settings.title -%}
+            {%- assign block_content = block.settings.content -%}
+
+            {%- if block_title != blank or block_content != blank or block.settings.link_text != blank -%}
+                <div class="v-stack gap-4 text-{{ section.settings.text_alignment }}">
+                {%- if block_title != blank -%}
+                    <p class="{{ block.settings.heading_tag }}">{{block_title}}</p>
+                {%- endif -%}
+
+                {%- if block_content != blank -%}
+                    <div class="prose">
+                    {{- block_content -}}
+                    </div>
+                {%- endif -%}
+                </div>
+            {%- endif -%}
+
+            {%- if block.settings.image != blank -%}
+                {%- capture sizes -%}(max-width: 699px) calc(73vw - 40px), (max-width: 999px) calc(38vw - 64px), calc(min({{ settings.page_width }}px, 100vw) / 4){%- endcapture -%}
+                {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: sizes: sizes, widths: '300,400,500,600,800,1000,1200,1400,1600,1800', class: 'rounded' -}}
+            {% endif %}
+        </div>
+        {% endfor %}
+  {%- endcapture -%}
+
+    {% assign classname = section.settings.css_class | append: ' ' | append: 'pdp-key-features-container' %}
+
+  {%- assign scroll_area_id = 'scroll-area-' | append: section.id -%}
+
+  <div {% render 'section-properties', class: classname %}>
+        <div class="pdp-key-features-swiper">
+            {%- render 'section-header', subheading: section.settings.subheading, heading: section.settings.title, content: section.settings.content, text_alignment: section.settings.text_alignment -%}
+        </div>
+        <div class="multicolumn-swiper multicolumnSwiper relative floating-controls-container pdp-key-features-swiper" id="{{scroll_area_id}}">
+          <div class="swiper" autoplay-speed="{{ section.settings.autoplay_speed | default: 5 }}">
+            <div class="swiper-wrapper">
+              {{- section_blocks -}}
+            </div>
+          </div>
+        </div>
+        <div data-pdp-key-features-scrollbar observes="scroll-area-item_aDNzML" class="scrollbar__progress pdp-key-features-scrollbar-progress" style="--scroll-progress: 0;"></div>
+       </div>
+
+  </div>
+
+    {%- assign section_id = section.id | camelize -%}
+    <script>
+      function initSwiper_{{ section_id }}() {
+        let swiperWrapper = document.querySelector('#shopify-section-{{ section.id }} .multicolumnSwiper');
+        let swiperEl = document.querySelector('#shopify-section-{{ section.id }} .multicolumnSwiper .swiper');
+        let autoplaySpeed = Number(swiperEl.getAttribute('autoplay-speed') || 5) * 1000;
+        const scrollBarEl = document.querySelector('[data-pdp-key-features-scrollbar]')
+
+        if (window.Swiper) {
+          const swiper = new Swiper(swiperEl, {
+            init: false,
+            slidesPerView: 1,
+            slidesPerGroup: 1,
+            spaceBetween: 40,
+            slideToClickedSlide: true,
+            breakpoints: {
+              700: {
+                slidesPerView: 2
+              },
+              1000: {
+                slidesPerView: 3
+              },
+              1150: {
+                slidesPerView: 4
+              },
+            },
+          });
+          const cb = () => {
+            const totalSlides = swiper.slides.length;
+            const currentIndex = swiper.realIndex + 1; // +1 to make it 1-based
+            const percentage = (currentIndex / totalSlides) * 100;
+            console.log({
+              totalSlides,
+              currentIndex,
+              percentage
+            })
+            scrollBarEl.style.setProperty('--scroll-progress', percentage / 100)
+          }
+          swiper.on('slideChange', cb);
+          swiper.on('init', cb);
+          swiper.init();
+        } else {
+          setTimeout(initSwiper_{{ section_id }}, 50); // Retry every 50ms until Swiper is available
+        }
+      }
+    
+      initSwiper_{{ section_id }}();
+    </script>
+  {%- endif -%}
+
+{% schema %}
+{
+  "name": "PDP Key Features",
+  "class": "shopify-section--multi-column",
+  "tag": "section",
+  "disabled_on": {
+    "templates": ["password"],
+    "groups": ["header", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "number",
+      "id": "autoplay_speed",
+      "label": "Autoplay speed (seconds)"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Featured content"
+    },
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon",
+        },
+        {
+          "type": "select",
+          "id": "icon_position",
+          "label": "Icon Position",
+          "default": "align-self: flex-start",
+          "options": [
+            {
+              "value": "align-self: flex-start",
+              "label": "Left",
+            },
+            {
+              "value": "align-self: center",
+              "label": "Center",
+            },
+          ],
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Column title"
+        },
+        {
+          "type": "select",
+          "id": "heading_tag",
+          "label": "Heading style",
+          "options": [
+            {
+              "value": "h1",
+              "label": "X-Large"
+            },
+            {
+              "value": "h2",
+              "label": "Large"
+            },
+            {
+              "value": "h3",
+              "label": "Medium"
+            },
+            {
+              "value": "h4",
+              "label": "Small"
+            },
+            {
+              "value": "h5",
+              "label": "X-Small"
+            },
+            {
+              "value": "h6",
+              "label": "XX-Small"
+            }
+          ],
+          "default": "h4"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>"
+        },
+      ]
+    },
+  ],
+  "presets": [
+    {
+      "name": "PDP Key Features",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {}
+        },
+        {
+          "type": "item",
+          "settings": {}
+        },
+        {
+          "type": "item",
+          "settings": {}
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

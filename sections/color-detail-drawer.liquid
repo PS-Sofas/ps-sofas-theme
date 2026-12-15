@@ -1,0 +1,189 @@
+{% assign material_type = product.metafields.custom.fabric_type %}
+{% assign selected_variant = product.selected_or_first_available_variant %}
+{% assign selected_color_option = null %}
+
+{% assign product_colors = '' %}
+
+{%- liquid
+  assign card_color_group_handle = 'leather-color'
+  if material_type != blank and material_type == 'Fabric'
+    assign card_color_group_handle = 'fabric'
+  endif
+  assign card_colors = nil
+  assign card_color_group =  shop.metaobjects.product_color_group[card_color_group_handle]
+
+  if card_color_group != blank
+    assign card_colors =  card_color_group['colors'].value
+  endif
+-%}
+
+{%- assign color_label_list = 'general.label.color' | t | replace: ', ', ',' | downcase | split: ',' -%}
+
+{% for color_label in color_label_list %}
+  {% for color in product.options_by_name[color_label].values %}
+    {%- if color contains ' I ' -%}
+      {%- assign card_color = color | split: ' I ' | last | strip -%}
+    {%- else -%}
+      {%- assign card_color = color -%}
+    {%- endif -%}
+    {% comment %} {% assign card_color = card_color | split: ':' | last | strip %} {% endcomment %}
+    {% assign product_colors = product_colors | append: card_color | append: ',' %}
+  {% endfor %}
+{% endfor %}
+
+{% assign has_proper_data = false %}
+
+{% for color_object in card_colors %}
+  {% assign color_object_name = color_object.name | split: ':_:' | last | strip %}
+  {% if product_colors contains color_object_name %}
+    {% assign has_proper_data = true %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+{% for option in selected_variant.options %}
+  {% if product.options_by_name['color'].values contains option %}
+    {% assign selected_color_option = option %}
+  {% endif %}
+{% endfor %}
+
+{% if has_proper_data %}
+  
+  {% assign card_color_index = 0 %}
+  {% for card_option in product.options_with_values %}
+    {% if card_option.name contains 'Color' or card_option.name contains 'Fabric' %}
+      {% assign card_color_index = forloop.index0 %}
+    {% endif %}
+  {% endfor %}
+  {% assign selected_color_option = selected_variant.options[card_color_index] %}
+
+  {%- if selected_color_option contains ' I ' -%}
+    {%- assign selected_color_option = selected_color_option | split: ' I ' | last | strip -%}
+  {%- endif -%}
+
+  <color-picker-drawer id="color-picker-menu" class="drawer color-picker-drawer" data-product-colors="{{ product_colors }}">
+    <div id="color-picker-drawer-inner" class="color-picker-drawer__inner">
+      <header class="color-picker-drawer__header">
+        {%- assign card_active_slide_index = 0 -%}
+        <div>
+          {% for color_object in card_colors %}
+            {% if color_object.name == selected_color_option %}
+              {%- assign card_active_slide_index = forloop.index0 -%}
+              <p data-color-name="{{color_object.name}}">{{color_object.name}}</p>
+            {% else %}
+              <p data-color-name="{{color_object.name}}" hidden>{{color_object.name }}</p>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <button type="button" is="close-button">
+          <span class="sr-only">{{ 'general.accessibility.close' | t }}</span>
+          {%- render 'icon' with 'close' -%}
+        </button>
+      </header>
+      <div id="color-picker-drawer-mount" class="color-picker-drawer__mount">
+        <div id="color-picker-drawer-body" class="color-picker-drawer__body">
+          <div class="color-picker-drawer__slider">
+            <div
+              style="
+                --swiper-navigation-color: #fff;
+                --swiper-pagination-color: #fff
+              "
+              class="swiper mySwiper2"
+              data-active-slide="{{ card_active_slide_index }}">
+              <div class="swiper-wrapper">
+                {%- for color_object in card_colors -%}
+                  {%- assign color_option_name = color_object.name -%}
+                  {%- if color_option_name contains ' I ' -%}
+                    {%- assign color_option_name = color_option_name | split: ' I ' | last | strip -%}
+                  {%- elsif color_option_name contains ':_:' -%}
+                    {% assign color_option_name = color_option_name | split: ':_:' | last | strip %}
+                  {%- endif -%}
+                  
+                  <div
+                    class="color-picker-drawer__color_image swiper-slide"
+                    {% if color_object.color_family != blank %}data-color-family="{{ color_object.color_family }}"{% endif %}
+                    data-color-option-name="{{ color_option_name }}"
+                    data-loop-index="{{forloop.index0}}"
+                  >
+                    {%- assign card_image = color_object.image -%}
+                    {%- if card_image != blank -%}
+                      {{ card_image | image_url: width: 600 | image_tag }}
+                    {%- endif -%}
+                  </div>
+                {%- endfor -%}
+              </div>
+            </div>
+  
+            <div class="color-picker-drawer__thumbs">
+              <div class="swiper-button-prev"></div>
+              <div
+                style="
+                  --swiper-navigation-color: #fff;
+                  --swiper-pagination-color: #fff;
+                "
+                class="swiper mySwiper1"
+              >
+                <div class="swiper-wrapper">
+                  {% for color_object in card_colors %}
+                    <div
+                      class="swiper-slide color-picker__color_btn"
+                      data-color-selector-name="{{color_object.name}}"
+                      data-color-index="{{forloop.index0}}"
+                      title="{{ color_object.name }}"
+                    >
+                      <div style="
+                        background-color: {{ color_object.color_code }};
+                        width: 100%;
+                        height: 100%;
+                        pointer-events: none;
+                      "></div>
+                    </div>
+                  {% endfor %}
+                </div>
+              </div>
+              <div class="swiper-button-next"></div>
+            </div>
+  
+            <div class="swiper-pagination"></div>
+          </div>
+      
+          {% for color_object in card_colors %}
+            <div class="color-picker-drawer__features_with_icons" {% unless color_object.name == selected_color_option %}hidden{%endunless%} data-color-name="{{color_object.name}}">
+              {% for icon_feature in color_object.list_of_features_with_icon.value %}
+                <div class="color-picker-drawer__feature_with_icon">
+                  <div class="color-picker-drawer__feature_icon">{{icon_feature.icon | image_url: width: 300 | image_tag }}</div>
+                  <p class="color-picker-drawer__feature_text">{{icon_feature.name}}</p>
+                </div>
+              {% endfor %}
+            </div>
+          {% endfor %}
+        
+          {% for color_object in card_colors %}
+            <div class="color-picker-drawer__info" {% unless color_object.name == selected_color_option %}hidden{%endunless%} data-color-name="{{color_object.name}}">
+              <div class="prose">
+                {{ color_object.description | metafield_tag }}
+              </div>
+              {% for color_object in card_colors %}
+                <div class="color-picker-drawer__features" {% unless color_object.name == selected_color_option %}hidden{%endunless%} data-color-name="{{color_object.name}}">
+                  {% for feature in color_object.list_of_features_without_icon.value %}
+                    <div class="color-picker-drawer__feature">
+                      <span class="color-picker-drawer__feature_name">{{feature.name}}</span>
+                      <span class="color-picker-drawer__feature_value">{{feature.value}}</span>
+                    </div>
+                  {% endfor %}
+                </div>
+              {% endfor %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </color-picker-drawer>
+{% endif %}
+
+{% schema %}
+  {
+    "name": "Color detail drawer",
+    "settings": []
+  }
+{% endschema %}

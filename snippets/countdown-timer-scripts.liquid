@@ -1,0 +1,68 @@
+{% comment %} 
+Example usage:
+<span class="banner-countdown countTimer" data-date="05 Apr 2025 00:00:00 GMT+1"></span>
+{% endcomment %}
+
+<div id="countdown-template" hidden>
+  <div class="countdown-wrapper h-stack countdownTemplate">
+    <div class="countdown-cell mod-num cell-days h-stack">
+      <span class="timer-number tDays">00</span>
+      <span class="timer-caption">D</span>
+    </div>
+    <div class="countdown-cell mod-sep sep-1">:</div>
+    <div class="countdown-cell mod-num cell-hours h-stack">
+      <span class="timer-number tHours">00</span>
+      <span class="timer-caption">H</span>
+    </div>
+    <div class="countdown-cell mod-sep sep-2">:</div>
+    <div class="countdown-cell mod-num cell-minutes h-stack">
+      <span class="timer-number tMinutes">00</span>
+      <span class="timer-caption">M</span>
+    </div>
+    <div class="countdown-cell mod-sep sep-3" hidden>:</div>
+    <div class="countdown-cell mod-num cell-seconds h-stack" hidden>
+      <span class="timer-number tSeconds">00</span>
+      <span class="timer-caption">S</span>
+    </div>
+  </div>
+</div>
+<script>
+  function addZeroToOutput(num) {
+    let output = num < 10 ? '0' + num : num;
+    return output;
+  }
+  let countdownTimers = document.querySelectorAll('.countTimer');
+  countdownTimers && countdownTimers.forEach(function(timer) {
+    let countdownTemplate = document.querySelector('#countdown-template .countdownTemplate');
+    timer.appendChild(countdownTemplate.cloneNode(true));
+    let daysEl = timer.querySelector('.tDays');
+    let hoursEl = timer.querySelector('.tHours');
+    let minutesEl = timer.querySelector('.tMinutes');
+    let secondsEl = timer.querySelector('.tSeconds');
+    let todayMidnight = new Date();
+    let deadlineDate = (timer.dataset.date == 'midnight') ? new Date(todayMidnight.setHours(24,0,0,0)) : new Date(timer.dataset.date);
+
+    let second = 1000,
+      minute = second * 60,
+      hour = minute * 60,
+      day = hour * 24;
+
+    let countDown = new Date(deadlineDate).getTime(),
+      x = setInterval(function() {
+        let now = new Date().getTime();
+        let distance = countDown - now;
+        daysEl.innerText = (Math.floor(distance / (day)));
+        hoursEl.innerText = (Math.floor((distance % (day)) / (hour)));
+        minutesEl.innerText = (Math.floor((distance % (hour)) / (minute)));
+        secondsEl.innerText = (Math.floor((distance % (minute)) / second));
+        if (distance < 0) {
+          const parentNode = timer.closest('.countdown-timer-container');
+          parentNode?.remove();
+          clearInterval(x);
+        } else {
+          const parentNode = timer.closest('.countdown-timer-container');
+          parentNode && (parentNode.classList.add('product-info__promo-timer--active'));
+        }
+      }, 1000);
+  });
+</script>

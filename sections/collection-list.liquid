@@ -1,0 +1,620 @@
+{%- render 'section-spacing-collapsing' -%}
+
+{%- comment -%}
+------------------------------------------------------------------------------------------------------------------------
+CSS
+------------------------------------------------------------------------------------------------------------------------
+{%- endcomment -%}
+
+<style>
+  #shopify-section-{{ section.id }} .collection-list {
+    {%- if section.settings.stack_collections -%}
+      --collection-list-grid: auto / repeat({{ section.settings.collections_per_row_mobile | times: 1 }}, minmax(0, 1fr));
+    {%- else -%}
+      --collection-list-grid: auto / auto-flow 73vw;
+    {%- endif -%}
+  }
+
+  @media screen and (min-width: 700px) {
+    #shopify-section-{{ section.id }} .collection-list {
+      --collection-list-grid: {% if section.settings.stack_collections %}auto / repeat(2, minmax(0, 1fr)){% else %}auto / auto-flow 36vw{% endif %};
+    }
+  }
+
+  @media screen and (min-width: 1000px) {
+    #shopify-section-{{ section.id }} .collection-list {
+      --collection-list-grid: {% if section.settings.stack_collections %}auto / repeat({{ 3 | at_most: section.settings.collections_per_row }}, minmax(0, 1fr)){% else %}auto / auto-flow calc(var(--container-inner-width) / {{ section.settings.collections_per_row }} - (var(--grid-gutter) / 3 * 2)){% endif %};
+    }
+  }
+
+  @media screen and (min-width: 1400px) {
+    #shopify-section-{{ section.id }} .collection-list {
+      --collection-list-grid: {% if section.settings.stack_collections %}auto / repeat({{ section.settings.collections_per_row }}, minmax(0, 1fr)){% else %}auto / auto-flow calc(var(--container-inner-width) / {{ section.settings.collections_per_row }} - (var(--grid-gutter) / {{ section.settings.collections_per_row }} * {{ section.settings.collections_per_row | minus: 1 }})){% endif %};
+    }
+  }
+</style>
+
+{%- comment -%}
+------------------------------------------------------------------------------------------------------------------------
+LIQUID
+------------------------------------------------------------------------------------------------------------------------
+{%- endcomment -%}
+
+{%- capture slides -%}
+  {%- assign card_media_ratio = section.settings.media_ratio -%}
+  {%- for block in section.blocks -%}
+    {%- assign collection = block.settings.collection -%}
+    {%- assign collection_url = block.settings.url | default: collection.url -%}
+
+    <a {% if collection_url != blank %}href="{{ collection_url }}"{% endif %} class="collection-card {% if block.settings.text_position contains 'place-self-end' %}collection-card--reverse-transition{% endif %} shadow{% if section.settings.styled_slider %} swiper-slide{% endif %}"{% unless section.settings.styled_slider %} reveal-js{% endunless %}>
+      <div
+        class="content-over-media group rounded-sm{% if card_media_ratio != blank %} has--custom-ratio{% endif %}"
+        style="
+          --content-over-media-overlay: {{ block.settings.overlay_color.rgb }} / {{ block.settings.overlay_opacity | divided_by: 100.0 }};
+          {% if card_media_ratio != blank %}--media-ratio: {{ card_media_ratio }};{% endif %}
+        "
+      >
+        {%- if collection != blank or block.settings.image != blank -%}
+          {%- assign image = block.settings.image | default: collection.featured_image -%}
+
+          {%- if image != blank -%}
+            {%- capture sizes -%}(max-width: 699px) 73vw, {{ settings.page_width | divided_by: section.settings.collections_per_row }}px{%- endcapture -%}
+            {{- image | image_url: width: image.width | image_tag: loading: 'lazy', sizes: sizes, widths: '200,300,400,500,600,800,1000,1200,1400,1600', class: 'zoom-image' -}}
+          {%- endif -%}
+
+          {% if section.settings.styled_slider %}
+              <span class="collection-card__cta button button--outline">
+                {{ block.settings.cta_text }}
+              </span>
+          {% endif %}
+
+          {% if section.settings.styled_slider == false %}
+            <div class="collection-card__content-wrapper text-custom {{ block.settings.text_position }}" style="--text-color: {{ block.settings.text_color.rgb }}">
+              {%- if block.settings.text_position contains 'place-self-end' and block.settings.cta_text == blank -%}
+                {%- render 'icon' with 'circle-button-right-clipped', class: 'mod-top', width: 40, height: 40 -%}
+              {%- endif -%}
+
+              <div class="collection-card__content prose">
+                {%- if block.settings.subheading != blank -%}
+                  <p class="subheading">{{ block.settings.subheading | escape }}</p>
+                {%- endif -%}
+
+                <p class="{{ block.settings.heading_tag }}">{{ block.settings.title | default: collection.title | escape }}</p>
+
+              </div>
+              {%- if block.settings.cta_text != blank -%}
+                <span class="collection-card__cta button button--outline">
+                  {{ block.settings.cta_text }}
+                </span>
+              {%- endif -%}
+
+              {%- unless block.settings.text_position contains 'place-self-end' -%}
+                {%- if block.settings.cta_text != blank -%}
+                  {%- render 'icon' with 'circle-button-right-clipped', class: 'mod-bottom', width: 40, height: 40 -%}
+                {%- endif -%}
+              {%- endunless -%}
+            </div>
+          {% endif %}
+
+        {%- else -%}
+          {%- capture collection_placeholder -%}{% cycle 'collection-1', 'collection-2', 'collection-3' %}{%- endcapture -%}
+          {{- collection_placeholder | placeholder_svg_tag: 'placeholder zoom-image' -}}
+
+          <div class="collection-card__content-wrapper text-custom {{ block.settings.text_position }}" style="--text-color: {{ block.settings.text_color.rgb }}">
+            {%- if block.settings.text_position contains 'place-self-end' -%}
+              {%- render 'icon' with 'circle-button-right-clipped', width: 40, height: 40 -%}
+            {%- endif -%}
+
+            <div class="collection-card__content prose">
+              <p class="{{ block.settings.heading_tag }}">{{- 'general.on_boarding.collection_title' | t -}}</p>
+            </div>
+
+            {%- unless block.settings.text_position contains 'place-self-end' -%}
+              {%- render 'icon' with 'circle-button-right-clipped', width: 40, height: 40 -%}
+            {%- endunless -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </a>
+  {%- endfor -%}
+{%- endcapture -%}
+
+<div {% render 'section-properties', class: section.settings.css_class %}>
+  <div class="section-stack">
+    {%- assign link_url = section.settings.link_url | default: section.settings.collection.url -%}
+    {%- render 'section-header', subheading: section.settings.subheading, heading: section.settings.title, heading_color: section.settings.heading_color, heading_gradient: section.settings.heading_gradient, content: section.settings.content, link_text: section.settings.link_text, link_url: link_url -%}
+
+    {%- if section.settings.styled_slider and section.settings.stack_collections == false -%}
+      <div class="collection-list-slider">
+        <div class="swiper collectionsStylishSlider">
+          <div class="swiper-wrapper">
+              {{- slides -}}
+              {{- slides -}}
+          </div>
+          <div class="collectionsStylishSlider--controls">
+            <button class="circle-button circle-button--fill border group prev arrowPrev">
+              <span class="sr-only">{{ 'general.accessibility.previous' | t }}</span>
+              <span class="animated-arrow animated-arrow--reverse"></span>
+            </button>
+
+            <button class="circle-button circle-button--fill border group next arrowNext">
+              <span class="sr-only">{{ 'general.accessibility.next' | t }}</span>
+              <span class="animated-arrow"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="collectionsStylishSlider--scroll sm:hidden">
+      </div>
+      {%- if section.settings.content_mobile != blank -%}
+        <div class="text-center sm:hidden">
+          {{ section.settings.content_mobile }}
+        </div>
+      {%- endif -%}
+    {%- else -%}
+      <div class="{% if section.settings.show_progress_bar %}scrollable-with-controls{% else %}floating-controls-container{% endif %}">
+        {%- assign scroll_area_id = 'scroll-area-' | append: section.id -%}
+  
+        <scroll-carousel selector=".collection-card" id="{{ scroll_area_id }}" class="scroll-area bleed {% if section.blocks.size > section.settings.collections_per_row %}is-scrollable{% endif %}">
+          <collection-list class="collection-list">
+            {{- slides -}}
+          </collection-list>
+        </scroll-carousel>
+
+        {%- if section.settings.stack_collections == false -%}
+          {%- if section.settings.show_progress_bar -%}
+            {%- assign default_progress = section.settings.collections_per_row | times: 1.0 | divided_by: section.blocks.size -%}
+            {%- render 'scrollbar', observes: scroll_area_id, default_progress: default_progress, show_buttons: true -%}
+          {%- else -%}
+            <button is="prev-button" class="circle-button circle-button--lg circle-button--fill border group" aria-controls="{{ scroll_area_id }}" disabled>
+              <span class="sr-only">{{ 'general.accessibility.previous' | t }}</span>
+              <span class="animated-arrow animated-arrow--reverse"></span>
+            </button>
+  
+            <button is="next-button" class="circle-button circle-button--lg circle-button--fill border group" aria-controls="{{ scroll_area_id }}">
+              <span class="sr-only">{{ 'general.accessibility.next' | t }}</span>
+              <span class="animated-arrow"></span>
+            </button>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{%- if section.settings.styled_slider -%}
+  {%- assign section_id = section.id | camelize -%}
+  <script>
+    function initSwiper_{{ section_id }}() {
+      let swiperEl = document.querySelector('#shopify-section-{{ section.id }} .collectionsStylishSlider');
+      let parent = swiperEl.closest(".section-stack")
+      let arrowPrev = swiperEl.querySelector('.arrowPrev');
+      let arrowNext = swiperEl.querySelector('.arrowNext');
+      let scroll = parent.querySelector('.collectionsStylishSlider--scroll');
+      let sliderConfig = {
+        loop: true,
+        grabCursor: true,
+        centeredSlides: true,
+        spaceBetween: 0,
+        pagination: false,
+        navigation: {
+          nextEl: arrowNext,
+          prevEl: arrowPrev,
+        },
+        scrollbar: {
+          el: scroll,
+          dragSize: 75
+        },
+        slidesPerView: 1,
+        breakpoints: {
+          700: {
+            spaceBetween: 24,
+            slidesPerView: 2
+          },
+          1024: {
+            spaceBetween: 24,
+            slidesPerView: 3
+          },
+          1280: {
+            spaceBetween: 24,
+            slidesPerView: 3
+          },
+          1300: {
+            spaceBetween: 24,
+            slidesPerView: 'auto'
+            // slidesPerView: 4
+          }
+        },
+        // on: {
+        //   init: function () {
+        //     console.log('Swiper initialized');
+
+        //     setTimeout(() => {
+        //       const wrapper = this.el.querySelector('.swiper-wrapper');
+        //       console.log('Swiper initialized 2', 'wrapper', wrapper);
+
+        //       if (!wrapper) {
+        //         return false;
+        //       }
+
+        //       const wrapperHeight = wrapper.offsetHeight;
+        //       wrapper.closest('.collection-list-slider').style.setProperty('--swiper-height', `${wrapperHeight}px`);
+              
+        //       console.log('Swiper initialized', 'wrapperHeight', wrapperHeight);
+        //     }, 600);
+        //   }
+        // },  // your swiper options
+        on: {
+          init: function () {
+            const activeSlide = this.slides[this.activeIndex];
+            activeSlide.classList.add('is-active--custom');
+            
+            setTimeout(() => {
+              const activeSlide__height = activeSlide.querySelector('.content-over-media').offsetHeight;
+              
+              const wrapper = this.el.querySelector('.swiper-wrapper');
+              wrapper.style.setProperty('--custom-height', `${activeSlide__height}px`);
+            }, 1000);
+          },
+          resize: function () {
+            const activeSlide = this.slides[this.activeIndex];
+            const activeSlide__height = activeSlide.querySelector('.content-over-media').offsetHeight;
+            
+            const wrapper = this.el.querySelector('.swiper-wrapper');
+            wrapper.style.setProperty('--custom-height', `${activeSlide__height}px`);
+          },
+          slideChangeTransitionStart: function () {
+            const slides = this.slides;
+            
+            const activeSlide = slides[this.activeIndex];
+            
+            // Remove old active and mark it as "was-active--custom"
+            slides.forEach((slide, index) => {
+              if (slide.classList.contains('is-active--custom')) {
+                slide.classList.remove('is-active--custom');
+                slide.classList.add('was-active--custom');
+
+                setTimeout(() => {
+                  slide.classList.remove('was-active--custom');
+                }, 1000);
+                
+              } else {
+                slide.classList.remove('was-active--custom');
+              }
+            });
+      
+            activeSlide.classList.add('is-active--custom');
+          }
+        }
+      };
+
+      if (window.Swiper) {
+        setTimeout(() => {
+          const swiper = new Swiper(swiperEl, sliderConfig);
+        }, 500)
+        
+      } else {
+        setTimeout(initSwiper_{{ section_id }}, 50); // Retry every 50ms until Swiper is available
+      }
+    }
+  
+    initSwiper_{{ section_id }}();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Collection list",
+  "class": "shopify-section--collection-list",
+  "tag": "section",
+  "disabled_on": {
+    "templates": ["password"],
+    "groups": ["header", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "css_class",
+      "label": "CSS class"
+    },
+    {
+      "type": "checkbox",
+      "id": "styled_slider",
+      "label": "Styled slider?",
+      "info": "'Stack collections' setting should be disabled for this to work.",
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "stack_collections",
+      "label": "Stack collections",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "collections_per_row_mobile",
+      "label": "Collections per row (mobile)",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "range",
+      "id": "collections_per_row",
+      "min": 2,
+      "max": 5,
+      "label": "Collections per row (desktop)",
+      "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "show_progress_bar",
+      "label": "Show carousel progress bar",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Collection list"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content"
+    },
+    {
+      "type": "richtext",
+      "id": "content_mobile",
+      "label": "Content(mobile)",
+      "visible_if": "{{ section.settings.styled_slider and section.settings.stack_collections == false }}"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link URL"
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "Link text",
+      "default": "View all"
+    },
+    {
+      "type": "header",
+      "content": "Colors",
+      "info": "Gradient replaces solid colors when set."
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "Background gradient"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color"
+    },
+    {
+      "type": "color_background",
+      "id": "heading_gradient",
+      "label": "Heading gradient"
+    },
+    {
+      "type": "header",
+      "content": "Media"
+    },
+    {
+      "type": "select",
+      "id": "media_ratio",
+      "label": "Media ratio",
+      "options": [
+        {
+          "value": "",
+          "label": "Default"
+        },
+        {
+          "value": "16/9",
+          "label": "16:9"
+        },
+        {
+          "value": "4/3",
+          "label": "4:3"
+        },
+        {
+          "value": "1/1",
+          "label": "1:1"
+        }
+      ],
+      "default": ""
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "1500 x 1800px .jpg recommended. Default to collection image."
+        },
+        {
+          "type": "text",
+          "id": "subheading",
+          "label": "Subheading"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "info": "Default to collection title."
+        },
+        {
+          "type": "text",
+          "id": "cta_text",
+          "label": "CTA text"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link",
+          "info": "Default to collection URL."
+        },
+        {
+          "type": "select",
+          "id": "heading_tag",
+          "label": "Heading style",
+          "options": [
+            {
+              "value": "h1",
+              "label": "X-Large"
+            },
+            {
+              "value": "h2",
+              "label": "Large"
+            },
+            {
+              "value": "h3",
+              "label": "Medium"
+            },
+            {
+              "value": "h4",
+              "label": "Small"
+            },
+            {
+              "value": "h5",
+              "label": "X-Small"
+            },
+            {
+              "value": "h6",
+              "label": "XX-Small"
+            }
+          ],
+          "default": "h2"
+        },
+        {
+          "type": "select",
+          "id": "text_position",
+          "label": "Content position",
+          "options": [
+            {
+              "value": "place-self-start text-start",
+              "label": "Top left"
+            },
+            {
+              "value": "place-self-start-center text-center",
+              "label": "Top center"
+            },
+            {
+              "value": "place-self-start-end text-end",
+              "label": "Top right"
+            },
+            {
+              "value": "place-self-center-start text-start",
+              "label": "Middle left"
+            },
+            {
+              "value": "place-self-center text-center",
+              "label": "Middle center"
+            },
+            {
+              "value": "place-self-center-end text-end",
+              "label": "Middle right"
+            },
+            {
+              "value": "place-self-end-start text-start",
+              "label": "Bottom left"
+            },
+            {
+              "value": "place-self-end-center text-center",
+              "label": "Bottom center"
+            },
+            {
+              "value": "place-self-end text-end",
+              "label": "Bottom right"
+            }
+          ],
+          "default": "place-self-center text-center"
+        },
+        {
+          "type": "header",
+          "content": "Colors"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text",
+          "default": "#ffffff"
+        },
+        {
+          "type": "color",
+          "id": "overlay_color",
+          "label": "Overlay",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "label": "Overlay opacity",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 30
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection list",
+      "blocks": [
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

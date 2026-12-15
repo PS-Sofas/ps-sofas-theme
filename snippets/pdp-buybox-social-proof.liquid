@@ -1,0 +1,194 @@
+{%- comment -%}
+  ----------------------------------------------------------------------------------------------------------------------
+  PDP BUYBOX – SOCIAL PROOF
+  ----------------------------------------------------------------------------------------------------------------------
+
+  Kleiner Social-Proof-Textblock für die PDP-BuyBox. Wird vom "Social proof"-Block
+  in sections/main-product.liquid gerendert (case 'social_proof' in product-info.liquid),
+  kann aber auch standalone verwendet werden.
+
+  Verwendung als Block:
+    {%- render 'pdp-buybox-social-proof', block: block -%}
+
+  Standalone (mit Overrides):
+    {%- render 'pdp-buybox-social-proof', eyebrow: '...', headline: '...', highlight: '30,000+', subline: '...', accent: '#B0904E' -%}
+
+  Supported variables (alle mit Fallback; Block-Settings haben Vorrang):
+    * eyebrow   : kleine Zeile oben. Der Platzhalter {price} wird durch den Produktpreis ersetzt.
+    * headline  : Überschrift. {highlight} wird golden hervorgehoben.
+    * highlight : der golden hervorgehobene Textteil
+    * subline   : erklärender Untertext
+    * accent    : Akzentfarbe (Gold), Default #B0904E
+{%- endcomment -%}
+
+{%- liquid
+  # Block-Settings haben Vorrang vor direkt übergebenen Variablen
+  if block != blank
+    assign eyebrow  = block.settings.eyebrow  | default: eyebrow
+    assign headline = block.settings.headline | default: headline
+    assign highlight = block.settings.highlight | default: highlight
+    assign subline  = block.settings.subline  | default: subline
+    assign accent   = block.settings.accent   | default: accent
+    assign text_color = block.settings.text_color | default: text_color
+    assign eyebrow_size_mobile   = block.settings.eyebrow_size_mobile   | default: eyebrow_size_mobile
+    assign eyebrow_size_desktop  = block.settings.eyebrow_size_desktop  | default: eyebrow_size_desktop
+    assign headline_size_mobile  = block.settings.headline_size_mobile  | default: headline_size_mobile
+    assign headline_size_desktop = block.settings.headline_size_desktop | default: headline_size_desktop
+    assign subline_size_mobile   = block.settings.subline_size_mobile   | default: subline_size_mobile
+    assign subline_size_desktop  = block.settings.subline_size_desktop  | default: subline_size_desktop
+    assign space_top_mobile     = block.settings.margin_top_mobile     | default: 0
+    assign space_bottom_mobile  = block.settings.margin_bottom_mobile  | default: 0
+    assign space_top_desktop    = block.settings.margin_top_desktop    | default: 0
+    assign space_bottom_desktop = block.settings.margin_bottom_desktop | default: 0
+  endif
+
+  assign eyebrow_size_mobile   = eyebrow_size_mobile   | default: 12
+  assign eyebrow_size_desktop  = eyebrow_size_desktop  | default: 12
+  assign headline_size_mobile  = headline_size_mobile  | default: 22
+  assign headline_size_desktop = headline_size_desktop | default: 30
+  assign subline_size_mobile   = subline_size_mobile   | default: 15
+  assign subline_size_desktop  = subline_size_desktop  | default: 15
+
+  assign _price = product.selected_or_first_available_variant.price | default: product.price | money_without_trailing_zeros
+
+  assign _eyebrow   = eyebrow
+  assign _highlight = highlight | default: '30,000+'
+  assign _headline  = headline
+  assign _headline  = _headline | replace: '{highlight}', _highlight
+  assign _subline   = subline
+  assign _accent    = accent    | default: '#B0904E'
+-%}
+
+<div class="pdp-social-proof" style="--sp-accent: {{ _accent }}; --sp-mt-m: {{ space_top_mobile | default: 0 }}px; --sp-mb-m: {{ space_bottom_mobile | default: 0 }}px; --sp-mt-d: {{ space_top_desktop | default: 0 }}px; --sp-mb-d: {{ space_bottom_desktop | default: 0 }}px;{% if text_color != blank %} --sp-text: {{ text_color.rgb }};{% endif %} --sp-eyebrow-m: {{ eyebrow_size_mobile }}px; --sp-eyebrow-d: {{ eyebrow_size_desktop }}px; --sp-headline-m: {{ headline_size_mobile }}px; --sp-headline-d: {{ headline_size_desktop }}px; --sp-subline-m: {{ subline_size_mobile }}px; --sp-subline-d: {{ subline_size_desktop }}px;">
+  {%- if _eyebrow != blank -%}
+    {%- assign _eb_parts = _eyebrow | split: '{price}' -%}
+    <p class="pdp-social-proof__eyebrow">
+      {%- if _eb_parts.size > 1 -%}
+        {{- _eb_parts[0] | upcase -}}<span class="pdp-social-proof__price" data-sp-price>{{ _price }}</span>{{- _eb_parts[1] | upcase -}}
+      {%- else -%}
+        {{- _eyebrow | upcase -}}
+      {%- endif -%}
+    </p>
+  {%- endif -%}
+
+  {%- if _headline != blank -%}
+    <h3 class="pdp-social-proof__headline">
+      {%- assign _parts = _headline | split: _highlight -%}
+      {%- if _parts.size > 1 -%}
+        {{- _parts[0] -}}<span class="pdp-social-proof__highlight">{{ _highlight }}</span>{{- _parts[1] -}}
+      {%- else -%}
+        {{- _headline -}}
+      {%- endif -%}
+    </h3>
+  {%- endif -%}
+
+  {%- if _subline != blank -%}
+    <p class="pdp-social-proof__subline">{{ _subline }}</p>
+  {%- endif -%}
+</div>
+
+{%- comment -%} Styles werden nur einmal pro Seite ausgegeben {%- endcomment -%}
+{%- unless pdp_social_proof_styles_rendered -%}
+  {%- assign pdp_social_proof_styles_rendered = true -%}
+  <style>
+    .pdp-social-proof {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-block: var(--sp-mt-m, 0px) var(--sp-mb-m, 0px);
+    }
+
+    @media screen and (min-width: 700px) {
+      .pdp-social-proof {
+        margin-block: var(--sp-mt-d, 0px) var(--sp-mb-d, 0px);
+      }
+
+      .pdp-social-proof__eyebrow {
+        font-size: var(--sp-eyebrow-d, 12px);
+      }
+
+      .pdp-social-proof__headline {
+        font-size: var(--sp-headline-d, 30px);
+      }
+
+      .pdp-social-proof__subline {
+        font-size: var(--sp-subline-d, 15px);
+      }
+    }
+
+    .pdp-social-proof__eyebrow {
+      margin: 0;
+      font-family: var(--text-font-family, inherit);
+      font-size: var(--sp-eyebrow-m, 12px);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgb(var(--sp-text, var(--text-color, 18 18 18)) / 0.55);
+    }
+
+    .pdp-social-proof__headline {
+      margin: 0;
+      font-family: var(--heading-font-family, inherit);
+      font-weight: 700;
+      font-size: var(--sp-headline-m, 22px);
+      line-height: 1.2;
+      color: rgb(var(--sp-text, var(--text-color, 18 18 18)));
+    }
+
+    .pdp-social-proof__highlight {
+      color: var(--sp-accent);
+    }
+
+    .pdp-social-proof__subline {
+      margin: 0;
+      font-family: var(--text-font-family, inherit);
+      font-size: var(--sp-subline-m, 15px);
+      line-height: 1.5;
+      color: rgb(var(--sp-text, var(--text-color, 18 18 18)) / 0.55);
+    }
+  </style>
+{%- endunless -%}
+
+{%- comment -%} Sync the eyebrow price with the live BuyBox price (incl. Zepto options). Rendered once per page. {%- endcomment -%}
+{%- unless pdp_social_proof_script_rendered -%}
+  {%- assign pdp_social_proof_script_rendered = true -%}
+  <script>
+    (function () {
+      function extractPrice() {
+        var box = document.querySelector('.product-info__price');
+        if (!box) return null;
+        var el = box.querySelector('sale-price') || box;
+        var m = (el.textContent || '').match(/[€$£]\s?[\d.,]*\d/);
+        return m ? m[0].replace(/\s+/g, '') : null;
+      }
+
+      var scheduled = false;
+      function sync() {
+        var price = extractPrice();
+        if (!price) return;
+        document.querySelectorAll('.pdp-social-proof__price[data-sp-price]').forEach(function (span) {
+          if (span.textContent !== price) span.textContent = price;
+        });
+      }
+      function schedule() {
+        if (scheduled) return;
+        scheduled = true;
+        requestAnimationFrame(function () { scheduled = false; sync(); });
+      }
+
+      function init() {
+        sync();
+        var scope = document.querySelector('product-rerender') || document.querySelector('.product-info') || document.body;
+        if (scope) {
+          new MutationObserver(schedule).observe(scope, { childList: true, subtree: true, characterData: true });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+{%- endunless -%}

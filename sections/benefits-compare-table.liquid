@@ -1,0 +1,192 @@
+{{ 'benfits-compare-table.css' | asset_url | stylesheet_tag }}
+{%- render 'section-spacing-collapsing' -%}
+
+<div {% render 'section-properties', class: section.settings.css_class %}>
+  <div class="benefits-compare-section-stack">
+    {%- capture content -%}
+      {%- if section.settings.subheading != blank -%}
+        <p class="subheading">{{ section.settings.subheading }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.title != blank -%}
+        <h2 class="h2">
+          {%- render 'styled-text', content: section.settings.title, text_color: section.settings.heading_color, gradient: section.settings.heading_gradient -%}
+        </h2>
+      {%- endif -%}
+
+      {%- if section.settings.content != blank -%}
+        <div class="benefits-compare--copy">
+          {{- section.settings.content -}}
+        </div>
+      {%- endif -%}
+    {%- endcapture -%}
+
+    {%- if content != blank -%}
+      <div class="section-stack__intro">
+        <div class="prose">
+          {{- content -}}
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="section-stack__main" >
+      <div class="benefits-compare--row v-stack gap-0.5">
+        {%- if section.settings.dynamic_benefits != blank or section.settings.benefits != blank -%}
+          <div class="benefits-compare--column mod-benefits v-stack gap-4">
+            {%- if section.settings.benefits_title != blank -%}
+              <h3 class="benefits-compare--column-title h5">
+                {{ section.settings.benefits_title }}
+              </h3>
+            {%- endif -%}
+            <div class="benefits-compare--column-content">
+              {%- if section.settings.dynamic_benefits != blank -%}
+                {%- assign raw_list = section.settings.dynamic_benefits | split: '|' -%}
+              {%- elsif section.settings.benefits != blank -%}
+                {%- assign raw_list = section.settings.benefits | split: '|' -%}
+              {%- endif -%}
+  
+              {%- if raw_list.size > 0 -%}
+                <ul class="benefits-compare--list">
+                  {%- for item in raw_list -%}
+                    {% assign split = item | split: '/' %}
+                    <li>
+                      {{ split | first }}
+                      <span>{{ split | last }}</span>
+                      {% render 'icon', icon: 'check-solid' %}
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.dynamic_antibenefits != blank or section.settings.antibenefits != blank -%}
+          <div class="benefits-compare--column mod-disadvantages v-stack gap-4">
+            {%- if section.settings.antibenefits_title != blank -%}
+              <h3 class="benefits-compare--column-title h5">
+                {{ section.settings.antibenefits_title }}
+              </h3>
+            {%- endif -%}
+            <div class="benefits-compare--column-content">
+              {%- if section.settings.dynamic_antibenefits != blank -%}
+                {%- assign raw_list = section.settings.dynamic_antibenefits | split: '|' -%}
+              {%- elsif section.settings.antibenefits != blank -%}
+                {%- assign raw_list = section.settings.antibenefits | split: '|' -%}
+              {%- endif -%}
+  
+              {%- if raw_list.size > 0 -%}
+                <ul class="benefits-compare--list">
+                  {%- for item in raw_list -%}
+                    {% assign split = item | split: '/' %}
+                    <li>
+                      {% render 'icon', icon: 'xmark-solid' %}
+                      {{ split | first }}
+                      <span>{{ split | last }}</span>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Benefits compare",
+    "class": "shopify-section--benefits-compare",
+    "settings": [
+      {
+        "type": "text",
+        "id": "css_class",
+        "label": "CSS class"
+      },
+      {
+        "type": "text",
+        "id": "subheading",
+        "label": "Subheading"
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Heading"
+      },
+      {
+        "type": "liquid",
+        "id": "content",
+        "label": "Content"
+      },
+      {
+        "type": "text",
+        "id": "benefits_title",
+        "label": "Benefits title"
+      },
+      {
+        "type": "text",
+        "id": "dynamic_benefits",
+        "label": "Benefits (for metafields)"
+      },
+      {
+        "type": "textarea",
+        "id": "benefits",
+        "label": "Benefits (fallback)",
+        "info": "Separate list values by |"
+      },
+      {
+        "type": "text",
+        "id": "antibenefits_title",
+        "label": "Anti-Benefits title"
+      },
+      {
+        "type": "text",
+        "id": "dynamic_antibenefits",
+        "label": "Anti-Benefits (for metafields)"
+      },
+      {
+        "type": "textarea",
+        "id": "antibenefits",
+        "label": "Anti-Benefits (fallback)",
+        "info": "Separate list values by |"
+      },
+      {
+        "type": "header",
+        "content": "Colors",
+        "info": "Gradient replaces solid colors when set."
+      },
+      {
+        "type": "color",
+        "id": "background",
+        "label": "Background"
+      },
+      {
+        "type": "color_background",
+        "id": "background_gradient",
+        "label": "Background gradient"
+      },
+      {
+        "type": "color",
+        "id": "text_color",
+        "label": "Text"
+      },
+      {
+        "type": "color",
+        "id": "heading_color",
+        "label": "Heading color"
+      },
+      {
+        "type": "color_background",
+        "id": "heading_gradient",
+        "label": "Heading gradient"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Benefits compare"
+      }
+    ]
+  }
+{% endschema %}

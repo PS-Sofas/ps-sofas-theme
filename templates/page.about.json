@@ -1,0 +1,2431 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "content_width": "80ch"
+      }
+    },
+    "image_with_text_overlay_xe8BQw": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "subheading_DjNyTC": {
+          "type": "subheading",
+          "settings": {
+            "text": "About Us",
+            "subheading_color": ""
+          }
+        },
+        "heading_wn8nXU": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "text": "Why customers love us",
+            "heading_tag": "h1"
+          }
+        },
+        "richtext_wfR8rP": {
+          "type": "richtext",
+          "settings": {
+            "content": "<h1><strong>Welcome to Premium Sofas</strong></h1>"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_DjNyTC",
+        "heading_wn8nXU",
+        "richtext_wfR8rP"
+      ],
+      "settings": {
+        "full_width": true,
+        "classname": "",
+        "allow_transparent_header": false,
+        "enable_parallax": false,
+        "image_size": "sm",
+        "image": "shopify://shop_images/About_team_3d-2.jpg",
+        "mobile_image": "shopify://shop_images/About_team_3d-2-m.jpg",
+        "mobile_text_position": "place-self-center text-center",
+        "desktop_text_position": "sm:place-self-center sm:text-center",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 20
+      }
+    },
+    "flexible_impact_grid_ykqbUT": {
+      "type": "flexible-impact-grid",
+      "blocks": {
+        "item_cPTQhR": {
+          "type": "item",
+          "settings": {
+            "label": "Brand",
+            "value": "BULLHOFF",
+            "highlight_value": false,
+            "description": "<p>Configurable sofas</p>",
+            "footer": "",
+            "animate_value": false,
+            "animation_duration": 2
+          }
+        },
+        "item_djwGXq": {
+          "type": "item",
+          "settings": {
+            "label": "Order Model",
+            "value": "Made to order",
+            "highlight_value": false,
+            "description": "<p>In-stock identified separately</p>",
+            "footer": "",
+            "animate_value": false,
+            "animation_duration": 2
+          }
+        },
+        "item_B6jTrR": {
+          "type": "item",
+          "settings": {
+            "label": "Estimated Delivery",
+            "value": "10-14 weeks",
+            "highlight_value": false,
+            "description": "<p>From order to your home</p>",
+            "footer": "",
+            "animate_value": false,
+            "animation_duration": 2
+          }
+        },
+        "item_GLxybC": {
+          "type": "item",
+          "settings": {
+            "label": "Delivery & Setup",
+            "value": "Free White Glove",
+            "highlight_value": false,
+            "description": "<p>Eligible contiguous U.S.</p>",
+            "footer": "",
+            "animate_value": false,
+            "animation_duration": 2
+          }
+        }
+      },
+      "block_order": [
+        "item_cPTQhR",
+        "item_djwGXq",
+        "item_B6jTrR",
+        "item_GLxybC"
+      ],
+      "custom_css": [
+        ".flexible-impact-value {font-weight: 600 !important;}",
+        ".flexible-impact-label {font-weight: 800 !important; color: #676050 !important;}"
+      ],
+      "name": "Flexible impact grid",
+      "settings": {
+        "layout_style": "facts",
+        "columns_desktop": 4,
+        "stack_mobile": true,
+        "columns_mobile": "2",
+        "text_alignment": "start",
+        "card_min_height": 0,
+        "show_top_line": true,
+        "show_bottom_line": true,
+        "bottom_line_style": "attached",
+        "floating_bottom_line_spacing": 80,
+        "show_description_line_mobile": true,
+        "show_vertical_lines": true,
+        "show_row_lines": true,
+        "line_width": 1,
+        "color_style": "custom",
+        "background": "#ffffff",
+        "text_color": "#272727",
+        "muted_text_color": "#676050",
+        "accent_color": "#ac894c",
+        "line_color": "#e6e0d1",
+        "typography_scale": 100,
+        "uppercase_labels": true,
+        "label_font_weight": "700",
+        "label_letter_spacing": 14,
+        "body_line_height": 155,
+        "uppercase_footer": true,
+        "footer_letter_spacing": 14,
+        "spacing_scale": 100,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "item_padding_vertical_mobile": 32,
+        "item_padding_horizontal_mobile": 18
+      }
+    },
+    "media_with_text_xeAEPB": {
+      "type": "media-with-text",
+      "blocks": {
+        "image_k34dC7": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Lifestyle-LosAngeles-Statement-Leather_3e_logic3.jpg",
+            "media_custom_liquid": "",
+            "media_caption": "",
+            "media_caption_color": "",
+            "media_width": 45,
+            "media_position": "end",
+            "media_vertical_alignment": "stretch",
+            "text_position": "place-self-center-start text-start",
+            "icon": "none",
+            "icon_width": 24,
+            "subheading": "BULLHOFF / PREMIUM SOFAS",
+            "subheading_color": "#ac894c",
+            "title": "Made for the room you have in mind.",
+            "place_heading_first": false,
+            "quote": "",
+            "quote_text_color": "",
+            "quote_mark_color": "#c79535",
+            "quote_font_size": 32,
+            "quote_font_size_mobile": 24,
+            "quote_line_height": 110,
+            "content": "<p>A BULLHOFF sofa begins with your room - not a warehouse slot. Choose the configuration, upholstery, seat depth, and comfort features that suit the way you live.</p>",
+            "attribution_name": "",
+            "attribution_role": "",
+            "attribution_name_color": "",
+            "attribution_role_color": "",
+            "bullet_icon_width": 8,
+            "show_list_dividers": false,
+            "list_divider_color": "#d8d0bf",
+            "list_divider_width": 1,
+            "list_item_spacing": 20,
+            "link_text": "Explore the collection",
+            "link_url": "shopify://collections",
+            "button_style": "background",
+            "button_background": "",
+            "button_text_color": "",
+            "button_border_color": "",
+            "button_border_width": 0,
+            "button_underline_color": "",
+            "link_text_2": "See How Yours Is Made →",
+            "link_url_2": "shopify://pages/quality-and-craftsmanship",
+            "button_2_style": "underline",
+            "button_2_background": "",
+            "button_2_text_color": "",
+            "button_2_border_color": "",
+            "button_2_border_width": 0,
+            "button_2_underline_color": "#ac894c",
+            "bottom_text": "MADE TO ORDER  ·  SIZED TO YOUR SPACE  ·  WHITE GLOVE DELIVERY",
+            "bottom_text_color": "#ac894c",
+            "background": "#ffffff",
+            "background_gradient": "",
+            "text_color": "{{ shop.brand.colors.primary[0].foreground }}",
+            "text_gradient": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_k34dC7"
+      ],
+      "custom_css": [
+        ".section-full {padding-block: 20px;}",
+        ".media-with-text__media {aspect-ratio: 4/3 !important; height: auto !important; align-self: center; overflow: hidden; border-radius: 10px;}",
+        ".media-with-text__media img {width: 100%; height: 100%; object-fit: cover; display: block;}",
+        "@media (max-width: 767px) {.section-full {padding-block: 0 20px !important; } .media-with-text__content {padding-left: 0 !important; }}",
+        "@media (min-width: 768px) {.media-with-text__content {padding-inline-start: 0; }}"
+      ],
+      "settings": {
+        "css_class": "about-page-craft-and-sustain",
+        "alternate_media_position": false,
+        "spacing": "none",
+        "full_width": false,
+        "mobile_full_width": false,
+        "content_spacing": 8,
+        "content_spacing_mobile": 8,
+        "button_spacing": 24,
+        "button_spacing_mobile": 24,
+        "action_spacing_adjustment": 12,
+        "action_spacing_adjustment_mobile": 8,
+        "mobile_media_position": "below",
+        "media_ratio": "1/1",
+        "mobile_media_ratio": "",
+        "media_scale": 100
+      }
+    },
+    "rich_text_YhWLtB": {
+      "type": "rich-text",
+      "blocks": {
+        "richtext_zJiTXD": {
+          "type": "richtext",
+          "settings": {
+            "css_class": "",
+            "content": "<p>BULLHOFF is the sofa brand. Premium Sofas LLC is your U.S. seller and point of contact - <a href=\"#shopify-section-template--28896683524468__media_with_text_UPADTh\" title=\"the company behind the sofa →\">the company behind the sofa →</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "richtext_zJiTXD"
+      ],
+      "custom_css": [
+        ".section-full {padding: 20px !important; border-top: 1px solid #e6e0d1; border-bottom: 1px solid #e6e0d1;}",
+        "a {color: #ac894c;}"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "content_width": "large",
+        "text_position": "center",
+        "background": "#f7f4ec",
+        "background_gradient": "",
+        "text_color": "",
+        "enable_side_space": false
+      }
+    },
+    "custom_liquid_N7QheL": {
+      "type": "custom-liquid",
+      "name": "Custom Liquid",
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": true,
+        "remove_horizontal_spacing": true,
+        "liquid": "{%- liquid\n  assign background_color = '#ffffff'\n  assign border_color = '#e6e0d1'\n  assign text_color = '#272727'\n  assign active_color = '#AC894C'\n\n  assign desktop_gap = 42\n  assign mobile_gap = 28\n  assign navigation_height = 80\n-%}\n\n<style>\n  #shopify-section-{{ section.id }} {\n    position: sticky !important;\n    top: 0 !important;\n    z-index: 20;\n    min-height: {{ navigation_height }}px !important;\n    background: {{ background_color }};\n  }\n\n  #shopify-section-{{ section.id }} > .section {\n    box-sizing: border-box;\n    width: 100%;\n    height: {{ navigation_height }}px !important;\n    min-height: {{ navigation_height }}px !important;\n    padding-block: 0 !important;\n    padding-inline: 0 !important;\n    overflow: visible !important;\n  }\n\n  /*\n   * Header auf Desktop ausblenden,\n   * sobald die Tab-Leiste sticky ist.\n   */\n  @media screen and (min-width: 700px) {\n    html.anchor-tabs-header-hidden\n    .shopify-section--header {\n      opacity: 0 !important;\n      visibility: hidden !important;\n      pointer-events: none !important;\n      transform: translateY(-100%) !important;\n    }\n  }\n\n  #anchor-tabs-{{ section.id }} {\n    box-sizing: border-box;\n    width: 100%;\n    height: {{ navigation_height }}px !important;\n    min-height: {{ navigation_height }}px !important;\n    color: {{ text_color }};\n    background: {{ background_color }};\n    border-top: 1px solid {{ border_color }};\n    border-bottom: 1px solid {{ border_color }};\n  }\n\n  #anchor-tabs-{{ section.id }} .anchor-tabs__scroll {\n    box-sizing: border-box;\n    width: 100%;\n    max-width: var(--container-max-width, 1600px);\n    height: 100% !important;\n    min-height: {{ navigation_height }}px !important;\n    margin-inline: auto;\n    padding-inline: var(--container-gutter, 24px);\n    overflow-x: auto;\n    overflow-y: hidden;\n    scrollbar-width: none;\n    -webkit-overflow-scrolling: touch;\n  }\n\n  #anchor-tabs-{{ section.id }}\n  .anchor-tabs__scroll::-webkit-scrollbar {\n    display: none;\n  }\n\n  #anchor-tabs-{{ section.id }} .anchor-tabs__list {\n    display: flex;\n    align-items: stretch;\n    justify-content: center;\n    gap: {{ desktop_gap }}px;\n    box-sizing: border-box;\n    width: max-content;\n    min-width: 100%;\n    height: 100% !important;\n    min-height: {{ navigation_height }}px !important;\n    margin: 0;\n    padding: 0;\n    list-style: none;\n  }\n\n  #anchor-tabs-{{ section.id }}\n  .anchor-tabs__list > li {\n    display: flex;\n    align-items: stretch;\n    box-sizing: border-box;\n    height: 100%;\n    min-height: {{ navigation_height }}px;\n    margin: 0;\n    padding: 0;\n  }\n\n  #anchor-tabs-{{ section.id }} .anchor-tabs__link {\n    position: relative;\n    display: inline-flex;\n    box-sizing: border-box;\n    align-items: center;\n    justify-content: center;\n    height: 100% !important;\n    min-height: {{ navigation_height }}px !important;\n    padding: 0 !important;\n    color: {{ text_color }};\n    background:\n      linear-gradient(\n        {{ active_color }},\n        {{ active_color }}\n      )\n      bottom center / 0 3px no-repeat;\n    font-family: var(--text-font-family);\n    font-size: 13px;\n    font-style: normal;\n    font-weight: 700;\n    line-height: 1;\n    letter-spacing: 0.14em;\n    text-decoration: none !important;\n    text-transform: uppercase;\n    white-space: nowrap;\n    transition:\n      color 180ms ease,\n      background-size 180ms ease;\n  }\n\n  #anchor-tabs-{{ section.id }}\n  .anchor-tabs__link:hover,\n  #anchor-tabs-{{ section.id }}\n  .anchor-tabs__link.is-active {\n    color: {{ active_color }} !important;\n  }\n\n  #anchor-tabs-{{ section.id }}\n  .anchor-tabs__link.is-active {\n    background-size: 100% 3px;\n  }\n\n  #anchor-tabs-{{ section.id }}\n  .anchor-tabs__link:focus-visible {\n    outline: 2px solid {{ active_color }};\n    outline-offset: -5px;\n  }\n\n  @media screen and (max-width: 699px) {\n    #anchor-tabs-{{ section.id }}\n    .anchor-tabs__scroll {\n      padding-inline: 20px;\n    }\n\n    #anchor-tabs-{{ section.id }}\n    .anchor-tabs__list {\n      justify-content: flex-start;\n      gap: {{ mobile_gap }}px;\n      min-width: max-content;\n    }\n\n    #anchor-tabs-{{ section.id }}\n    .anchor-tabs__link {\n      font-size: 11px;\n      letter-spacing: 0.12em;\n    }\n  }\n</style>\n\n<div\n  id=\"anchor-tabs-{{ section.id }}\"\n  class=\"anchor-tabs\"\n  data-anchor-tabs\n>\n  <nav\n    class=\"anchor-tabs__scroll\"\n    aria-label=\"Seitennavigation\"\n  >\n    <ul class=\"anchor-tabs__list\">\n      <li>\n        <a\n          class=\"anchor-tabs__link is-active\"\n          href=\"#shopify-section-template--28896683524468__media_with_text_fJm4Xz\"\n          aria-current=\"location\"\n        >\n          Story\n        </a>\n      </li>\n\n      <li>\n        <a\n          class=\"anchor-tabs__link\"\n          href=\"#shopify-section-template--28896683524468__media_with_text_NeFNDA\"\n        >\n          Making\n        </a>\n      </li>\n\n      <li>\n        <a\n          class=\"anchor-tabs__link\"\n          href=\"#shopify-section-template--28896683524468__multiple_images_with_text_gDbXLw\"\n        >\n          Materials\n        </a>\n      </li>\n\n      <li>\n        <a\n          class=\"anchor-tabs__link\"\n          href=\"#shopify-section-template--28896683524468__media_with_text_XGRdej\"\n        >\n          Responsibility\n        </a>\n      </li>\n\n      <li>\n        <a\n          class=\"anchor-tabs__link\"\n          href=\"#shopify-section-template--28896683524468__collection_list_about_page_WGeCKH\"\n        >\n          Quality\n        </a>\n      </li>\n\n      <li>\n        <a\n          class=\"anchor-tabs__link\"\n          href=\"#shopify-section-template--28896683524468__rich_text_ace8XP\"\n        >\n          Homes\n        </a>\n      </li>\n\n      <li>\n        <a\n          class=\"anchor-tabs__link\"\n          href=\"#shopify-section-template--28896683524468__media_with_text_UPADTh\"\n        >\n          Company\n        </a>\n      </li>\n    </ul>\n  </nav>\n</div>\n\n<script>\n  (() => {\n    const initializeAnchorTabs = () => {\n      const navigation = document.getElementById(\n        'anchor-tabs-{{ section.id }}'\n      );\n\n      const sectionWrapper = document.getElementById(\n        'shopify-section-{{ section.id }}'\n      );\n\n      if (\n        !navigation ||\n        !sectionWrapper ||\n        navigation.dataset.initialized === 'true'\n      ) {\n        return;\n      }\n\n      navigation.dataset.initialized = 'true';\n\n      const tabScroller = navigation.querySelector(\n        '.anchor-tabs__scroll'\n      );\n\n      const links = Array.from(\n        navigation.querySelectorAll(\n          '.anchor-tabs__link'\n        )\n      );\n\n      const normalizePath = (path) => {\n        return path.replace(/\\/+$/, '') || '/';\n      };\n\n      const getTarget = (link) => {\n        let url;\n\n        try {\n          url = new URL(\n            link.href,\n            window.location.href\n          );\n        } catch (error) {\n          return null;\n        }\n\n        const isSamePage =\n          url.origin === window.location.origin &&\n          normalizePath(url.pathname) ===\n            normalizePath(window.location.pathname);\n\n        if (!isSamePage || !url.hash) {\n          return null;\n        }\n\n        const targetId = decodeURIComponent(\n          url.hash.substring(1)\n        );\n\n        return document.getElementById(targetId);\n      };\n\n      const getEntries = () => {\n        return links\n          .map((link) => ({\n            link,\n            target: getTarget(link)\n          }))\n          .filter((entry) => entry.target);\n      };\n\n      /*\n       * Nur den horizontalen Tab-Container bewegen.\n       * Die Seite wird dadurch vertikal nicht beeinflusst.\n       */\n      const centerTabHorizontally = (link) => {\n        if (!tabScroller || !link) {\n          return;\n        }\n\n        const scrollerRect =\n          tabScroller.getBoundingClientRect();\n\n        const linkRect =\n          link.getBoundingClientRect();\n\n        const desiredLeft =\n          tabScroller.scrollLeft +\n          linkRect.left -\n          scrollerRect.left -\n          (\n            tabScroller.clientWidth -\n            linkRect.width\n          ) / 2;\n\n        const reduceMotion =\n          window.matchMedia(\n            '(prefers-reduced-motion: reduce)'\n          ).matches;\n\n        tabScroller.scrollTo({\n          left: Math.max(0, desiredLeft),\n          behavior: reduceMotion\n            ? 'auto'\n            : 'smooth'\n        });\n      };\n\n      let currentActiveLink = null;\n\n      const setActiveLink = (activeLink) => {\n        if (\n          !activeLink ||\n          currentActiveLink === activeLink\n        ) {\n          return;\n        }\n\n        currentActiveLink = activeLink;\n\n        links.forEach((link) => {\n          const isActive =\n            link === activeLink;\n\n          link.classList.toggle(\n            'is-active',\n            isActive\n          );\n\n          if (isActive) {\n            link.setAttribute(\n              'aria-current',\n              'location'\n            );\n          } else {\n            link.removeAttribute(\n              'aria-current'\n            );\n          }\n        });\n\n        window.requestAnimationFrame(() => {\n          centerTabHorizontally(activeLink);\n        });\n      };\n\n      const getStickyOffset = () => {\n        return navigation.offsetHeight + 12;\n      };\n\n      let ticking = false;\n\n      const updateActiveLink = () => {\n        ticking = false;\n\n        const entries = getEntries();\n\n        if (!entries.length) {\n          setActiveLink(links[0]);\n          return;\n        }\n\n        const detectionLine =\n          getStickyOffset();\n\n        let currentEntry = entries[0];\n\n        entries.forEach((entry) => {\n          const targetTop =\n            entry.target\n              .getBoundingClientRect()\n              .top;\n\n          if (targetTop <= detectionLine) {\n            currentEntry = entry;\n          }\n        });\n\n        setActiveLink(currentEntry.link);\n      };\n\n      const requestUpdate = () => {\n        if (ticking) {\n          return;\n        }\n\n        ticking = true;\n\n        window.requestAnimationFrame(\n          updateActiveLink\n        );\n      };\n\n      /*\n       * Sticky-Zustand erkennen.\n       */\n      const stickySentinel =\n        document.createElement('span');\n\n      stickySentinel.setAttribute(\n        'aria-hidden',\n        'true'\n      );\n\n      stickySentinel.style.cssText = [\n        'display:block',\n        'width:1px',\n        'height:1px',\n        'margin-bottom:-1px',\n        'pointer-events:none'\n      ].join(';');\n\n      sectionWrapper.parentNode.insertBefore(\n        stickySentinel,\n        sectionWrapper\n      );\n\n      const setStickyState = (isSticky) => {\n        sectionWrapper.classList.toggle(\n          'anchor-tabs-is-sticky',\n          isSticky\n        );\n\n        document.documentElement.classList.toggle(\n          'anchor-tabs-header-hidden',\n          isSticky\n        );\n      };\n\n      const stickyObserver =\n        new IntersectionObserver(\n          ([entry]) => {\n            const isSticky =\n              !entry.isIntersecting &&\n              entry.boundingClientRect.top < 0;\n\n            setStickyState(isSticky);\n          },\n          {\n            threshold: [0, 1]\n          }\n        );\n\n      stickyObserver.observe(stickySentinel);\n\n      /*\n       * Klick auf einen Tab.\n       */\n      links.forEach((link) => {\n        link.addEventListener(\n          'click',\n          (event) => {\n            const target = getTarget(link);\n\n            if (!target) {\n              return;\n            }\n\n            event.preventDefault();\n\n            setActiveLink(link);\n\n            const destination =\n              target\n                .getBoundingClientRect()\n                .top +\n              window.scrollY -\n              getStickyOffset();\n\n            const reduceMotion =\n              window.matchMedia(\n                '(prefers-reduced-motion: reduce)'\n              ).matches;\n\n            window.scrollTo({\n              top: Math.max(0, destination),\n              behavior: reduceMotion\n                ? 'auto'\n                : 'smooth'\n            });\n\n            const hash =\n              link.getAttribute('href');\n\n            if (hash) {\n              window.history.pushState(\n                null,\n                '',\n                hash\n              );\n            }\n          }\n        );\n      });\n\n      window.addEventListener(\n        'scroll',\n        requestUpdate,\n        { passive: true }\n      );\n\n      window.addEventListener(\n        'resize',\n        requestUpdate,\n        { passive: true }\n      );\n\n      window.addEventListener(\n        'hashchange',\n        requestUpdate\n      );\n\n      window.requestAnimationFrame(\n        updateActiveLink\n      );\n    };\n\n    /*\n     * Erst initialisieren, wenn alle darunterliegenden\n     * Shopify-Sections geladen sind.\n     */\n    if (document.readyState === 'loading') {\n      document.addEventListener(\n        'DOMContentLoaded',\n        initializeAnchorTabs,\n        { once: true }\n      );\n    } else {\n      initializeAnchorTabs();\n    }\n  })();\n</script>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "media_with_text_fJm4Xz": {
+      "type": "media-with-text",
+      "blocks": {
+        "image_7RCVwj": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/bullhoff-began_2.jpg",
+            "media_custom_liquid": "",
+            "media_caption": "",
+            "media_caption_color": "",
+            "media_width": 30,
+            "media_position": "start",
+            "media_vertical_alignment": "center",
+            "text_position": "place-self-center-start text-start",
+            "icon": "none",
+            "icon_width": 24,
+            "subheading": "WHERE IT BEGAN",
+            "subheading_color": "#ac894c",
+            "title": "Why BULLHOFF began.",
+            "place_heading_first": false,
+            "quote": "A sofa should feel considered before you ever sit down - shaped for the room and personal enough to belong there.",
+            "quote_text_color": "#000000",
+            "quote_mark_color": "#ac894c",
+            "quote_font_size": 24,
+            "quote_font_size_mobile": 22,
+            "quote_line_height": 130,
+            "content": "<p>It began with a vision to create extraordinary sofas where bold design and thoughtful function belong together.</p><p>BULLHOFF is a German design brand with a distinctly European point of view - bold in form, personal by design, and made for exceptional comfort. Our signature is the modern chaise sectional with seamlessly integrated power recliners, created for those who refuse to choose between design and comfort.</p>",
+            "attribution_name": "Alessia Klein",
+            "attribution_role": "Co-Founder & Managing Director, BULLHOFF",
+            "attribution_name_color": "",
+            "attribution_role_color": "#ac894c",
+            "bullet_icon_width": 8,
+            "show_list_dividers": false,
+            "list_divider_color": "#d8d0bf",
+            "list_divider_width": 1,
+            "list_item_spacing": 20,
+            "link_text": "",
+            "link_url": "#",
+            "button_style": "background",
+            "button_background": "",
+            "button_text_color": "",
+            "button_border_color": "",
+            "button_border_width": 0,
+            "button_underline_color": "",
+            "link_text_2": "",
+            "link_url_2": "shopify://pages/custom-made-sofas",
+            "button_2_style": "underline",
+            "button_2_background": "",
+            "button_2_text_color": "",
+            "button_2_border_color": "",
+            "button_2_border_width": 0,
+            "button_2_underline_color": "#ffffff",
+            "bottom_text": "",
+            "bottom_text_color": "#272727",
+            "background": "#f7f4ec",
+            "background_gradient": "",
+            "text_color": "{{ shop.brand.colors.primary[0].foreground }}",
+            "text_gradient": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_7RCVwj"
+      ],
+      "custom_css": [
+        ".section-full {background-color: #f7f4ec; padding-top: 30px; padding-bottom: 30px;}",
+        "img {border-radius: 10px;}",
+        "@media (max-width: 768px) {.section-full {padding-top: 40px; padding-bottom: 0px !important; } .media-with-text__content {padding-left: 0 !important; }}",
+        "@media screen and (min-width: 1000px) {.media-with-text__content {padding-inline-end: 0; }}"
+      ],
+      "settings": {
+        "css_class": "about-page-craft-and-sustain",
+        "alternate_media_position": false,
+        "spacing": "small",
+        "full_width": false,
+        "mobile_full_width": false,
+        "content_spacing": 24,
+        "content_spacing_mobile": 24,
+        "button_spacing": 24,
+        "button_spacing_mobile": 24,
+        "action_spacing_adjustment": 12,
+        "action_spacing_adjustment_mobile": 8,
+        "mobile_media_position": "above",
+        "media_ratio": "3/4",
+        "mobile_media_ratio": "",
+        "media_scale": 100
+      }
+    },
+    "media_with_text_NeFNDA": {
+      "type": "media-with-text",
+      "blocks": {
+        "image_EBGPCL": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/custom-page-1-desk.jpg",
+            "media_custom_liquid": "",
+            "media_caption": "",
+            "media_caption_color": "",
+            "media_width": 45,
+            "media_position": "end",
+            "media_vertical_alignment": "center",
+            "text_position": "place-self-center-start text-start",
+            "icon": "none",
+            "icon_width": 24,
+            "subheading": "FROM SPECIFICATION TO YOUR ROOM",
+            "subheading_color": "#ac894c",
+            "title": "Made to order. Made to fit.",
+            "place_heading_first": false,
+            "quote": "",
+            "quote_text_color": "",
+            "quote_mark_color": "#c79535",
+            "quote_font_size": 32,
+            "quote_font_size_mobile": 24,
+            "quote_line_height": 145,
+            "content": "<p>The exact layout, material, comfort, and functions selected for one home require a clear record at every handoff. That is what 10 - 14 weeks buys: one sofa, built to one order.</p>",
+            "attribution_name": "",
+            "attribution_role": "",
+            "attribution_name_color": "",
+            "attribution_role_color": "",
+            "bullet_icon_width": 8,
+            "show_list_dividers": false,
+            "list_divider_color": "#d8d0bf",
+            "list_divider_width": 1,
+            "list_item_spacing": 20,
+            "link_text": "",
+            "link_url": "#",
+            "button_style": "background",
+            "button_background": "",
+            "button_text_color": "",
+            "button_border_color": "",
+            "button_border_width": 0,
+            "button_underline_color": "",
+            "link_text_2": "",
+            "link_url_2": "#",
+            "button_2_style": "underline",
+            "button_2_background": "",
+            "button_2_text_color": "",
+            "button_2_border_color": "",
+            "button_2_border_width": 0,
+            "button_2_underline_color": "#ffffff",
+            "bottom_text": "",
+            "bottom_text_color": "#ffffff",
+            "background": "#ffffff",
+            "background_gradient": "",
+            "text_color": "#000000",
+            "text_gradient": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_EBGPCL"
+      ],
+      "custom_css": [
+        ".section-full {background-color: #ffffff; padding-top: 60px; padding-bottom: 30px !important;}",
+        "img {border-radius: 10px;}",
+        "@media (max-width: 768px) {.section-full {padding-top: 10px; padding-bottom: 20px !important; } .media-with-text__content {padding-left: 0 !important; }}",
+        "@media screen and (min-width: 768px) {.media-with-text__content {padding-inline-start: 0; }}"
+      ],
+      "settings": {
+        "css_class": "about-page-craft-and-sustain",
+        "alternate_media_position": false,
+        "spacing": "small",
+        "full_width": false,
+        "mobile_full_width": false,
+        "content_spacing": 24,
+        "content_spacing_mobile": 24,
+        "button_spacing": 24,
+        "button_spacing_mobile": 24,
+        "action_spacing_adjustment": 12,
+        "action_spacing_adjustment_mobile": 8,
+        "mobile_media_position": "below",
+        "media_ratio": "3/2",
+        "mobile_media_ratio": "",
+        "media_scale": 100
+      }
+    },
+    "flexible_impact_grid_QBhBUW": {
+      "type": "flexible-impact-grid",
+      "blocks": {
+        "item_4NzaN3": {
+          "type": "item",
+          "settings": {
+            "label": "SPECIFY",
+            "value": "01",
+            "highlight_value": false,
+            "description": "<p>Choose layout, upholstery, seat depth, and functions - or custom dimensions.</p>",
+            "footer": "PREMIUM SOFAS SOFA SPECIALISTS",
+            "animate_value": false,
+            "animation_duration": 2
+          }
+        },
+        "item_JKL9Pn": {
+          "type": "item",
+          "settings": {
+            "label": "CONFIRM",
+            "value": "02",
+            "highlight_value": false,
+            "description": "<p>Every choice becomes one written order specification.</p>",
+            "footer": "FINAL ORDER SPECIFICATION",
+            "animate_value": false,
+            "animation_duration": 2
+          }
+        },
+        "item_Akawq8": {
+          "type": "item",
+          "settings": {
+            "label": "MAKE",
+            "value": "03",
+            "highlight_value": false,
+            "description": "<p>Specialist workshops prepare the structural and upholstered components.</p>",
+            "footer": "BULLHOFF PRODUCTION COORDINATION",
+            "animate_value": false,
+            "animation_duration": 2
+          }
+        },
+        "item_ncFCcp": {
+          "type": "item",
+          "settings": {
+            "label": "INSPECT & RELEASE",
+            "value": "04",
+            "highlight_value": false,
+            "description": "<p>Each sofa is test-assembled, checked against the order, and released for delivery.</p>",
+            "footer": "PREMIUM SOFAS PRODUCT OPERATIONS",
+            "animate_value": false,
+            "animation_duration": 2
+          }
+        }
+      },
+      "block_order": [
+        "item_4NzaN3",
+        "item_JKL9Pn",
+        "item_Akawq8",
+        "item_ncFCcp"
+      ],
+      "custom_css": [
+        ".flexible-impact-value {font-weight: 600 !important;}"
+      ],
+      "name": "Flexible impact grid",
+      "settings": {
+        "layout_style": "process",
+        "columns_desktop": 4,
+        "stack_mobile": true,
+        "columns_mobile": "1",
+        "text_alignment": "start",
+        "card_min_height": 300,
+        "show_top_line": true,
+        "show_bottom_line": false,
+        "bottom_line_style": "floating",
+        "floating_bottom_line_spacing": 80,
+        "show_description_line_mobile": false,
+        "show_vertical_lines": true,
+        "show_row_lines": true,
+        "line_width": 1,
+        "color_style": "custom",
+        "background": "#ffffff",
+        "text_color": "#000000",
+        "muted_text_color": "#000000",
+        "accent_color": "#ac894c",
+        "line_color": "#3b3a33",
+        "typography_scale": 80,
+        "uppercase_labels": true,
+        "label_font_weight": "700",
+        "label_letter_spacing": 20,
+        "body_line_height": 155,
+        "uppercase_footer": true,
+        "footer_letter_spacing": 10,
+        "spacing_scale": 70,
+        "padding_top": 24,
+        "padding_bottom": 20,
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 20,
+        "item_padding_vertical_mobile": 32,
+        "item_padding_horizontal_mobile": 18
+      }
+    },
+    "rich_text_qYCjWW": {
+      "type": "rich-text",
+      "blocks": {
+        "liquid_zbBbWQ": {
+          "type": "liquid",
+          "settings": {
+            "css_class": "",
+            "liquid": "{%- liquid\n  assign link_alignment = 'start'\n\n  assign link_text = 'See how your sofa is made →'\n  assign link_url = '/pages/quality'\n\n  assign link_text_color = '#000000'\n  assign link_underline_color = '#AC894C'\n  assign link_underline_width = 2\n-%}\n\n<style>\n  #custom-underlined-link-{{ section.id }} {\n    width: 100%;\n    display: flex;\n    align-items: center;\n  }\n\n  #custom-underlined-link-{{ section.id }}.custom-underlined-link--start {\n    justify-content: flex-start;\n  }\n\n  #custom-underlined-link-{{ section.id }}.custom-underlined-link--center {\n    justify-content: center;\n  }\n\n  #custom-underlined-link-{{ section.id }}.custom-underlined-link--end {\n    justify-content: flex-end;\n  }\n\n  #custom-underlined-link-{{ section.id }}\n  .custom-underlined-link__link {\n    -webkit-appearance: none;\n    appearance: none;\n    width: fit-content;\n    margin-block: 0 !important;\n    padding-block: var(--spacing-2);\n    position: relative;\n    align-items: center;\n    justify-content: center;\n    display: inline-flex;\n    color: {{ link_text_color }} !important;\n    border: 0;\n    border-radius: 0;\n    background-color: transparent;\n    background-image: linear-gradient(\n      to right,\n      {{ link_underline_color }},\n      {{ link_underline_color }}\n    );\n    background-position: 0 100%;\n    background-repeat: no-repeat;\n    background-size: 100% {{ link_underline_width }}px;\n    font-family: inherit;\n    font-size: var(--text-base);\n    font-weight: bold;\n    line-height: 1.6;\n    text-align: center;\n    text-decoration: none !important;\n    word-break: normal;\n    transition: background-size 0.3s ease-in-out;\n  }\n\n  @media screen and (pointer: fine) {\n    #custom-underlined-link-{{ section.id }}\n    .custom-underlined-link__link:hover {\n      background-size: 0 {{ link_underline_width }}px;\n    }\n  }\n\n  @media screen and (max-width: 699px) {\n    #custom-underlined-link-{{ section.id }}\n    .custom-underlined-link__link {\n      padding-block: var(--spacing-3-5);\n      padding-inline: var(--spacing-3);\n    }\n  }\n\n  @media screen and (min-width: 700px) {\n    #custom-underlined-link-{{ section.id }}\n    .custom-underlined-link__link {\n      white-space: nowrap;\n    }\n  }\n</style>\n\n{%- if link_text != blank -%}\n  <div\n    id=\"custom-underlined-link-{{ section.id }}\"\n    class=\"custom-underlined-link--{{ link_alignment }}\"\n  >\n    <a\n      href=\"{{ link_url | default: '#' }}\"\n      class=\"custom-underlined-link__link\"\n    >\n      {{- link_text | escape -}}\n    </a>\n  </div>\n{%- endif -%}"
+          }
+        }
+      },
+      "block_order": [
+        "liquid_zbBbWQ"
+      ],
+      "custom_css": [
+        ".section-full {padding-top: 0 !important; padding-bottom: 30px;}",
+        ".custom-underlined-link--start {padding-left: 40px !important;}",
+        "@media (max-width: 768px) {.section-full {padding-top: 0 !important; padding-bottom: 20px !important; } .custom-underlined-link--start {padding-left: 20px !important; }}"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "content_width": "large",
+        "text_position": "start",
+        "background": "#ffffff",
+        "background_gradient": "",
+        "text_color": "#f2ede2",
+        "enable_side_space": false
+      }
+    },
+    "custom_liquid_cMAtgj": {
+      "type": "custom-liquid",
+      "custom_css": [
+        ".section-full {padding-top: 20px; padding-bottom: 50px !important;}",
+        "@media (max-width: 768px) {.section-full {padding-bottom: 30px !important; }}"
+      ],
+      "name": "Custom Liquid",
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false,
+        "liquid": "{%- liquid\n  assign card_background = '#F1E3B1'\n  assign card_text_color = '#272727'\n  assign accent_color = '#AC894C'\n  assign underline_color = '#AC894C'\n\n  assign subheading = 'CUSTOM-SIZED'\n  assign heading = 'Sized to your space. Down to the inch.'\n  assign body_text = \"Most designer sofas are sold in fixed dimensions - what fits, fits. A BULLHOFF is configured to order as standard: layout, seat depth, recliner and sleeper functions, and the full leather and fabric range. And when online sizes don't suit the room, our Custom-Made Service builds the sofa to your measurements, across all collections - something few makers at this level offer at all.\"\n\n  assign note_text = 'Custom dimensions adjust the price slightly and can add two to four weeks to the timeline.'\n\n  assign button_text = 'CUSTOM-MADE SERVICE'\n  assign button_url = '/pages/custom-made'\n-%}\n\n<style>\n  #custom-sized-card-{{ section.id }},\n  #custom-sized-card-{{ section.id }} * {\n    box-sizing: border-box;\n  }\n\n  /*\n   * Auf dem Desktop insgesamt 120 px schmaler:\n   * 60 px zusätzlicher Abstand links und rechts.\n   */\n  #custom-sized-card-{{ section.id }} {\n    --custom-sized-background: {{ card_background }};\n    --custom-sized-text: {{ card_text_color }};\n    --custom-sized-accent: {{ accent_color }};\n    --custom-sized-underline: {{ underline_color }};\n\n    width: min(\n      calc(var(--container-max-width, 100%) - 180px),\n      calc(\n        100vw\n        - var(--scrollbar-width, 0px)\n        - var(--container-gutter) * 2\n        - 180px\n      )\n    );\n\n    max-width: 100%;\n    margin: 0 auto !important;\n    padding: clamp(30px, 3.5vw, 52px);\n    overflow: hidden;\n    color: var(--custom-sized-text);\n    background: var(--custom-sized-background);\n    border-radius: clamp(22px, 2vw, 34px);\n    font-family: var(--text-font-family);\n    text-align: start;\n  }\n\n  /*\n   * Verhindert zusätzliche Theme-Abstände,\n   * falls das Snippet in einem Prose-Container liegt.\n   */\n  #custom-sized-card-{{ section.id }}\n  :where(\n    div,\n    p,\n    h2,\n    a,\n    span\n  ) {\n    margin-block-start: 0 !important;\n    margin-block-end: 0 !important;\n  }\n\n  #custom-sized-card-{{ section.id }}\n  .custom-sized-card__layout {\n    display: grid;\n    grid-template-columns:\n      minmax(0, 1.35fr)\n      minmax(280px, 0.85fr);\n    align-items: end;\n    gap: clamp(48px, 7vw, 120px);\n    width: 100%;\n  }\n\n  #custom-sized-card-{{ section.id }}\n  .custom-sized-card__main,\n  #custom-sized-card-{{ section.id }}\n  .custom-sized-card__aside {\n    min-width: 0;\n  }\n\n  #custom-sized-card-{{ section.id }}\n  .custom-sized-card__subheading {\n    display: block;\n    margin: 0 0 22px !important;\n    color: var(--custom-sized-accent);\n    font-family: var(--text-font-family);\n    font-size: var(--text-sm);\n    font-style: normal;\n    font-weight: 700;\n    letter-spacing: 0.16em;\n    line-height: 1.3;\n    text-transform: uppercase;\n  }\n\n  #custom-sized-card-{{ section.id }}\n  .custom-sized-card__heading {\n    max-width: none;\n    margin: 0 0 22px !important;\n    color: var(--custom-sized-text);\n    font-family: var(--heading-font-family);\n    font-size: clamp(24px, 2.55vw, 40px);\n    font-style: var(--heading-font-style);\n    font-weight: var(--heading-font-weight);\n    letter-spacing: var(--heading-letter-spacing);\n    line-height: 1.12;\n    white-space: nowrap;\n  }\n\n  #custom-sized-card-{{ section.id }}\n  .custom-sized-card__body {\n    max-width: 75ch;\n    margin: 0 !important;\n    color: rgb(25 24 20 / 82%);\n    font-family: var(--text-font-family);\n    font-size: var(--text-base);\n    font-style: var(--text-font-style);\n    font-weight: var(--text-font-weight);\n    letter-spacing: var(--text-letter-spacing);\n    line-height: 1.6;\n  }\n\n  #custom-sized-card-{{ section.id }}\n  .custom-sized-card__aside {\n    display: grid;\n    justify-items: start;\n    gap: 24px;\n    padding-block-end: 2px;\n  }\n\n  #custom-sized-card-{{ section.id }}\n  .custom-sized-card__note {\n    max-width: 44ch;\n    margin: 0 !important;\n    color: rgb(25 24 20 / 65%);\n    font-family: var(--text-font-family);\n    font-size: var(--text-base);\n    font-style: var(--text-font-style);\n    font-weight: var(--text-font-weight);\n    letter-spacing: var(--text-letter-spacing);\n    line-height: 1.55;\n  }\n\n  #custom-sized-card-{{ section.id }}\n  .custom-sized-card__button {\n    display: inline-flex;\n    align-items: center;\n    gap: 10px;\n    width: fit-content;\n    max-width: 100%;\n    margin: 0 !important;\n    padding-block-end: 7px;\n    color: var(--custom-sized-text) !important;\n    background-image: linear-gradient(\n      to right,\n      var(--custom-sized-underline),\n      var(--custom-sized-underline)\n    );\n    background-position: 0 100%;\n    background-repeat: no-repeat;\n    background-size: 100% 2px;\n    font-family: var(--text-font-family);\n    font-size: var(--text-sm);\n    font-style: normal;\n    font-weight: 700;\n    letter-spacing: 0.1em;\n    line-height: 1.3;\n    text-align: start;\n    text-decoration: none !important;\n    text-transform: uppercase;\n    transition: background-size 0.3s ease-in-out;\n  }\n\n  #custom-sized-card-{{ section.id }}\n  .custom-sized-card__arrow {\n    font-size: 1.1em;\n    font-weight: 400;\n    line-height: 1;\n  }\n\n  @media screen and (pointer: fine) {\n    #custom-sized-card-{{ section.id }}\n    .custom-sized-card__button:hover {\n      background-size: 0 2px;\n    }\n  }\n\n  @media screen and (max-width: 999px) {\n    #custom-sized-card-{{ section.id }}\n    .custom-sized-card__layout {\n      grid-template-columns: minmax(0, 1fr);\n      gap: 34px;\n    }\n\n    #custom-sized-card-{{ section.id }}\n    .custom-sized-card__aside {\n      gap: 20px;\n      padding-block-end: 0;\n    }\n  }\n\n  @media screen and (max-width: 699px) {\n    /*\n     * Auf Smartphones wieder die normale Theme-Breite.\n     */\n    #custom-sized-card-{{ section.id }} {\n      width: min(\n        var(--container-max-width, 100%),\n        calc(\n          100vw\n          - var(--scrollbar-width, 0px)\n          - var(--container-gutter) * 2\n        )\n      );\n      padding: 32px 24px 36px;\n      border-radius: 26px;\n    }\n\n    #custom-sized-card-{{ section.id }}\n    .custom-sized-card__layout {\n      gap: 32px;\n    }\n\n    #custom-sized-card-{{ section.id }}\n    .custom-sized-card__subheading {\n      margin-bottom: 20px !important;\n      font-size: var(--text-xs);\n    }\n\n    #custom-sized-card-{{ section.id }}\n    .custom-sized-card__heading {\n      max-width: 100%;\n      margin-bottom: 24px !important;\n      font-size: var(--text-h3);\n      line-height: 1.15;\n      white-space: normal;\n      text-wrap: balance;\n    }\n\n    #custom-sized-card-{{ section.id }}\n    .custom-sized-card__body {\n      max-width: none;\n      font-size: var(--text-base);\n      line-height: 1.65;\n    }\n\n    #custom-sized-card-{{ section.id }}\n    .custom-sized-card__aside {\n      gap: 20px;\n    }\n\n    #custom-sized-card-{{ section.id }}\n    .custom-sized-card__note {\n      max-width: none;\n      font-size: var(--text-base);\n      line-height: 1.55;\n    }\n\n    #custom-sized-card-{{ section.id }}\n    .custom-sized-card__button {\n      padding-block-end: 6px;\n      font-size: var(--text-sm);\n    }\n  }\n</style>\n\n<div id=\"custom-sized-card-{{ section.id }}\">\n  <div class=\"custom-sized-card__layout\">\n    <div class=\"custom-sized-card__main\">\n      {%- if subheading != blank -%}\n        <p class=\"custom-sized-card__subheading\">\n          {{- subheading | escape -}}\n        </p>\n      {%- endif -%}\n\n      {%- if heading != blank -%}\n        <h2 class=\"custom-sized-card__heading\">\n          {{- heading | escape -}}\n        </h2>\n      {%- endif -%}\n\n      {%- if body_text != blank -%}\n        <p class=\"custom-sized-card__body\">\n          {{- body_text | escape -}}\n        </p>\n      {%- endif -%}\n    </div>\n\n    <div class=\"custom-sized-card__aside\">\n      {%- if note_text != blank -%}\n        <p class=\"custom-sized-card__note\">\n          {{- note_text | escape -}}\n        </p>\n      {%- endif -%}\n\n      {%- if button_text != blank -%}\n        <a\n          href=\"{{ button_url }}\"\n          class=\"custom-sized-card__button\"\n        >\n          <span>{{- button_text | escape -}}</span>\n\n          <span\n            class=\"custom-sized-card__arrow\"\n            aria-hidden=\"true\"\n          >\n            →\n          </span>\n        </a>\n      {%- endif -%}\n    </div>\n  </div>\n</div>",
+        "background": "#ffffff",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "multiple_images_with_text_gDbXLw": {
+      "type": "multiple-images-with-text",
+      "blocks": {
+        "item_T9qLVq": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Venice_3.jpg",
+            "free_position_mode": "auto",
+            "free_image_ratio": "4/5",
+            "free_image_ratio_mobile": "",
+            "free_image_layer": 1,
+            "free_image_width": 70,
+            "free_image_x": 20,
+            "free_image_y": 0,
+            "free_image_width_mobile": 78,
+            "free_image_x_mobile": 10,
+            "free_image_y_mobile": 0,
+            "image_rotation_degrees": -15,
+            "subheading": "MATERIALS YOU CAN MEET FIRST",
+            "subheading_color": "#ac894c",
+            "title": "See it. Feel it. Choose with confidence.",
+            "content": "<p>Color and texture can look different on a screen. Order material swatches to experience the true color, feel, and finish in your own home before choosing your sofa.</p>",
+            "detail_heading_color": "#ac894c",
+            "detail_text_color": "#272727",
+            "detail_divider_color": "#ac894c",
+            "detail_divider_width": 1,
+            "detail_row_spacing": 18,
+            "detail_1_heading": "UPHOLSTERY OPTIONS",
+            "detail_1_text": "Explore Italian Comfort Leather, Top-Grain Buffalo Leather, Velvet, Woven Chenille, Bouclé, Performance Fabrics, and Linen blends.",
+            "detail_2_heading": "SEE IT IN YOUR SPACE",
+            "detail_2_text": "Compare color, grain, and texture beside your flooring, walls, and existing furniture - by day and at night.",
+            "detail_3_heading": "QUALITY BENEATH THE SURFACE",
+            "detail_3_text": "Every sofa is built with an FSC-certified hardwood frame, supportive suspension, and layered high-resilience foam for lasting comfort.",
+            "detail_4_heading": "",
+            "detail_4_text": "",
+            "bullet_icon": "shopify://shop_images/check-icon.svg",
+            "bullet_icon_width": 16,
+            "show_list_dividers": false,
+            "list_divider_color": "#ac894c",
+            "list_divider_width": 1,
+            "list_item_spacing": 20,
+            "hide_list_markers": false,
+            "style_list_labels": false,
+            "list_label_color": "",
+            "button_url": "shopify://pages/free-swatches",
+            "button_text": "ORDER MATERIAL SWATCHES",
+            "button_style": "background",
+            "button_text_color": "",
+            "button_underline_color": "",
+            "button_2_url": "shopify://pages/quality-and-craftsmanship",
+            "button_2_text": "",
+            "button_2_text_color": "",
+            "button_2_underline_color": "#ffffff",
+            "buttons_layout": "stacked",
+            "text_position_mobile": "center",
+            "enable_side_space": false
+          }
+        },
+        "item_7nzGCG": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Swatches-Leather-Buffalo.jpg",
+            "free_position_mode": "auto",
+            "free_image_ratio": "3/4",
+            "free_image_ratio_mobile": "",
+            "free_image_layer": 1,
+            "free_image_width": 70,
+            "free_image_x": 20,
+            "free_image_y": 0,
+            "free_image_width_mobile": 78,
+            "free_image_x_mobile": 10,
+            "free_image_y_mobile": 0,
+            "image_rotation_degrees": 1.5,
+            "subheading": "",
+            "subheading_color": "",
+            "title": "",
+            "content": "",
+            "detail_heading_color": "",
+            "detail_text_color": "",
+            "detail_divider_color": "#d8d0bf",
+            "detail_divider_width": 1,
+            "detail_row_spacing": 18,
+            "detail_1_heading": "",
+            "detail_1_text": "",
+            "detail_2_heading": "",
+            "detail_2_text": "",
+            "detail_3_heading": "",
+            "detail_3_text": "",
+            "detail_4_heading": "",
+            "detail_4_text": "",
+            "bullet_icon_width": 16,
+            "show_list_dividers": false,
+            "list_divider_color": "#d8d0bf",
+            "list_divider_width": 1,
+            "list_item_spacing": 20,
+            "hide_list_markers": false,
+            "style_list_labels": false,
+            "list_label_color": "",
+            "button_url": "",
+            "button_text": "",
+            "button_style": "background",
+            "button_text_color": "",
+            "button_underline_color": "",
+            "button_2_url": "",
+            "button_2_text": "",
+            "button_2_text_color": "",
+            "button_2_underline_color": "",
+            "buttons_layout": "stacked",
+            "text_position_mobile": "center",
+            "enable_side_space": false
+          }
+        }
+      },
+      "block_order": [
+        "item_T9qLVq",
+        "item_7nzGCG"
+      ],
+      "custom_css": [
+        ".section-full {padding-top: 60px; padding-bottom: 100px;}",
+        ".button--xl {margin-top: 10px !important;}",
+        "@media (max-width: 768px) {.section-full {padding-top: 40px; padding-bottom: 60px !important; }}",
+        "@media screen and (min-width: 1000px) {.media-with-text__content {padding-inline-end: 0; }}"
+      ],
+      "settings": {
+        "css_class": "about-page-mupltiple-images-w-text",
+        "full_width": false,
+        "layout_style": "editorial_offset",
+        "editorial_primary_width": 60,
+        "editorial_secondary_width": 50,
+        "editorial_secondary_offset": 200,
+        "editorial_image_radius": 10,
+        "free_canvas_height": 760,
+        "free_canvas_height_mobile": 560,
+        "images_layout": "collage",
+        "image_ratio": "4/5",
+        "image_ratio_mobile": "",
+        "text_position": "multiple-images-with-text-right-text",
+        "collage_images_alignment": "shifted",
+        "button_spacing": 24,
+        "button_spacing_mobile": 24,
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "button_background": "#272727",
+        "button_text_color": "#ffffff"
+      }
+    },
+    "media_with_text_XGRdej": {
+      "type": "media-with-text",
+      "blocks": {
+        "image_Rgyhmc": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/About-us-2.jpg",
+            "media_custom_liquid": "",
+            "media_caption": "",
+            "media_caption_color": "#676050",
+            "media_width": 45,
+            "media_position": "end",
+            "media_vertical_alignment": "center",
+            "text_position": "place-self-center-start text-start",
+            "icon": "none",
+            "icon_width": 24,
+            "subheading": "LONGEVITY & RESPONSIBILITY",
+            "subheading_color": "#ac894c",
+            "title": "Made for the room. Built for the years ahead.",
+            "place_heading_first": false,
+            "quote": "",
+            "quote_text_color": "",
+            "quote_mark_color": "#c79535",
+            "quote_font_size": 32,
+            "quote_font_size_mobile": 24,
+            "quote_line_height": 145,
+            "content": "<p>Responsibility begins with longevity. Most sofas are made after purchase for one home - supported by documented materials, durable internal construction, and warranty coverage stated in writing.</p>",
+            "attribution_name": "",
+            "attribution_role": "",
+            "attribution_name_color": "",
+            "attribution_role_color": "",
+            "bullet_icon_width": 8,
+            "show_list_dividers": false,
+            "list_divider_color": "#d8d0bf",
+            "list_divider_width": 1,
+            "list_item_spacing": 20,
+            "link_text": "Materials & Construction →",
+            "link_url": "shopify://pages/quality-and-craftsmanship",
+            "button_style": "underline",
+            "button_background": "",
+            "button_text_color": "",
+            "button_border_color": "",
+            "button_border_width": 0,
+            "button_underline_color": "#ac894c",
+            "link_text_2": "",
+            "link_url_2": "#",
+            "button_2_style": "underline",
+            "button_2_background": "",
+            "button_2_text_color": "",
+            "button_2_border_color": "",
+            "button_2_border_width": 0,
+            "button_2_underline_color": "#ffffff",
+            "bottom_text": "",
+            "bottom_text_color": "#ffffff",
+            "background": "#f3eee1",
+            "background_gradient": "",
+            "text_color": "{{ shop.brand.colors.primary[0].foreground }}",
+            "text_gradient": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_Rgyhmc"
+      ],
+      "custom_css": [
+        ".section-full {background-color: #f3eee1; padding-top: 10px; padding-bottom: 0 !important;}",
+        "img {border-radius: 10px;}",
+        "@media (max-width: 768px) {.section-full {padding-top: 0; padding-bottom: 0px !important; } .media-with-text__content {padding-left: 0 !important; }}",
+        "@media screen and (min-width: 768px) {.media-with-text__content {padding-inline-start: 0; }}"
+      ],
+      "settings": {
+        "css_class": "about-page-craft-and-sustain",
+        "alternate_media_position": false,
+        "spacing": "small",
+        "full_width": false,
+        "mobile_full_width": false,
+        "content_spacing": 8,
+        "content_spacing_mobile": 8,
+        "button_spacing": 24,
+        "button_spacing_mobile": 24,
+        "action_spacing_adjustment": 12,
+        "action_spacing_adjustment_mobile": 8,
+        "mobile_media_position": "below",
+        "media_ratio": "3/2",
+        "mobile_media_ratio": "",
+        "media_scale": 100
+      }
+    },
+    "flexible_impact_grid_YiYRkh": {
+      "type": "flexible-impact-grid",
+      "blocks": {
+        "item_4btPGP": {
+          "type": "item",
+          "settings": {
+            "label": "Made After You Order",
+            "value": "",
+            "highlight_value": false,
+            "description": "<p>Most sofas enter production only after purchase, to the selected specification.</p>",
+            "footer": "",
+            "animate_value": false,
+            "animation_duration": 2
+          }
+        },
+        "item_JwxEBA": {
+          "type": "item",
+          "settings": {
+            "label": "A Certified Foundation",
+            "value": "",
+            "highlight_value": false,
+            "description": "<p>Current collection specifications identify FSC®-certified kiln-dried hardwood frames.</p>",
+            "footer": "",
+            "animate_value": false,
+            "animation_duration": 2
+          }
+        },
+        "item_XU8xpp": {
+          "type": "item",
+          "settings": {
+            "label": "Selected, Tested Fabrics",
+            "value": "",
+            "highlight_value": false,
+            "description": "<p>OEKO-TEX® STANDARD 100 applies to the specific upholstery articles identified.</p>",
+            "footer": "",
+            "animate_value": false,
+            "animation_duration": 2
+          }
+        },
+        "item_6czgzJ": {
+          "type": "item",
+          "settings": {
+            "label": "Built for Continued Use",
+            "value": "",
+            "highlight_value": false,
+            "description": "<p>Durable support layers plus written 10-year frame and two-year cover-and-foam coverage.</p>",
+            "footer": "",
+            "animate_value": false,
+            "animation_duration": 2
+          }
+        }
+      },
+      "block_order": [
+        "item_4btPGP",
+        "item_JwxEBA",
+        "item_XU8xpp",
+        "item_6czgzJ"
+      ],
+      "custom_css": [
+        ".section-full {padding-top: 00px; padding-bottom: 0px !important;}",
+        "@media (max-width: 768px) {.section-full {padding-top: 30px; padding-bottom: 30px !important; }}"
+      ],
+      "name": "Flexible impact grid",
+      "settings": {
+        "layout_style": "editorial",
+        "columns_desktop": 4,
+        "stack_mobile": true,
+        "columns_mobile": "1",
+        "text_alignment": "start",
+        "card_min_height": 0,
+        "show_top_line": true,
+        "show_bottom_line": false,
+        "bottom_line_style": "floating",
+        "floating_bottom_line_spacing": 80,
+        "show_description_line_mobile": true,
+        "show_vertical_lines": true,
+        "show_row_lines": true,
+        "line_width": 1,
+        "color_style": "custom",
+        "background": "#f3eee1",
+        "text_color": "#272727",
+        "muted_text_color": "#272727",
+        "accent_color": "#ac894c",
+        "line_color": "#ddd5c2",
+        "typography_scale": 80,
+        "uppercase_labels": true,
+        "label_font_weight": "700",
+        "label_letter_spacing": 14,
+        "body_line_height": 150,
+        "uppercase_footer": true,
+        "footer_letter_spacing": 14,
+        "spacing_scale": 100,
+        "padding_top": 12,
+        "padding_bottom": 12,
+        "padding_top_mobile": 24,
+        "padding_bottom_mobile": 24,
+        "item_padding_vertical_mobile": 32,
+        "item_padding_horizontal_mobile": 18
+      }
+    },
+    "rich_text_GdbDf8": {
+      "type": "rich-text",
+      "blocks": {
+        "richtext_tKgnpd": {
+          "type": "richtext",
+          "settings": {
+            "css_class": "",
+            "content": "<p>Certification statements apply only where identified for the selected collection, component, or material. Construction details vary by model. Written warranty terms and exclusions apply.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "richtext_tKgnpd"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "@media (max-width: 768px) {.section-full {padding-top: 10px; padding-bottom: 10px !important; }}"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "content_width": "large",
+        "text_position": "center",
+        "background": "#f3eee1",
+        "background_gradient": "",
+        "text_color": "#3a362e",
+        "enable_side_space": false
+      }
+    },
+    "collection_list_about_page_WGeCKH": {
+      "type": "collection-list-about-page",
+      "blocks": {
+        "custom_block_QtCk9U": {
+          "type": "custom_block",
+          "settings": {
+            "title": "Full Customization",
+            "description": "Every sofa is tailored to your exact preferences — choose your upholstery options and colors, size and features for a piece that fits perfectly into your life.",
+            "url": "",
+            "text_color": "#000000",
+            "overlay_color": "#eeeae4",
+            "overlay_opacity": 100,
+            "quoute_color": "#ac894c",
+            "quoute_opacity": 50
+          }
+        },
+        "custom_block_BVMgzg": {
+          "type": "custom_block",
+          "settings": {
+            "title": "High-quality certified materials",
+            "description": "We source only premium, certified materials to ensure lasting comfort, durability, and sustainability in every sofa we craft.",
+            "url": "",
+            "text_color": "#000000",
+            "overlay_color": "#eeeae4",
+            "overlay_opacity": 100,
+            "quoute_color": "#ac894c",
+            "quoute_opacity": 50
+          }
+        },
+        "custom_block_ijBRj9": {
+          "type": "custom_block",
+          "disabled": true,
+          "settings": {
+            "title": "No middleman. Direct from Our Factory",
+            "description": "No middlemen, no extra costs — just honest pricing for high-quality sofas delivered straight to your door.",
+            "url": "",
+            "text_color": "#ffffff",
+            "overlay_color": "#272727",
+            "overlay_opacity": 100,
+            "quoute_color": "#ffffff",
+            "quoute_opacity": 34
+          }
+        },
+        "custom_block_43y8mc": {
+          "type": "custom_block",
+          "settings": {
+            "title": "Personal Support, Every Step",
+            "description": "Real people, real answers — Personal guidance, from first question to final delivery.",
+            "url": "",
+            "text_color": "#000000",
+            "overlay_color": "#eeeae4",
+            "overlay_opacity": 100,
+            "quoute_color": "#ac894c",
+            "quoute_opacity": 50
+          }
+        },
+        "custom_block_fxFEgc": {
+          "type": "custom_block",
+          "settings": {
+            "title": "Crafted to Last. Kind to the Planet.",
+            "description": "Sustainable practices meet timeless craftsmanship. We build with care — using durable materials and sustainable methods.",
+            "url": "",
+            "text_color": "#000000",
+            "overlay_color": "#eeeae4",
+            "overlay_opacity": 100,
+            "quoute_color": "#ac894c",
+            "quoute_opacity": 50
+          }
+        }
+      },
+      "block_order": [
+        "custom_block_QtCk9U",
+        "custom_block_BVMgzg",
+        "custom_block_ijBRj9",
+        "custom_block_43y8mc",
+        "custom_block_fxFEgc"
+      ],
+      "custom_css": [
+        ".section-full {padding-top: 80px; padding-bottom: 80px !important;}",
+        "@media (max-width: 768px) {.section-full {padding-top: 50px !important; padding-bottom: 50px !important; }}"
+      ],
+      "settings": {
+        "use_custom_blocks": true,
+        "css_class": "",
+        "styled_slider": false,
+        "full_width": true,
+        "stack_collections": false,
+        "collections_per_row_mobile": "1",
+        "collections_per_row": 4,
+        "show_progress_bar": true,
+        "subheading": "We strive to make your sofa purchase relaxed and reassuring.",
+        "title": "Feel Good About Your Sofa",
+        "heading_first": true,
+        "content": "<p>Hassle-Free Delivery & Assembly</p>",
+        "link_url": "",
+        "link_text": "",
+        "background": "#ffffff",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": ""
+      }
+    },
+    "timeline_AJAhiX": {
+      "type": "timeline",
+      "blocks": {
+        "slide_GypWfd": {
+          "type": "slide",
+          "name": "Inspiration",
+          "settings": {
+            "image": "shopify://shop_images/Check_q4.jpg",
+            "navigation_label": "Inspection",
+            "subheading": "FINAL INSPECTION",
+            "subheading_color": "#ac894c",
+            "title": "One sofa. One final sign‑off.",
+            "content": "<p>Premium Sofas Product Operations test-assembles each finished sofa in the U.S. and checks it against the specification that began it.</p>",
+            "custom_liquid": "<style>\n  .ps-inspection-card,\n  .ps-inspection-card * {\n    box-sizing: border-box;\n  }\n\n  /*\n   * Verhindert zusätzliche Abstände durch globale\n   * Theme-Regeln wie .prose * + div oder .prose h3.\n   */\n  .ps-inspection-card {\n    margin: 0 !important;\n  }\n\n  .ps-inspection-card :where(\n    div,\n    p,\n    h3,\n    dl,\n    dt,\n    dd\n  ) {\n    margin-block-start: 0 !important;\n    margin-block-end: 0 !important;\n  }\n\n  .ps-inspection-card {\n    --inspection-accent: #AC894C;\n    --inspection-accent-line: #AC894C;\n    --inspection-text: #1f1e1a;\n    --inspection-muted: #686256;\n    --inspection-border: #ded7c8;\n    --inspection-badge: #f1eadc;\n    --inspection-background: #ffffff;\n\n    width: 100%;\n    max-width: 100%;\n    padding: clamp(24px, 2vw, 36px);\n    overflow: hidden;\n    color: var(--inspection-text);\n    background: var(--inspection-background);\n    border: 1px solid var(--inspection-border);\n    border-top: 3px solid var(--inspection-accent-line);\n    border-radius: 20px;\n    box-shadow: 0 8px 24px rgb(31 30 26 / 4%);\n    font-family: var(--text-font-family, sans-serif);\n    text-align: start;\n  }\n\n  .ps-inspection-card__header {\n    display: grid;\n    grid-template-areas: \"introduction stamp\";\n    grid-template-columns: minmax(0, 1fr) auto;\n    align-items: start;\n    gap: 18px;\n    padding-bottom: 20px;\n    border-bottom: 1px solid var(--inspection-border);\n  }\n\n  .ps-inspection-card__introduction {\n    grid-area: introduction;\n    min-width: 0;\n  }\n\n  .ps-inspection-card__eyebrow {\n    margin: 0 0 9px !important;\n    color: var(--inspection-accent);\n    font-family: var(--text-font-family, sans-serif);\n    font-size: 11px;\n    font-style: normal;\n    font-weight: 700;\n    letter-spacing: 0.15em;\n    line-height: 1.3;\n    text-align: start;\n    text-transform: uppercase;\n  }\n\n  .ps-inspection-card__title {\n    margin: 0 !important;\n    color: var(--inspection-text);\n    font-family: var(\n      --heading-font-family,\n      var(--text-font-family, sans-serif)\n    );\n    font-size: clamp(22px, 1.6vw, 28px);\n    font-style: normal;\n    font-weight: var(--heading-font-weight, 700);\n    letter-spacing: normal;\n    line-height: 1.15;\n    text-align: start;\n  }\n\n  .ps-inspection-card__stamp {\n    grid-area: stamp;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    min-height: 30px;\n    padding: 10px 15px;\n    color: var(--inspection-accent);\n    background: transparent;\n    border: 2px solid var(--inspection-accent);\n    border-radius: 6px;\n    font-family: var(--text-font-family, sans-serif);\n    font-size: 10px;\n    font-style: normal;\n    font-weight: 700;\n    letter-spacing: 0.17em;\n    line-height: 1;\n    text-align: center;\n    text-transform: uppercase;\n    white-space: nowrap;\n    transform: rotate(3deg);\n  }\n\n  .ps-inspection-card__list {\n    display: block;\n    width: 100%;\n    margin: 0 !important;\n  }\n\n  .ps-inspection-card__row {\n    display: grid;\n    grid-template-columns:\n      minmax(125px, 0.7fr)\n      minmax(0, 1.65fr)\n      auto;\n    align-items: center;\n    gap: clamp(12px, 1.2vw, 20px);\n    min-width: 0;\n    padding-block: clamp(15px, 1.25vw, 18px);\n    border-bottom: 1px solid var(--inspection-border);\n  }\n\n  .ps-inspection-card__row:last-child {\n    padding-bottom: 0;\n    border-bottom: 0;\n  }\n\n  .ps-inspection-card__label {\n    min-width: 0;\n    margin: 0 !important;\n    color: var(--inspection-muted);\n    font-family: var(--text-font-family, sans-serif);\n    font-size: 11px;\n    font-style: normal;\n    font-weight: 700;\n    letter-spacing: 0.13em;\n    line-height: 1.3;\n    text-align: start;\n    text-transform: uppercase;\n  }\n\n  .ps-inspection-card__value {\n    min-width: 0;\n    margin: 0 !important;\n    color: var(--inspection-text);\n    font-family: var(--text-font-family, sans-serif);\n    font-size: clamp(15px, 1vw, 17px);\n    font-style: normal;\n    font-weight: var(--text-font-weight, 400);\n    letter-spacing: normal;\n    line-height: 1.3;\n    text-align: start;\n    overflow-wrap: anywhere;\n  }\n\n  /*\n   * Desktop: horizontal und vertikal zentriert.\n   */\n  .ps-inspection-card__status {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    min-width: 0;\n    margin: 0 !important;\n    padding: 7px 13px;\n    color: var(--inspection-accent);\n    background: var(--inspection-badge);\n    border-radius: 999px;\n    font-family: var(--text-font-family, sans-serif);\n    font-size: 10px;\n    font-style: normal;\n    font-weight: 700;\n    letter-spacing: 0.1em;\n    line-height: 1.1;\n    text-align: center;\n    text-transform: uppercase;\n    white-space: nowrap;\n  }\n\n  @media screen and (max-width: 699px) {\n    .ps-inspection-card {\n      height: auto;\n      padding: 18px 16px 20px;\n      overflow: visible;\n      border-radius: 18px;\n    }\n\n    .ps-inspection-card__header {\n      grid-template-areas:\n        \"stamp\"\n        \"introduction\";\n      grid-template-columns: minmax(0, 1fr);\n      gap: 14px;\n      padding-bottom: 16px;\n    }\n\n    .ps-inspection-card__stamp {\n      justify-self: start;\n      min-height: 30px;\n      padding: 10px 14px;\n      font-size: 10px;\n    }\n\n    .ps-inspection-card__eyebrow {\n      margin-bottom: 9px !important;\n      font-size: 11px;\n      line-height: 1.3;\n    }\n\n    .ps-inspection-card__title {\n      font-size: clamp(20px, 5.5vw, 24px);\n      line-height: 1.15;\n    }\n\n    .ps-inspection-card__row {\n      grid-template-columns: minmax(0, 1fr);\n      gap: 6px;\n      padding-block: 14px;\n    }\n\n    .ps-inspection-card__row:last-child {\n      padding-bottom: 12px;\n    }\n\n    .ps-inspection-card__label {\n      font-size: 11px;\n      line-height: 1.3;\n    }\n\n    .ps-inspection-card__value {\n      font-size: 16px;\n      line-height: 1.3;\n    }\n\n    /*\n     * Mobil: linksbündig und vertikal mittig.\n     */\n    .ps-inspection-card__status {\n      display: flex;\n      align-items: center;\n      justify-content: flex-start;\n      width: 100%;\n      min-height: 30px;\n      padding: 10px 14px;\n      font-size: 10px;\n      line-height: 1.1;\n      text-align: start;\n      white-space: normal;\n    }\n  }\n</style>\n\n<div class=\"ps-inspection-card\">\n  <div class=\"ps-inspection-card__header\">\n    <div class=\"ps-inspection-card__introduction\">\n      <p class=\"ps-inspection-card__eyebrow\">\n        Final Inspection Record\n      </p>\n\n      <h3 class=\"ps-inspection-card__title\">\n        BULLHOFF · Los Angeles LG\n      </h3>\n    </div>\n\n    <div class=\"ps-inspection-card__stamp\">\n      Released\n    </div>\n  </div>\n\n  <dl class=\"ps-inspection-card__list\">\n    <div class=\"ps-inspection-card__row\">\n      <dt class=\"ps-inspection-card__label\">\n        Configuration\n      </dt>\n\n      <dd class=\"ps-inspection-card__value\">\n        Six-piece left-facing U-chaise\n      </dd>\n\n      <dd class=\"ps-inspection-card__status\">\n        Matched\n      </dd>\n    </div>\n\n    <div class=\"ps-inspection-card__row\">\n      <dt class=\"ps-inspection-card__label\">\n        Dimension\n      </dt>\n\n      <dd class=\"ps-inspection-card__value\">\n        115 x 173 x 73 in\n      </dd>\n\n      <dd class=\"ps-inspection-card__status\">\n        WITHIN TOLERANCE\n      </dd>\n    </div>\n\n    <div class=\"ps-inspection-card__row\">\n      <dt class=\"ps-inspection-card__label\">\n        Upholstery\n      </dt>\n\n      <dd class=\"ps-inspection-card__value\">\n        Buffalo Full Leather · Nougat\n      </dd>\n\n      <dd class=\"ps-inspection-card__status\">\n        Passed\n      </dd>\n    </div>\n\n    <div class=\"ps-inspection-card__row\">\n      <dt class=\"ps-inspection-card__label\">\n        Functions\n      </dt>\n\n      <dd class=\"ps-inspection-card__value\">\n        Recliners · Sleeper · Lighting\n      </dd>\n\n      <dd class=\"ps-inspection-card__status\">\n        Tested\n      </dd>\n    </div>\n  </dl>\n</div>"
+          }
+        },
+        "slide_tAf6LP": {
+          "type": "slide",
+          "name": "Arrival",
+          "settings": {
+            "image": "shopify://shop_images/Timeline-2.jpg",
+            "navigation_label": "ARRIVAL",
+            "subheading": "Arrival",
+            "subheading_color": "#ac894c",
+            "title": "A space becomes yours.",
+            "content": "<p>There’s something magical about delivery day, when comfort becomes part of your space.</p><p>The day your sofa arrives is more than just a delivery, it’s a quiet milestone. Maybe you’ve just moved in, maybe you’re refreshing a room. Either way, the moment your new piece settles into place, something shifts. The space begins to reflect you. It’s not just furniture — it’s the foundation for what’s next.</p>",
+            "custom_liquid": ""
+          }
+        },
+        "slide_bdGffe": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "navigation_label": "label",
+            "subheading": "Subheading",
+            "subheading_color": "",
+            "title": "Heading",
+            "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>",
+            "custom_liquid": ""
+          }
+        },
+        "slide_ewWP8k": {
+          "type": "slide",
+          "name": "Living",
+          "settings": {
+            "image": "shopify://shop_images/Elegant-Woman-Sofa-3b.jpg",
+            "navigation_label": "Living",
+            "subheading": "LIVING",
+            "subheading_color": "#ac894c",
+            "title": "Everyday – Where your life happens.",
+            "content": "<p>From late-night reading, lazy mornings, to Sunday lounging — comfort isn’t occasional. It’s essential.</p><p>This is where memories settle in. Where cushions take your shape and fabrics grow familiar. <br/><br/><strong>BULLHOFF </strong>sofas are built for rhythm, for rest, for real life — with materials that last, support that stays, and style that welcomes you back, every single day.</p>",
+            "custom_liquid": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_GypWfd",
+        "slide_tAf6LP",
+        "slide_bdGffe",
+        "slide_ewWP8k"
+      ],
+      "custom_css": [
+        ".section-full {padding-top: 60px; padding-bottom: 00px !important;}",
+        "@media (max-width: 768px) {.section-full {padding-top: 50px; padding-bottom: 50px !important; } p {margin-bottom: 20px !important; }}",
+        "@media screen and (min-width: 1000px) {.media-with-text__content {padding-inline-end: 0; }}"
+      ],
+      "settings": {
+        "full_width": true,
+        "image_ratio": "",
+        "background": "#ffffff",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "rich_text_ace8XP": {
+      "type": "rich-text",
+      "blocks": {
+        "subheading_dBxXNE": {
+          "type": "subheading",
+          "settings": {
+            "css_class": "A Considered Decision Starts With the Material",
+            "text": "IN REAL HOMES",
+            "subheading_color": "#ac894c"
+          }
+        },
+        "heading_4ffhEK": {
+          "type": "heading",
+          "settings": {
+            "css_class": "",
+            "text": "The sofa after delivery.",
+            "heading_tag": "h1",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "liquid_gXePkT": {
+          "type": "liquid",
+          "settings": {
+            "css_class": "",
+            "liquid": "{%- liquid\n  assign body_text = 'See how each sofa comes to life in the space it was made for.'\n\n  assign link_text = 'SEE CUSTOMER HOMES'\n  assign link_url = '/pages/customer-reviews'\n\n  assign body_text_color = '#4A443B'\n  assign link_text_color = '#191814'\n  assign underline_color = '#C49338'\n  assign underline_width = 2\n-%}\n\n<style>\n  #custom-text-link-{{ section.id }} {\n    width: 100%;\n    grid-template-columns: minmax(0, 1fr) auto;\n    align-items: center;\n    column-gap: var(--spacing-12);\n    display: grid;\n  }\n\n  #custom-text-link-{{ section.id }}\n  .custom-text-link__text {\n    max-width: 60ch;\n    margin: 0 !important;\n    color: {{ body_text_color }};\n    font-family: var(--text-font-family);\n    font-size: var(--text-base);\n    font-style: var(--text-font-style);\n    font-weight: var(--text-font-weight);\n    line-height: 1.55;\n  }\n\n  #custom-text-link-{{ section.id }}\n  .custom-text-link__link {\n    width: fit-content;\n    margin: 0 !important;\n    padding-block-end: var(--spacing-1-5);\n    justify-self: end;\n    align-items: center;\n    gap: var(--spacing-2);\n    display: inline-flex;\n    color: {{ link_text_color }} !important;\n    background-color: transparent;\n    background-image: linear-gradient(\n      to right,\n      {{ underline_color }},\n      {{ underline_color }}\n    );\n    background-position: 0 100%;\n    background-repeat: no-repeat;\n    background-size: 100% {{ underline_width }}px;\n    font-family: var(--text-font-family);\n    font-size: var(--text-sm);\n    font-style: normal;\n    font-weight: 700;\n    letter-spacing: 0.12em;\n    line-height: 1.5;\n    text-align: start;\n    text-decoration: none !important;\n    text-transform: uppercase;\n    white-space: nowrap;\n    transition: background-size 0.3s ease-in-out;\n  }\n\n  #custom-text-link-{{ section.id }}\n  .custom-text-link__arrow {\n    font-size: 1.15em;\n    font-weight: var(--text-font-weight);\n    letter-spacing: 0;\n    line-height: 1;\n  }\n\n  @media screen and (pointer: fine) {\n    #custom-text-link-{{ section.id }}\n    .custom-text-link__link:hover {\n      background-size: 0 {{ underline_width }}px;\n    }\n  }\n\n  @media screen and (max-width: 699px) {\n    #custom-text-link-{{ section.id }} {\n      grid-template-columns: minmax(0, 1fr);\n      row-gap: var(--spacing-10);\n    }\n\n    #custom-text-link-{{ section.id }}\n    .custom-text-link__link {\n      justify-self: start;\n    }\n  }\n@media screen and (min-width: 700px) {\n  #custom-text-link-{{ section.id }} {\n    width: var(--container-inner-width, 100%);\n    max-width: none;\n  }\n\n  #custom-text-link-{{ section.id }}\n  .custom-text-link__link {\n    margin-inline-start: auto !important;\n    justify-self: end;\n  }\n}\n</style>\n\n<div id=\"custom-text-link-{{ section.id }}\">\n  {%- if body_text != blank -%}\n    <p class=\"custom-text-link__text\">\n      {{- body_text | escape -}}\n    </p>\n  {%- endif -%}\n\n  {%- if link_text != blank -%}\n    <a\n      href=\"{{ link_url | default: '#' }}\"\n      class=\"custom-text-link__link\"\n    >\n      <span>{{ link_text | escape }}</span>\n\n      <span\n        class=\"custom-text-link__arrow\"\n        aria-hidden=\"true\"\n      >\n        →\n      </span>\n    </a>\n  {%- endif -%}\n</div>"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_dBxXNE",
+        "heading_4ffhEK",
+        "liquid_gXePkT"
+      ],
+      "custom_css": [
+        ".section-full {padding-top: 80px; padding-bottom: 20px;}",
+        "@media (max-width: 768px) {.section-full {padding-top: 30px; padding-bottom: 30px !important; }}"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "content_width": "medium",
+        "text_position": "start",
+        "background": "#ffffff",
+        "background_gradient": "",
+        "text_color": "",
+        "enable_side_space": false
+      }
+    },
+    "multi_column_PUBR7e": {
+      "type": "multi-column",
+      "blocks": {
+        "item_8ExVVE": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-38.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "Parker, Nevada",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles:</strong> Statement, Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://collections/los-angeles-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_BhgVB4": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LV-1.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "RJ, Texas",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Las Vegas:</strong> Statement, Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://collections/las-vegas-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_Qj8ajW": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-CH-36.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "Michal, New Hampshire",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Chicago:</strong> Statement, Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://collections/chicago-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_cCLnfh": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-8.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "James, Utah",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles</strong> <strong>LG:</strong> Statement. Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://products/oversized-leather-sectional-los-angeles-large",
+            "link_url_dynamic": "",
+            "link_text": "",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_Gph4tb": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-36.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@KO (NM)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Recliner I Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://collections/los-angeles-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_MGpjcC": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Custom-LV-28.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@Reese B. (TX)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Las Vegas </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://collections/las-vegas-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover Las Vegas ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_C3dCYm": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Special-Custom-CA-1.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@Carter A. (NC)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>California</strong> I Leather I Custom-Sized</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://collections/california-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover California➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_nhyh7c": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-19.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@Chloe N. (PA)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles</strong> I Recliner I Custom-Sized</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://collections/los-angeles-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_DEX3jk": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Custom-NY-32.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@Grace A. (NC)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>New York </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://collections/new-york-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover New York ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_9xzc3U": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-7.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@Zoey D. (NC)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles LG</strong> I Statement I Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_LdGyUw": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Custom-LV-33.jpg",
+            "image_dynamic": "",
+            "column_size": "3",
+            "eyebrow": "",
+            "title": "@Avery F. (TX)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Las Vegas </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "#",
+            "link_url_dynamic": "",
+            "link_text": "",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_ccAq8y": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/CG-LA-1.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@Olivia S. (VA)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_MizKrh": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-3b.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@Brian J. (MA)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p>Los Angeles I Statement I Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_9qz9pz": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Custom-LV-29.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@Skyler K. (WA)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Las Vegas </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://collections/las-vegas-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover Las Vegas ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_FtYLJN": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-6.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@Chloe N. (PA)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles</strong> I Recliner I Custom-Sized</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://collections/los-angeles-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_PifVg4": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-5.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@JJ. (NY)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_pp98Qq": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA3-29.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@Audrey O. (TN)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://collections/los-angeles-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_VcFMcX": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Custom-NewJersey-1.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@Daniel O. (CA)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>New Jersey </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://collections/new-jersey-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover New Jersey ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_prNdVn": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Custom-CAL-30.jpg",
+            "image_dynamic": "",
+            "column_size": "3",
+            "eyebrow": "",
+            "title": "@Evelyn T. (NJ)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>California </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "#",
+            "link_url_dynamic": "",
+            "link_text": "",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_YhPCrq": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Custom-CAL-33.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@Hazel I. (MS)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>California </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://collections/california-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover California➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_eXeKKX": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Custom-CH-35.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@Abigail T. (NC)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Chicago </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://collections/chicago-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover Chicago ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_ai8i3q": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/CG-LA-4.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@Henry N. (ND)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_LiG7qC": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Custom-NY-34.jpg",
+            "image_dynamic": "",
+            "column_size": "3",
+            "eyebrow": "",
+            "title": "@Benjamin U. (DE)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>New York </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://collections/new-york-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover New York ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_CxtmP9": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-10.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@Mia K. (AL)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_EkkGNm": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA3-27.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@Michael K. (NY)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Statement I Fabric+Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://products/leather-sectional-couch-los-angeles-iii-lg",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_pKyJwC": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-39.jpg",
+            "image_dynamic": "",
+            "column_size": "3",
+            "eyebrow": "",
+            "title": "@Samuel U. (PA)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Statement I Fabric</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "#",
+            "link_url_dynamic": "",
+            "link_text": "",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_ayxiMK": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Custom-2-LA_38b56f7f-0baa-41e6-a93d-cd7f196d76df.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@Lisa R. (NY)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles</strong> I Statement I Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_4VMgLJ": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA3-11.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@Tomas S. (TX)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles L</strong> I Statement I Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://products/leather-sectional-couch-los-angeles-iii-lg",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_a4myg9": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/CG-LA-3.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@Tracy U. (VZ)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles</strong> I Statement I Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_EBeVUM": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/CG-LA-2.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@Joseph P. (TX)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles</strong> I Statement I Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://products/leather-sectional-sofa-l-shape-los-angeles-ii",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_e6tf8A": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/CG-LA-1.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@Olivia S. (VA)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_pmWiq9": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/CG-LA-5.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@Gina M. (RI)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles</strong> I Statement I Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://products/leather-sectional-sofa-l-shape-los-angeles-ii",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_BBc67U": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-9.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@Joe G. (MD)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Leather I Custom-Sized</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_7Eb7wP": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Custom-CAL-32.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@Harper E. (MT)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>California </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://collections/california-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover California➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_X4wEBY": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-37_199fe276-fd64-4220-8796-fce40d5c48b4.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@Scarlett C. (NV)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Recliner I Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://products/leather-sectional-sofa-los-angeles",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_bXEMy9": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA3-27.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@Michael K. (NY)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Los Angeles </strong>I Statement I Fabric+Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://products/leather-sectional-couch-los-angeles-iii-lg",
+            "link_url_dynamic": "",
+            "link_text": "Discover Los Angeles ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_FpGaiN": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Custom-LV-35.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@Jordan P. (AZ)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>Las Vegas </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://collections/las-vegas-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover Las Vegas ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        },
+        "item_CCmrkq": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Custom-NY-35.jpg",
+            "image_dynamic": "",
+            "column_size": "4",
+            "eyebrow": "",
+            "title": "@Antonio V. (FL)",
+            "title_dynamic": "",
+            "heading_tag": "h5",
+            "content": "<p><strong>New York </strong>I Statement I Leather</p>",
+            "content_dynamic": "",
+            "custom_html": "",
+            "link_url": "shopify://collections/las-vegas-sofa-collection-bullhoff",
+            "link_url_dynamic": "",
+            "link_text": "Discover Las Vegas ➝",
+            "link_style": "button",
+            "whole_block_link": false,
+            "btn_background": "#f1e4af",
+            "btn_text_color": "#272727"
+          }
+        }
+      },
+      "block_order": [
+        "item_8ExVVE",
+        "item_BhgVB4",
+        "item_Qj8ajW",
+        "item_cCLnfh",
+        "item_Gph4tb",
+        "item_MGpjcC",
+        "item_C3dCYm",
+        "item_nhyh7c",
+        "item_DEX3jk",
+        "item_9xzc3U",
+        "item_LdGyUw",
+        "item_ccAq8y",
+        "item_MizKrh",
+        "item_9qz9pz",
+        "item_FtYLJN",
+        "item_PifVg4",
+        "item_pp98Qq",
+        "item_VcFMcX",
+        "item_prNdVn",
+        "item_YhPCrq",
+        "item_eXeKKX",
+        "item_ai8i3q",
+        "item_LiG7qC",
+        "item_CxtmP9",
+        "item_EkkGNm",
+        "item_pKyJwC",
+        "item_ayxiMK",
+        "item_4VMgLJ",
+        "item_a4myg9",
+        "item_EBeVUM",
+        "item_e6tf8A",
+        "item_pmWiq9",
+        "item_BBc67U",
+        "item_7Eb7wP",
+        "item_X4wEBY",
+        "item_bXEMy9",
+        "item_FpGaiN",
+        "item_CCmrkq"
+      ],
+      "custom_css": [
+        ".section-full {padding-top: 20px !important; padding-bottom: 80px !important;}",
+        "@media (max-width: 768px) {.section-full {padding-top: 50px; padding-bottom: 50px !important; }}"
+      ],
+      "settings": {
+        "css_class": "customer-reviews-columns",
+        "full_width": true,
+        "layout_style": "standard",
+        "enable_slides_autoplay": false,
+        "stack_on_mobile": true,
+        "sliding_on_desktop": false,
+        "gap": "medium",
+        "text_alignment": "start",
+        "subheading": "",
+        "subheading_color": "",
+        "title": "",
+        "content": "",
+        "card_columns_desktop": "3",
+        "card_columns_mobile": "1",
+        "card_padding": 40,
+        "card_padding_mobile": 24,
+        "card_element_spacing": 4,
+        "custom_html_top_spacing": 20,
+        "card_background": "#f5f1e8",
+        "card_border_color": "#d8d0bf",
+        "card_border_width": 1,
+        "card_border_radius": 2,
+        "card_eyebrow_color": "#946b19",
+        "card_divider_color": "#d8d0bf",
+        "card_divider_width": 1,
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "desktop_slides_per_view": ""
+      }
+    },
+    "custom_liquid_pLxmjF": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "Custom Liquid",
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false,
+        "liquid": "{%- liquid\n  assign card_background = '#F7F3EA'\n  assign card_text_color = '#272727'\n  assign author_color = '#6D675D'\n  assign accent_color = '#AC894C'\n\n  assign quote_text = 'It took a while to get my couch, but it was worth the wait. It is absolutely stunning.'\n  assign author_name = 'SILVIA B.'\n  assign author_location = 'UNITED STATES'\n-%}\n\n<style>\n  #testimonial-callout-{{ section.id }},\n  #testimonial-callout-{{ section.id }} * {\n    box-sizing: border-box;\n  }\n\n  /*\n   * Richtet die linke Kante am gemeinsamen\n   * Content-Raster des Themes aus.\n   */\n  #testimonial-callout-{{ section.id }} {\n    --testimonial-background: {{ card_background }};\n    --testimonial-text: {{ card_text_color }};\n    --testimonial-author: {{ author_color }};\n    --testimonial-accent: {{ accent_color }};\n\n    width: min(\n      var(--container-max-width, 100%),\n      calc(\n        100vw\n        - var(--scrollbar-width, 0px)\n        - var(--container-gutter, 20px) * 2\n      )\n    );\n    max-width: 100%;\n    margin-inline: auto;\n    text-align: start;\n  }\n\n  /*\n   * Die Card wird nur so breit wie ihr Inhalt\n   * und nicht über die gesamte Containerbreite gestreckt.\n   */\n  #testimonial-callout-{{ section.id }}\n  .testimonial-callout__card {\n    display: inline-block;\n    width: fit-content;\n    max-width: min(100%, 48rem);\n    margin: 0 !important;\n    padding: 26px 48px;\n    overflow: hidden;\n    color: var(--testimonial-text);\n    background: var(--testimonial-background);\n    border: 0;\n    border-inline-start: 4px solid var(--testimonial-accent);\n    border-radius: 0 28px 28px 0;\n    quotes: none;\n    text-align: start;\n  }\n\n  /*\n   * Entfernt mögliche automatische Anführungszeichen\n   * des Themes.\n   */\n  #testimonial-callout-{{ section.id }}\n  .testimonial-callout__card::before,\n  #testimonial-callout-{{ section.id }}\n  .testimonial-callout__card::after {\n    content: none;\n  }\n\n  /*\n   * Desktop: Body-Font des Themes mit der\n   * größeren Textgröße var(--text-xlg).\n   */\n  #testimonial-callout-{{ section.id }}\n  .testimonial-callout__quote {\n    width: fit-content;\n    max-width: 54ch;\n    margin: 0 !important;\n    color: var(--testimonial-text);\n    font-family: var(--text-font-family);\n    font-size: 20px;\n    font-style: var(--text-font-style);\n    font-weight: var(--text-font-weight);\n    letter-spacing: var(--text-letter-spacing);\n    line-height: 1.6;\n  }\n\n  #testimonial-callout-{{ section.id }}\n  .testimonial-callout__author {\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    gap: 0.45em;\n    width: fit-content;\n    margin: 22px 0 0 !important;\n    color: var(--testimonial-author);\n    font-family: var(--text-font-family);\n    font-size: var(--text-sm);\n    font-style: normal;\n    font-weight: 700;\n    letter-spacing: 0.14em;\n    line-height: 1.4;\n    text-transform: uppercase;\n  }\n\n  #testimonial-callout-{{ section.id }}\n  .testimonial-callout__separator {\n    font-weight: 700;\n  }\n\n  @media screen and (max-width: 699px) {\n    #testimonial-callout-{{ section.id }}\n    .testimonial-callout__card {\n      display: block;\n      width: 100%;\n      max-width: none;\n      padding: 30px 24px 32px;\n      border-radius: 0 24px 24px 0;\n    }\n\n    /*\n     * Mobil: eine Stufe kleiner als auf Desktop.\n     */\n    #testimonial-callout-{{ section.id }}\n    .testimonial-callout__quote {\n      width: auto;\n      max-width: none;\n      font-size: var(--text-lg);\n      line-height: 1.6;\n    }\n\n    #testimonial-callout-{{ section.id }}\n    .testimonial-callout__author {\n      margin-top: 20px !important;\n      font-size: var(--text-sm);\n    }\n  }\n</style>\n\n<div id=\"testimonial-callout-{{ section.id }}\">\n  <blockquote class=\"testimonial-callout__card\">\n    {%- if quote_text != blank -%}\n      <p class=\"testimonial-callout__quote\">\n        “{{ quote_text | escape }}”\n      </p>\n    {%- endif -%}\n\n    {%- if author_name != blank or author_location != blank -%}\n      <footer class=\"testimonial-callout__author\">\n        {%- if author_name != blank -%}\n          <span>{{ author_name | escape }}</span>\n        {%- endif -%}\n\n        {%- if author_name != blank and author_location != blank -%}\n          <span\n            class=\"testimonial-callout__separator\"\n            aria-hidden=\"true\"\n          >\n            ·\n          </span>\n        {%- endif -%}\n\n        {%- if author_location != blank -%}\n          <span>{{ author_location | escape }}</span>\n        {%- endif -%}\n      </footer>\n    {%- endif -%}\n  </blockquote>\n</div>",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "rich_text_ADA7c8": {
+      "type": "rich-text",
+      "blocks": {
+        "subheading_RyecQ3": {
+          "type": "subheading",
+          "settings": {
+            "css_class": "A Considered Decision Starts With the Material",
+            "text": "THE TERMS THAT MATTER",
+            "subheading_color": "#ac894c"
+          }
+        },
+        "heading_bnn73q": {
+          "type": "heading",
+          "settings": {
+            "css_class": "",
+            "text": "Every promise, in writing.",
+            "heading_tag": "h1",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "richtext_fGqn7V": {
+          "type": "richtext",
+          "settings": {
+            "css_class": "",
+            "content": "<p>The practical terms are part of the product.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_RyecQ3",
+        "heading_bnn73q",
+        "richtext_fGqn7V"
+      ],
+      "custom_css": [
+        ".section-full {padding-top: 50px; padding-bottom: 10px;}",
+        "@media (max-width: 768px) {.section-full {padding-top: 50px !important; }}"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "content_width": "small",
+        "text_position": "start",
+        "background": "#F7F4EC",
+        "background_gradient": "",
+        "text_color": "",
+        "enable_side_space": false
+      }
+    },
+    "custom_liquid_FBLrDG": {
+      "type": "custom-liquid",
+      "custom_css": [
+        ".section-full {padding-bottom: 80px !important;}",
+        "@media (max-width: 768px) {.section-full {padding-bottom: 50px !important; }}"
+      ],
+      "name": "Custom Liquid",
+      "settings": {
+        "full_width": true,
+        "remove_vertical_spacing": true,
+        "remove_horizontal_spacing": false,
+        "liquid": "{%- liquid\n  assign heading_color = '#191814'\n  assign text_color = '#4A443B'\n  assign divider_color = '#DDD5C2'\n  assign underline_color = '#AC894C'\n\n  assign row_1_heading = 'WHITE GLOVE DELIVERY'\n  assign row_1_text = 'Free room-of-choice placement, assembly, unpacking, and packaging removal at eligible addresses.'\n  assign row_1_link_text = 'DELIVERY TERMS'\n  assign row_1_link_url = '/pages/delivery'\n\n  assign row_2_heading = '100-DAY HOME TRIAL'\n  assign row_2_text = 'Eligible standard online configurations include 100 days at home; bespoke exclusions apply.'\n  assign row_2_link_text = 'TRIAL TERMS'\n  assign row_2_link_url = '/pages/delivery'\n\n  assign row_3_heading = 'WARRANTY'\n  assign row_3_text = '10-year limited frame warranty; two-year limited cover and foam warranty.'\n  assign row_3_link_text = 'WARRANTY'\n  assign row_3_link_url = '/pages/delivery'\n\n  assign row_4_heading = 'SWATCHES'\n  assign row_4_text = 'Up to three complimentary kits; $3 shipping is credited toward a sofa purchase.'\n  assign row_4_link_text = 'ORDER SWATCHES'\n  assign row_4_link_url = '/pages/free-swatches'\n\n  assign note_text = ''\n-%}\n\n<style>\n #custom-information-table-{{ section.id }}\n.custom-information-table__heading {\n  min-width: 0;\n  margin: 0 !important;\n  color: var(--information-heading-color);\n  font-family: var(--text-font-family);\n  font-size: var(--text-sm);\n  font-style: normal;\n  font-weight: 800 !important;\n  letter-spacing: 0.12em;\n  line-height: 1.35;\n  text-transform: uppercase;\n}\n\n  #custom-information-table-{{ section.id }} {\n    --information-heading-color: {{ heading_color }};\n    --information-text-color: {{ text_color }};\n    --information-divider-color: {{ divider_color }};\n    --information-underline-color: {{ underline_color }};\n\n    width: 95%;\n    margin: 0 !important;\n    border-block-start: 1px solid var(--information-divider-color);\n  }\n\n  /*\n   * Verhindert zusätzliche Abstände durch globale\n   * Theme-Regeln innerhalb von Prose-Containern.\n   */\n  #custom-information-table-{{ section.id }}\n  :where(\n    div,\n    p,\n    a,\n    span\n  ) {\n    margin-block-start: 0 !important;\n    margin-block-end: 0 !important;\n  }\n\n  #custom-information-table-{{ section.id }}\n  .custom-information-table__rows {\n    width: 100%;\n    margin: 0 !important;\n  }\n\n  #custom-information-table-{{ section.id }}\n  .custom-information-table__row {\n    display: grid;\n    grid-template-columns:\n      minmax(180px, 20%)\n      minmax(0, 1fr)\n      minmax(150px, auto);\n    align-items: center;\n    column-gap: clamp(16px, 2vw, 32px);\n    padding-block: clamp(22px, 1.5vw, 30px);\n    margin: 0 !important;\n    border-block-end: 1px solid var(--information-divider-color);\n  }\n\n  #custom-information-table-{{ section.id }}\n  .custom-information-table__heading {\n    min-width: 0;\n    margin: 0 !important;\n    color: var(--information-heading-color);\n    font-family: var(--text-font-family);\n    font-size: var(--text-sm);\n    font-style: normal;\n    font-weight: 700;\n    letter-spacing: 0.12em;\n    line-height: 1.35;\n    text-transform: uppercase;\n  }\n\n  /*\n   * Verwendet automatisch die globale Body-Schriftgröße:\n   * aktuell Desktop 16px und Mobil 15px.\n   */\n  #custom-information-table-{{ section.id }}\n  .custom-information-table__description {\n    min-width: 0;\n    margin: 0 !important;\n    color: var(--information-text-color);\n    font-family: var(--text-font-family);\n    font-size: var(--text-base);\n    font-style: normal;\n    font-weight: var(--text-font-weight);\n    letter-spacing: var(--text-letter-spacing);\n    line-height: 1.4;\n  }\n\n  #custom-information-table-{{ section.id }}\n  .custom-information-table__link {\n    display: inline-flex;\n    align-items: center;\n    justify-self: end;\n    gap: 6px;\n    width: fit-content;\n    max-width: 100%;\n    margin: 0 !important;\n    padding-block-end: 3px;\n    color: var(--information-heading-color) !important;\n    background-image: linear-gradient(\n      to right,\n      var(--information-underline-color),\n      var(--information-underline-color)\n    );\n    background-position: 0 100%;\n    background-repeat: no-repeat;\n    background-size: 100% 1px;\n    font-family: var(--text-font-family);\n    font-size: var(--text-sm);\n    font-style: normal;\n    font-weight: 700;\n    letter-spacing: 0.1em;\n    line-height: 1.3;\n    text-align: start;\n    text-decoration: none !important;\n    text-transform: uppercase;\n    white-space: nowrap;\n    transition: background-size 0.3s ease-in-out;\n  }\n\n  #custom-information-table-{{ section.id }}\n  .custom-information-table__arrow {\n    font-size: 1em;\n    font-weight: 400;\n    line-height: 1;\n  }\n\n  #custom-information-table-{{ section.id }}\n  .custom-information-table__note {\n    margin: 24px 0 0 !important;\n    padding-block-start: 12px;\n    border-block-start: 1px solid var(--information-divider-color);\n    color: var(--information-text-color);\n    font-family: var(--text-font-family);\n    font-size: var(--text-sm);\n    line-height: 1.4;\n  }\n\n  @media screen and (pointer: fine) {\n    #custom-information-table-{{ section.id }}\n    .custom-information-table__link:hover {\n      background-size: 0 1px;\n    }\n  }\n\n  @media screen and (max-width: 999px) and (min-width: 700px) {\n    #custom-information-table-{{ section.id }}\n    .custom-information-table__row {\n      grid-template-columns:\n        minmax(150px, 24%)\n        minmax(0, 1fr)\n        auto;\n      column-gap: 18px;\n      padding-block: 20px;\n    }\n\n    #custom-information-table-{{ section.id }}\n    .custom-information-table__heading,\n    #custom-information-table-{{ section.id }}\n    .custom-information-table__link {\n      font-size: var(--text-xs);\n    }\n  }\n\n  @media screen and (max-width: 699px) {\n    #custom-information-table-{{ section.id }}\n    .custom-information-table__row {\n      grid-template-columns: minmax(0, 1fr);\n      row-gap: 6px;\n      padding-block: 18px;\n    }\n\n    #custom-information-table-{{ section.id }}\n    .custom-information-table__heading {\n      font-size: var(--text-xs);\n      line-height: 1.3;\n    }\n\n    #custom-information-table-{{ section.id }}\n    .custom-information-table__description {\n      font-size: var(--text-base);\n      line-height: 1.4;\n    }\n\n    #custom-information-table-{{ section.id }}\n    .custom-information-table__link {\n      display: none;\n    }\n\n    #custom-information-table-{{ section.id }}\n    .custom-information-table__note {\n      margin-block-start: 20px !important;\n      padding-block-start: 10px;\n      font-size: var(--text-xs);\n      line-height: 1.4;\n    }\n  }\n</style>\n\n<div id=\"custom-information-table-{{ section.id }}\">\n  <div class=\"custom-information-table__rows\">\n    <div class=\"custom-information-table__row\">\n      <p class=\"custom-information-table__heading\">\n        {{- row_1_heading | escape -}}\n      </p>\n\n      <p class=\"custom-information-table__description\">\n        {{- row_1_text | escape -}}\n      </p>\n\n      {%- if row_1_link_text != blank -%}\n        <a\n          href=\"{{ row_1_link_url }}\"\n          class=\"custom-information-table__link\"\n        >\n          <span>{{ row_1_link_text | escape }}</span>\n\n          <span\n            class=\"custom-information-table__arrow\"\n            aria-hidden=\"true\"\n          >\n            →\n          </span>\n        </a>\n      {%- endif -%}\n    </div>\n\n    <div class=\"custom-information-table__row\">\n      <p class=\"custom-information-table__heading\">\n        {{- row_2_heading | escape -}}\n      </p>\n\n      <p class=\"custom-information-table__description\">\n        {{- row_2_text | escape -}}\n      </p>\n\n      {%- if row_2_link_text != blank -%}\n        <a\n          href=\"{{ row_2_link_url }}\"\n          class=\"custom-information-table__link\"\n        >\n          <span>{{ row_2_link_text | escape }}</span>\n\n          <span\n            class=\"custom-information-table__arrow\"\n            aria-hidden=\"true\"\n          >\n            →\n          </span>\n        </a>\n      {%- endif -%}\n    </div>\n\n    <div class=\"custom-information-table__row\">\n      <p class=\"custom-information-table__heading\">\n        {{- row_3_heading | escape -}}\n      </p>\n\n      <p class=\"custom-information-table__description\">\n        {{- row_3_text | escape -}}\n      </p>\n\n      {%- if row_3_link_text != blank -%}\n        <a\n          href=\"{{ row_3_link_url }}\"\n          class=\"custom-information-table__link\"\n        >\n          <span>{{ row_3_link_text | escape }}</span>\n\n          <span\n            class=\"custom-information-table__arrow\"\n            aria-hidden=\"true\"\n          >\n            →\n          </span>\n        </a>\n      {%- endif -%}\n    </div>\n\n    <div class=\"custom-information-table__row\">\n      <p class=\"custom-information-table__heading\">\n        {{- row_4_heading | escape -}}\n      </p>\n\n      <p class=\"custom-information-table__description\">\n        {{- row_4_text | escape -}}\n      </p>\n\n      {%- if row_4_link_text != blank -%}\n        <a\n          href=\"{{ row_4_link_url }}\"\n          class=\"custom-information-table__link\"\n        >\n          <span>{{ row_4_link_text | escape }}</span>\n\n          <span\n            class=\"custom-information-table__arrow\"\n            aria-hidden=\"true\"\n          >\n            →\n          </span>\n        </a>\n      {%- endif -%}\n    </div>\n  </div>\n\n  {%- if note_text != blank -%}\n    <p class=\"custom-information-table__note\">\n      {{- note_text | escape -}}\n    </p>\n  {%- endif -%}\n</div>",
+        "background": "#F7F4EC",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "media_with_text_UPADTh": {
+      "type": "media-with-text",
+      "blocks": {
+        "image_qGTRLJ": {
+          "type": "image",
+          "settings": {
+            "media_custom_liquid": "<style>\n  .ps-company-card {\n    box-sizing: border-box;\n    width: 100%;\n    height: 100%;\n    min-height: 100%;\n    padding: clamp(22px, 2.5vw, 40px);\n    overflow: hidden;\n    border: 1px solid #ded5c2;\n    border-radius: clamp(18px, 2vw, 30px);\n    background: #f8f5ee;\n    color: #1f1e1a;\n    font-family: var(--text-font-family);\n  }\n\n  .ps-company-card__list {\n    width: 100%;\n    height: 100%;\n    margin: 0;\n    display: grid;\n\n    /*\n     * Die letzte Zeile erhält wegen der mehrzeiligen\n     * Adresse etwas mehr Platz.\n     */\n    grid-template-rows:\n      repeat(3, minmax(0, 1fr))\n      minmax(0, 1.25fr);\n  }\n\n  .ps-company-card__row {\n    min-width: 0;\n    display: grid;\n    grid-template-columns: minmax(150px, 0.8fr) minmax(0, 1.2fr);\n    gap: clamp(18px, 2vw, 38px);\n    align-content: center;\n    align-items: center;\n    padding-block: 0;\n    border-bottom: 1px solid #ded8cb;\n  }\n\n  .ps-company-card__row:last-child {\n    border-bottom: 0;\n  }\n\n  .ps-company-card__label {\n    min-width: 0;\n    margin: 0;\n    color: #805d16;\n    font-family: var(--text-font-family);\n    font-size: clamp(11px, 0.75vw, 14px);\n    font-style: normal;\n    font-weight: 700;\n    letter-spacing: 0.14em;\n    line-height: 1.4;\n    text-transform: uppercase;\n  }\n\n  .ps-company-card__value {\n    min-width: 0;\n    margin: 0;\n    color: #1f1e1a;\n    font-family: var(--text-font-family);\n    font-size: clamp(15px, 1.05vw, 20px);\n    font-style: normal;\n    font-weight: var(--text-font-weight);\n    letter-spacing: normal;\n    line-height: 1.4;\n    overflow-wrap: break-word;\n  }\n\n  .ps-company-card__address {\n    margin: 0;\n    color: inherit;\n    font: inherit;\n  }\n\n  .ps-company-card__address-line {\n    display: block;\n  }\n@media screen and (min-width: 700px) and (max-width: 1100px) {\n  .ps-company-card__list {\n    grid-template-rows:\n      repeat(3, minmax(0, 1fr))\n      minmax(0, 2fr);\n  }\n\n  .ps-company-card__row {\n    grid-template-columns: minmax(145px, 0.9fr) minmax(0, 1.1fr);\n    gap: 16px;\n  }\n\n  .ps-company-card__value {\n    line-height: 1.3;\n  }\n}\n  @media screen and (max-width: 699px) {\n    .ps-company-card {\n      height: auto;\n      min-height: 100%;\n      padding: 24px 20px;\n      overflow: visible;\n      border-radius: 20px;\n    }\n\n    .ps-company-card__list {\n      height: auto;\n      grid-template-rows: none;\n    }\n\n    .ps-company-card__row {\n      grid-template-columns: minmax(0, 1fr);\n      align-content: initial;\n      align-items: start;\n      gap: 7px;\n      padding-block: 16px;\n    }\n\n    .ps-company-card__row:first-child {\n      padding-block-start: 0;\n    }\n\n    .ps-company-card__row:last-child {\n      padding-block-end: 0;\n    }\n\n    .ps-company-card__label {\n      font-size: var(--text-xs);\n    }\n\n    .ps-company-card__value {\n      font-size: var(--text-base);\n    }\n  }\n</style>\n\n<div class=\"ps-company-card\">\n  <dl class=\"ps-company-card__list\">\n    <div class=\"ps-company-card__row\">\n      <dt class=\"ps-company-card__label\">\n        Sofa Brand\n      </dt>\n\n      <dd class=\"ps-company-card__value\">\n        BULLHOFF\n      </dd>\n    </div>\n\n    <div class=\"ps-company-card__row\">\n      <dt class=\"ps-company-card__label\">\n        U.S. Online Store\n      </dt>\n\n      <dd class=\"ps-company-card__value\">\n        Premium Sofas\n      </dd>\n    </div>\n\n    <div class=\"ps-company-card__row\">\n      <dt class=\"ps-company-card__label\">\n        Seller &amp; Customer Care\n      </dt>\n\n      <dd class=\"ps-company-card__value\">\n        Premium Sofas LLC\n      </dd>\n    </div>\n\n    <div class=\"ps-company-card__row\">\n      <dt class=\"ps-company-card__label\">\n        Company &amp; Contact\n      </dt>\n\n      <dd class=\"ps-company-card__value\">\n        <address class=\"ps-company-card__address\">\n          <span class=\"ps-company-card__address-line\">\n            406 Suburban Dr., Suite 2700,\n\n            Newark, DE 19711\n          </span>\n\n          <span class=\"ps-company-card__address-line\">\n            +1 [302] 956-1191\n          </span>\n        </address>\n      </dd>\n    </div>\n  </dl>\n</div>",
+            "media_caption": "",
+            "media_caption_color": "",
+            "media_width": 45,
+            "media_position": "end",
+            "media_vertical_alignment": "center",
+            "text_position": "place-self-center-start text-start",
+            "icon": "none",
+            "icon_width": 24,
+            "subheading": "WHO STANDS BEHIND YOUR ORDER",
+            "subheading_color": "#ac894c",
+            "title": "The U.S. company behind your order.",
+            "place_heading_first": false,
+            "quote": "",
+            "quote_text_color": "",
+            "quote_mark_color": "#c79535",
+            "quote_font_size": 32,
+            "quote_font_size_mobile": 24,
+            "quote_line_height": 145,
+            "content": "<p><em><strong>European Design. One seamless experience. One dedicated U.S. point of contact.</strong></em></p><p>Premium Sofas LLC is the company you order from and your point of contact throughout the purchase. Our sofa specialists help with configuration and custom requests, keep you informed as delivery approaches, and remain available after your sofa arrives. <br/><br/>BULLHOFF is the European premium furniture brand behind our sofa collections. Every sofa is designed and handcrafted by experienced upholstery specialists at one of several specialized production facilities across Southern Europe. The materials and components are carefully selected from trusted suppliers, including premium leather sourced from Italy.<br/></p>",
+            "attribution_name": "",
+            "attribution_role": "",
+            "attribution_name_color": "",
+            "attribution_role_color": "",
+            "bullet_icon_width": 8,
+            "show_list_dividers": false,
+            "list_divider_color": "#d8d0bf",
+            "list_divider_width": 1,
+            "list_item_spacing": 20,
+            "link_text": "Contact a Sofa Specialist →",
+            "link_url": "shopify://pages/free-sofa-design-consultation",
+            "button_style": "underline",
+            "button_background": "",
+            "button_text_color": "",
+            "button_border_color": "",
+            "button_border_width": 0,
+            "button_underline_color": "#ac894c",
+            "link_text_2": "",
+            "link_url_2": "#",
+            "button_2_style": "underline",
+            "button_2_background": "",
+            "button_2_text_color": "",
+            "button_2_border_color": "",
+            "button_2_border_width": 0,
+            "button_2_underline_color": "#ffffff",
+            "bottom_text": "",
+            "bottom_text_color": "#ffffff",
+            "background": "#ffffff",
+            "background_gradient": "",
+            "text_color": "{{ shop.brand.colors.primary[0].foreground }}",
+            "text_gradient": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_qGTRLJ"
+      ],
+      "custom_css": [
+        ".section-full {padding-top: 0px; padding-bottom: 0px;}",
+        "@media (max-width: 768px) {.section-full {padding-top: 40px; padding-bottom: 40px !important; } .media-with-text__content {padding-left: 0 !important; }}",
+        "img {border-radius: 10px !important;}",
+        "@media screen and (min-width: 768px) {.media-with-text__content {padding-inline-start: 0; }}"
+      ],
+      "settings": {
+        "css_class": "about-page-craft-and-sustain",
+        "alternate_media_position": false,
+        "spacing": "small",
+        "full_width": false,
+        "mobile_full_width": false,
+        "content_spacing": 24,
+        "content_spacing_mobile": 24,
+        "button_spacing": 24,
+        "button_spacing_mobile": 24,
+        "action_spacing_adjustment": 12,
+        "action_spacing_adjustment_mobile": 8,
+        "mobile_media_position": "below",
+        "media_ratio": "3/2",
+        "mobile_media_ratio": "",
+        "media_scale": 100
+      }
+    },
+    "image_with_text_overlay_GnwB7e": {
+      "type": "image-with-text-overlay",
+      "name": "Image with text overlay",
+      "settings": {
+        "full_width": true,
+        "classname": "",
+        "allow_transparent_header": false,
+        "enable_parallax": false,
+        "image_size": "sm",
+        "image": "shopify://shop_images/swatches-f.webp",
+        "mobile_text_position": "place-self-center text-center",
+        "desktop_text_position": "sm:place-self-center sm:text-center",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "rich_text_dkQXFL": {
+      "type": "rich-text",
+      "blocks": {
+        "subheading_rNtKzi": {
+          "type": "subheading",
+          "settings": {
+            "css_class": "",
+            "text": "A CONSIDERED DECISION STARTS WITH THE MATERIAL",
+            "subheading_color": "#ac894c"
+          }
+        },
+        "heading_czjGB4": {
+          "type": "heading",
+          "settings": {
+            "css_class": "",
+            "text": "Start with the part you can feel.",
+            "heading_tag": "h1",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "richtext_RJ6EJi": {
+          "type": "richtext",
+          "settings": {
+            "css_class": "",
+            "content": "<p>See the color in your own light. Feel the grain and texture in the room where the sofa will live before choosing your upholstery.</p>"
+          }
+        },
+        "liquid_Y9fWQ3": {
+          "type": "liquid",
+          "settings": {
+            "css_class": "",
+            "liquid": "{%- liquid\n  assign buttons_alignment = 'start'\n\n  assign button_1_text = 'ORDER MATERIAL SWATCHES'\n  assign button_1_url = '/pages/free-swatches'\n  assign button_1_style = 'filled'\n  assign button_1_background = '#191814'\n  assign button_1_text_color = '#FFFFFF'\n  assign button_1_border_color = '#191814'\n  assign button_1_border_width = 0\n  assign button_1_underline_color = '#191814'\n\n  assign button_2_text = 'EXPLORE THE COLLECTION'\n  assign button_2_url = '/collections'\n  assign button_2_style = 'outline'\n  assign button_2_background = 'transparent'\n  assign button_2_text_color = '#191814'\n  assign button_2_border_color = '#191814'\n  assign button_2_border_width = 2\n  assign button_2_underline_color = '#191814'\n\n  assign button_3_text = 'TALK TO A SPECIALIST →'\n  assign button_3_url = '/pages/free-sofa-design-consultation'\n  assign button_3_style = 'underline'\n  assign button_3_background = 'transparent'\n  assign button_3_text_color = '#191814'\n  assign button_3_border_color = '#191814'\n  assign button_3_border_width = 0\n  assign button_3_underline_color = '#B58A43'\n-%}\n\n<style>\n  #custom-three-buttons-{{ section.id }} {\n    width: 100%;\n  }\n\n  #custom-three-buttons-{{ section.id }}\n  .custom-three-buttons__list {\n    width: 100%;\n    display: flex;\n    flex-wrap: nowrap;\n    align-items: center;\n    gap: var(--spacing-4);\n  }\n\n  #custom-three-buttons-{{ section.id }}\n  .custom-three-buttons__list--start {\n    justify-content: flex-start;\n  }\n\n  #custom-three-buttons-{{ section.id }}\n  .custom-three-buttons__list--center {\n    justify-content: center;\n  }\n\n  #custom-three-buttons-{{ section.id }}\n  .custom-three-buttons__list--end {\n    justify-content: flex-end;\n  }\n\n  #custom-three-buttons-{{ section.id }}\n  .custom-three-buttons__button {\n    min-width: 0;\n    margin-block: 0 !important;\n    align-items: center;\n    justify-content: center;\n    display: inline-flex;\n    font-family: inherit;\n    font-size: var(--text-base);\n    font-weight: bold;\n    line-height: 1.6;\n    text-align: center;\n    text-decoration: none;\n    word-break: normal;\n  }\n\n  #custom-three-buttons-{{ section.id }}\n  .custom-three-buttons__button--filled,\n  #custom-three-buttons-{{ section.id }}\n  .custom-three-buttons__button--outline {\n    color: var(--custom-button-text) !important;\n    border: var(--custom-button-border-width)\n      solid var(--custom-button-border);\n    box-shadow: none !important;\n  }\n\n  #custom-three-buttons-{{ section.id }}\n  .custom-three-buttons__button--filled {\n    background: var(--custom-button-background) !important;\n  }\n\n  #custom-three-buttons-{{ section.id }}\n  .custom-three-buttons__button--outline {\n    background: transparent !important;\n  }\n\n  #custom-three-buttons-{{ section.id }}\n  .custom-three-buttons__button--underline {\n    -webkit-appearance: none;\n    appearance: none;\n    position: relative;\n    color: var(--custom-button-text) !important;\n    border: 0;\n    border-radius: 0;\n    background-color: transparent;\n    background-image: linear-gradient(\n      to right,\n      var(--custom-button-underline),\n      var(--custom-button-underline)\n    );\n    background-position: 0 100%;\n    background-repeat: no-repeat;\n    background-size: 100% 2px;\n    padding-block: var(--spacing-2);\n    transition: background-size 0.3s ease-in-out;\n  }\n\n  @media screen and (pointer: fine) {\n    #custom-three-buttons-{{ section.id }}\n    .custom-three-buttons__button--underline:hover {\n      background-size: 0 2px;\n    }\n  }\n\n  @media screen and (max-width: 699px) {\n    #custom-three-buttons-{{ section.id }}\n    .custom-three-buttons__list {\n      grid-template-columns: fit-content(100%);\n      display: grid;\n      gap: var(--spacing-5);\n    }\n\n    #custom-three-buttons-{{ section.id }}\n    .custom-three-buttons__list--start {\n      justify-content: flex-start;\n    }\n\n    #custom-three-buttons-{{ section.id }}\n    .custom-three-buttons__list--center {\n      justify-content: center;\n    }\n\n    #custom-three-buttons-{{ section.id }}\n    .custom-three-buttons__list--end {\n      justify-content: flex-end;\n    }\n\n    #custom-three-buttons-{{ section.id }}\n    .custom-three-buttons__button {\n      width: auto;\n      padding-block: var(--spacing-3-5);\n      padding-inline: var(--spacing-3);\n    }\n  }\n\n  @media screen and (min-width: 700px) {\n    #custom-three-buttons-{{ section.id }}\n    .custom-three-buttons__button {\n      margin-block-start: 0 !important;\n      margin-block-end: 0 !important;\n      white-space: nowrap;\n    }\n  }\n\n  @media screen and (min-width: 1000px) {\n    #custom-three-buttons-{{ section.id }}\n    .custom-three-buttons__list {\n      gap: var(--spacing-10);\n    }\n  }\n</style>\n\n<div id=\"custom-three-buttons-{{ section.id }}\">\n  <div\n    class=\"\n      custom-three-buttons__list\n      custom-three-buttons__list--{{ buttons_alignment }}\n    \"\n  >\n    {%- if button_1_text != blank -%}\n      <a\n        href=\"{{ button_1_url }}\"\n        class=\"\n          {% unless button_1_style == 'underline' %}\n            button button--xl\n          {% endunless %}\n          custom-three-buttons__button\n          custom-three-buttons__button--{{ button_1_style }}\n        \"\n        style=\"\n          --custom-button-background: {{ button_1_background }};\n          --custom-button-text: {{ button_1_text_color }};\n          --custom-button-border: {{ button_1_border_color }};\n          --custom-button-border-width: {{ button_1_border_width }}px;\n          --custom-button-underline: {{ button_1_underline_color }};\n        \"\n      >\n        {{- button_1_text | escape -}}\n      </a>\n    {%- endif -%}\n\n    {%- if button_2_text != blank -%}\n      <a\n        href=\"{{ button_2_url }}\"\n        class=\"\n          {% unless button_2_style == 'underline' %}\n            button button--xl\n          {% endunless %}\n          custom-three-buttons__button\n          custom-three-buttons__button--{{ button_2_style }}\n        \"\n        style=\"\n          --custom-button-background: {{ button_2_background }};\n          --custom-button-text: {{ button_2_text_color }};\n          --custom-button-border: {{ button_2_border_color }};\n          --custom-button-border-width: {{ button_2_border_width }}px;\n          --custom-button-underline: {{ button_2_underline_color }};\n        \"\n      >\n        {{- button_2_text | escape -}}\n      </a>\n    {%- endif -%}\n\n    {%- if button_3_text != blank -%}\n      <a\n        href=\"{{ button_3_url }}\"\n        class=\"\n          {% unless button_3_style == 'underline' %}\n            button button--xl\n          {% endunless %}\n          custom-three-buttons__button\n          custom-three-buttons__button--{{ button_3_style }}\n        \"\n        style=\"\n          --custom-button-background: {{ button_3_background }};\n          --custom-button-text: {{ button_3_text_color }};\n          --custom-button-border: {{ button_3_border_color }};\n          --custom-button-border-width: {{ button_3_border_width }}px;\n          --custom-button-underline: {{ button_3_underline_color }};\n        \"\n      >\n        {{- button_3_text | escape -}}\n      </a>\n    {%- endif -%}\n  </div>\n</div>"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_rNtKzi",
+        "heading_czjGB4",
+        "richtext_RJ6EJi",
+        "liquid_Y9fWQ3"
+      ],
+      "custom_css": [
+        "@media (max-width: 768px) {.section-full {padding-top: 50px; padding-bottom: 50px !important; }}"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "content_width": "large",
+        "text_position": "center",
+        "background": "#f7f4ec",
+        "background_gradient": "",
+        "text_color": "",
+        "enable_side_space": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_overlay_xe8BQw",
+    "flexible_impact_grid_ykqbUT",
+    "media_with_text_xeAEPB",
+    "rich_text_YhWLtB",
+    "custom_liquid_N7QheL",
+    "media_with_text_fJm4Xz",
+    "media_with_text_NeFNDA",
+    "flexible_impact_grid_QBhBUW",
+    "rich_text_qYCjWW",
+    "custom_liquid_cMAtgj",
+    "multiple_images_with_text_gDbXLw",
+    "media_with_text_XGRdej",
+    "flexible_impact_grid_YiYRkh",
+    "rich_text_GdbDf8",
+    "collection_list_about_page_WGeCKH",
+    "timeline_AJAhiX",
+    "rich_text_ace8XP",
+    "multi_column_PUBR7e",
+    "custom_liquid_pLxmjF",
+    "rich_text_ADA7c8",
+    "custom_liquid_FBLrDG",
+    "media_with_text_UPADTh",
+    "image_with_text_overlay_GnwB7e",
+    "rich_text_dkQXFL"
+  ]
+}

@@ -1,0 +1,382 @@
+{%- comment -%}
+----------------------------------------------------------------------------------------------------------------------
+VARIANT PICKER
+----------------------------------------------------------------------------------------------------------------------
+
+Render the variant picker option selectors.
+
+********************************************
+Supported variables
+********************************************
+
+* product: the product for which to render the selector (required)
+* form_id: the ID of the form to which the variant picker belongs (required)
+* update_url: if set to true, the URL is updated when the variant changes (usually used for product page)
+* hide_sold_out_variants: if set to true, the sold out or unavailable variants are hidden
+* hide_size_chart: if set to true, size chart is always hidden
+* force_dropdown_as_block: if set to true, the dropdown selectors are replaced by blocks, which is useful for quick buy where dropdown are not convenient to use
+* block: the block itself, for theme-specific options (such as selector types)
+{%- endcomment -%}
+
+{%- assign color_label_list = 'general.label.color' | t | replace: ', ', ',' | downcase | split: ',' -%}
+{%- assign size_label_list = 'general.label.size' | t | replace: ', ', ',' | downcase | split: ',' -%}
+{%- assign shape_label_list = 'general.label.shape' | t | replace: ', ', ',' | downcase | split: ',' -%}
+{%- assign variant_image_options = block.settings.variant_image_options | replace: ', ', ',' | downcase | split: ',' -%}
+{%- assign variant = variant | default: product.selected_or_first_available_variant -%}
+{%- unless product.has_only_default_variant -%}
+  <variant-picker class="variant-picker" section-id="{{ section.id }}" handle="{{ product.handle }}" form-id="{{ form_id }}" {% if update_url %}update-url{% endif %}>
+    {%- comment -%}
+    The variant data is outputted as a JSON, which allows the theme to emit an event with the data when the variant changes. This must not be removed.
+    {%- endcomment -%}
+    <script data-variant type="application/json">
+      {{- variant | json -}}
+    </script>
+
+    {%- for option in product.options_with_values -%}
+      {% liquid
+        assign option_downcase = option.name | downcase
+        assign resolved_option_selector_style = block.settings.selector_style
+
+        assign swatch_count = option.values | map: 'swatch' | compact | size
+
+        if swatch_count > 0 and block.settings.swatch_selector_style != 'none'
+          # Use the swatch selector type only if we have at least one swatch and a supported swatch selector type
+          assign resolved_option_selector_style = block.settings.swatch_selector_style
+        endif
+
+        # Implementation note: if the option value has no native swatch, BUT that the option name matches a hardcoded list of color names,
+        # we fallback to the legacy config-based system. This allows to keep compatibility with stores that were using the config-based, and
+        # allow those merchants to upgrade to the new system at their own pace.
+        if swatch_count == 0 and color_label_list contains option_downcase and block.settings.swatch_selector_style != 'none'
+          assign resolved_option_selector_style = block.settings.swatch_selector_style
+        endif
+
+        if swatch_count == 0 and shape_label_list contains option_downcase and block.settings.swatch_selector_style != 'none'
+          assign resolved_option_selector_style = block.settings.swatch_selector_style
+        endif
+
+        if resolved_option_selector_style == 'dropdown' and force_dropdown_as_block
+          assign resolved_option_selector_style = 'block'
+        endif
+
+        if variant_image_options contains option_downcase
+          assign resolved_option_selector_style = 'variant_image'
+        endif
+
+        assign option_name_downcase = option.name | downcase
+        assign is_style_option = false
+        assign style_label_list = 'general.label.style' | t | replace: ', ', ',' | downcase | split: ','
+        assign classes = ""
+
+        if style_label_list contains option_name_downcase
+          assign is_style_option = true
+          assign classes = "option--style"
+        endif
+
+        if shape_label_list contains option_name_downcase
+          assign classes = classes | append: " option--shape"
+        endif
+      %}
+
+      {%- capture details_popup -%}
+        {%- assign drawer_key = 'option--' | append: option_downcase | handleize -%}
+        {% render 'product-option-details-popup', option_name: option.name, drawer_key: drawer_key %}
+      {%- endcapture -%}
+
+      <fieldset class="variant-picker__option
+       {{ classes }}
+       option--{{ option_downcase | handleize }}">
+  
+        {%- liquid
+          assign card_option__has_colors = false
+          assign card__active_block = nil
+
+          assign card_color_group__handle = option.name | handle
+          assign card_color_group =  shop.metaobjects.product_color_group[card_color_group__handle]
+          
+          for card_block in section.blocks
+            if card_block.type == 'color_picker' and card_block.settings.option_name == option.name
+              assign card__active_block = card_block
+              assign card_option__has_colors = true
+
+              if card_color_group != blank and card_color_group.enable_color_families
+                assign card_enable__color_families = true
+              endif
+            endif
+          endfor
+        -%}
+
+        {%- if card_option__has_colors and card_enable__color_families -%}
+        {%- else -%}
+          <div class="variant-picker__option-info">
+            <div class="h-stack gap-1 w-full">
+              <legend class="fw-700">{{ option.name }}</legend>
+              <span class="truncate-text">| {{ option.selected_value }}</span>
+              {% if color_label_list contains option_downcase and load_color_popup %}
+                <button class="color-picker-drawer-btn text-with-icon group" aria-controls="color-picker-menu">
+                  <span class="reversed-link" style="color: #121212b2">DETAILS</span>
+                  <span class="circle-chevron group-hover:colors">{%- render 'icon' with 'chevron-right-small' -%}</span>
+                </button>
+              {% endif %}
+              {%- if details_popup != blank -%}
+                {{- details_popup -}}
+              {%- endif -%}
+            </div>
+  
+            {%- if details_popup == blank -%}
+              {%- if hide_size_chart != true and block.settings.size_chart_page != blank and size_label_list contains option_downcase -%}
+                {%- capture drawer_id -%}size-chart-{{ option.position }}-{{ form_id }}{%- endcapture -%}
+  
+                <button type="button" class="text-sm text-subdued" aria-controls="{{ drawer_id | escape }}" aria-expanded="false">
+                  <span class="link">{{ 'product.general.size_chart' | t }}</span>
+                </button>
+  
+                <x-drawer id="{{ drawer_id }}" class="drawer drawer--lg">
+                  <span class="h5" slot="header">{{ block.settings.size_chart_page.title }}</span>
+  
+                  <div class="prose">
+                    {{- block.settings.size_chart_page.content -}}
+                  </div>
+                </x-drawer>
+              {%- endif -%}
+            {%- endif -%}
+  
+          </div>
+        {%- endif -%}
+
+        {%- if resolved_option_selector_style == 'dropdown' -%}
+          {%- capture popover_id -%}popover-variant-picker-{{ section.id }}-{{ product.id }}-{{ option.position }}{%- endcapture -%}
+
+          <div class="relative">
+            <button type="button" class="select" aria-controls="{{ popover_id }}" aria-expanded="false">
+              <span id="{{ popover_id }}-selected-value">{{- option.selected_value -}}</span>
+              {%- render 'icon' with 'chevron-bottom', class: 'select-chevron' -%}
+            </button>
+
+            <x-popover id="{{ popover_id }}" class="popover" initial-focus="[aria-selected='true']" close-on-listbox-select anchor-horizontal="start" anchor-vertical="end">
+              <p class="h5" slot="title">{{ option.name }}</p>
+
+              {%- assign param_name = form_id | append: '-option' | append: option.position -%}
+
+              <div data-option-selector class="popover-listbox">
+                {%- for option_value in option.values -%}
+                  {%- if hide_sold_out_variants == false or option_value.available or option_value.selected -%}
+                    {%- if update_url and option_value.product_url != blank -%}
+                      {%- if option_value.selected -%}
+                        <input class="sr-only" type="radio" id="{{ param_name }}-{{ option_value.id }}" form="{{ form_id }}" name="{{ param_name }}" data-option-position="{{ option.position }}" value="{{ option_value.id }}" checked>
+                      {%- endif -%}
+
+                      <a href="{{ option_value.variant.url | default: option_value.product_url }}" class="popover-listbox__option {% unless option_value.available %}is-disabled{% endunless %}">
+                        {{- option_value.name -}}
+                      </a>
+                    {%- else -%}
+                      <label class="popover-listbox__option {% unless option_value.available %}is-disabled{% endunless %}" for="{{ param_name }}-{{ option_value.id }}">
+                        <input class="sr-only" form="{{ form_id }}" type="radio" id="{{ param_name }}-{{ option_value.id }}" name="{{ param_name }}" {% if option_value.product_url != blank %}data-product-url="{{ option_value.product_url | escape }}"{% endif %} data-option-position="{{ option.position }}" value="{{ option_value.id }}" {% if option_value.selected %}checked{% endif %}>
+
+                        {{- option_value.name -}}
+                      </label>
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            </x-popover>
+          </div>
+        {%- else -%}
+          <div {% unless block.settings.stack_blocks %}class="scroll-area bleed sm:unbleed"{% endunless %}>
+
+            {%- if card_option__has_colors and card_enable__color_families -%}
+              {%- render 'color-picker',
+                product: product,
+                form_id: form_id,
+                update_url: update_url,
+                block: card__active_block,
+                section: section,
+                show: true
+              -%}
+            {%- endif -%}
+          
+            <div
+            {% if color_label_list contains option_downcase %} data-swatch-fieldset{% endif %}
+              class="variant-picker__option-values {% if block.settings.stack_blocks %}wrap{% else %}scroll-area bleed sm:unbleed{% endif %} {% if resolved_option_selector_style == 'swatch' and settings.color_swatch_style == 'rectangle' %}variant-picker__option-values--color gap-4{% else %}gap-2{% endif %}{% if card_option__has_colors and card_enable__color_families %} hidden{% endif %}"
+            >
+              {% assign name = form_id | append: '-option' | append: option.position %}
+              {% assign countColors = option.values | size %}
+
+              {%- liquid
+                
+                for card_block in section.blocks
+                  if card_block.type == 'color_picker' and card_block.settings.option_name == option.name
+                    assign card_color_group__handle = option.name | handle
+                  endif
+                endfor
+
+                assign card_colors = nil
+                assign card_color_group =  shop.metaobjects.product_color_group[card_color_group__handle]
+
+                if card_color_group != blank
+                  assign card_colors =  card_color_group['colors'].value
+                endif
+              -%}
+              
+              {% for option_value in option.values %}
+                {% case resolved_option_selector_style %}
+                  {% when 'variant_image' %}
+                    {% render 'option-value', type: 'thumbnail', form: form_id, option_downcase: option_downcase, option_value: option_value, param_name: name, option_position: option.position, hide_if_disabled: hide_sold_out_variants, reload_page_for_combined_products: update_url, id_prefix: forloop.index, bordered: true %}
+                  {% when 'swatch' %}
+                    {% render 'option-value', colors: card_colors, type: 'swatch', hidden: hidden, form: form_id, option_downcase: option_downcase, option_value: option_value, param_name: name, option_position: option.position, hide_if_disabled: hide_sold_out_variants, reload_page_for_combined_products: update_url, id_prefix: forloop.index %}
+                  {% when 'block' %}
+                    {% render 'option-value', colors: card_colors, type: 'block', form: form_id, option_downcase: option_downcase, option_value: option_value, param_name: name, option_position: option.position, hide_if_disabled: hide_sold_out_variants, reload_page_for_combined_products: update_url, id_prefix: forloop.index %}
+                  {% when 'block_swatch' %}
+                    {% render 'option-value', colors: card_colors, type: 'block', form: form_id, option_downcase: option_downcase, option_value: option_value, param_name: name, option_position: option.position, show_swatch: true, hide_if_disabled: hide_sold_out_variants, reload_page_for_combined_products: update_url, id_prefix: forloop.index %}
+                {% endcase %}
+              {% endfor %}
+              {% if color_label_list contains option_downcase %}
+                <button data-type="swatch" title="{{ label | default: value }}" data-show-more-options class="color-swatch {% if settings.color_swatch_style == 'rectangle' %}color-swatch--rectangle{% endif %} {% if size == 'sm' %}color-swatch--sm{% endif %} {% if disabled %}is-disabled{% endif %} {% if selected and option_value_tag == 'a' %}is-selected{% endif %} {% if settings.color_swatch_style == 'round' %}rounded-full{% endif %}" {% if show_tooltip %}data-tooltip="{{ label | default: value | escape }}"{% endif %} style="{{ swatch_style }}" {{ attributes }}>
+                  <span>{% render 'icon' with 'plus' %}</span>
+                </button>
+              {% endif %}
+            </div>
+          
+          </div>
+        {%- endif -%}
+
+        {%- if color_label_list contains option_downcase -%}
+          {%- if block.settings.opposite_fabric_url != blank
+            or block.settings.opposite_fabric_text != blank
+            or block.settings.swatches_samples_url != blank
+            or block.settings.swatches_samples_text != blank -%}
+            {% render 'variant-picker-color-helpers', block: block %}
+          {%- endif -%}
+        {%- endif -%}
+
+
+        {%- capture card_buttons_html -%}
+          {%- assign card_label = card__active_block.settings.primary_button_label -%}
+          {%- assign card_link = card__active_block.settings.primary_button_link -%}
+          {% if card__active_block.settings.product_primary_button_link != blank %}
+            {%- assign card_link = card__active_block.settings.product_primary_button_link.url -%}
+          {% endif %}
+          {%- if card_label != blank and card_link != blank -%}
+            <a
+              href="{{ card_link }}"
+              class="button button--sm"
+            >
+              <span>{{ card_label }}</span>
+            </a>
+          {%- endif -%}
+
+          {%- assign card_label = card__active_block.settings.secondary_button_label -%}
+          {%- assign card_link = card__active_block.settings.secondary_button_link -%}
+          {%- if card_label != blank and card_link != blank -%}
+            <a
+              href="{{ card_link }}"
+              class="h-stack align-center gap-2"
+            >
+              <span class="link">{{ card_label }}</span>
+              {%- render 'icon' with 'chevron-right' -%}
+            </a>
+          {%- endif -%}
+        {%- endcapture -%}
+      
+        {%- if card_buttons_html != blank -%}
+          <div class="variant-picker__color-helpers h-stack justify-between align-center gap-4">
+            {{ card_buttons_html }}
+          </div>
+        {%- endif -%}
+        
+
+        {%- unless card_option__has_colors -%}
+          {%- capture card_html -%}
+            {%- if resolved_option_selector_style == 'swatch' and color_label_list contains option_downcase and product.metafields.custom.complementary_product_leather_fabric.value.url -%}
+              <a
+                href="{{ product.metafields.custom.complementary_product_leather_fabric.value.url }}"
+                class="button button--sm"
+                is="custom-button"
+              >
+                <span>Explore Fabric Colors</span>
+              </a>
+            {%- endif -%}
+  
+            {%- if resolved_option_selector_style == 'swatch' and color_label_list contains option_downcase -%}
+              <a
+                href="/pages/swatches"
+                class="h-stack align-center gap-2"
+              >
+                <span class="link">Free Swatches</span>
+                {%- render 'icon' with 'chevron-right' -%}
+              </a>
+            {%- endif -%}
+          {%- endcapture -%}
+  
+          {%- if card_html != blank -%}
+            <div class="variant-picker__color-helpers h-stack justify-between align-center gap-4">
+              {{ card_html }}
+              <!-- card_html -->
+            </div>
+          {%- endif -%}
+        {%- endunless -%}
+
+        {% if is_style_option == true %}
+          {%- if details_popup != blank -%}
+            <div class="hidden-desktop">
+              {{- details_popup -}}
+            </div>
+          {%- endif -%}
+        {% endif %}
+      </fieldset>
+    {%- endfor -%}
+
+    {%- if block.settings.custom_options_popup_button_label != blank and block.settings.custom_options_css_class != blank -%}
+      {%- assign options_drawer_id = 'custom-options-drawer' -%}
+      <div class="variant-picker__custom_options">
+        <button type="button" class="button button--sm" aria-controls="{{ options_drawer_id | escape }}" aria-expanded="false">
+          {{ block.settings.custom_options_popup_button_label }}
+        </button>
+
+        <custom-options-drawer id="{{ options_drawer_id }}" class="drawer drawer--lg">
+          <span class="h5" slot="header">{{ block.settings.custom_options_popup_button_label }}</span>
+
+          <div class="custom-options-elem">
+            <div class="{{ block.settings.custom_options_css_class }}"></div>
+          </div>
+        </custom-options-drawer>
+      </div>
+
+      <!-- DRAWER -->
+      <template id="custom-option-drawer">
+        <style>
+          [hidden] {
+            display: none !important;
+          }
+        </style>
+
+        <button part="outside-close-button" is="close-button" aria-label="{{ 'general.accessibility.close' | t | escape }}">
+          {%- render 'icon' with 'close' -%}
+        </button>
+
+        <div part="overlay"></div>
+
+        <div part="content">
+          <header part="header">
+            <slot name="header"></slot>
+
+            <button part="close-button" is="close-button" aria-label="{{ 'general.accessibility.close' | t | escape }}">
+              {%- render 'icon' with 'close' -%}
+            </button>
+          </header>
+
+          <div part="body">
+            <slot></slot>
+          </div>
+
+          <footer part="footer">
+            <slot name="footer"></slot>
+          </footer>
+        </div>
+      </template>
+    {%- endif -%}
+  </variant-picker>
+  {%- if load_color_popup -%}
+    {%- render 'color-details', product: product, section: section, block: block, load_content: false, variant:variant -%}
+  {%- endif -%}
+{%- endunless -%}

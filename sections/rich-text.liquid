@@ -1,0 +1,1222 @@
+{%- if section.blocks.size > 0 -%}
+  {%- render 'section-spacing-collapsing' -%}
+
+  <style>
+    #shopify-section-{{ section.id }} {
+      --rich-text-max-width: {% if section.settings.content_width == 'small' %}650px{% elsif section.settings.content_width == 'medium' %}780px{% else %}100%{% endif %}
+    }
+
+    #shopify-section-{{ section.id }} .rich-text,
+    #shopify-section-{{ section.id }} .rich-text__wrapper,
+    #shopify-section-{{ section.id }} .split-rich-text,
+    #shopify-section-{{ section.id }} .prose,
+    #shopify-section-{{ section.id }} .richtext-images-slider,
+    #shopify-section-{{ section.id }} .swiper {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    #shopify-section-{{ section.id }} .rich-text__wrapper,
+    #shopify-section-{{ section.id }} .split-rich-text {
+      width: 100%;
+    }
+
+    /* The slider can sit inside a fractional grid column when a column
+       divider is used. Keep neighbouring slides from bleeding through as a
+       one-pixel vertical line and let every slide image fill that column. */
+    #shopify-section-{{ section.id }} .richtext-images-slider .swiper {
+      overflow: hidden;
+      contain: paint;
+    }
+
+    #shopify-section-{{ section.id }} .richtext-images-slider .swiper-slide {
+      overflow: hidden;
+    }
+
+    #shopify-section-{{ section.id }} .richtext-images-slider .swiper-slide img {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    /* Keep the spacing between the section's direct content blocks
+       consistent with Media with text on every breakpoint. */
+    #shopify-section-{{ section.id }} .rich-text .prose,
+    #shopify-section-{{ section.id }} .split-rich-text .prose {
+      row-gap: var(--spacing-6);
+    }
+
+    #shopify-section-{{ section.id }} .rich-text .prose > *,
+    #shopify-section-{{ section.id }} .split-rich-text .prose > * {
+      margin-block: 0 !important;
+    }
+  </style>
+
+    {% assign slider_images_size = 0 %}
+    {%- assign section_id = section.id | camelize -%}
+    {% assign first_slider_image_is_found = false %}
+    {% for block in section.blocks %}
+      {% if block.type == 'slider_image' %}
+        {% assign slider_images_size = slider_images_size | plus: 1 %}
+      {% endif %}
+    {% endfor  %}
+
+    {% capture slides %}
+      {%- for block in section.blocks -%}
+        {% if block.type == 'slider_image' %}
+          <div class="swiper-slide">
+            {%- capture slide_image_sizes_attribute -%}(max-width: 699px) 100vw, 50vw{%- endcapture -%}
+            {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: sizes: slide_image_sizes_attribute, widths: '200,300,400,500,600,800,1000,1200,1400,1600' -}}
+          </div>
+        {% endif %}
+    {% endfor %}
+    {% endcapture%}
+
+  <div {% render 'section-properties', class: section.settings.css_class %}>
+    {%- assign text_position = section.settings.text_position -%}
+    {%- assign blocks_before_divider = '' -%}
+    {%- assign blocks_after_divider = '' -%}
+
+    {%- for block in section.blocks -%}
+      {%- capture block_content -%}
+        {%- case block.type -%}
+          {%- when 'subheading' -%}
+            {%- if block.settings.text != blank -%}
+              <p
+                class="bold {{ block.settings.css_class }}"
+                {% if block.settings.subheading_color != blank %}style="color: {{ block.settings.subheading_color }};"{% endif %}
+                {{ block.shopify_attributes }}
+              >
+                {{- block.settings.text | escape -}}
+              </p>
+            {%- endif -%}
+
+          {%- when 'heading' -%}
+            {%- if block.settings.text != blank -%}
+              <p class="{{ block.settings.heading_tag }} hyphenate {{ block.settings.css_class }}" {{ block.shopify_attributes }}>
+                {%- render 'styled-text', content: block.settings.text, text_color: block.settings.text_color, gradient: block.settings.gradient -%}
+              </p>
+            {%- endif -%}
+
+          {%- when 'richtext' -%}
+            {%- if block.settings.content != blank -%}
+              <div class="{{ block.settings.css_class }}" {{ block.shopify_attributes }}>
+                {{- block.settings.content -}}
+              </div>
+            {%- endif -%}
+
+          {%- when 'richtext_desktop' -%}
+            {%- if block.settings.content != blank -%}
+              <div class="sm-max:hidden custom-size-global {{ block.settings.heading_tag }} {{ block.settings.css_class }}" {{ block.shopify_attributes }}>
+                {%- assign h1_tag = "<h1 class='[value]'>" | replace: '[value]', block.settings.heading_tag -%}
+                {%- assign h2_tag = "<h2 class='[value]'>" | replace: '[value]', block.settings.heading_tag -%}
+                {%- assign h3_tag = "<h3 class='[value]'>" | replace: '[value]', block.settings.heading_tag -%}
+                {%- assign h4_tag = "<h4 class='[value]'>" | replace: '[value]', block.settings.heading_tag -%}
+                {%- assign h5_tag = "<h5 class='[value]'>" | replace: '[value]', block.settings.heading_tag -%}
+                {%- assign h6_tag = "<h6 class='[value]'>" | replace: '[value]', block.settings.heading_tag -%}
+
+                {{- 
+                    block.settings.content 
+                    | replace: '<h1>', h1_tag  
+                    | replace: '<h2>', h2_tag  
+                    | replace: '<h3>', h3_tag  
+                    | replace: '<h4>', h4_tag  
+                    | replace: '<h5>', h5_tag  
+                    | replace: '<h6>', h6_tag  
+                -}}
+              </div>
+            {%- endif -%}
+
+          {%- when 'richtext_mobile' -%}
+            {%- if block.settings.content != blank -%}
+              <div class="sm:hidden {{ block.settings.heading_tag }} {{ block.settings.css_class }}" {{ block.shopify_attributes }}>
+                {%- assign h1_tag = "<h1 class='[value]'>" | replace: '[value]', block.settings.heading_tag -%}
+                {%- assign h2_tag = "<h2 class='[value]'>" | replace: '[value]', block.settings.heading_tag -%}
+                {%- assign h3_tag = "<h3 class='[value]'>" | replace: '[value]', block.settings.heading_tag -%}
+                {%- assign h4_tag = "<h4 class='[value]'>" | replace: '[value]', block.settings.heading_tag -%}
+                {%- assign h5_tag = "<h5 class='[value]'>" | replace: '[value]', block.settings.heading_tag -%}
+                {%- assign h6_tag = "<h6 class='[value]'>" | replace: '[value]', block.settings.heading_tag -%}
+                {{- 
+                    block.settings.content 
+                    | replace: '<h1>', h1_tag  
+                    | replace: '<h2>', h2_tag  
+                    | replace: '<h3>', h3_tag  
+                    | replace: '<h4>', h4_tag  
+                    | replace: '<h5>', h5_tag  
+                    | replace: '<h6>', h6_tag  
+                -}}
+              </div>
+            {%- endif -%}
+
+          {%- when 'page' -%}
+            {%- if block.settings.page.content != blank -%}
+              <div class="{{ block.settings.css_class }}" {{ block.shopify_attributes }}>
+                {{- block.settings.page.content -}}
+              </div>
+            {%- endif -%}
+
+          {%- when 'liquid' -%}
+            {%- if block.settings.liquid != blank -%}
+              <div class="{{ block.settings.css_class }}" {{ block.shopify_attributes }}>
+                {{- block.settings.liquid -}}
+              </div>
+            {%- endif -%}
+
+          {%- when 'slider_image'-%}
+            {% if first_slider_image_is_found == false and slider_images_size > 0 %}
+              {% assign first_slider_image_is_found = true %}
+              <div class="richtext-images-slider" style="min-width: 0;
+                  width: 100%;">
+                <div class="swiper" autoplay-speed="{{ section.settings.autoplay_speed | default: 5 }}">
+                  <div class="swiper-wrapper">
+                    {% if slider_images_size < 2 %}
+                      {{slides}}
+                    {% endif %}
+                    {{slides}}
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+
+
+          {%- when 'image' -%}
+            {%- if block.settings.image != blank and block.settings.show_if_slider_images_exist -%}
+              <div class="{{ block.settings.css_class }}" {{ block.shopify_attributes }} style="margin-block-start: 0">
+                {%- capture image_style_attribute -%}{% if section.settings.text_position == 'center' %}margin-inline: auto;{% endif %}{%- endcapture -%}
+
+                {%- if block.settings.width_mode == 'custom' -%}
+                  {%- capture image_style_attribute -%}{{ image_style_attribute }} --image-max-width: {{ block.settings.max_width }}px; --image-mobile-max-width: {{ block.settings.mobile_max_width }}px{%- endcapture -%}
+                  {%- capture image_sizes_attribute -%}(max-width: 699px) min({{ block.settings.mobile_max_width }}px, 100vw), min({{ block.settings.max_width }}px, 100vw){%- endcapture -%}
+                {%- else -%}
+                  {%- capture image_sizes_attribute -%}min(100vw, var(--page-width)){%- endcapture -%}
+                {%- endif -%}
+
+                {%- assign card_mobile_image = block.settings.mobile_image -%}
+                {%- assign card_mobile_image_class = 'sm:hidden' -%}
+              
+                {%- assign card_image = block.settings.image -%}
+                {%- assign card_image_class = 'hidden sm:block' -%}
+              
+                {%- if card_mobile_image != blank -%}
+                  {{- card_mobile_image | image_url: width: card_mobile_image.width | image_tag: sizes: image_sizes_attribute, widths: '200,300,400,500,600,800,1000,1200,1400,1600', class: card_mobile_image_class, style: image_style_attribute -}}
+                {%- else -%}
+
+                {%- endif -%}
+                
+                {{- card_image | image_url: width: card_image.width | image_tag: sizes: image_sizes_attribute, widths: '200,300,400,500,600,800,1000,1200,1400,1600', class: card_image_class, style: image_style_attribute -}}
+              </div>
+            {%- endif -%}
+
+          {%- when 'testimonials_link' -%}
+            <div class="{{ block.settings.css_class }} rich-text-testimonials-link" {{ block.shopify_attributes }} style="margin-block-start: 0;">
+                {%- if block.settings.image != blank -%}
+                  <div>
+                        {%- capture image_style_attribute -%}{% if section.settings.text_position == 'center' %}margin-inline: auto;{% endif %}{%- endcapture -%}
+                        {%- if block.settings.width_mode == 'custom' -%}
+                          {%- capture image_style_attribute -%}{{ image_style_attribute }} --image-max-width: {{ block.settings.max_width }}px; --image-mobile-max-width: {{ block.settings.mobile_max_width }}px{%- endcapture -%}
+                          {%- capture image_sizes_attribute -%}(max-width: 699px) min({{ block.settings.mobile_max_width }}px, 100vw), min({{ block.settings.max_width }}px, 100vw){%- endcapture -%}
+                        {%- else -%}
+                          {%- capture image_sizes_attribute -%}min(100vw, var(--page-width)){%- endcapture -%}
+                        {%- endif -%}
+
+                        {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: sizes: image_sizes_attribute, widths: '200,300,400,500,600,800,1000,1200,1400,1600', style: image_style_attribute -}}
+                  </div>
+                {%- endif -%}
+                {%- if block.settings.text != blank -%}
+                  <a href="{{- block.settings.url -}}" class="text-with-icon group testimonials_link">
+                    <span class="circle-chevron group-hover:colors">{%- render 'icon' with 'chevron-right-small', direction_aware: true -%}</span>
+                    <span class="reversed-link">{{- block.settings.text -}}</span>
+                  </a>
+                {%- endif -%}
+              </div>
+
+          {%- when 'button' -%}
+            {%- if block.settings.text != blank -%}
+              {% render 'button', css_class: block.settings.css_class, content: block.settings.text, href: block.settings.url, size: block.settings.size, style: block.settings.style, background: block.settings.background, text_color: block.settings.text_color, block: block %}
+            {%- endif -%}
+
+          {%- when 'icon' -%}
+            {%- capture icon -%}
+              {%- if block.settings.custom_icon != blank -%}
+                {%- capture sizes -%}{{ block.settings.icon_width }}px{%- endcapture -%}
+                {%- capture widths -%}{{ block.settings.icon_width }}, {{ block.settings.icon_width | times: 2 | at_most: block.settings.custom_icon.width }}{%- endcapture -%}
+                {%- capture style -%}--icon-max-width: {{ block.settings.icon_width }}px{%- endcapture -%}
+                {{- block.settings.custom_icon | image_url: width: block.settings.custom_icon.width | image_tag: sizes: sizes, widths: widths, style: style, class: 'image-icon' -}}
+              {%- else -%}
+                {%- render 'icon' with block.settings.icon, width: block.settings.icon_width, height: block.settings.icon_width -%}
+              {%- endif -%}
+            {%- endcapture -%}
+
+            {%- if icon != blank -%}
+              <div {{ block.shopify_attributes }}>
+                {%- if block.settings.icon_background_type == 'none' -%}
+                  <div {% render 'surface', text_color: block.settings.icon_color %}>
+                    {{- icon -}}
+                  </div>
+                {%- else -%}
+                  {%- capture surface_class -%}icon-block {% if block.settings.icon_background_type == 'circle' %}rounded-full{% endif %}{%- endcapture -%}
+                  <div {% render 'surface', class: surface_class, background: block.settings.icon_background, text_color: block.settings.icon_color, background_fallback: 'bg-secondary' %}>
+                    {{- icon -}}
+                  </div>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+
+          {%- when 'divider' -%}
+            {%- assign divider_index = forloop.index -%}
+        {%- endcase -%}
+      {%- endcapture -%}
+
+      {%- if divider_index == blank or forloop.index < divider_index -%}
+        {%- assign blocks_before_divider = blocks_before_divider | append: block_content -%}
+      {%- else -%}
+        {%- assign blocks_after_divider = blocks_after_divider | append: block_content -%}
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if blocks_before_divider != blank and blocks_after_divider != blank -%}
+      <div class="split-rich-text">
+        <div class="prose justify-items-{{ text_position }} text-{{ text_position }}">
+          {{- blocks_before_divider -}}
+        </div>
+
+        <div class="prose justify-items-{{ text_position }} text-{{ text_position }}">
+          {{- blocks_after_divider -}}
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="rich-text justify-{{ text_position }} {% if blocks_before_divider != blank and blocks_after_divider != blank %}md:hidden{% endif %}">
+      <div class="rich-text__wrapper">
+            {%- assign enable_side_space = section.settings.enable_side_space -%}
+        <div class="prose {% if enable_side_space == true %}extra-side-padding-block{% endif %} justify-items-{{ text_position }} text-{{ text_position }}">
+          {{- blocks_before_divider -}}
+          {{- blocks_after_divider -}}
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+<script>
+    function initSwiper_{{ section_id }}() {
+      if (window.Swiper) {
+      let swiperWrappers = document.querySelectorAll('#shopify-section-{{ section.id }} .richtext-images-slider');
+      if(!swiperWrappers.length) return;
+
+      swiperWrappers.forEach((swiperWrapper) => {
+        let swiperEl = swiperWrapper.querySelector('.swiper');
+        if(!swiperEl) return;
+         let autoplaySpeed = Number(swiperEl.getAttribute('autoplay-speed') || 5) * 1000;
+          const swiper = new Swiper(swiperEl, {
+            slidesPerView: 1,
+            spaceBetween: 0,
+            roundLengths: true,
+            loop: true,
+            autoplay: {
+              delay: autoplaySpeed,
+            },
+          });
+      })
+      }
+      else {
+        setTimeout(initSwiper_{{ section_id }}, 50); // Retry every 50ms until Swiper is available
+      }
+    }
+  
+    initSwiper_{{ section_id }}();
+</script>
+
+{%- endif -%}
+
+
+{% schema %}
+{
+  "name": "Rich text",
+  "class": "shopify-section--rich-text",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "custom.overlay"]
+  },
+  "settings": [
+    {
+      "type": "number",
+      "id": "autoplay_speed",
+      "label": "Autoplay speed (seconds)"
+    },
+    {
+      "type": "text",
+      "id": "css_class",
+      "label": "CSS class"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "content_width",
+      "label": "Content width",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "small"
+    },
+    {
+      "type": "select",
+      "id": "text_position",
+      "label": "Text position",
+      "options": [
+        {
+          "value": "start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "end",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Colors",
+      "info": "Gradient replaces solid colors when set."
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "Background gradient"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_side_space",
+      "label": "Enable/disable additional side space(mobile)",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "subheading",
+      "name": "Subheading",
+      "settings": [
+        {
+          "type": "text",
+          "id": "css_class",
+          "label": "CSS class"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Subheading"
+        },
+        {
+          "type": "color",
+          "id": "subheading_color",
+          "label": "Subheading color"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "name": "Heading",
+      "settings": [
+        {
+          "type": "text",
+          "id": "css_class",
+          "label": "CSS class"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Heading"
+        },
+        {
+          "type": "select",
+          "id": "heading_tag",
+          "label": "Style",
+          "options": [
+            {
+              "value": "h1",
+              "label": "X-Large"
+            },
+            {
+              "value": "h2",
+              "label": "Large"
+            },
+            {
+              "value": "h3",
+              "label": "Medium"
+            },
+            {
+              "value": "h4",
+              "label": "Small"
+            },
+            {
+              "value": "h5",
+              "label": "X-Small"
+            },
+            {
+              "value": "h6",
+              "label": "XX-Small"
+            }
+          ],
+          "default": "h1"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text"
+        },
+        {
+          "type": "color_background",
+          "id": "gradient",
+          "label": "Gradient"
+        }
+      ]
+    },
+    {
+      "type": "richtext",
+      "name": "Paragraph",
+      "settings": [
+        {
+          "type": "text",
+          "id": "css_class",
+          "label": "CSS class"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
+        }
+      ]
+    },
+    {
+      "type": "richtext_mobile",
+      "name": "Paragraph(mobile)",
+      "settings": [
+        {
+          "type": "text",
+          "id": "css_class",
+          "label": "CSS class"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
+        },
+        {
+          "type": "select",
+          "id": "heading_tag",
+          "label": "Heading size",
+          "options": [
+            {
+              "value": "h1",
+              "label": "X-Large"
+            },
+            {
+              "value": "h2",
+              "label": "Large"
+            },
+            {
+              "value": "h3",
+              "label": "Medium"
+            },
+            {
+              "value": "h4",
+              "label": "Small"
+            },
+            {
+              "value": "h5",
+              "label": "X-Small"
+            },
+            {
+              "value": "h6",
+              "label": "XX-Small"
+            }
+          ],
+          "default": "h4"
+        },
+      ]
+    },
+    {
+      "type": "richtext_desktop",
+      "name": "Paragraph(desktop)",
+      "settings": [
+        {
+          "type": "text",
+          "id": "css_class",
+          "label": "CSS class"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
+        },
+        {
+          "type": "select",
+          "id": "heading_tag",
+          "label": "Heading size",
+          "options": [
+            {
+              "value": "h1",
+              "label": "X-Large"
+            },
+            {
+              "value": "h2",
+              "label": "Large"
+            },
+            {
+              "value": "h3",
+              "label": "Medium"
+            },
+            {
+              "value": "h4",
+              "label": "Small"
+            },
+            {
+              "value": "h5",
+              "label": "X-Small"
+            },
+            {
+              "value": "h6",
+              "label": "XX-Small"
+            }
+          ],
+          "default": "h4"
+        },
+      ]
+    },
+    {
+      "type": "page",
+      "name": "Page",
+      "settings": [
+        {
+          "type": "text",
+          "id": "css_class",
+          "label": "CSS class"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "Page"
+        }
+      ]
+    },
+    {
+      "type": "liquid",
+      "name": "Liquid",
+      "settings": [
+        {
+          "type": "text",
+          "id": "css_class",
+          "label": "CSS class"
+        },
+        {
+          "type": "liquid",
+          "id": "liquid",
+          "label": "Liquid",
+          "default": "<p>Write custom Liquid code to include widget or dynamic code.</p>"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_if_slider_images_exist",
+          "label": "Show if slider images exist",
+          "default": true,
+        },
+        {
+          "type": "text",
+          "id": "css_class",
+          "label": "CSS class"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "1600 x 800px .jpg recommended"
+        },
+        {
+          "type": "radio",
+          "id": "width_mode",
+          "label": "Image width",
+          "options": [
+            {
+              "value": "full_width",
+              "label": "Full width"
+            },
+            {
+              "value": "custom",
+              "label": "Custom"
+            }
+          ],
+          "default": "custom"
+        },
+        {
+          "type": "range",
+          "id": "max_width",
+          "min": 100,
+          "max": 1000,
+          "step": 10,
+          "unit": "px",
+          "label": "Maximum width",
+          "default": 600
+        },
+        {
+          "type": "header",
+          "content": "Mobile image"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Mobile image",
+          "info": "1600 x 800px .jpg recommended"
+        },
+        {
+          "type": "range",
+          "id": "mobile_max_width",
+          "min": 100,
+          "max": 600,
+          "step": 10,
+          "unit": "px",
+          "label": "Mobile maximum width",
+          "default": 400
+        }
+      ]
+    },
+    {
+      "type": "slider_image",
+      "name": "Slider Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "1600 x 800px .jpg recommended"
+        },
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "settings": [
+        {
+          "type": "text",
+          "id": "css_class",
+          "label": "CSS class"
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Style",
+          "options": [
+            {
+              "value": "outline",
+              "label": "Outline"
+            },
+            {
+              "value": "fill",
+              "label": "Fill"
+            }
+          ],
+          "default": "fill"
+        },
+        {
+          "type": "select",
+          "id": "size",
+          "label": "Size",
+          "options": [
+            {
+              "value": "sm",
+              "label": "Small"
+            },
+            {
+              "value": "base",
+              "label": "Medium"
+            },
+            {
+              "value": "lg",
+              "label": "Large"
+            },
+            {
+              "value": "xl",
+              "label": "X-Large"
+            }
+          ],
+          "default": "xl"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Button text"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
+        },
+        {
+          "type": "color",
+          "id": "background",
+          "label": "Background"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "icon",
+      "name": "Icon",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "picto-coupon",
+              "label": "Coupon",
+              "group": "Shop"
+            },
+            {
+              "value": "picto-percent",
+              "label": "Percent",
+              "group": "Shop"
+            },
+            {
+              "value": "picto-gift",
+              "label": "Gift",
+              "group": "Shop"
+            },
+            {
+              "value": "picto-star",
+              "label": "Star",
+              "group": "Shop"
+            },
+            {
+              "value": "picto-like",
+              "label": "Like",
+              "group": "Shop"
+            },
+            {
+              "value": "picto-building",
+              "label": "Building",
+              "group": "Shop"
+            },
+            {
+              "value": "picto-love",
+              "label": "Love",
+              "group": "Shop"
+            },
+            {
+              "value": "picto-award-gift",
+              "label": "Award gift",
+              "group": "Shop"
+            },
+            {
+              "value": "picto-happy",
+              "label": "Happy",
+              "group": "Shop"
+            },
+            {
+              "value": "picto-box",
+              "label": "Box",
+              "group": "Shipping"
+            },
+            {
+              "value": "picto-pin",
+              "label": "Pin",
+              "group": "Shipping"
+            },
+            {
+              "value": "picto-timer",
+              "label": "Timer",
+              "group": "Shipping"
+            },
+            {
+              "value": "picto-validation",
+              "label": "Validation",
+              "group": "Shipping"
+            },
+            {
+              "value": "picto-truck",
+              "label": "Truck",
+              "group": "Shipping"
+            },
+            {
+              "value": "picto-return",
+              "label": "Return",
+              "group": "Shipping"
+            },
+            {
+              "value": "picto-earth",
+              "label": "Earth",
+              "group": "Shipping"
+            },
+            {
+              "value": "picto-plane",
+              "label": "Plane",
+              "group": "Shipping"
+            },
+            {
+              "value": "picto-credit-card",
+              "label": "Credit card",
+              "group": "Payment & Security"
+            },
+            {
+              "value": "picto-lock",
+              "label": "Lock",
+              "group": "Payment & Security"
+            },
+            {
+              "value": "picto-shield",
+              "label": "Shield",
+              "group": "Payment & Security"
+            },
+            {
+              "value": "picto-secure-profile",
+              "label": "Secure profile",
+              "group": "Payment & Security"
+            },
+            {
+              "value": "picto-money",
+              "label": "Money",
+              "group": "Payment & Security"
+            },
+            {
+              "value": "picto-recycle",
+              "label": "Recycle",
+              "group": "Ecology"
+            },
+            {
+              "value": "picto-leaf",
+              "label": "Leaf",
+              "group": "Ecology"
+            },
+            {
+              "value": "picto-tree",
+              "label": "Tree",
+              "group": "Ecology"
+            },
+            {
+              "value": "picto-mobile-phone",
+              "label": "Mobile phone",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-phone",
+              "label": "Phone",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-chat",
+              "label": "Chat",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-customer-support",
+              "label": "Customer support",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-operator",
+              "label": "Operator",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-mailbox",
+              "label": "Mailbox",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-envelope",
+              "label": "Envelope",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-comment",
+              "label": "Comment",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-question",
+              "label": "Question",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-send",
+              "label": "Send",
+              "group": "Communication"
+            },
+            {
+              "value": "picto-at-sign",
+              "label": "At sign",
+              "group": "Tech"
+            },
+            {
+              "value": "picto-camera",
+              "label": "Camera",
+              "group": "Tech"
+            },
+            {
+              "value": "picto-wifi",
+              "label": "WiFi",
+              "group": "Tech"
+            },
+            {
+              "value": "picto-bluetooth",
+              "label": "Bluetooth",
+              "group": "Tech"
+            },
+            {
+              "value": "picto-printer",
+              "label": "Printer",
+              "group": "Tech"
+            },
+            {
+              "value": "picto-smart-watch",
+              "label": "Smart watch",
+              "group": "Tech"
+            },
+            {
+              "value": "picto-coffee",
+              "label": "Coffee",
+              "group": "Food & Drink"
+            },
+            {
+              "value": "picto-burger",
+              "label": "Burger",
+              "group": "Food & Drink"
+            },
+            {
+              "value": "picto-beer",
+              "label": "Beer",
+              "group": "Food & Drink"
+            },
+            {
+              "value": "picto-target",
+              "label": "Target",
+              "group": "Other"
+            },
+            {
+              "value": "picto-document",
+              "label": "Document",
+              "group": "Other"
+            },
+            {
+              "value": "picto-jewelry",
+              "label": "Jewelry",
+              "group": "Other"
+            },
+            {
+              "value": "picto-music",
+              "label": "Music",
+              "group": "Other"
+            },
+            {
+              "value": "picto-file",
+              "label": "File",
+              "group": "Other"
+            },
+            {
+              "value": "picto-mask",
+              "label": "Mask",
+              "group": "Other"
+            },
+            {
+              "value": "picto-stop",
+              "label": "Stop",
+              "group": "Other"
+            }
+          ],
+          "default": "picto-coupon"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_icon",
+          "label": "Custom icon",
+          "info": "240 x 240px .png recommended"
+        },
+        {
+          "type": "range",
+          "id": "icon_width",
+          "min": 24,
+          "max": 120,
+          "step": 4,
+          "unit": "px",
+          "label": "Icon width",
+          "default": 32
+        },
+        {
+          "type": "select",
+          "id": "icon_background_type",
+          "label": "Icon background type",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "square",
+              "label": "Square"
+            },
+            {
+              "value": "circle",
+              "label": "Circle"
+            }
+          ],
+          "default": "circle"
+        },
+        {
+          "type": "color",
+          "id": "icon_background",
+          "label": "Icon background"
+        },
+        {
+          "type": "color",
+          "id": "icon_color",
+          "label": "Icon color"
+        }
+      ]
+    },
+    {
+      "type": "divider",
+      "name": "Column divider",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Content before and after this block are divided into two columns (on desktop only)."
+        }
+      ]
+    },
+    {
+      "type": "testimonials_link",
+      "name": "Testimonials Link",
+      "limit": 1, 
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "URL"
+        },
+        {
+          "type": "text",
+          "id": "css_class",
+          "label": "CSS class"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "1600 x 800px .jpg recommended"
+        },
+        {
+          "type": "radio",
+          "id": "width_mode",
+          "label": "Image width",
+          "options": [
+            {
+              "value": "full_width",
+              "label": "Full width"
+            },
+            {
+              "value": "custom",
+              "label": "Custom"
+            }
+          ],
+          "default": "custom"
+        },
+        {
+          "type": "range",
+          "id": "max_width",
+          "min": 100,
+          "max": 1000,
+          "step": 10,
+          "unit": "px",
+          "label": "Maximum width",
+          "default": 600
+        },
+        {
+          "type": "range",
+          "id": "mobile_max_width",
+          "min": 100,
+          "max": 600,
+          "step": 10,
+          "unit": "px",
+          "label": "Mobile maximum width",
+          "default": 400
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rich text",
+      "blocks": [
+        {
+          "type": "subheading",
+          "settings": {
+            "text": "Subheading"
+          }
+        },
+        {
+          "type": "heading",
+          "settings": {
+            "text": "Heading",
+            "heading_tag": "tw-text-h1"
+          }
+        },
+        {
+          "type": "richtext"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

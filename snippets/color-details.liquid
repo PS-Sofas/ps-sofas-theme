@@ -1,0 +1,107 @@
+{% assign selectedVariant = variant | default: product.selected_or_first_available_variant %}
+{% assign selectedColorOption = null %}
+
+{% assign product_colors = '' %}
+
+{%- liquid
+  for card_block in section.blocks
+    if card_block.type == 'color_picker'
+
+      for card_option in product.options_with_values
+        if card_option.name == card_block.settings.option_name
+          assign card_color_group__handle = card_option.name | handle
+        endif
+      endfor
+    endif
+  endfor
+
+  assign card_colors = nil
+  assign card_color_group =  shop.metaobjects.product_color_group[card_color_group__handle]
+
+  if card_color_group != blank
+    assign card_colors =  card_color_group['colors'].value
+  endif
+-%}
+
+{%- assign color_label_list = 'general.label.color' | t | replace: ', ', ',' | downcase | split: ',' -%}
+
+{% for color_label in color_label_list %}
+  {% for color in product.options_by_name[color_label].values %}
+    {%- if color contains ' I ' -%}
+      {%- assign card_color = color | split: ' I ' | last | strip -%}
+    {%- else -%}
+      {%- assign card_color = color -%}
+    {%- endif -%}
+    {% assign card_color = card_color | split: ':_:' | last | strip %}
+    {% assign product_colors = product_colors | append: card_color | append: ', ' %}
+  {% endfor %}
+{% endfor %}
+
+{% assign has_proper_data = false %}
+
+{% for color_object in card_colors %}
+  {% assign color_object_name = color_object.name | split: ':_:' | last | strip %}
+  {% if product_colors contains color_object_name %}
+    {% assign has_proper_data = true %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+{% for option in selectedVariant.options %}
+  {% if product.options_by_name['color'].values contains option %}
+    {% assign selectedColorOption = option %}
+  {% endif %}
+{% endfor %}
+
+{% if has_proper_data %}
+  
+  {% assign card_color_index = 0 %}
+  {% for card_option in product.options_with_values %}
+    {% if card_option.name contains 'Color' or card_option.name contains 'Fabric' %}
+      {% assign card_color_index = forloop.index0 %}
+    {% endif %}
+  {% endfor %}
+  {% assign selectedColorOption = selectedVariant.options[card_color_index] %}
+
+  {%- if selectedColorOption contains ' I ' -%}
+    {%- assign selectedColorOption = selectedColorOption | split: ' I ' | last | strip -%}
+  {%- endif -%}
+
+  <color-picker-drawer id="color-picker-menu" class="drawer color-picker-drawer" data-product-colors="{{ product_colors }}" data-section-id="{{ section.id }}">
+    <div id="color-picker-drawer-inner" class="color-picker-drawer__inner">
+      <header class="color-picker-drawer__header">
+        {%- assign card_active_slide_index = 0 -%}
+        <div>
+          {% for color_object in card_colors %}
+            {% if color_object.name == selectedColorOption %}
+              {%- assign card_active_slide_index = forloop.index0 -%}
+              <p data-color-name="{{color_object.name}}">{{color_object.name}}</p>
+            {% else %}
+              <p data-color-name="{{color_object.name}}" hidden>{{color_object.name }}</p>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <button type="button" is="close-button">
+          <span class="sr-only">{{ 'general.accessibility.close' | t }}</span>
+          {%- render 'icon' with 'close' -%}
+        </button>
+      </header>
+      <div id="color-picker-drawer-mount" class="color-picker-drawer__mount">
+        <div class="color-picker-drawer__loader">
+          <div class="ripple-dot-animation"></div>
+        </div>
+      </div>
+  
+      {%- assign card_button_link = block.settings.details_popup_button_link -%}
+      {%- assign card_button_label = block.settings.details_popup_button_label -%}
+      {%- if card_button_link != blank and card_button_label != blank -%}
+        <a
+          class="color-picker-drawer__get_swatches_btn"
+          href="{{ card_button_link }}"
+        >
+          {{ card_button_label }}
+        </a>
+      {% endif %}
+    </div>
+  </color-picker-drawer>
+{% endif %}

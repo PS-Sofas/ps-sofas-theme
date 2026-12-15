@@ -1,0 +1,23 @@
+{%- assign stock_status = product.metafields.custom.stock_status -%}
+{%- assign shipping_time = product.metafields.custom.shipping_time -%}
+{%- assign variant = variant | default: product.selected_or_first_available_variant -%}
+
+<div class="product-shipping-conditions">
+  <div class="h-stack gap-2 line-height-1">
+    {%- if stock_status != blank -%}
+      <div class="h-stack gap-2">
+        {% render 'icon' with 'shipping-truck' %}
+        <span class="text-subdued line-height-1">{{ stock_status }}</span>
+      </div>
+    {%- endif -%}
+
+    {%- if shipping_time != blank -%}
+      <span>|</span>
+
+      <div class="bold line-height-1" style="color:#AC894C">
+        {{ shipping_time }}
+      </div>
+    {%- endif -%}
+  </div>
+  {%- render 'price-list', onlyPrice: true, variant:variant, size: 'xlg' -%}
+</div>
