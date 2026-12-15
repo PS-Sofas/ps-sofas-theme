@@ -1,0 +1,321 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "content_width": "80ch"
+      }
+    },
+    "image_with_text_overlay_DTtqBJ": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "heading_Wa779p": {
+          "type": "heading",
+          "settings": {
+            "text": "Contact",
+            "heading_tag": "h1"
+          }
+        },
+        "subheading_pLykbh": {
+          "type": "subheading",
+          "settings": {
+            "text": "We're here for you!"
+          }
+        },
+        "richtext_4ccjfM": {
+          "type": "richtext",
+          "disabled": true,
+          "settings": {
+            "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_Wa779p",
+        "subheading_pLykbh",
+        "richtext_4ccjfM"
+      ],
+      "settings": {
+        "full_width": true,
+        "classname": "",
+        "allow_transparent_header": false,
+        "enable_parallax": false,
+        "image_size": "sm",
+        "image": "shopify://shop_images/Contact3b.jpg",
+        "mobile_image": "shopify://shop_images/Contact-mob.jpg",
+        "mobile_text_position": "place-self-center text-center",
+        "desktop_text_position": "sm:place-self-center sm:text-center",
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "rich_text_JhAzqJ": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_aawKDH": {
+          "type": "heading",
+          "settings": {
+            "css_class": "",
+            "text": "Having questions?",
+            "heading_tag": "h4",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "subheading_ztgE4X": {
+          "type": "subheading",
+          "settings": {
+            "css_class": "",
+            "text": "Maybe you're questions already got answered in our FAQ's"
+          }
+        },
+        "richtext_96DMHB": {
+          "type": "richtext",
+          "disabled": true,
+          "settings": {
+            "css_class": "",
+            "content": "<p>Maybe you're questions already got answered in our FAQ's</p>"
+          }
+        },
+        "button_RWk8hU": {
+          "type": "button",
+          "settings": {
+            "css_class": "",
+            "style": "fill",
+            "size": "xl",
+            "text": "FAQ's",
+            "url": "shopify://pages/help-faq",
+            "background": "",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_aawKDH",
+        "subheading_ztgE4X",
+        "richtext_96DMHB",
+        "button_RWk8hU"
+      ],
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "content_width": "small",
+        "text_position": "center",
+        "background": "{{ shop.brand.colors.secondary[0].background }}",
+        "background_gradient": "",
+        "text_color": "",
+        "enable_side_space": false
+      }
+    },
+    "faq_UGgP4W": {
+      "type": "faq",
+      "blocks": {
+        "item_tLz9Pz": {
+          "type": "item",
+          "settings": {
+            "unique_id": "",
+            "title": "Do you ship overseas?",
+            "content": "<p>Yes, we ship all over the world. Shipping costs will apply, and will be added at checkout. We run discounts and promotions all year, so stay tuned for exclusive deals.</p>",
+            "custom_content": "",
+            "is_comfort_tab": false,
+            "font_size": 18,
+            "font_size_text": 18
+          }
+        },
+        "item_PWUtKV": {
+          "type": "item",
+          "settings": {
+            "unique_id": "",
+            "title": "How long will it take to get my orders?",
+            "content": "<p>It depends on where you are. Orders processed here will take 5-7 business days to arrive. Overseas deliveries can take anywhere from 7-16 days. Delivery details will be provided in your confirmation email.</p>",
+            "custom_content": "",
+            "is_comfort_tab": false,
+            "font_size": 18,
+            "font_size_text": 18
+          }
+        },
+        "item_PApXUR": {
+          "type": "item",
+          "settings": {
+            "unique_id": "",
+            "title": "Any question?",
+            "content": "<p>You can contact us through our contact page! We will be happy to assist you.</p>",
+            "custom_content": "",
+            "is_comfort_tab": false,
+            "font_size": 18,
+            "font_size_text": 18
+          }
+        }
+      },
+      "block_order": [
+        "item_tLz9Pz",
+        "item_PWUtKV",
+        "item_PApXUR"
+      ],
+      "disabled": true,
+      "settings": {
+        "css_class": "",
+        "full_width": true,
+        "subheading": "",
+        "title": "Get in touch!",
+        "content": "<p>Use this text to share information about your product or shipping policies.</p>",
+        "team_avatar": "shopify://shop_images/grid-content-footer-12_png.webp",
+        "team_avatar_width": 50,
+        "support_hours": "Our customer support is available Monday to Friday: 8am-8:30pm.",
+        "answer_time": "Average answer time: 24h",
+        "button_text": "",
+        "button_url": "",
+        "text_position": "start",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "button_background": "",
+        "button_text_color": "",
+        "accordion_background": "",
+        "accordion_text_color": ""
+      }
+    },
+    "contact": {
+      "type": "contact",
+      "blocks": {
+        "text_C3Ty6j": {
+          "type": "text",
+          "settings": {
+            "title": "Phone",
+            "use_long_text": false,
+            "required": false
+          }
+        },
+        "text_4abtbq": {
+          "type": "text",
+          "settings": {
+            "title": "Which product are you interested in?",
+            "use_long_text": false,
+            "required": false
+          }
+        }
+      },
+      "block_order": [
+        "text_C3Ty6j",
+        "text_4abtbq"
+      ],
+      "settings": {
+        "full_width": true,
+        "subheading": "Contact Us",
+        "title": "Have a question?",
+        "content": "<p>We´re happy to help.<br/>Feel free to contact us.<br/><br/>TEL: <a href=\"tel:+13029561191\" target=\"_blank\" title=\"tel:+13029561191\"><strong>+1 (302) 956-1191</strong></a><br/>E-Mail: <a href=\"mailto:info@premium-sofas.com\" target=\"_blank\" title=\"mailto:info@premium-sofas.com\">info@premium-sofas.com</a></p>",
+        "text_position": "center",
+        "contact_form_size": "large",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "contact_background": "#f9f8f5",
+        "contact_text_color": "#000000",
+        "button_background": "",
+        "button_text_color": ""
+      }
+    },
+    "text_with_icons_3UqGkk": {
+      "type": "text-with-icons",
+      "blocks": {
+        "item_8xkgty": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "icon": "picto-building",
+            "mobile_icon_width": 24,
+            "icon_width": 32,
+            "icon_background_type": "none",
+            "icon_background": "",
+            "icon_color": "",
+            "title": "In Store",
+            "content": "<p>Visit us in person in our store and get a consultation in our store!<br/><a href=\"#\" target=\"_blank\" title=\"#\">Book appointment</a></p>"
+          }
+        },
+        "item_VDeJ7K": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-camera",
+            "mobile_icon_width": 24,
+            "icon_width": 32,
+            "icon_background_type": "none",
+            "icon_background": "",
+            "icon_color": "",
+            "title": "Video Call",
+            "content": "<p>We're there for you online, we're consulting you while at home! <br/><a href=\"#\" target=\"_blank\" title=\"#\">Book a free call</a></p>"
+          }
+        },
+        "item_PyihDd": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-phone",
+            "mobile_icon_width": 24,
+            "icon_width": 32,
+            "icon_background_type": "none",
+            "icon_background": "",
+            "icon_color": "",
+            "title": "Phone",
+            "content": "<p>Just give us a phone call and we're likely to help to find the best sofa for you! <br/><a href=\"#\" target=\"_blank\" title=\"#\">+49 000 - 000</a></p>"
+          }
+        },
+        "item_qXmmgp": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-chat",
+            "mobile_icon_width": 24,
+            "icon_width": 32,
+            "icon_background_type": "none",
+            "icon_background": "",
+            "icon_color": "",
+            "title": "WhatsApp",
+            "content": "<p>Send us a whatsapp whenevery you like and we're here to help! <br/><a href=\"#\" target=\"_blank\" title=\"#\">send us a whatsapp</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_8xkgty",
+        "item_VDeJ7K",
+        "item_PyihDd",
+        "item_qXmmgp"
+      ],
+      "disabled": true,
+      "settings": {
+        "full_width": false,
+        "stack_on_mobile": false,
+        "title": "Contact us through your preferred channel",
+        "heading_tag": "h5",
+        "text_alignment": "center",
+        "icon_spacing": "medium",
+        "background": "{{ shop.brand.colors.secondary[0].background }}",
+        "background_gradient": "",
+        "text_color": "",
+        "mobile_autoplay": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "image_with_text_overlay_DTtqBJ",
+    "rich_text_JhAzqJ",
+    "faq_UGgP4W",
+    "contact",
+    "text_with_icons_3UqGkk"
+  ]
+}
