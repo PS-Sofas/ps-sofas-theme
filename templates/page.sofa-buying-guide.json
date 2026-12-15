@@ -1,0 +1,175 @@
+{
+  "sections": {
+    "main": {
+      "type": "ps-buying-guide",
+      "settings": {
+        "heading": "How to choose the right sectional sofa",
+        "intro": "Five decisions settle whether a sofa suits your room and the way you sit: shape, size, seat depth, material and features. This guide takes them in order, with the measurements and trade-offs for each.",
+        "rating_text": "4.8/5 from 1,756 reviews",
+        "customers_text": "30,000+ customers worldwide",
+        "lead_time": "10–14 weeks",
+        "email": "info@premium-sofas.com",
+        "show_finder": true,
+        "hero_image": "shopify://shop_images/Lifestyle-LosAngeles-Statement-Leather_3e_logic3.jpg",
+        "recliner_image": "shopify://shop_images/Los-Angeles-New-Lifestyle-5.jpg",
+        "sleeper_image": "shopify://shop_images/Los-Angeles-New-Lifestyle-6b.jpg",
+        "cupholder_image": "shopify://shop_images/Rec-Arm-Big-2.webp",
+        "leather_buffalo_image": "shopify://shop_images/Swatches-Leather-Buffalo.jpg",
+        "leather_caption": "Buffalo leather shown",
+        "fabric_linen_image": "shopify://shop_images/Florance_3-2.jpg",
+        "fabric_caption": "FLORENCE linen blend shown",
+        "home_image_1": "shopify://shop_images/Custom-LA-38.jpg",
+        "home_image_2": "shopify://shop_images/Custom-CAL-32.jpg",
+        "home_image_3": "shopify://shop_images/Custom-LA-7.jpg",
+        "home_image_4": "shopify://shop_images/Custom-LA3-27.jpg",
+        "p_leather_three": "los-angeles-leather-3-seater-sofa",
+        "p_leather_set": "los-angeles-leather-sofa-set",
+        "p_leather_l_chaise_compact": "leather-couch-new-york-iv",
+        "p_leather_l_chaise": "leather-chaise-sofa-los-angeles-iii",
+        "p_leather_l_chaise_large": "leather-sectional-couch-los-angeles-iii-lg",
+        "p_leather_l_shape": "leather-sectional-sofa-l-shape-los-angeles-ii",
+        "p_leather_l_shape_large": "texas-designer-leather-l-sectional-large",
+        "p_leather_u_chaise": "leather-sectional-sofa-los-angeles",
+        "p_leather_u_chaise_large": "oversized-leather-sectional-los-angeles-large",
+        "p_leather_curve": "designer-leather-sectional-sofa-las-vegas",
+        "p_fabric_three": "los-angeles-modern-fabric-3-seater-sofa",
+        "p_fabric_set": "los-angeles-modern-fabric-sofa-set",
+        "p_fabric_l_chaise_compact": "new-york-iv-modern-fabric-chaise-sofa",
+        "p_fabric_l_chaise": "los-angeles-iii-modern-fabric-chaise-sofa",
+        "p_fabric_l_chaise_large": "los-angeles-iii-lg-modern-fabric-chaise-sectional",
+        "p_fabric_l_shape": "los-angeles-ii-modern-fabric-l-sectional",
+        "p_fabric_l_shape_large": "texas-lg-modern-fabric-l-sectional-large",
+        "p_fabric_u_chaise": "los-angeles-modern-fabric-u-chaise-sectional",
+        "p_fabric_u_chaise_large": "los-angeles-lg-modern-fabric-u-chaise-sectional-large",
+        "p_fabric_curve": "las-vegas-fabric-u-chaise-sectional"
+      }
+    },
+    "end": {
+      "type": "ps-page-end",
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "What size sectional fits my living room?",
+            "answer": "<p>Measure the wall or space you can give the sofa, then keep room to move: 30–36 in. for every walkway people use daily. As a starting point, an L-Chaise needs about 11 ft of wall, a U-Chaise 12.5 ft and a U-Chaise Large 15 ft. The room-fit check in the Size chapter draws your room to scale.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Which side should the chaise be on?",
+            "answer": "<p>Left and right are named as you face the sofa. Put the chaise on the side people don't walk past, usually the wall or window side, so nobody has to walk around it to sit down.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "What seat depth do I need for my height?",
+            "answer": "<p>If you sit upright with your feet on the floor, the Classic depth (25 in. on Los Angeles) suits most people up to about 6 ft. If you curl up or are taller, Premium (+4 in.) gives your legs the room; under 5 ft 6 in., Classic is usually deep enough even then. Luxe (+5.5 in.) is for stretching out, and it can't be combined with recliners or the sleeper.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Is leather or fabric better with dogs and cats?",
+            "answer": "<p>With dogs, leather is easier: hair doesn't cling and most messes wipe off, especially on Comfort leather with its closed surface. With cats, claws can mark any leather, so a microfiber fabric such as MODENA or NUBUCK is the safer choice.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I combine recliners, a sleeper and the deepest seat?",
+            "answer": "<p>Recliners and the sleeper both work with the Premium depth (+4 in.). The Luxe depth (+5.5 in.) can't be combined with either. Recliners and a sleeper can share one sofa unless the recliners sit in the center seats.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "Will a large sectional fit through my door or up the stairs?",
+            "answer": "<p>Your sofa is delivered in sections and assembled in the room by the white glove team, so it doesn't have to pass through a door in one piece. For tight staircases, order the chaise or the 3-seater section in two parts; discreet metal connectors join them.</p>"
+          }
+        },
+        "faq_7": {
+          "type": "faq",
+          "settings": {
+            "question": "How long does a made-to-order sofa take?",
+            "answer": "<p>Each sofa is built for the configuration you order and ships in 10–14 weeks. In-stock pieces ship within 4 weeks.</p>"
+          }
+        },
+        "faq_8": {
+          "type": "faq",
+          "settings": {
+            "question": "What if the sofa isn't right once it's home?",
+            "answer": "<p>You have 100 days from delivery. If it isn't right, we arrange a free pickup and refund the full amount to your original payment method within 10 business days of pickup. This applies to every sofa ordered through the online configurator; custom orders and unboxed in-stock pieces are final sale.</p><p><a href=\"/pages/delivery-and-returns\" title=\"Delivery and returns\">Delivery and returns</a></p>"
+          }
+        },
+        "faq_9": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I order a size that isn't listed?",
+            "answer": "<p>Yes. In the configurator you can add seats, extend the chaise and deepen every seat. For anything else, our Custom-Made Service builds to your dimensions: send your measurements and the design team replies with a quote. Custom-sized orders are final sale.</p>"
+          }
+        },
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "label": "Delivery",
+            "title": "Delivery, production timeline & returns",
+            "text": "What happens between checkout and delivery day, and how the 100-day trial works.",
+            "link_label": "Read the guide",
+            "link": "/pages/delivery-and-returns",
+            "image_file": "ps-end-delivery.jpg"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "label": "Protection",
+            "title": "Warranty & protection plan",
+            "text": "10-year frame warranty, 2-year cover & foam, optional extended protection.",
+            "link_label": "Read the guide",
+            "link": "/pages/warranty-protection-plan",
+            "image_file": "ps-end-warranty-sofa.jpg"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "label": "Custom made",
+            "title": "Custom-made service",
+            "text": "Special dimensions, layouts and colors, quoted individually and confirmed in writing.",
+            "link_label": "Read more",
+            "link": "/pages/custom-made-sofas",
+            "image_file": "ps-end-custom-made.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_7",
+        "faq_8",
+        "faq_9",
+        "card_1",
+        "card_2",
+        "card_3"
+      ],
+      "settings": {
+        "q_eyebrow": "Quick answers",
+        "q_title": "Questions buyers ask before ordering",
+        "b_eyebrow": "Still deciding?",
+        "b_title": "Talk it through.",
+        "b_text": "Send us your room measurements or your brief. Our team checks the fit, answers questions about leather, fabric and delivery, and prepares a custom quote if you need one.",
+        "track_event": "buying_guide_cta"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "end"
+  ]
+}

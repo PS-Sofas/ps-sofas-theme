@@ -1,0 +1,1270 @@
+{%- comment -%}
+  Sofa Buying Guide for premium-sofas.com (BULLHOFF)
+  One section: markup, styles and settings. Its script is the theme asset ps-buying-guide.js (loaded with defer).
+  Colors, fonts and sizes come from the theme (Impact) through its CSS variables and classes.
+  Prices, product images and product links are read live from the products chosen in the section settings.
+  Since V1.26 the questions, the contact band and the links to more pages are the shared section ps-page-end.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign c = routes.collections_url
+  assign root = routes.root_url | append: '/' | replace: '//', '/'
+  assign u_swatches = root | append: 'pages/free-swatches'
+  assign u_delivery = root | append: 'pages/delivery-and-returns'
+  assign u_custom = root | append: 'pages/custom-made-sofas'
+  assign u_reviews = root | append: 'pages/customer-reviews'
+  assign u_gallery = root | append: 'pages/customer-reviews'
+  assign u_addons = c | append: '/luxury-accessories'
+  assign u_recliners = c | append: '/reclining-sectionals'
+  assign u_sleepers = c | append: '/sleepers-sectionals'
+  assign lead_time = s.lead_time | default: '10–14 weeks'
+  assign roles = 'three,set,l_chaise_compact,l_chaise,l_chaise_large,l_shape,l_shape_large,u_chaise,u_chaise_large,curve' | split: ','
+  assign mats = 'leather,fabric' | split: ','
+-%}
+{%- capture products_json -%}
+  {%- assign first = true -%}
+  {%- for m in mats -%}
+    {%- for r in roles -%}
+      {%- assign key = 'p_' | append: m | append: '_' | append: r -%}
+      {%- assign p = s[key] -%}
+      {%- if p != blank -%}
+        {%- unless first -%},{%- endunless -%}
+        {%- assign first = false -%}
+        "{{ m }}_{{ r }}":{"t":{{ p.title | json }},"u":{{ p.url | json }},"p":{{ p.price_min | money_without_trailing_zeros | json }},"c":{%- if p.compare_at_price_min > p.price_min -%}{{ p.compare_at_price_min | money_without_trailing_zeros | json }}{%- else -%}null{%- endif -%},"i":{%- if p.featured_image -%}{{ p.featured_image | image_url: width: 900 | json }}{%- else -%}null{%- endif -%},"r":{%- if p.tags contains 'Recliner' -%}true{%- else -%}false{%- endif -%},"s":{%- if p.tags contains 'Sleeper' -%}true{%- else -%}false{%- endif -%}}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+<style>
+.sbg{--sbg-ink-rgb:var(--text-color,39 39 39);--sbg-ink:rgb(var(--sbg-ink-rgb));--sbg-paper:#fff;--sbg-surface:#f9f9f9;--sbg-sand:#f4f0ea;--sbg-greige:#dad4cb;--sbg-taupe:#615956;--sbg-gold:#ac894c;--sbg-gold-text:#a07e46;--sbg-gold-soft:#b3a686;--sbg-highlight:#f1e4af;--sbg-cream:#f5edd0;--sbg-sale:rgb(var(--on-sale-text,132 12 12));--sbg-line:rgb(var(--sbg-ink-rgb) / .12);--sbg-line-strong:rgb(var(--sbg-ink-rgb) / .32);--sbg-muted:rgb(var(--sbg-ink-rgb) / .72);--sbg-r:var(--rounded,.75rem);--sbg-r-sm:var(--rounded-sm,.375rem);--sbg-gutter:var(--container-gutter,1.25rem);--sbg-space:var(--section-outer-spacing-block,3rem);--sbg-sticky:var(--sticky-area-height,0px);--sbg-navh:3.25rem;background:var(--sbg-paper);color:var(--sbg-ink);font-family:var(--text-font-family,Nunito,sans-serif);font-weight:var(--text-font-weight,300);font-size:var(--text-base,.9375rem);line-height:1.6;letter-spacing:var(--text-letter-spacing,0);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}.sbg *,.sbg *::before,.sbg *::after{box-sizing:border-box}.sbg :where(p,h1,h2,h3,h4,figure,dl,dd,blockquote,fieldset,legend){margin:0;padding:0}.sbg :where(fieldset){border:0;min-width:0}.sbg :where(ul,ol){margin:0;padding:0;list-style:none}.sbg :where(img,svg){display:block;max-width:100%}.sbg :where(img){height:auto}.sbg button{cursor:pointer}.sbg-opt,.sbg-chip,.sbg-tab,.sbg-tier,.sbg-textbtn{font:inherit;color:inherit;-webkit-appearance:none;appearance:none}.sbg [hidden]{display:none !important}.sbg :focus-visible{outline:2px solid var(--sbg-ink);outline-offset:2px;border-radius:2px}.sbg-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.sbg:not(.sbg--js) [data-sbg-js]{display:none !important}.sbg--js [data-sbg-nojs]{display:none}.sbg-wrap{max-width:90rem;margin-inline:auto;padding-inline:var(--sbg-gutter)}.sbg-sec{padding-block:calc(var(--sbg-space) * .5)}.sbg-sec[id],.sbg [data-sbg-anchor]{scroll-margin-top:calc(var(--sbg-sticky) + var(--sbg-navh) + 1rem)}.sbg-block{background:var(--sbg-surface);border-radius:var(--sbg-r);padding:1.5rem 1.25rem}.sbg-block--sand{background:var(--sbg-sand)}.sbg-block--dark{background:var(--sbg-ink);color:#fff}.sbg-stack>* + *{margin-top:1rem}.sbg-measure{max-width:43rem}.sbg-lead{font-size:var(--text-lg,1.1875rem);line-height:1.55;max-width:43rem}.sbg-small{font-size:var(--text-sm,.8125rem);line-height:1.6}.sbg-muted{color:var(--sbg-muted)}.sbg-strong{font-weight:600}.sbg-link{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}.sbg-link:hover{text-decoration-thickness:2px}.sbg-pickrow .sbg-link,.sbg-coll__name,.sbg-brief__rows>div>dd>a,.sbg-proof a,.sbg-map__list a,.sbg-fit__from .sbg-link,.sbg-qa__body>p>.sbg-link:only-child{position:relative}.sbg-pickrow .sbg-link::after,.sbg-coll__name::after,.sbg-brief__rows>div>dd>a::after,.sbg-proof a::after,.sbg-fit__from .sbg-link::after,.sbg-qa__body>p>.sbg-link:only-child::after{content:"";position:absolute;left:-.5rem;right:-.5rem;top:50%;height:2.75rem;transform:translateY(-50%)}.sbg-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}.sbg-ico{width:1.5rem;height:1.5rem;min-width:1.5rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.sbg-list-check li{position:relative;padding-left:1.6rem}.sbg-list-check li + li{margin-top:.45rem}.sbg-list-check li::before{content:"";position:absolute;left:.1rem;top:.5em;width:.95rem;height:.5rem;border-left:1.5px solid var(--sbg-ink);border-bottom:1.5px solid var(--sbg-ink);transform:rotate(-45deg) scale(.8);transform-origin:left bottom}.sbg-list-check--no li::before{width:.8rem;height:0;border-left:0;transform:none;top:.8em}.sbg-tag{display:inline-flex;align-items:center;gap:.35rem;padding:.15rem .6rem;border-radius:20px;background:rgb(var(--sbg-ink-rgb) / .06);font-size:var(--text-xs,.75rem);font-weight:700;line-height:1.6;white-space:nowrap}.sbg-tag--hi{background:var(--sbg-highlight)}.sbg-tag--ok{background:#e4ecdd;color:#2f4a22}.sbg-tag--warn{background:#fbecd9;color:#7a4105}.sbg-tag--no{background:#f5e5e5;color:#8f1f1d}.sbg-hero{--sbg-top:calc(var(--announcement-bar-height,3rem) + var(--header-height,4.5rem))}.sbg-hero__media{width:100%;overflow:hidden;background:var(--sbg-surface);aspect-ratio:3/2;max-height:max(15rem,calc(100vh - var(--sbg-top) - 13rem))}.sbg-hero__media img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}.sbg-hero__band{background:var(--sbg-surface);padding-block:1.75rem 2.5rem}.sbg-hero__text>* + *,.sbg-hero__head>* + *,.sbg-hero__body>* + *{margin-top:1rem}.sbg-hero__text .sbg-actions{margin-top:1.5rem}.sbg-proof{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:1.5rem;font-size:var(--text-sm,.8125rem)}.sbg-proof li{display:flex;align-items:center;gap:.4rem}.sbg-stars{color:var(--sbg-gold);letter-spacing:.08em;font-size:1.05em}.sbg-map{display:grid;gap:1.5rem}.sbg-rooms{display:flex;flex-direction:column}.sbg-rooms__title{text-wrap:balance}.sbg-rooms__list{flex:1 1 auto;display:grid;grid-auto-rows:1fr;gap:.75rem;margin-top:.9rem}.sbg-room{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);grid-template-rows:minmax(6.5rem,auto);background:var(--sbg-surface);border-radius:var(--sbg-r)}.sbg-room__media{position:relative;display:block;overflow:hidden;border-radius:var(--sbg-r) 0 0 var(--sbg-r)}.sbg-room__media img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}.sbg-room--open img{object-position:50% 25%}.sbg-room--movie img{object-position:60% 70%}.sbg-room__body{align-self:center;padding:.8rem 1rem}.sbg-room__text{text-wrap:pretty}.sbg-room__who,.sbg-room__model{font-size:var(--text-sm,.8125rem);color:var(--sbg-muted)}.sbg-room__who{margin-top:.3rem}.sbg-room__model{text-wrap:balance}.sbg-rooms__more{margin-top:.9rem;line-height:1.06}.sbg-rooms__more a{position:relative}.sbg-rooms__more a::after{content:"";position:absolute;left:-.5rem;right:-.5rem;top:50%;height:2.75rem;transform:translateY(-50%)}.sbg-map__list{counter-reset:sbg}.sbg-map__list li{border-top:1px solid var(--sbg-line)}.sbg-map__list li:last-child{border-bottom:1px solid var(--sbg-line)}.sbg-map__list a{display:grid;grid-template-columns:2.25rem 1fr auto;gap:.5rem;align-items:baseline;padding:.9rem 0;text-decoration:none}.sbg-map__n{font-family:var(--heading-font-family,Nunito,sans-serif);font-weight:600;font-size:1.625rem;color:var(--sbg-gold-text);line-height:1}.sbg-map__t{font-weight:600;font-size:var(--text-h6,1rem);line-height:1.4}.sbg-map__d{display:block;font-weight:300;font-size:var(--text-sm,.8125rem);color:var(--sbg-muted);margin-top:.15rem}.sbg-map__go{font-size:var(--text-sm,.8125rem);text-decoration:underline;text-underline-offset:.2em;white-space:nowrap}.sbg-nav{position:sticky;top:var(--sbg-sticky);z-index:5;background:#fff;border-block:1px solid var(--sbg-line)}.sbg-nav__inner{display:flex;align-items:center;gap:.75rem;min-height:var(--sbg-navh)}.sbg-nav__list{display:flex;gap:.25rem;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-left:calc(var(--sbg-gutter) * -1);padding-left:var(--sbg-gutter)}.sbg-nav__list::-webkit-scrollbar{display:none}.sbg-nav__list a{display:flex;align-items:center;gap:.45rem;min-height:2.75rem;padding:.5rem .55rem;white-space:nowrap;text-decoration:none;font-size:var(--text-sm,.8125rem);border-radius:var(--sbg-r-sm)}.sbg-nav__n{display:grid;place-items:center;width:1.4rem;height:1.4rem;border-radius:50%;border:1px solid var(--sbg-line-strong);font-size:.75rem;font-weight:700;line-height:1}.sbg-nav__list a[aria-current="true"]{font-weight:600}.sbg-nav__list a[aria-current="true"] .sbg-nav__n{background:var(--sbg-ink);border-color:var(--sbg-ink);color:#fff}.sbg-nav__list a.is-done .sbg-nav__n{background:var(--sbg-highlight);border-color:var(--sbg-highlight);color:var(--sbg-ink)}.sbg-nav__brief{flex:none;display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;padding:.45rem .8rem;border-radius:var(--sbg-r-sm);background:var(--sbg-ink);color:#fff !important;font-size:var(--text-sm,.8125rem);font-weight:600;text-decoration:none;white-space:nowrap}.sbg-nav__count{display:inline-block;min-width:1.9rem;padding:0 .35rem;border-radius:20px;background:var(--sbg-highlight);color:var(--sbg-ink);font-size:.75rem;font-weight:700;text-align:center;line-height:1.5}.sbg-opts{display:grid;gap:.5rem}.sbg-opt{position:relative;display:flex;align-items:center;gap:.75rem;min-height:3.25rem;padding:.7rem 2.6rem .7rem 1rem;border-radius:var(--sbg-r-sm);background:#fff;box-shadow:inset 0 0 0 1px var(--sbg-line-strong);cursor:pointer;line-height:1.35;text-align:left;width:100%;border:0}.sbg-opt:hover{box-shadow:inset 0 0 0 1px var(--sbg-ink)}.sbg-opt input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}.sbg-opt::after{content:"";position:absolute;right:1rem;top:50%;width:1.15rem;height:1.15rem;border-radius:50%;box-shadow:inset 0 0 0 1px var(--sbg-line-strong);transform:translateY(-50%)}.sbg-opt:has(input[type="checkbox"])::after{border-radius:3px}.sbg-opt:has(input:checked),.sbg-opt[aria-pressed="true"],.sbg-opt[aria-checked="true"]{box-shadow:inset 0 0 0 2px var(--sbg-ink);font-weight:600}.sbg-opt:has(input:checked)::after,.sbg-opt[aria-pressed="true"]::after,.sbg-opt[aria-checked="true"]::after{background:var(--sbg-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 8.3 2.6 2.6L12 5.4' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;box-shadow:none}.sbg-opt:has(input:focus-visible){outline:2px solid var(--sbg-ink);outline-offset:2px}.sbg-opt__sub{display:block;font-weight:300;font-size:var(--text-sm,.8125rem);color:var(--sbg-muted)}.sbg-textbtn[hidden]{display:none}.sbg-finder{display:grid;gap:1.5rem}.sbg-finder__intro>* + *{margin-top:.75rem}.sbg-q legend{font-family:var(--heading-font-family,Nunito,sans-serif);font-weight:600;font-size:var(--text-h5,1.125rem);line-height:1.35;margin-bottom:.9rem;display:block;width:100%}.sbg-q__hint{font-size:var(--text-sm,.8125rem);color:var(--sbg-muted);margin:-.5rem 0 .9rem}.sbg-finder__bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem;font-size:var(--text-sm,.8125rem)}.sbg-progress{flex:1;height:4px;border-radius:4px;background:rgb(var(--sbg-ink-rgb) / .12);overflow:hidden}.sbg-progress i{display:block;height:100%;width:0;background:var(--sbg-ink);transition:width .25s ease}.sbg-finder__nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.1rem}.sbg-textbtn{background:none;border:0;min-height:2.75rem;padding:.4rem 0;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:.2em;font-size:var(--text-sm,.8125rem)}.sbg-textbtn[disabled]{opacity:.35;cursor:default;text-decoration:none}.sbg-finder__nav .sbg-textbtn{min-width:2.75rem}.sbg--js .sbg-q{display:none}.sbg--js .sbg-q.is-active{display:block}.sbg-result{background:#fff;border-radius:var(--sbg-r-sm);padding:1.25rem;box-shadow:inset 0 0 0 1px var(--sbg-line)}.sbg-result>* + *{margin-top:.9rem}.sbg-result dl{display:grid;gap:.6rem}.sbg-result dt{font-size:var(--text-xs,.75rem);font-weight:700;color:var(--sbg-muted)}.sbg-result dd{font-weight:600;line-height:1.4}.sbg-result dd small{display:block;font-weight:300;font-size:var(--text-sm,.8125rem);color:var(--sbg-muted)}.sbg-chapter__head{display:grid;grid-template-columns:auto 1fr;column-gap:1rem;align-items:start;margin-bottom:1.75rem}.sbg-chapter__n{font-family:var(--heading-font-family,Nunito,sans-serif);font-weight:600;font-size:var(--text-h0,3rem);line-height:.82;color:var(--sbg-gold-text)}.sbg-chapter__head .sbg-lead{grid-column:1 / -1;margin-top:1rem}.sbg-sub{margin-top:2.5rem}.sbg-sub>.h4,.sbg-sub>.h5,.sbg-sub>.h3{margin-bottom:1rem}.sbg-tabs{display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--sbg-gutter) * -1);padding:.15rem var(--sbg-gutter) .9rem}.sbg-tabs::-webkit-scrollbar{display:none}.sbg-tab{flex:none;display:grid;justify-items:center;gap:.3rem;min-width:5.6rem;padding:.6rem .7rem .55rem;border:0;border-radius:var(--sbg-r-sm);background:#fff;box-shadow:inset 0 0 0 1px var(--sbg-line-strong);font-size:var(--text-sm,.8125rem);line-height:1.2;white-space:nowrap}.sbg-tab[aria-selected="true"]{background:var(--sbg-ink);color:#fff;box-shadow:none;font-weight:600}.sbg-ico-plan{width:3.6rem;height:2.5rem}.sbg-ico-plan .sbg-p-body{fill:var(--sbg-greige);stroke:var(--sbg-ink);stroke-width:1.25px;vector-effect:non-scaling-stroke}.sbg-ico-plan .sbg-p-chaise{fill:var(--sbg-highlight);stroke:var(--sbg-ink);stroke-width:1px;vector-effect:non-scaling-stroke}.sbg-tab[aria-selected="true"] .sbg-p-body{stroke:#fff}.sbg-tab[aria-disabled="true"]{background:#f8f8f8;box-shadow:inset 0 0 0 1px var(--sbg-line);color:#707070}.sbg-tab[aria-disabled="true"] svg{opacity:.38}.sbg-tab[aria-expanded="true"]{box-shadow:inset 0 0 0 1.5px #707070}.sbg-tabs[data-sbg-face="right"] .sbg-tab[data-shape="u-chaise"] svg,.sbg-tabs[data-sbg-face="right"] .sbg-tab[data-shape="curve"] svg,.sbg-tabs[data-sbg-face="right"] .sbg-tab[data-shape="l-chaise"] svg,.sbg-tabs[data-sbg-face="right"] .sbg-tab[data-shape="l-shape"] svg{transform:scaleX(-1)}.sbg-pick{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.6rem .75rem;margin:0 0 1.1rem}.sbg-pick__f{display:grid;gap:.3rem;min-width:0}.sbg-pick__l{font-size:var(--text-sm,.8125rem);line-height:1.3;color:var(--sbg-muted)}.sbg-pick__sel{display:block;min-width:8.5rem;height:2.75rem;margin:0;padding:0 2.1rem 0 .8rem;border:0;border-radius:var(--sbg-r-sm);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23272727' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right .8rem center/.75rem auto;box-shadow:inset 0 0 0 1px var(--sbg-line-strong);font:inherit;font-size:max(1rem,16px);line-height:1.2;color:inherit;-webkit-appearance:none;appearance:none;cursor:pointer}.sbg-seg{display:flex}.sbg-seg__b{min-height:2.75rem;margin:0;padding:0 .9rem;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--sbg-line-strong);font:inherit;font-size:var(--text-sm,.8125rem);line-height:1.2;color:inherit;-webkit-appearance:none;appearance:none;cursor:pointer}.sbg-seg__b:first-child{border-radius:var(--sbg-r-sm) 0 0 var(--sbg-r-sm)}.sbg-seg__b + .sbg-seg__b{margin-left:-1px;border-radius:0 var(--sbg-r-sm) var(--sbg-r-sm) 0}.sbg-seg__b[aria-pressed="true"]{position:relative;background:var(--sbg-ink);color:#fff;box-shadow:none;font-weight:600}.sbg-seg__b:disabled{color:var(--sbg-muted);text-decoration:line-through;cursor:not-allowed}.sbg-pick__note{flex:1 1 100%;min-height:1.5em;font-size:var(--text-sm,.8125rem);line-height:1.5;color:var(--sbg-muted)}.sbg-pick__where{flex:1 1 100%}.sbg-pick__where .sbg-chip{min-height:2.75rem}#sbg-shape path.sbg-p-seat,#sbg-shape path.sbg-p-chaise{stroke-linejoin:round}.sbg-face{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .85rem;padding:.35rem .6rem .6rem;font-size:var(--text-sm,.8125rem);line-height:1.4;color:var(--sbg-muted)}.sbg-sz{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .85rem;padding:.35rem .6rem .6rem;font-size:var(--text-sm,.8125rem);line-height:1.4;color:var(--sbg-muted)}.sbg-sz:not([hidden]) + .sbg-face{margin-top:-.25rem}.sbg-prod[aria-busy="true"]{opacity:.55}.sbg-panel{display:grid;gap:1.5rem}.sbg:not(.sbg--js) .sbg-panel + .sbg-panel{margin-top:2.5rem;padding-top:2.5rem;border-top:1px solid var(--sbg-line)}.sbg-planbox{background:var(--sbg-surface);border-radius:var(--sbg-r);padding:.5rem}.sbg-plan{width:100%;height:auto}.sbg-planbox__note{padding:.25rem .6rem .5rem;font-size:var(--text-xs,.75rem);color:var(--sbg-muted)}.sbg-dot{fill:var(--sbg-ink);fill-opacity:.22}.sbg-p-body{fill:var(--sbg-greige);stroke:var(--sbg-ink);stroke-width:1.5px;vector-effect:non-scaling-stroke;stroke-linejoin:round}.sbg-p-seat{fill:#fff;stroke:var(--sbg-ink);stroke-width:1px;vector-effect:non-scaling-stroke}.sbg-p-chaise{fill:var(--sbg-highlight);stroke:var(--sbg-ink);stroke-width:1px;vector-effect:non-scaling-stroke}.sbg-p-tray{fill:var(--sbg-ink)}.sbg-p-opt{stroke-dasharray:4 3;opacity:.7}.sbg-p-dim path{fill:none;stroke:var(--sbg-ink);stroke-width:1px;vector-effect:non-scaling-stroke}.sbg-p-dim text{font-family:var(--text-font-family,Nunito,sans-serif);font-weight:600;font-size:7.5px;fill:var(--sbg-ink)}.sbg-panel__info>* + *{margin-top:1rem}.sbg-facts{display:grid;gap:0;border-top:1px solid var(--sbg-line)}.sbg-facts>div{display:grid;grid-template-columns:8.5rem 1fr;gap:.75rem;padding:.6rem 0;border-bottom:1px solid var(--sbg-line)}.sbg-facts dt{font-size:var(--text-sm,.8125rem);color:var(--sbg-muted)}.sbg-facts dd{font-weight:600;line-height:1.45}.sbg-two{display:grid;gap:1rem}.sbg-two h4{font-size:var(--text-sm,.8125rem);font-weight:700;margin-bottom:.5rem}.sbg-prod{display:grid;grid-template-columns:6.75rem 1fr;gap:.9rem;align-items:center;padding:.6rem;border-radius:var(--sbg-r-sm);background:var(--sbg-surface);text-decoration:none}.sbg-prod__img{border-radius:var(--sbg-r-sm);overflow:hidden;background:#fff;aspect-ratio:3/2}.sbg-prod__img img{width:100%;height:100%;object-fit:cover}.sbg-prod__title{display:block;font-weight:600;line-height:1.35}.sbg-prod__price{display:block;margin-top:.2rem;font-size:var(--text-sm,.8125rem)}.sbg-price{font-weight:700}.sbg-price--sale{color:var(--sbg-sale)}.sbg-compare{color:var(--sbg-muted);text-decoration:line-through;margin-left:.35rem}.sbg-match__before{white-space:nowrap}.sbg-pickrow{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;margin-top:1.25rem}.sbg-picked{display:none;align-items:center;gap:.4rem;font-size:var(--text-sm,.8125rem);font-weight:600}.is-picked>.sbg-picked,.is-picked .sbg-pickrow .sbg-picked{display:inline-flex}.sbg-picked[data-fit-picked]{display:inline-flex}.sbg-picked[data-fit-picked][hidden]{display:none}.sbg-tip{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:start;margin-top:2rem;padding:1.1rem 1.15rem;border-radius:var(--sbg-r);background:var(--sbg-cream)}.sbg-tip .sbg-ico{margin-top:.15rem}.sbg-tip--note{margin-top:1rem}.sbg-tip--note .sbg-link{position:relative;white-space:nowrap}.sbg-tip--note .sbg-link::after{content:"";position:absolute;left:-.5rem;right:-.5rem;top:50%;height:2.75rem;transform:translateY(-50%)}#sbg-material .button[disabled]{opacity:.35;cursor:default;pointer-events:none}.sbg-fit{display:grid;gap:1.5rem}.sbg-fit__controls>* + *{margin-top:1.4rem}.sbg-range label{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:.35rem}.sbg-range label>span>.sbg-small{white-space:nowrap}.sbg-range [data-fit-out]{font-weight:700;font-size:var(--text-h6,1rem);white-space:nowrap;min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}.sbg-range input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:2.75rem;margin:0;background:transparent;cursor:pointer}.sbg-range input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:rgb(var(--sbg-ink-rgb) / .22)}.sbg-range input::-moz-range-track{height:4px;border-radius:4px;background:rgb(var(--sbg-ink-rgb) / .22)}.sbg-range input::-webkit-slider-thumb{-webkit-appearance:none;width:1.75rem;height:1.75rem;margin-top:-.75rem;border-radius:50%;background:var(--sbg-ink);border:3px solid #fff;box-shadow:0 0 0 1px var(--sbg-ink)}.sbg-range input::-moz-range-thumb{width:1.4rem;height:1.4rem;border-radius:50%;background:var(--sbg-ink);border:3px solid #fff;box-shadow:0 0 0 1px var(--sbg-ink)}.sbg-chips{display:flex;flex-wrap:wrap;gap:.45rem}.sbg-chip{padding:.5rem .85rem;min-height:2.5rem;border:0;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px var(--sbg-line-strong);font-size:var(--text-sm,.8125rem);line-height:1.2}.sbg-chip[aria-pressed="true"]{background:var(--sbg-ink);color:#fff;box-shadow:none;font-weight:600}.sbg-label{display:block;font-weight:600;margin-bottom:.55rem}.sbg-fit__plan{background:#fff;border-radius:var(--sbg-r-sm);padding:.75rem;box-shadow:inset 0 0 0 1px var(--sbg-line)}.sbg-fit__svg{width:100%;height:auto;aspect-ratio:10/8}.sbg-f-room{fill:var(--sbg-surface);stroke:var(--sbg-ink);stroke-width:3px;vector-effect:non-scaling-stroke}.sbg-f-room.is-over{stroke:#aa2826;stroke-dasharray:7 5}.sbg-f-walk{fill:var(--sbg-gold);opacity:.16}.sbg-f-dim path{fill:none;stroke:var(--sbg-ink);stroke-width:1px;vector-effect:non-scaling-stroke;stroke-dasharray:3 3}.sbg-f-dim text{font-family:var(--text-font-family,Nunito,sans-serif);font-weight:700;fill:var(--sbg-ink)}.sbg-f-wall text{font-family:var(--text-font-family,Nunito,sans-serif);font-weight:600;fill:var(--sbg-muted)}.sbg-verdict{margin-top:.9rem;padding:.85rem 1rem;border-radius:var(--sbg-r-sm);background:var(--sbg-surface);line-height:1.45}.sbg-verdict strong{display:block;font-weight:700;margin-bottom:.15rem}.sbg-verdict.is-ok{background:#e4ecdd;color:#22381a}.sbg-verdict.is-warn{background:#fbecd9;color:#5f3304}.sbg-verdict.is-no{background:#f5e5e5;color:#7d1a18}.sbg-verdict__more{margin:.55rem 0 0;padding-top:.55rem;border-top:1px solid rgba(125,26,24,.22)}.sbg-verdict.is-warn .sbg-verdict__more{border-top-color:rgba(95,51,4,.22)}.sbg-verdict__more .sbg-link{position:relative;color:inherit;font-weight:700;white-space:nowrap}.sbg-verdict__more .sbg-link::after{content:"";position:absolute;left:-.5rem;right:-.5rem;top:50%;height:2.75rem;transform:translateY(-50%)}.sbg-fit__from{display:flex;flex-wrap:wrap;gap:.2rem .9rem;align-items:baseline}.sbg-fit__head{margin-bottom:.75rem}.sbg-fit__head:focus{outline:0}.sbg-fit__kicker{display:block;font-size:var(--text-sm,.8125rem);color:var(--sbg-muted)}.sbg-fit__head .h5{margin-top:.1rem}.sbg-fit__face{padding:0 0 .75rem}.sbg-fit__dims{font-size:var(--text-sm,.8125rem);color:var(--sbg-muted)}.sbg-fit__room{margin-top:.6rem;font-size:var(--text-sm,.8125rem);line-height:1.5;color:var(--sbg-muted)}.sbg-fit__room b{font-weight:700;color:var(--sbg-ink)}.sbg-fit__alt{margin-top:.9rem;padding:.9rem 1rem 1rem;border-radius:var(--sbg-r-sm);background:#fff;box-shadow:inset 0 0 0 1px var(--sbg-line)}.sbg-fit .sbg-chip{min-height:2.75rem}.sbg-fit__alt .sbg-chip{text-align:left}.sbg-life__grid{display:grid;gap:1.25rem}.sbg-life__item{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem;align-items:start;padding-top:1.1rem;border-top:1px solid var(--sbg-line-strong)}.sbg-life__fig{width:100%;height:auto;margin-top:.45rem}.sbg-life__m{fill:none;stroke:var(--sbg-gold);stroke-width:1.25px;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}.sbg-life__w,.sbg-life__a{fill:none;stroke:var(--sbg-ink);stroke-width:1.5px;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}.sbg-life__a{stroke-width:1px}.sbg-life__tb{fill:var(--sbg-sand);stroke:var(--sbg-ink);stroke-width:1px;vector-effect:non-scaling-stroke}.sbg-life__n{font-family:var(--heading-font-family,Nunito,sans-serif);font-weight:600;font-size:var(--text-h4,1.375rem);line-height:1.2}.sbg-life__t{font-weight:600;margin-top:.15rem}.sbg-life__d{font-size:var(--text-sm,.8125rem);line-height:1.5;color:var(--sbg-muted);margin-top:.25rem}.sbg-life .sbg-tip{margin-top:1.5rem}.sbg-qa .sbg-more + .sbg-more>summary{border-top:0}.sbg-qa .sbg-more[open]{border-bottom:1px solid var(--sbg-line-strong);padding-bottom:1.25rem}.sbg-qa__a{display:block;margin-top:.2rem;font-size:var(--text-sm,.8125rem);line-height:1.45;color:var(--sbg-muted)}.sbg-qa__body{max-width:46rem}.sbg-qa__body>* + *{margin-top:.75rem}.sbg-tablewrap{overflow-x:auto;margin-inline:calc(var(--sbg-gutter) * -1);padding-inline:var(--sbg-gutter)}.sbg-table{width:100%;border-collapse:collapse;font-size:var(--text-sm,.8125rem)}.sbg-table th,.sbg-table td{padding:.7rem .6rem .7rem 0;border:0;border-bottom:1px solid var(--sbg-line);text-align:left;vertical-align:top;line-height:1.4}.sbg-table thead th{font-weight:700;border-bottom-color:var(--sbg-line-strong)}.sbg-table tbody th{font-weight:600}.sbg-table tbody th span{display:block;font-weight:300;color:var(--sbg-muted)}.sbg-table td{white-space:nowrap}.sbg-table td[colspan]{white-space:normal}.sbg-table td:last-child,.sbg-table th:last-child{padding-right:0}.sbg-dp{display:grid;gap:1.5rem}.sbg-depth__ask{display:grid;gap:1.25rem}.sbg-depth__ask .sbg-chip{min-height:2.75rem}.sbg-dp>.sbg-verdict{margin-top:0}.sbg-dcards{display:grid;gap:.75rem;padding-top:1.5rem;border-top:1px solid var(--sbg-line)}.sbg-dp__top{display:grid;gap:.35rem;margin-bottom:.35rem}.sbg-dp__cap{font-size:var(--text-sm,.8125rem);line-height:1.55;color:var(--sbg-muted)}.sbg-dp--photo .sbg-dp__cap--top{display:none}.sbg-dstage{margin-bottom:.35rem}.sbg-dstage .sbg-seat{border-radius:var(--sbg-r)}.sbg-dstage .sbg-dp__cap{margin-top:.7rem}.sbg-seat{position:relative;overflow:hidden;background:#d9d0c7}.sbg-seat{--xb:37.834%;--yl:38.281%}.sbg-seat::before{content:"";display:block;padding-top:68.449%}.sbg-seat i{position:absolute;display:block}.sbg-seat__a,.sbg-seat__b,.sbg-seat__c{top:0;height:100%;background-image:var(--sbg-seat);background-repeat:no-repeat}.sbg-seat__a{left:0;width:47.193%;background-size:217.564% 100%;background-position:0 0}.sbg-seat__b{left:46.791%;width:var(--bw);background-size:360.563% 100%;background-position:63.063% 0}.sbg-seat__c{left:var(--cl);width:27.807%;background-size:369.231% 100%;background-position:100% 0}.sbg-seat__d{top:var(--yl);width:0;border-left:1px dashed rgb(var(--sbg-ink-rgb) / .7)}.sbg-seat__d--0{left:var(--xb);height:13.281%}.sbg-seat__d--1{left:var(--xf);height:15.039%}.sbg-seat__d--c{left:var(--xc);height:15.039%}.sbg-seat__l{left:var(--xb);width:calc(var(--xc) - var(--xb));top:var(--yl);height:2px;margin-top:-1px;background:var(--sbg-ink)}.sbg-seat__g{left:var(--xc);width:calc(var(--xf) - var(--xc));top:var(--yl);height:4px;margin-top:-2px;background:var(--sbg-gold)}.sbg-seat__t{top:var(--yl);width:2px;height:.875rem;margin:-.4375rem 0 0 -1px;background:var(--sbg-ink)}.sbg-seat__t--0{left:var(--xb)}.sbg-seat__t--1{left:var(--xf)}.sbg-seat__num{position:absolute;left:calc((var(--xb) + var(--xc)) / 2);top:var(--yl);transform:translate(-50%,-100%);padding-bottom:.5rem;font-family:var(--heading-font-family,Nunito,sans-serif);font-weight:700;font-size:.8125rem;line-height:1;white-space:nowrap;color:var(--sbg-ink)}.sbg-seat__num span{font-size:1.25rem}.sbg-seat__plus{position:absolute;left:calc((var(--xc) + var(--xf)) / 2);top:var(--yl);transform:translate(-50%,-100%);margin-top:-.6rem}.sbg-dstage .sbg-seat__b,.sbg-dstage .sbg-seat__g{transition:width .45s cubic-bezier(.3,.7,.2,1)}.sbg-dstage .sbg-seat__c,.sbg-dstage .sbg-seat__t--1,.sbg-dstage .sbg-seat__d--1,.sbg-dstage .sbg-seat__plus{transition:left .45s cubic-bezier(.3,.7,.2,1)}.sbg-dcard{position:relative}.sbg-dcard__head{display:flex;align-items:baseline;font-family:var(--heading-font-family,Nunito,sans-serif);font-weight:var(--heading-font-weight,600);font-size:var(--text-h5,1.125rem);line-height:1.25}.sbg-dcard__in,.sbg-dcard__q{font-family:var(--text-font-family,Nunito,sans-serif);font-size:var(--text-sm,.8125rem);line-height:1.4}.sbg-dcard__in{font-weight:700}.sbg-dcard__q{font-weight:var(--text-font-weight,300);color:var(--sbg-muted)}.sbg-dcard__flag{display:none}.sbg-dcard.is-suggested .sbg-dcard__flag{display:inline-flex}.sbg-dcards>.sbg-dp__one{margin-top:0}.sbg-dp__note{display:flex;gap:.6rem;align-items:flex-start;font-size:var(--text-sm,.8125rem);line-height:1.55;color:var(--sbg-muted)}.sbg-dp__note .sbg-ico{width:1.15rem;height:1.15rem;min-width:1.15rem;margin-top:.12rem}.sbg-dtable th,.sbg-dtable td{padding-left:.6rem}.sbg-dtable tr.is-you>*{background:var(--sbg-cream)}.sbg-dtable tr.is-you>th{box-shadow:inset 3px 0 0 var(--sbg-gold)}.sbg-dtable tbody th .sbg-tag{display:flex;width:max-content;margin:.3rem 0 0;font-weight:700;color:var(--sbg-ink)}.sbg-dtips{display:grid;gap:1.5rem;margin-top:2.5rem;padding:1.5rem 1.25rem;border-radius:var(--sbg-r);background:var(--sbg-sand)}.sbg-dtips h3{margin-bottom:.5rem}.sbg-dtips p{line-height:1.6}@media (max-width:999.98px){.sbg-dcard{border-radius:var(--sbg-r-sm);background:#fff;box-shadow:inset 0 0 0 1px var(--sbg-line-strong)}.sbg-dcard.is-picked{box-shadow:inset 0 0 0 2px var(--sbg-ink)}.sbg-dcard>.sbg-seat{display:none}.sbg-dcard__body{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .9rem;padding:.85rem 1rem .9rem}.sbg--js .sbg-dcard__body{padding-right:3rem}.sbg-dcard__head{flex:0 0 100%;flex-wrap:wrap;gap:.1rem .55rem}.sbg-dcard__q{display:none}.sbg-dcard__txt{flex:0 0 100%;font-size:var(--text-sm,.8125rem);line-height:1.5}.sbg-dcard .sbg-pickrow{display:contents}.sbg-dcard .sbg-pickrow .sbg-picked{display:none}.sbg-dcard .button{position:absolute;top:0;left:0;width:100%;height:100%;min-width:0;min-height:0;margin:0;padding:0;border-radius:var(--sbg-r-sm);opacity:0}.sbg--js .sbg-dcard::after{content:"";position:absolute;right:1rem;top:50%;width:1.15rem;height:1.15rem;border-radius:50%;box-shadow:inset 0 0 0 1px var(--sbg-line-strong);transform:translateY(-50%);pointer-events:none}.sbg--js .sbg-dcard.is-picked::after{background:var(--sbg-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 8.3 2.6 2.6L12 5.4' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;box-shadow:none}.sbg-dcard:has(.button:focus-visible){outline:2px solid var(--sbg-ink);outline-offset:2px}}@media (min-width:700px) and (max-width:999.98px){.sbg-dp--photo .sbg-dcards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:1.5rem}.sbg-dp--photo .sbg-dp__top{grid-column:1 / -1}.sbg-dp--photo .sbg-dstage{grid-column:1;grid-row:2 / span 3;align-self:start;margin:0}.sbg-dp--photo .sbg-dcard,.sbg-dp--photo .sbg-dp__one{grid-column:2}}.sbg-mat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:.75rem}.sbg-mat>*{grid-column:1 / -1}.sbg-mat>.sbg-mat__opt{grid-column:auto;display:flex;flex-direction:column}.sbg-mat__photo{aspect-ratio:4/3;border-radius:var(--sbg-r);overflow:hidden;background:var(--sbg-greige)}.sbg-mat__photo img{display:block;width:100%;height:100%;object-fit:cover}.sbg-mat__name{margin-top:.7rem}.sbg-mat__cap{margin-top:.15rem;font-size:var(--text-xs,.75rem);line-height:1.4;color:var(--sbg-muted)}.sbg-mat__txt{margin-top:.5rem;font-size:var(--text-sm,.8125rem);line-height:1.5}.sbg-mat__opt .button{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem}.sbg-mat__t{font-family:var(--heading-font-family,Nunito,sans-serif);font-weight:var(--heading-font-weight,600);font-size:var(--text-base,.9375rem);line-height:1.4;color:var(--sbg-ink)}.sbg-mat__sumh{font:inherit}.sbg-mat__state{display:block;font-size:var(--text-sm,.8125rem);font-weight:var(--text-font-weight,300);line-height:1.45;color:var(--sbg-muted)}.sbg-mat__state:not(:empty){margin-top:.15rem}.sbg-mat__vsh-w{display:none}.sbg-mat>.sbg-mat__vs{margin-top:1.5rem}.sbg-mat__cert{font-size:var(--text-sm,.8125rem);line-height:1.5;color:var(--sbg-muted)}.sbg-mat__in>.sbg-mat__note2{margin:0}.sbg-vs{border-top:1px solid var(--sbg-line-strong)}.sbg-vs__row{display:grid;gap:.35rem;padding:.9rem 0;border-bottom:1px solid var(--sbg-line)}.sbg-vs__row:last-child{border-bottom:0;padding-bottom:0}.sbg-vs__row h4{font-weight:700;font-size:var(--text-sm,.8125rem)}.sbg-vs__row p b{font-weight:600}.sbg-vs__head{display:none}.sbg-mrow{position:relative}.sbg-mrow__head{font-family:var(--heading-font-family,Nunito,sans-serif);font-weight:var(--heading-font-weight,600);font-size:var(--text-h5,1.125rem);line-height:1.25}.sbg-mrow__fact{font-family:var(--text-font-family,Nunito,sans-serif);font-size:var(--text-sm,.8125rem);font-weight:700;line-height:1.4;white-space:nowrap}.sbg-mrow__for{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.sbg-mback{display:grid;gap:.9rem;padding:1.1rem 1.15rem 1.2rem;border-radius:var(--sbg-r);background:var(--sbg-sand)}.sbg-mback__q{font-family:var(--heading-font-family,Nunito,sans-serif);font-weight:var(--heading-font-weight,600);font-size:var(--text-base,.9375rem);line-height:1.4}.sbg-mback__item{display:grid;grid-template-columns:4.75rem minmax(0,1fr);gap:.9rem;align-items:center}.sbg-mback__item p{font-size:var(--text-sm,.8125rem);line-height:1.5}.sbg-mback__item b{font-weight:700}.sbg-cover{display:block;width:100%;height:auto}.sbg-c-top{fill:var(--sbg-cream);stroke:var(--sbg-gold);stroke-width:1.5px;vector-effect:non-scaling-stroke}.sbg-c-cushion{fill:var(--sbg-cream);stroke:var(--sbg-gold);stroke-width:1px;vector-effect:non-scaling-stroke}.sbg-c-none{display:none}.sbg-c-edge{fill:none;stroke-width:5px;vector-effect:non-scaling-stroke;stroke-linecap:round}.sbg-c-edge--soft{stroke:#7d7d7d;stroke-dasharray:2 7}.sbg-c-edge--leather{stroke:var(--sbg-gold)}.sbg-block.sbg-mband{display:grid;gap:1.1rem;margin-top:2.5rem;padding:1.5rem 1.25rem}.sbg-mband__txt{margin-top:.5rem}.sbg-mband__cta .button{width:100%}.sbg-mband__note{margin-top:.6rem;font-size:var(--text-sm,.8125rem);line-height:1.5;color:var(--sbg-muted)}@media (max-width:699.98px){.sbg .sbg-mat__name{font-size:1.0625rem;line-height:1.3}}@media (max-width:999.98px){.sbg-mat__opt .sbg-pickrow{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:.5rem;margin-top:auto;padding-top:.8rem}.sbg-mat__opt .button{width:100%;padding-inline:.5em}.sbg-mat__opt .sbg-picked{display:inline-flex;visibility:hidden}.sbg-mat__opt.is-picked .sbg-picked{visibility:visible}.sbg-mat>.sbg-more + .sbg-more>summary{border-top:0}.sbg-mat>.sbg-more[open]{padding-bottom:1.25rem;border-bottom:1px solid var(--sbg-line-strong)}.sbg-mat__in{display:grid;gap:.75rem;padding-top:.25rem}.sbg-mrow{display:flex;flex-direction:column;align-items:flex-start;padding:.85rem 1rem .9rem;border-radius:var(--sbg-r-sm);background:#fff;box-shadow:inset 0 0 0 1px var(--sbg-line-strong)}.sbg--js .sbg-mrow{padding-right:3rem}.sbg-mrow.is-picked{box-shadow:inset 0 0 0 2px var(--sbg-ink)}.sbg-mrow__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .55rem}.sbg-mrow__txt{margin-top:.45rem;font-size:var(--text-sm,.8125rem);line-height:1.5}.sbg-mrow .sbg-pickrow{display:contents}.sbg-mrow .sbg-pickrow .sbg-picked{display:none}#sbg-material .sbg-mrow .button,#sbg-material .sbg-mrow .button[disabled]{position:absolute;top:0;left:0;width:100%;height:100%;min-width:0;min-height:0;margin:0;padding:0;border-radius:var(--sbg-r-sm);opacity:0}.sbg--js .sbg-mrow::after{content:"";position:absolute;right:1rem;top:50%;width:1.15rem;height:1.15rem;border-radius:50%;box-shadow:inset 0 0 0 1px var(--sbg-line-strong);transform:translateY(-50%);pointer-events:none}.sbg--js .sbg-mrow.is-picked::after{background:var(--sbg-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 8.3 2.6 2.6L12 5.4' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;box-shadow:none}.sbg--js .sbg-mrow.is-off::after{opacity:.35}.sbg-mrow:has(.button:focus-visible){outline:2px solid var(--sbg-ink);outline-offset:2px}}@supports (grid-template-rows:subgrid){@media (max-width:999.98px){.sbg-mat>.sbg-mat__opt{display:grid;grid-template-rows:subgrid;grid-row:1 / span 5}.sbg-mat__photo{grid-row:1}.sbg-mat__name{grid-row:2}.sbg-mat__cap{grid-row:3}.sbg-mat__txt{grid-row:4}.sbg-mat__opt .sbg-pickrow{grid-row:5}}}@media (min-width:700px){.sbg-mat{column-gap:1.5rem}.sbg-mat__photo{aspect-ratio:2/1}.sbg-mat__name{margin-top:.9rem}.sbg-mat__cap{font-size:var(--text-sm,.875rem)}.sbg-mat__txt{font-size:inherit;line-height:1.6}.sbg-vs{border-top:0}.sbg-block.sbg-mband{padding:1.75rem 2rem}.sbg-vs__head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:1.5rem;padding:.75rem 0;border-bottom:1px solid var(--sbg-line-strong);font-weight:700}.sbg-vs__row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.15rem 1.5rem;padding:.8rem 0}.sbg-vs__row h4{grid-column:1 / -1}.sbg-vs__row p b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.sbg-mrow__txt,.sbg-mback__item p{font-size:inherit;line-height:1.55}}@media (min-width:700px) and (max-width:999.98px){.sbg-mat__opt .sbg-pickrow{align-items:flex-start}.sbg-mat__opt .button{width:auto;padding-inline:1.25em}.sbg-mband__cta .button{width:auto}}@media (min-width:1000px){.sbg-mat{column-gap:2.25rem;grid-template-areas:"l f" ". n" "ml mf" "vs vs"}.sbg-mat>.sbg-mat__opt--l{grid-area:l}.sbg-mat>.sbg-mat__opt--f{grid-area:f}.sbg-mat>.sbg-mat__note{grid-area:n}.sbg-mat>.sbg-mat__more--l{grid-area:ml}.sbg-mat>.sbg-mat__more--f{grid-area:mf}.sbg-mat>.sbg-mat__more{align-self:start;margin-top:1.4rem}.sbg-mat>.sbg-mat__vs{grid-area:vs;margin-top:2.75rem}.sbg-mat>.sbg-mat__opt{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:1rem;align-items:baseline}.sbg-mat__photo{grid-column:1 / -1;aspect-ratio:654/224}.sbg-mat__name{margin-top:1rem}.sbg-mat__cap{margin-top:0;text-align:right}.sbg-mat__txt{grid-column:1 / -1;margin-top:.45rem}.sbg-mat__opt .sbg-pickrow{grid-column:1 / -1;margin-top:1.1rem}.sbg-mat__opt .button{padding-inline:2em}.sbg-mat__sumh{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .7rem}.sbg-mat__state:not(:empty){margin-top:0}.sbg-vs__head,.sbg-vs__row{column-gap:2.25rem}.sbg--js .sbg-mat__vs>summary{padding:0 0 1rem;border:0;cursor:default;pointer-events:none}.sbg--js .sbg-mat__vs>summary .sbg-faq__chev,.sbg--js .sbg-mat__vsh-s{display:none}.sbg--js .sbg-mat__vsh-w{display:inline}.sbg--js .sbg-mat__vsh{font-size:var(--text-h4,1.625rem);line-height:1.3}.sbg-mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem 1.5rem;align-items:center;padding:.95rem 0;border-bottom:1px solid var(--sbg-line)}.sbg-mrow__head{font-size:var(--text-base,1rem);line-height:1.4}.sbg-mrow__fact{margin-left:.35rem}.sbg-mrow__txt{margin-top:.25rem}.sbg-mrow .sbg-pickrow{flex-direction:column;flex-wrap:nowrap;align-items:flex-end;gap:.45rem;margin:0}.sbg-mrow .button{min-width:7.5rem}.sbg-mback{margin-top:1rem;padding:1.1rem 1.25rem 1.25rem}.sbg-mback__item{grid-template-columns:5.5rem minmax(0,1fr);gap:1.1rem}.sbg-mat__cert{margin-top:.8rem}.sbg-mat__in>.sbg-mat__note2{display:none}.sbg-block.sbg-mband{grid-template-columns:minmax(0,1fr) auto;gap:.75rem 2rem;align-items:center;padding:1.75rem 2.25rem}.sbg-mband__cta{text-align:right}.sbg-mband__cta .button{width:auto}}.sbg-up{margin-top:1.5rem}.sbg-up__stage{display:none}.sbg-up__fig{margin:0}.sbg-up__frame{aspect-ratio:3 / 2;border-radius:var(--sbg-r);overflow:hidden;background:var(--sbg-greige)}.sbg-up__frame img{width:100%;height:100%;object-fit:cover}.sbg-up__cap{margin-top:.6rem;font-size:var(--text-sm,.8125rem);line-height:1.4;color:var(--sbg-muted)}.sbg-up__list{border-top:1px solid var(--sbg-line-strong)}.sbg-up__list>.sbg-up__note{margin:1rem 0 .25rem}.sbg-up__item{border-bottom:1px solid var(--sbg-line-strong);scroll-margin-top:calc(var(--sbg-sticky) + var(--sbg-navh) + 1rem)}.sbg-up__row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:.7rem;padding:.9rem 0}.sbg-up__head{grid-column:1;grid-row:1}.sbg-up__name{line-height:1.25;color:var(--sbg-ink)}.sbg-up__tog{display:block;width:100%;margin:0;padding:0;border:0;border-radius:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;text-align:left;text-transform:none;-webkit-appearance:none;appearance:none}.sbg--js .sbg-up__tog::after{content:"";position:absolute;inset:0;z-index:1}.sbg .sbg-up__tog:focus-visible{outline:0}.sbg .sbg-up__tog:focus-visible::after{outline:2px solid var(--sbg-ink);outline-offset:-2px;border-radius:2px}.sbg:not(.sbg--js) .sbg-up__tog{cursor:default}.sbg-up__sub{margin-top:.2rem;font-size:var(--text-sm,.8125rem);line-height:1.4;color:var(--sbg-muted)}.sbg-up__row>.sbg-picked{grid-column:1;grid-row:2;justify-self:start;margin-top:.35rem;white-space:nowrap}.sbg-up__item.is-picked>.sbg-up__row>.sbg-picked{display:inline-flex}.sbg-up .sbg-up__add{grid-column:2;grid-row:1;position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;min-width:5.25rem;min-height:2.75rem;padding-block:0;padding-inline:.9rem}.sbg-up .sbg-up__add[disabled]{opacity:.35;cursor:default;pointer-events:none}.sbg-up__chev{grid-column:3;grid-row:1}.sbg-up__item.is-open .sbg-up__chev{transform:rotate(180deg)}.sbg:not(.sbg--js) .sbg-up__chev{display:none}.sbg--js .sbg-up__item:not(.is-open)>.sbg-up__body{display:none}.sbg-up__body{padding-bottom:1.35rem}.sbg-up__fig--in{margin-bottom:1rem}.sbg-up__txt{line-height:1.55}.sbg-up__facts{margin-top:1.1rem;border-top:1px solid var(--sbg-line)}.sbg-up__facts>div{display:grid;gap:.1rem;padding:.7rem 0;border-bottom:1px solid var(--sbg-line)}.sbg-up__facts dt{font-size:var(--text-sm,.8125rem);line-height:1.5;color:var(--sbg-muted)}.sbg-up__facts dd{margin:0;font-size:.875rem;line-height:1.5}.sbg-up__more{margin-top:.9rem;font-size:.875rem}.sbg-up__more .sbg-link{position:relative}.sbg-up__more .sbg-link::after{content:"";position:absolute;left:-.5rem;right:-.5rem;top:50%;height:2.75rem;transform:translateY(-50%)}.sbg-up__none{display:inline-flex;align-items:center;gap:.7rem;min-height:2.75rem;margin-top:.75rem;font-size:.875rem;font-weight:500;line-height:1.35;cursor:pointer}.sbg-up__none input{-webkit-appearance:none;appearance:none;flex:none;width:1.25rem;height:1.25rem;margin:0;padding:0;border:1.5px solid var(--sbg-ink);border-radius:3px;background:#fff center / 100% no-repeat;box-shadow:none;cursor:pointer}.sbg-up__none input:checked{background-color:var(--sbg-ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 8.3 2.6 2.6L12 5.4' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}.sbg-up__combine{margin-top:2rem}.sbg-up__combine[open]{border-bottom:1px solid var(--sbg-line-strong)}.sbg-up__combo{display:grid;gap:1.25rem;padding:.5rem 0 1.5rem}.sbg-up__ch{font-family:var(--heading-font-family,Nunito,sans-serif);font-weight:var(--heading-font-weight,600);font-size:1.125rem;line-height:1.3;margin-bottom:.4rem}.sbg-up__combo p{max-width:36rem}.sbg-up__combo .sbg-up__more{margin-top:.6rem}.sbg-up--plain .sbg-up__copy{max-width:46rem}@media (min-width:700px){.sbg-up{margin-top:2rem}.sbg-up__row{column-gap:1rem;padding:1rem 0}.sbg-up .sbg-up__add{min-width:6rem;padding-inline:1.5rem}.sbg-up__body--ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:2rem;align-items:start}.sbg-up__fig--in{margin-bottom:0}.sbg-up__txt{line-height:1.6}.sbg-up__none{font-size:.9375rem}.sbg-up__combo{grid-template-columns:1fr 1fr;gap:1.5rem 3.5rem}}@media (min-width:700px) and (max-width:999.98px),(min-width:1400px){.sbg-up__row{grid-template-columns:minmax(0,1fr) auto auto auto}.sbg-up__row>.sbg-picked{grid-column:2;grid-row:1;margin-top:0}.sbg-up .sbg-up__add{grid-column:3}.sbg-up__chev{grid-column:4}}@media (min-width:1000px){.sbg--js .sbg-up{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:3.5rem;align-items:start;margin-top:2.5rem}.sbg--js .sbg-up__stage{display:grid}.sbg-up__stage>.sbg-up__fig{grid-area:1 / 1;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s}.sbg-up__stage>.sbg-up__fig.is-on{opacity:1;visibility:visible;transition-delay:0s}.sbg--js .sbg-up__side{grid-column:2}.sbg--js .sbg-up--plain{grid-template-columns:minmax(0,46rem)}.sbg--js .sbg-up--plain>.sbg-up__stage{display:none}.sbg--js .sbg-up--plain>.sbg-up__side{grid-column:1}.sbg--js .sbg-up__body--ph{display:block}.sbg--js .sbg-up__fig--in{display:none}.sbg--js .sbg-up__facts>div{grid-template-columns:8rem minmax(0,1fr);gap:1rem}.sbg--js .sbg-up__facts dd{font-size:.9375rem}.sbg-up__combine{grid-column:1 / -1;margin-top:2.75rem}}.sbg-brief{display:grid;gap:1.75rem}.sbg-brief__rows{border-top:1px solid rgb(255 255 255 / .25)}.sbg-brief__rows>div{display:grid;grid-template-columns:6.5rem 1fr auto;gap:.75rem;align-items:baseline;padding:.8rem 0;border-bottom:1px solid rgb(255 255 255 / .25)}.sbg-brief__rows dt{font-size:var(--text-sm,.8125rem);color:rgb(255 255 255 / .78)}.sbg-brief__rows dd{font-weight:600;line-height:1.4}.sbg-brief__rows dd small{display:block;font-weight:300;font-size:var(--text-sm,.8125rem);color:rgb(255 255 255 / .78)}.sbg-brief__rows dd.is-open{font-weight:300;color:rgb(255 255 255 / .78)}.sbg-brief__rows dd.sbg-brief__go{display:contents;font-weight:inherit;line-height:inherit}.sbg-brief__rows a{font-size:var(--text-sm,.8125rem);text-decoration:underline;text-underline-offset:.2em;white-space:nowrap;color:#fff}@media (max-width:359px){.sbg-brief__rows>div{grid-template-columns:4.5rem 1fr auto;gap:.5rem}}.sbg-match{background:#fff;color:var(--sbg-ink);border-radius:var(--sbg-r);padding:1rem}.sbg-match>* + *{margin-top:.9rem}.sbg-match__img{border-radius:var(--sbg-r-sm);overflow:hidden;background:var(--sbg-surface);aspect-ratio:3/2}.sbg-match__img img{width:100%;height:100%;object-fit:cover}.sbg-match__title{font-family:var(--heading-font-family,Nunito,sans-serif);font-weight:600;font-size:var(--text-h5,1.125rem);line-height:1.3}.sbg-match .sbg-actions .button{flex:1 1 12rem;text-align:center}.sbg-match__more{display:flex;flex-wrap:wrap;gap:0 1.25rem;font-size:var(--text-sm,.8125rem)}.sbg-match__more[hidden]{display:none}.sbg-match__empty{padding:1.5rem 1rem;text-align:center}.sbg-toast{font-size:var(--text-sm,.8125rem);font-weight:600;min-height:1.4em}.sbg-colls{border-top:1px solid var(--sbg-line-strong)}.sbg-coll{display:grid;gap:.35rem;padding:1rem 0;border-bottom:1px solid var(--sbg-line)}.sbg-coll__name{font-family:var(--heading-font-family,Nunito,sans-serif);font-weight:600;font-size:var(--text-h5,1.125rem);line-height:1.3}.sbg-coll__meta{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.3rem}.sbg-coll__meta .sbg-tag{white-space:normal}.sbg-incl{display:grid;gap:1.5rem}.sbg-incl li{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:start}.sbg-incl .sbg-ico{width:1.75rem;height:1.75rem;color:var(--sbg-gold)}.sbg-incl b{display:block;font-weight:600;font-size:var(--text-h6,1rem);line-height:1.35;margin-bottom:.2rem}.sbg-incl__more{position:relative;font-size:var(--text-sm,.8125rem);white-space:nowrap}.sbg-incl__more::after{content:"";position:absolute;left:-.5rem;right:-.5rem;top:50%;height:2.75rem;transform:translateY(-50%)}.sbg-nw{white-space:nowrap}.sbg-quote{display:grid;gap:1.5rem}.sbg-quote>figure:only-child{grid-column:1 / -1}.sbg-quote blockquote p{font-family:var(--heading-font-family,Nunito,sans-serif);font-weight:600;font-size:var(--text-h4,1.375rem);line-height:1.35}.sbg-quote cite{display:block;margin-top:1rem;font-style:normal;font-size:var(--text-sm,.8125rem)}.sbg-homes{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem}.sbg-homes li{border-radius:var(--sbg-r-sm);overflow:hidden;aspect-ratio:6/5;background:var(--sbg-greige)}.sbg-homes img{width:100%;height:100%;object-fit:cover}.sbg-faq{padding:.25rem 1.25rem}.sbg-faq details{border-bottom:1px solid var(--sbg-line)}.sbg-faq details:last-child{border-bottom:0}.sbg-faq summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0;cursor:pointer;list-style:none;font-family:var(--heading-font-family,Nunito,sans-serif);font-weight:600;font-size:var(--text-h6,1rem);line-height:1.35;color:var(--sbg-taupe)}.sbg-faq summary::-webkit-details-marker{display:none}.sbg-faq__chev{flex:none;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--sbg-gold-soft);color:var(--sbg-ink);transition:transform .2s ease}.sbg-faq__chev svg{width:.75rem;height:.6rem;fill:none;stroke:currentColor;stroke-width:1.5}.sbg-faq details[open] .sbg-faq__chev{transform:rotate(180deg)}.sbg-faq__a{padding:0 0 1.25rem;max-width:46rem}.sbg-faq__a p + p{margin-top:.75rem}.sbg-faq__a a{text-decoration:underline;text-underline-offset:.2em}.sbg-help{display:grid;gap:1.5rem}.sbg-contact{display:grid;gap:.6rem}.sbg-contact a{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:center;padding:1rem 1.1rem;border-radius:var(--sbg-r-sm);background:#fff;text-decoration:none;line-height:1.35}.sbg-contact b{display:block;font-weight:600}.sbg-contact span{font-size:var(--text-sm,.8125rem);color:var(--sbg-muted)}.sbg-opt.is-checked{box-shadow:inset 0 0 0 2px var(--sbg-ink);font-weight:600}.sbg-opt.is-checked::after{background:var(--sbg-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 8.3 2.6 2.6L12 5.4' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;box-shadow:none}.sbg-block--dark{--text-color:255 255 255;--heading-color:255 255 255}.sbg-block--dark .h2{color:#fff}.sbg-brief__intro{margin-top:.75rem;color:rgb(255 255 255 / .82);max-width:34rem}.sbg-brief__rows{margin-top:1.5rem}.sbg-brief__rows dd small a{color:#fff;display:inline-block;white-space:normal;text-wrap:balance}.sbg-match{--text-color:var(--sbg-ink-rgb);--heading-color:var(--sbg-ink-rgb)}.sbg-match .subheading{color:var(--sbg-ink)}.sbg-toast{margin-top:1rem;color:var(--sbg-highlight)}.sbg-p-dim text{font-size:11px}.sbg-chapter__head .h2{align-self:center}@media (min-width:700px){.sbg-p-dim text{font-size:7px}}@media (min-width:1000px){.sbg-p-dim text{font-size:6.5px}}.sbg-hero .sbg-actions .button{flex:1 1 100%;text-align:center}.sbg-match__img{display:block}.sbg-contact a>span>span{display:block;font-size:var(--text-sm,.8125rem);color:var(--sbg-muted)}.sbg-contact a>span{color:var(--sbg-ink)}.sbg-more>summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0;border-block:1px solid var(--sbg-line-strong);cursor:pointer;list-style:none;color:var(--sbg-taupe)}.sbg-more>summary::-webkit-details-marker{display:none}.sbg-more[open]>summary{border-bottom-color:transparent}.sbg-more[open]>summary .sbg-faq__chev{transform:rotate(180deg)}.sbg-colls{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,18.5rem);gap:.75rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-top:0;margin-inline:calc(var(--sbg-gutter) * -1);padding:0 var(--sbg-gutter) .5rem}.sbg-colls::-webkit-scrollbar{display:none}.sbg-coll{scroll-snap-align:start;align-content:start;padding:1.15rem;border-bottom:0;border-radius:var(--sbg-r);background:var(--sbg-surface)}@media (min-width:700px){.sbg-block{padding:2.5rem}.sbg-hero__media{aspect-ratio:auto;max-height:none;height:max(17.5rem,min(27.5rem,calc(100vh - var(--sbg-top) - 25rem)))}.sbg-hero__band{padding-block:2.5rem 3rem}.sbg-opts--2{grid-template-columns:1fr 1fr}.sbg-map{grid-template-columns:1fr 1fr;gap:2.5rem;align-items:stretch}.sbg-rooms{margin-top:calc(var(--text-h3,2rem) * .21 - var(--text-h5,1.25rem) * .31)}.sbg-rooms__list{display:flex;flex-direction:column}.sbg-room{flex:1 1 0}.sbg-room__model{display:none}.sbg-map>:only-child{grid-column:1 / -1}.sbg-chapter__head{column-gap:1.5rem}.sbg-chapter__head .sbg-lead{grid-column:2}.sbg-tabs{margin-inline:0;padding-inline:0;flex-wrap:wrap}.sbg-two{grid-template-columns:1fr 1fr;gap:1.5rem}.sbg-cards--2{grid-template-columns:1fr 1fr}.sbg-cards--3{grid-template-columns:repeat(3,1fr)}.sbg-life__grid{grid-template-columns:1fr 1fr;gap:2rem}.sbg-life__item{grid-template-columns:7rem 1fr;gap:1.5rem}.sbg-tablewrap{margin-inline:0;padding-inline:0}.sbg-depth__ask{grid-template-columns:1fr 1fr;gap:2rem}.sbg-dtable{font-size:var(--text-base,1rem)}.sbg-dtable th,.sbg-dtable td{padding-left:.9rem}.sbg-dtable tbody th .sbg-tag{display:inline-flex;margin:0 0 0 .6rem;vertical-align:middle}.sbg-colls{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr 1fr;gap:0 2.5rem;overflow:visible;margin-inline:0;padding:0;border-top:1px solid var(--sbg-line-strong)}.sbg-coll{padding:1rem 0;border-radius:0;background:none;border-bottom:1px solid var(--sbg-line)}.sbg-hero .sbg-actions .button{flex:0 0 auto}.sbg-table{max-width:60rem}.sbg-incl{grid-template-columns:1fr 1fr;gap:2rem}.sbg-homes{grid-template-columns:repeat(4,1fr)}.sbg-faq{padding:.75rem 2.5rem}.sbg-contact{grid-template-columns:repeat(3,1fr)}.sbg-contact a{grid-template-columns:1fr;align-content:start;gap:.6rem}.sbg-finder{gap:2rem}.sbg-result dl{grid-template-columns:1fr 1fr;gap:1rem 2rem}}@media (min-width:1000px){.sbg-block{padding:3.5rem}.sbg-room__model{display:block}.sbg-hero__media{height:max(17.5rem,min(max(27.5rem,34vw),50rem,max(20rem,calc(100vh - var(--sbg-top) - 17.5rem)),calc(100vh - var(--sbg-top) - 14.5rem)))}.sbg-hero__band{padding-block:3rem 3.5rem}.sbg-hero__text{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3.5rem;align-items:start}.sbg-hero__body{margin-top:0}.sbg-finder{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:4rem;align-items:start}.sbg-panel{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:3.5rem;align-items:start}.sbg-fit{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:3rem;align-items:start}.sbg-brief{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:4rem;align-items:start}.sbg-incl{grid-template-columns:repeat(4,1fr)}.sbg-quote{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:4rem;align-items:center}.sbg-nav__list{gap:.75rem}.sbg-nav__list a{padding-inline:.75rem}.sbg-chapter__head{margin-bottom:2.5rem}.sbg-sub{margin-top:3.5rem}.sbg-dcards{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem 1.25rem;padding-top:2rem}.sbg-dp__top{grid-column:1 / -1;display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin:0}.sbg-dp__cap--top,.sbg-dp--photo .sbg-dp__cap--top{display:block;flex:0 1 31rem;text-align:right}.sbg-dstage{display:none}.sbg-dcard{display:flex;flex-direction:column}.sbg-dcard>.sbg-seat{border-radius:var(--sbg-r)}.sbg-dcard__body{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding-top:1rem}.sbg-dcard__head{width:100%;justify-content:space-between;gap:1rem;line-height:1.3}.sbg-dp--photo .sbg-dcard__in{display:none}.sbg-dcard__q{white-space:nowrap}.sbg-dcard__txt{margin-top:.45rem}.sbg-dcard__flag{margin-top:.8rem}.sbg-dcard .sbg-pickrow{flex-wrap:wrap-reverse;margin-top:auto;padding-top:1.1rem}.sbg-dcard.is-one{grid-column:1 / -1;flex-direction:row;align-items:center;gap:1.25rem}.sbg-dcard.is-one>.sbg-seat{flex:0 0 calc((100% - 2.5rem) / 3)}.sbg-dcard.is-one .sbg-dcard__body{flex:0 1 31rem;padding:0 0 0 1rem}.sbg-dcard.is-one .sbg-dcard__head{justify-content:flex-start}.sbg-dcard.is-one .sbg-dcard__in{display:none}.sbg-dcard.is-one .sbg-pickrow{margin-top:0}.sbg-dcards>.sbg-dp__one{grid-column:1 / -1}.sbg-dtips{grid-template-columns:1fr 1fr;gap:0;margin-top:3rem;padding:2rem 0}.sbg-dtips>div{padding:0 2.25rem}.sbg-dtips>div + div{border-left:1px solid var(--sbg-line-strong)}.sbg-faq{padding:1rem 3.5rem}.sbg-cards--4{grid-template-columns:repeat(4,1fr)}}@media (min-width:1400px){.sbg-help{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:4rem;align-items:center}}@media (prefers-reduced-motion:reduce){.sbg *{transition:none !important;scroll-behavior:auto !important}}
+</style>
+<script src="{{ 'ps-buying-guide.js' | asset_url }}" defer></script>
+
+<div id="sbg-{{ section.id }}" class="sbg" data-sbg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><pattern id="sbg-dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle class="sbg-dot" cx="10" cy="10" r=".7"/></pattern></defs></svg>
+
+  {%- comment -%} ------------------------------ Hero ------------------------------ {%- endcomment -%}
+  <header class="sbg-hero">
+    {%- if s.hero_image != blank -%}
+      <div class="sbg-hero__media">
+        <img src="{{ s.hero_image | image_url: width: 1600 }}" srcset="{{ s.hero_image | image_url: width: 800 }} 800w, {{ s.hero_image | image_url: width: 1200 }} 1200w, {{ s.hero_image | image_url: width: 1600 }} 1600w, {{ s.hero_image | image_url: width: 2000 }} 2000w{%- if s.hero_image.width >= 2400 -%}, {{ s.hero_image | image_url: width: 2400 }} 2400w{%- endif -%}{%- if s.hero_image.width >= 2800 -%}, {{ s.hero_image | image_url: width: 2800 }} 2800w{%- endif -%}" sizes="100vw" alt="{{ s.hero_image.alt | default: 'BULLHOFF Los Angeles leather sectional in a living room' | escape }}" width="{{ s.hero_image.width }}" height="{{ s.hero_image.height }}" loading="eager" fetchpriority="high">
+      </div>
+    {%- endif -%}
+    <div class="sbg-hero__band">
+      <div class="sbg-wrap sbg-hero__text">
+        <div class="sbg-hero__head">
+          <p class="subheading">Sofa buying guide</p>
+          <h1 class="h1">{{ s.heading | escape }}</h1>
+        </div>
+        <div class="sbg-hero__body">
+          {%- if s.intro != blank -%}<p class="sbg-lead">{{ s.intro | escape }}</p>{%- endif -%}
+          <div class="sbg-actions">
+            {% if s.show_finder %}<a class="button button--lg" href="#sbg-finder" data-sbg-js data-sbg-track="hero_finder">Find my sofa</a>{% else %}<a class="button button--lg" href="#sbg-shape" data-sbg-track="hero_start">Start the guide</a>{% endif %}
+            <a class="button button--lg button--outline" href="{{ u_swatches }}" data-sbg-track="hero_swatches">Order free swatches</a>
+          </div>
+          <ul class="sbg-proof">
+            {%- if s.rating_text != blank -%}<li><span class="sbg-stars" aria-hidden="true">★★★★★</span><a href="{{ u_reviews }}">{{ s.rating_text | escape }}</a></li>{%- endif -%}
+            {%- if s.customers_text != blank -%}<li>{{ s.customers_text | escape }}</li>{%- endif -%}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  {%- comment -%} ------------------------------ The five decisions ------------------------------ {%- endcomment -%}
+  <section class="sbg-sec" aria-labelledby="sbg-map-h-{{ section.id }}">
+    <div class="sbg-wrap">
+      <div class="sbg-map">
+        <div>
+          <h2 class="h3" id="sbg-map-h-{{ section.id }}">Five decisions, in this order</h2>
+          <p class="sbg-measure" style="margin-top:.75rem">Most people start with color. Start with shape: each decision narrows the next, and by the time you reach color the hard part is done.</p>
+          <ol class="sbg-map__list" style="margin-top:1.25rem">
+            <li><a href="#sbg-shape"><span class="sbg-map__n">1</span><span class="sbg-map__t">Shape<span class="sbg-map__d">Chaise, corner, curve or separate pieces</span></span><span class="sbg-map__go">Read</span></a></li>
+            <li><a href="#sbg-size"><span class="sbg-map__n">2</span><span class="sbg-map__t">Size<span class="sbg-map__d">The room, the clearances and the way in</span></span><span class="sbg-map__go">Read</span></a></li>
+            <li><a href="#sbg-depth"><span class="sbg-map__n">3</span><span class="sbg-map__t">Seat depth<span class="sbg-map__d">Matched to your height and how you sit</span></span><span class="sbg-map__go">Read</span></a></li>
+            <li><a href="#sbg-material"><span class="sbg-map__n">4</span><span class="sbg-map__t">Material<span class="sbg-map__d">Leather or fabric, and which one</span></span><span class="sbg-map__go">Read</span></a></li>
+            <li><a href="#sbg-features"><span class="sbg-map__n">5</span><span class="sbg-map__t">Features<span class="sbg-map__d">Recliners, sleeper, cupholder arms</span></span><span class="sbg-map__go">Read</span></a></li>
+          </ol>
+        </div>
+        {%- comment -%}
+          Three real customer rooms and what each room asked of the sofa. Every note is written for one specific photo,
+          so the photos are named here and are not theme settings: Custom-LA-38.jpg, Custom-LA-8.jpg and Custom-LA3-27.jpg
+          under Content > Files (600 x 500 px each). If one of the three files is missing, the block is left out and
+          the list runs across the full width. u_gallery (top of this file) is where the link goes.
+        {%- endcomment -%}
+        {%- assign room_1 = images['Custom-LA-38.jpg'] -%}
+        {%- assign room_2 = images['Custom-LA-8.jpg'] -%}
+        {%- assign room_3 = images['Custom-LA3-27.jpg'] -%}
+        {%- if room_1.width and room_2.width and room_3.width -%}
+          <div class="sbg-rooms">
+            <h3 class="h5 sbg-rooms__title">Same five decisions, three different rooms</h3>
+            <ul class="sbg-rooms__list">
+              <li class="sbg-room sbg-room--corner">
+                <span class="sbg-room__media"><img src="{{ room_1 | image_url: width: 600 }}" srcset="{{ room_1 | image_url: width: 300 }} 300w, {{ room_1 | image_url: width: 450 }} 450w, {{ room_1 | image_url: width: 600 }} 600w" sizes="(min-width: 1440px) 15rem, (min-width: 700px) 17vw, 34vw" alt="BULLHOFF Los Angeles sectional in the corner of a customer's living room in Nevada" width="{{ room_1.width }}" height="{{ room_1.height }}" loading="lazy"></span>
+                <div class="sbg-room__body">
+                  <p class="sbg-room__text"><strong>Two walls.</strong> The sectional follows both and keeps the middle open.</p>
+                  <p class="sbg-room__who">Parker J. · Nevada</p>
+                  <p class="sbg-room__model">Los Angeles Statement in leather</p>
+                </div>
+              </li>
+              <li class="sbg-room sbg-room--open">
+                <span class="sbg-room__media"><img src="{{ room_2 | image_url: width: 600 }}" srcset="{{ room_2 | image_url: width: 300 }} 300w, {{ room_2 | image_url: width: 450 }} 450w, {{ room_2 | image_url: width: 600 }} 600w" sizes="(min-width: 1440px) 15rem, (min-width: 700px) 17vw, 34vw" alt="Large BULLHOFF Los Angeles sectional in a customer's open-plan living room in Utah" width="{{ room_2.width }}" height="{{ room_2.height }}" loading="lazy"></span>
+                <div class="sbg-room__body">
+                  <p class="sbg-room__text"><strong>Open plan.</strong> The large U marks where the living room begins.</p>
+                  <p class="sbg-room__who">James L. · Utah</p>
+                  <p class="sbg-room__model">Los Angeles LG Statement in leather</p>
+                </div>
+              </li>
+              <li class="sbg-room sbg-room--movie">
+                <span class="sbg-room__media"><img src="{{ room_3 | image_url: width: 600 }}" srcset="{{ room_3 | image_url: width: 300 }} 300w, {{ room_3 | image_url: width: 450 }} 450w, {{ room_3 | image_url: width: 600 }} 600w" sizes="(min-width: 1440px) 15rem, (min-width: 700px) 17vw, 34vw" alt="BULLHOFF Los Angeles sectional with chaise and ottoman in a customer's home theater in New York" width="{{ room_3.width }}" height="{{ room_3.height }}" loading="lazy"></span>
+                <div class="sbg-room__body">
+                  <p class="sbg-room__text"><strong>Movie room.</strong> Chaise and ottoman turn the front row into a lounge.</p>
+                  <p class="sbg-room__who">Michael K. · New York</p>
+                  <p class="sbg-room__model">Los Angeles Statement in fabric and leather</p>
+                </div>
+              </li>
+            </ul>
+            <p class="sbg-rooms__more"><a class="sbg-link" href="{{ u_gallery }}" data-sbg-track="map_gallery">Visit the customer gallery</a></p>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ------------------------------ Chapter bar ------------------------------ {%- endcomment -%}
+  <nav class="sbg-nav" aria-label="Guide chapters">
+    <div class="sbg-wrap sbg-nav__inner">
+      <ol class="sbg-nav__list" data-sbg-navlist>
+        <li><a href="#sbg-shape" data-sbg-nav="shape"><span class="sbg-nav__n">1</span>Shape</a></li>
+        <li><a href="#sbg-size" data-sbg-nav="size"><span class="sbg-nav__n">2</span>Size</a></li>
+        <li><a href="#sbg-depth" data-sbg-nav="depth"><span class="sbg-nav__n">3</span>Seat depth</a></li>
+        <li><a href="#sbg-material" data-sbg-nav="material"><span class="sbg-nav__n">4</span>Material</a></li>
+        <li><a href="#sbg-features" data-sbg-nav="features"><span class="sbg-nav__n">5</span>Features</a></li>
+      </ol>
+      <a class="sbg-nav__brief" href="#sbg-brief" data-sbg-js>Your brief <span class="sbg-nav__count" data-sbg-count>0/5</span></a>
+    </div>
+  </nav>
+
+  {%- comment -%} ------------------------------ Finder ------------------------------ {%- endcomment -%}
+  {%- if s.show_finder -%}
+  <section id="sbg-finder" class="sbg-sec" data-sbg-js aria-labelledby="sbg-finder-h-{{ section.id }}">
+    <div class="sbg-wrap">
+      <div class="sbg-block sbg-finder">
+        <div class="sbg-finder__intro">
+          <h2 class="h3" id="sbg-finder-h-{{ section.id }}">Short on time? Six questions.</h2>
+          <p>Answer them and the guide drafts your sofa brief: shape, size, seat depth and material, with the BULLHOFF model that matches. You can change every answer in the chapters below.</p>
+        </div>
+        <div>
+          <form class="sbg-finder__form" data-sbg-finder novalidate>
+            <div class="sbg-finder__bar"><span data-sbg-step>Question 1 of 6</span><span class="sbg-progress" aria-hidden="true"><i data-sbg-bar></i></span></div>
+
+            <fieldset class="sbg-q is-active" data-q="use">
+              <legend>What is this sofa mostly for?</legend>
+              <div class="sbg-opts sbg-opts--2">
+                <label class="sbg-opt"><input type="radio" name="use" value="family"><span>Family lounging, every day</span></label>
+                <label class="sbg-opt"><input type="radio" name="use" value="movies"><span>Movie nights and game days</span></label>
+                <label class="sbg-opt"><input type="radio" name="use" value="hosting"><span>Guests and conversation</span></label>
+                <label class="sbg-opt"><input type="radio" name="use" value="design"><span>A statement piece for the room</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="sbg-q" data-q="space">
+              <legend>How long is the wall or space for the sofa?</legend>
+              <p class="sbg-q__hint">Measure the longest side you can give it.</p>
+              <div class="sbg-opts sbg-opts--2">
+                <label class="sbg-opt"><input type="radio" name="space" value="a"><span>Under 11 ft</span></label>
+                <label class="sbg-opt"><input type="radio" name="space" value="b"><span>11 to 13 ft</span></label>
+                <label class="sbg-opt"><input type="radio" name="space" value="c"><span>13 to 15 ft</span></label>
+                <label class="sbg-opt"><input type="radio" name="space" value="d"><span>15 ft or more</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="sbg-q" data-q="sit">
+              <legend>How do you sit most of the time?</legend>
+              <div class="sbg-opts">
+                <label class="sbg-opt"><input type="radio" name="sit" value="upright"><span>Upright, feet on the floor</span></label>
+                <label class="sbg-opt"><input type="radio" name="sit" value="curled"><span>Curled up, legs tucked in</span></label>
+                <label class="sbg-opt"><input type="radio" name="sit" value="stretched"><span>Stretched out, half lying down</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="sbg-q" data-q="height">
+              <legend>How tall is the tallest person using it daily?</legend>
+              <div class="sbg-opts">
+                <label class="sbg-opt"><input type="radio" name="height" value="short"><span>Under 5&prime;6&Prime;</span></label>
+                <label class="sbg-opt"><input type="radio" name="height" value="mid"><span>5&prime;6&Prime; to 6&prime;0&Prime;</span></label>
+                <label class="sbg-opt"><input type="radio" name="height" value="tall"><span>Over 6&prime;0&Prime;</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="sbg-q" data-q="who" data-multi>
+              <legend>Who shares the sofa?</legend>
+              <p class="sbg-q__hint">Choose all that apply.</p>
+              <div class="sbg-opts sbg-opts--2">
+                <label class="sbg-opt"><input type="checkbox" name="who" value="kids"><span>Kids</span></label>
+                <label class="sbg-opt"><input type="checkbox" name="who" value="dogs"><span>Dogs</span></label>
+                <label class="sbg-opt"><input type="checkbox" name="who" value="cats"><span>Cats</span></label>
+                <label class="sbg-opt"><input type="checkbox" name="who" value="adults" data-exclusive><span>Adults only</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="sbg-q" data-q="material">
+              <legend>Leather or fabric?</legend>
+              <div class="sbg-opts">
+                <label class="sbg-opt"><input type="radio" name="material" value="leather"><span>Leather</span></label>
+                <label class="sbg-opt"><input type="radio" name="material" value="fabric"><span>Fabric</span></label>
+                <label class="sbg-opt"><input type="radio" name="material" value="auto"><span>Recommend one for me</span></label>
+              </div>
+            </fieldset>
+
+            <div class="sbg-finder__nav">
+              <button type="button" class="sbg-textbtn" data-sbg-back disabled>Back</button>
+              <button type="button" class="button" data-sbg-next disabled>Next</button>
+            </div>
+          </form>
+
+          <div class="sbg-result" data-sbg-result hidden tabindex="-1">
+            <p class="subheading">Your starting point</p>
+            <dl data-sbg-result-list></dl>
+            <div class="sbg-actions">
+              <a class="button" href="#sbg-brief" data-sbg-track="finder_to_brief">See my brief and the matching sofa</a>
+              <button type="button" class="sbg-textbtn" data-sbg-restart>Start over</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  {%- endif -%}
+
+  {%- comment -%} ------------------------------ 1. Shape ------------------------------ {%- endcomment -%}
+  <section id="sbg-shape" class="sbg-sec sbg-chapter" data-sbg-chapter="shape" aria-labelledby="sbg-shape-h">
+    <div class="sbg-wrap">
+      <div class="sbg-chapter__head">
+        <span class="sbg-chapter__n" aria-hidden="true">1</span>
+        <h2 class="h2" id="sbg-shape-h">Start with the shape</h2>
+        <p class="sbg-lead">Shape decides where people sit, who gets the corner and how you walk around the sofa. A shape that fights the room can't be fixed with color or features, so it comes first.</p>
+      </div>
+
+      <div class="sbg-tabs" role="tablist" aria-label="Sofa shapes" data-sbg-tabs data-sbg-face="left" data-sbg-js>
+        <button type="button" class="sbg-tab" role="tab" id="sbg-t-u-chaise" aria-controls="sbg-p-u-chaise" aria-selected="true" data-shape="u-chaise"><svg class="sbg-ico-plan" viewBox="-3 -3 186 130" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g transform="translate(17.75 18.75)"><path class="sbg-p-body" d="M0 4Q0 0 4 0L140.5 0Q144.5 0 144.5 4L144.5 82.5Q144.5 86.5 140.5 86.5L111 86.5Q107 86.5 107 82.5L107 41.5Q107 37.5 103 37.5L54 37.5Q50 37.5 50 41.5L50 69Q50 73 46 73L4 73Q0 73 0 69Z"/><rect class="sbg-p-chaise" x="14" y="9.5" width="36" height="57" rx="3"/></g></svg><span>U-Chaise</span></button>
+        <button type="button" class="sbg-tab" role="tab" id="sbg-t-l-chaise" aria-controls="sbg-p-l-chaise" aria-selected="false" tabindex="-1" data-shape="l-chaise"><svg class="sbg-ico-plan" viewBox="-3 -3 186 130" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g transform="translate(26.5 25.5)"><path class="sbg-p-body" d="M0 4Q0 0 4 0L123 0Q127 0 127 4L127 33.5Q127 37.5 123 37.5L59 37.5Q55 37.5 55 41.5L55 69Q55 73 51 73L4 73Q0 73 0 69Z"/><rect class="sbg-p-chaise" x="14" y="9.5" width="41" height="57" rx="3"/></g></svg><span>L-Chaise</span></button>
+        <button type="button" class="sbg-tab" role="tab" id="sbg-t-l-shape" aria-controls="sbg-p-l-shape" aria-selected="false" tabindex="-1" data-shape="l-shape"><svg class="sbg-ico-plan" viewBox="-3 -3 186 130" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g transform="translate(17.75 18.75)"><path class="sbg-p-body" d="M0 4Q0 0 4 0L140.5 0Q144.5 0 144.5 4L144.5 82.5Q144.5 86.5 140.5 86.5L111 86.5Q107 86.5 107 82.5L107 41.5Q107 37.5 103 37.5L4 37.5Q0 37.5 0 33.5Z"/></g></svg><span>L-Shape</span></button>
+        <button type="button" class="sbg-tab" role="tab" id="sbg-t-curve" aria-controls="sbg-p-curve" aria-selected="false" tabindex="-1" data-shape="curve"><svg class="sbg-ico-plan" viewBox="-3 -3 186 130" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g transform="translate(18.25 13.75)"><path class="sbg-p-body" d="M24.57 0H95.33A48.17 48.26 0 0 1 143.5 48.26A91.16 91.33 0 0 1 129.75 96.5L94.36 54.36H54.25A5.11 5.12 0 0 0 49.14 59.48V76.74Q49.14 80.74 45.14 80.74H4Q0 80.74 0 76.74V24.62A24.57 24.62 0 0 1 24.57 0Z"/><path class="sbg-p-chaise" d="M24.57 16.74H51.25Q54.25 16.74 54.25 19.74V54.36A5.11 5.12 0 0 0 49.14 59.48V77.74Q49.14 80.74 46.14 80.74H19.71Q16.71 80.74 16.71 77.74V24.62A7.86 7.88 0 0 1 24.57 16.74Z"/></g></svg><span>Curve</span></button>
+        <button type="button" class="sbg-tab" role="tab" id="sbg-t-set" aria-controls="sbg-p-set" aria-selected="false" tabindex="-1" data-shape="set"><svg class="sbg-ico-plan" viewBox="-3 -3 186 130" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g transform="translate(12.25 3.5)"><path class="sbg-p-body" d="M0 4Q0 0 4 0L99 0Q103 0 103 4L103 33.5Q103 37.5 99 37.5L4 37.5Q0 37.5 0 33.5Z"/><path class="sbg-p-body" d="M118 34Q118 30 122 30L151.5 30Q155.5 30 155.5 34L155.5 113Q155.5 117 151.5 117L122 117Q118 117 118 113Z"/><path class="sbg-p-body sbg-p-opt" d="M0 66Q0 62 4 62L33.5 62Q37.5 62 37.5 66L37.5 107Q37.5 111 33.5 111L4 111Q0 111 0 107Z"/></g></svg><span>Sofa Set</span></button>
+        <button type="button" class="sbg-tab" role="tab" id="sbg-t-three" aria-controls="sbg-p-three" aria-selected="false" tabindex="-1" data-shape="three"><svg class="sbg-ico-plan" viewBox="-3 -3 186 130" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g transform="translate(38.5 43.25)"><path class="sbg-p-body" d="M0 4Q0 0 4 0L99 0Q103 0 103 4L103 33.5Q103 37.5 99 37.5L4 37.5Q0 37.5 0 33.5Z"/></g></svg><span>3-Seater</span></button>
+      </div>
+
+      {%- comment -%}
+        Collection and style. The tabs above choose the shape; these two choose whose shape it is. Plan, table and sofa follow.
+        Los Angeles in Statement is what the panels below contain; every other choice is drawn from the catalog data
+        (dimensions read from the product pages on 2026-11-30; titles, prices and photos come live from the products).
+        A shape the chosen collection does not build is grey in the tabs; choosing it lists the collections that build it.
+      {%- endcomment -%}
+      <div class="sbg-pick" data-sbg-pick data-sbg-js data-root="{{ root }}" data-money="{{ 123456700 | money_without_trailing_zeros | strip_html | escape }}">
+        <label class="sbg-pick__f"><span class="sbg-pick__l">Collection</span><select class="sbg-pick__sel" data-sbg-col><option value="los-angeles" selected>Los Angeles</option><option value="texas">Texas</option><option value="chicago">Chicago</option><option value="phoenix">Phoenix</option><option value="florida">Florida</option><option value="new-york">New York</option><option value="california">California</option><option value="las-vegas">Las Vegas</option></select></label>
+        <div class="sbg-pick__f" role="group" aria-labelledby="sbg-style-l"><span class="sbg-pick__l" id="sbg-style-l">Style</span><div class="sbg-seg"><button type="button" class="sbg-seg__b" data-sbg-style="statement" aria-pressed="true">Statement</button><button type="button" class="sbg-seg__b" data-sbg-style="refined" aria-pressed="false">Refined</button></div></div>
+        <p class="sbg-pick__note" data-sbg-pick-note role="status">Shapes in gray are built in other collections. Select one to see which.</p>
+        <div class="sbg-chips sbg-pick__where" data-sbg-where role="group" aria-label="Collections that build this shape" hidden></div>
+      </div>
+      <script type="application/json" data-sbg-catalog>{% raw %}{"c":[["los-angeles","Los Angeles"],["texas","Texas"],["chicago","Chicago"],["phoenix","Phoenix"],["florida","Florida"],["new-york","New York"],["california","California"],["las-vegas","Las Vegas"]],"v":{"los-angeles":{"statement":{"u-chaise":{"z":[["standard",144.5,86.5,32.5,5,"leather-sectional-sofa-los-angeles"],["large",173,115,32.5,5,"oversized-leather-sectional-los-angeles-large"]],"p":{"t":"u","f":37.5,"cw":50,"cc":36,"cl":73,"nb":2,"ck":33.5,"nr":1,"tr":2}},"l-chaise":{"z":[["standard",127,73,32.5,5,"leather-chaise-sofa-los-angeles-iii"],["large",155,73,32.5,5,"leather-sectional-couch-los-angeles-iii-lg"]],"p":{"t":"c","f":37.5,"cw":55,"cc":41,"nb":2,"a":15,"tr":2}},"l-shape":{"z":[["standard",144.5,86.5,32.5,5,"leather-sectional-sofa-l-shape-los-angeles-ii"]],"p":{"t":"l","f":37.5,"a":15,"s1":35,"nb":3,"ck":33.5,"nr":1,"tr":1}},"set":{"k":[103,"2-seater",87,49,37.5,32.5,5,"los-angeles-leather-sofa-set"],"p":{"t":"s","n3":3,"n2":2,"a":15,"tr":1}},"three":{"z":[["standard",103,37.5,32.5,5,"los-angeles-leather-3-seater-sofa"]],"p":{"t":"t","n":3,"a":15,"tr":1}}},"refined":{"u-chaise":{"z":[["standard",144.5,86.5,33.5,7,"los-angeles-modern-leather-u-chaise-sectional"],["large",173,115,33.5,7,"los-angeles-lg-modern-leather-u-chaise-sectional-large"]],"p":{"t":"u","f":37.5,"cw":50,"cc":38,"cz":1,"cl":73,"nb":2,"ck":36.5,"nr":1,"tr":2}},"l-chaise":{"z":[["standard",122,73,33.5,7,"los-angeles-iii-modern-leather-chaise-sofa"],["large",150,73,33.5,7,"los-angeles-iii-lg-modern-leather-chaise-sectional"]],"p":{"t":"c","f":37.5,"cw":55,"cc":42.5,"cz":1,"nb":2,"a":10,"tr":2}},"l-shape":{"z":[["standard",106.5,86.5,33.5,7,"los-angeles-ii-modern-leather-l-sectional"]],"p":{"t":"l","f":37.5,"a":12,"nb":2,"ck":36.5,"nr":1,"tr":1}},"set":{"k":[92.5,"2-seater",73,49,37.5,33.5,7,"los-angeles-modern-leather-sofa-set"],"p":{"t":"s","n3":3,"n2":2,"a":9.75,"tr":1}},"three":{"z":[["standard",92.5,37.5,33.5,7,"los-angeles-modern-leather-3-seater-sofa"]],"p":{"t":"t","n":3,"a":9.75,"tr":1}}}},"texas":{"statement":{"l-shape":{"z":[["standard",135.5,135.5,34.5,0,"texas-designer-leather-l-sectional"],["large",171,135.5,34.5,0,"texas-designer-leather-l-sectional-large"]],"p":{"t":"l","f":50,"i":12,"a":15,"nb":2,"nr":2},"ns":["standard"]},"set":{"k":[102,"lounger",103,60.5,50,34.5,0,"texas-designer-leather-sofa-set"],"p":{"t":"s","i":12,"n3":2,"n2":2,"a":15},"d":"Separate pieces instead of one: a 3-seater with a lounger, an armchair, or both. You decide how they face."},"three":{"z":[["standard",102,50,34.5,0,"texas-designer-leather-3-seater-sofa"]],"p":{"t":"t","i":12,"n":2,"a":15}}},"refined":{"l-shape":{"z":[["standard",117.5,117.5,34.5,0,"texas-modern-leather-l-sectional"],["large",153,117.5,34.5,0,"texas-lg-modern-leather-l-sectional-large"]],"p":{"t":"l","f":41,"i":10,"a":5.5,"nb":2,"nr":2},"ns":["standard"]},"set":{"k":[84,"lounger",94,42.5,41,34.5,0,"texas-modern-leather-sofa-set"],"p":{"t":"s","i":10,"n3":2,"n2":2,"a":5.5},"d":"Separate pieces instead of one: a 3-seater with a lounger, an armchair, or both. You decide how they face."},"three":{"z":[["standard",84,41,34.5,0,"texas-modern-leather-3-seater-sofa"]],"p":{"t":"t","i":10,"n":2,"a":5.5}}}},"chicago":{"statement":{"l-shape":{"z":[["standard",139,113,31.5,4,"leather-l-shape-sectional-sofa-chicago"],["large",139,139,31.5,4,"leather-sectional-corner-couch-chicago-lg"]],"p":{"t":"l","f":37.5,"a":23.5,"pl":11.5,"nb":3,"nr":2},"ns":["large"]}},"refined":{"l-shape":{"z":[["standard",131,104.5,33,4,"chicago-modern-leather-l-sectional"],["large",131,131,33,4,"chicago-lg-modern-leather-l-sectional-large"]],"p":{"t":"l","f":38.5,"a":14.5,"nb":3,"nr":2},"ns":["large"]},"set":{"k":[92.5,"2-seater",73,49,38.5,34,4,"chicago-modern-leather-sofa-set"],"p":{"t":"s","n3":3,"n2":2,"a":13}},"three":{"z":[["standard",92.5,38.5,33,4,"chicago-modern-leather-3-seater-sofa"]],"p":{"t":"t","n":3,"a":13}}}},"phoenix":{"statement":{"u-chaise":{"z":[["standard",150,113.5,32.5,0,"phoenix-leather-u-chaise-sectional"],["large",178,141.5,32.5,0,"phoenix-lg-leather-u-chaise-sectional-large"]],"p":{"t":"u","f":40,"i":10,"cw":49,"cc":31.5,"cl":72.5,"nb":2,"cm":45,"nr":2}}},"refined":{"u-chaise":{"z":[["standard",145,112,32.5,0,"phoenix-modern-leather-u-chaise-sectional"],["large",174,140.5,32.5,0,"phoenix-lg-modern-leather-u-chaise-sectional-large"]],"p":{"t":"u","f":40,"i":10,"cw":43,"cc":33.5,"cz":1,"cl":72.5,"nb":2,"cm":44.5,"nr":2}},"set":{"k":[91.5,"2-seater",72,48.5,40,32.5,0,"phoenix-modern-leather-sofa-set"],"p":{"t":"s","i":10,"n3":3,"n2":2,"a":12}},"three":{"z":[["standard",91.5,40,32.5,0,"phoenix-modern-leather-3-seater-sofa"]],"p":{"t":"t","i":10,"n":3,"a":12}}}},"florida":{"refined":{"u-chaise":{"z":[["standard",157.5,98.5,32,0,"florida-lg-leather-u-chaise-sectional"]],"p":{"t":"u","f":37.5,"cw":47,"cc":35.5,"cz":1,"cl":71,"con":12,"nb":2,"bb":1,"br":1,"pe":23.5},"x":["Layout","Two bench seats, a wood drawer beside the chaise, an extra-wide armrest with tray"]},"l-chaise":{"z":[["standard",143.5,71,32,0,"florida-leather-chaise-sofa"]],"p":{"t":"c","f":37.5,"cw":47,"cc":35.5,"cz":1,"con":12,"nb":2,"bb":1,"pe":23.5},"x":["Layout","One bench seat, a wood drawer beside the chaise, an extra-wide armrest with tray"]}}},"new-york":{"statement":{"u-chaise":{"z":[["standard",151,71,28.5,8,"leather-doublechaise-sectional-couch-new-york"]],"p":{"t":"d","f":37.5,"cw":49,"cc":39,"nb":2},"x":["Layout","Double Chaise: a chaise at each end"],"m":"New York Statement Double Chaise","d":"A chaise at each end and seats for everyone in between: two places to stretch out instead of one."},"l-chaise":{"z":[["standard",111.5,71,28.5,8,"leather-sofa-new-york-iii"],["compact",97.5,71,28.5,8,"leather-couch-new-york-iv"]],"p":{"t":"c","f":37.5,"cw":49,"cc":39,"nb":2,"a":9.5}}},"refined":{"u-chaise":{"z":[["standard",139,90.5,35.5,8,"new-york-ii-modern-leather-u-chaise-sectional"]],"p":{"t":"u","f":37.5,"cw":49,"cc":39,"cz":1,"cl":71,"nb":2,"nr":1,"oe":26.5},"x":["Layout","Open end: the last seat has no back and no arm"]},"l-chaise":{"z":[["standard",111.5,71,34,8,"new-york-iii-modern-leather-chaise-sofa"],["compact",97.5,71,34,8,"new-york-iv-modern-leather-chaise-sofa"]],"p":{"t":"c","f":37.5,"cw":49,"cc":39,"cz":1,"nb":2,"a":9.5}},"set":{"k":[98.5,"2-seater",67.5,47,37.5,35.5,8,"new-york-modern-leather-sofa-set"],"p":{"t":"s","n3":3,"n2":2,"a":9.5}},"three":{"z":[["standard",98.5,37.5,35.5,8,"new-york-modern-leather-3-seater-sofa"]],"p":{"t":"t","n":3,"a":9.5}}}},"california":{"statement":{"u-chaise":{"z":[["standard",139,103,33,0,"leather-sectional-sofa-california"],["large",165.5,129.5,33,0,"california-lg-leather-u-chaise-sectional-large"]],"p":{"t":"u","f":38.5,"i":10,"cw":47.5,"cc":31,"cz":2,"cl":63,"nb":2,"nr":2}},"l-chaise":{"z":[["standard",120.5,71,33,0,"california-iv-leather-chaise-sofa"]],"p":{"t":"c","f":38.5,"i":10,"cw":55,"cc":38.5,"cz":2,"nb":2,"a":12.5}},"l-shape":{"z":[["standard",108,104,33,0,"california-ii-leather-l-sectional"]],"p":{"t":"l","f":38.5,"i":10,"a":16.5,"nb":2,"nr":2}},"set":{"k":[94.5,"2-seater",73,47,39.5,33,0,"california-leather-sofa-set"],"p":{"t":"s","i":10,"n3":3,"n2":2,"a":12}}}},"las-vegas":{"statement":{"curve":{"z":[["standard",143.5,96.5,32.5,0,"designer-leather-sectional-sofa-las-vegas"]],"p":{"t":"v"}}}}}}{% endraw %}</script>
+
+      {%- comment -%} U-Chaise {%- endcomment -%}
+      <div class="sbg-panel" role="tabpanel" id="sbg-p-u-chaise" aria-labelledby="sbg-t-u-chaise" data-shape="u-chaise" data-sbg-home="los-angeles|statement">
+        <div class="sbg-planbox">
+          <svg class="sbg-plan" viewBox="0 0 236 153" role="img" aria-label="Top-down plan of a U-Chaise sectional, 144.5 by 86.5 inches" xmlns="http://www.w3.org/2000/svg"><rect class="sbg-p-grid" x="0" y="0" width="236" height="153" fill="url(#sbg-dots)"/><g transform="translate(30.75 24)"><path class="sbg-p-body" d="M0 4Q0 0 4 0L140.5 0Q144.5 0 144.5 4L144.5 82.5Q144.5 86.5 140.5 86.5L111 86.5Q107 86.5 107 82.5L107 41.5Q107 37.5 103 37.5L54 37.5Q50 37.5 50 41.5L50 69Q50 73 46 73L4 73Q0 73 0 69Z"/><rect class="sbg-p-chaise" x="14" y="9.5" width="36" height="57" rx="3"/><rect class="sbg-p-tray" x="3" y="13" width="8" height="17" rx="1.5"/><rect class="sbg-p-seat" x="50" y="9.5" width="28.5" height="28" rx="3"/><rect class="sbg-p-seat" x="78.5" y="9.5" width="28.5" height="28" rx="3"/><rect class="sbg-p-seat" x="107" y="9.5" width="28" height="33.5" rx="3"/><rect class="sbg-p-seat" x="107" y="43" width="28" height="28.5" rx="3"/></g><g class="sbg-p-dim"><path d="M30.75 16H175.25M30.75 13V19M175.25 13V19"/><text x="103" y="11.5" text-anchor="middle">144.5 in.</text></g><g class="sbg-p-dim"><path d="M184.25 24V110.5M181.25 24H187.25M181.25 110.5H187.25"/><text x="189.25" y="69.75">86.5 in.</text></g></svg>
+          <p class="sbg-planbox__note">Los Angeles U-Chaise, top view. One dot per foot; every plan in this guide uses the same scale.</p>
+          <div class="sbg-sz" data-sbg-szbox data-sbg-js role="group" aria-label="Size"><div class="sbg-seg"><button type="button" class="sbg-seg__b" data-sbg-sz="standard" aria-pressed="true">Standard</button><button type="button" class="sbg-seg__b" data-sbg-sz="large" aria-pressed="false">Large</button></div></div>
+          <div class="sbg-face" data-sbg-face data-sbg-js role="group" aria-label="Facing"><div class="sbg-seg"><button type="button" class="sbg-seg__b" data-sbg-facing="left" aria-pressed="true">Left Facing</button><button type="button" class="sbg-seg__b" data-sbg-facing="right" aria-pressed="false">Right Facing</button></div><span class="sbg-face__hint">As you face the sofa.</span></div>
+        </div>
+        <div class="sbg-panel__info">
+          <h3 class="h4">U-Chaise</h3>
+          <p>A corner on one side and a chaise on the other: one place to curl up, one to stretch out, and seats for everyone in between.<span data-sbg-only="los-angeles"> It is the shape of our most-wanted design, the Los Angeles.</span></p>
+          <dl class="sbg-facts">
+            <div><dt>Footprint</dt><dd>144.5 × 86.5 in.</dd></div>
+            <div data-sbg-nojs><dt>Also built as</dt><dd>Large, 173 × 115 in.</dd></div>
+            <div><dt>Height</dt><dd>32.5 in., 37.5 in. with the headrests up</dd></div>
+            <div><dt>Minimum wall</dt><dd>12.5 ft or more<span data-sbg-nojs>; 15 ft for the Large</span></dd></div>
+          </dl>
+          <div class="sbg-two">
+            <div><h4>Right for</h4><ul class="sbg-list-check"><li>Family rooms and movie nights</li><li>Open-plan spaces: the sofa marks the living area without a wall</li><li>Households where two people want their feet up</li></ul></div>
+            <div><h4>Think twice if</h4><ul class="sbg-list-check sbg-list-check--no"><li>The room is under <span data-sbg-wall="12.5">12.5</span> ft wide</li><li>A door opens within 3 ft of either end</li></ul></div>
+          </div>
+          {%- assign p = s.p_leather_u_chaise -%}
+          {%- if p != blank -%}
+          <a class="sbg-prod" href="{{ p.url }}" data-sbg-track="shape_product_p_leather_u_chaise">
+            <span class="sbg-prod__img">{%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 480 }}" alt="{{ p.title | escape }}" width="480" height="320" loading="lazy">{%- endif -%}</span>
+            <span><span class="sbg-prod__title">{{ p.title | escape }}</span><span class="sbg-prod__price"><span class="sbg-price{% if p.compare_at_price_min > p.price_min %} sbg-price--sale{% endif %}">From {{ p.price_min | money_without_trailing_zeros }}</span>{%- if p.compare_at_price_min > p.price_min -%}<s class="sbg-compare">{{ p.compare_at_price_min | money_without_trailing_zeros }}</s>{%- endif -%}</span></span>
+          </a>
+          {%- endif -%}
+          <div class="sbg-pickrow" data-sbg-js><button type="button" class="button" data-sbg-set="shape:u-chaise">Choose U-Chaise</button><span class="sbg-picked"><svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>In your brief</span><a class="sbg-link sbg-small" href="{{ c }}/large-sectionals-oversized-sofas">See all U-Chaise sectionals</a></div>
+        </div>
+      </div>
+
+      {%- comment -%} L-Chaise {%- endcomment -%}
+      <div class="sbg-panel" role="tabpanel" id="sbg-p-l-chaise" aria-labelledby="sbg-t-l-chaise" data-shape="l-chaise" data-sbg-home="los-angeles|statement">
+        <div class="sbg-planbox">
+          <svg class="sbg-plan" viewBox="0 0 236 111" role="img" aria-label="Top-down plan of an L-Chaise sectional, 127 by 73 inches" xmlns="http://www.w3.org/2000/svg"><rect class="sbg-p-grid" x="0" y="0" width="236" height="111" fill="url(#sbg-dots)"/><g transform="translate(39.5 24)"><path class="sbg-p-body" d="M0 4Q0 0 4 0L123 0Q127 0 127 4L127 33.5Q127 37.5 123 37.5L59 37.5Q55 37.5 55 41.5L55 69Q55 73 51 73L4 73Q0 73 0 69Z"/><rect class="sbg-p-chaise" x="14" y="9.5" width="41" height="57" rx="3"/><rect class="sbg-p-tray" x="3" y="13" width="8" height="17" rx="1.5"/><rect class="sbg-p-seat" x="55" y="9.5" width="28.5" height="28" rx="3"/><rect class="sbg-p-seat" x="83.5" y="9.5" width="28.5" height="28" rx="3"/></g><g class="sbg-p-dim"><path d="M39.5 16H166.5M39.5 13V19M166.5 13V19"/><text x="103" y="11.5" text-anchor="middle">127 in.</text></g><g class="sbg-p-dim"><path d="M175.5 24V97M172.5 24H178.5M172.5 97H178.5"/><text x="180.5" y="63">73 in.</text></g></svg>
+          <p class="sbg-planbox__note">Los Angeles III, top view. One dot per foot.</p>
+          <div class="sbg-sz" data-sbg-szbox data-sbg-js role="group" aria-label="Size"><div class="sbg-seg"><button type="button" class="sbg-seg__b" data-sbg-sz="standard" aria-pressed="true">Standard</button><button type="button" class="sbg-seg__b" data-sbg-sz="large" aria-pressed="false">Large</button></div></div>
+          <div class="sbg-face" data-sbg-face data-sbg-js role="group" aria-label="Facing"><div class="sbg-seg"><button type="button" class="sbg-seg__b" data-sbg-facing="left" aria-pressed="true">Left Facing</button><button type="button" class="sbg-seg__b" data-sbg-facing="right" aria-pressed="false">Right Facing</button></div><span class="sbg-face__hint">As you face the sofa.</span></div>
+        </div>
+        <div class="sbg-panel__info">
+          <h3 class="h4">L-Chaise</h3>
+          <p>A straight sofa with a chaise at one end. The easiest sectional to place, and the one that fits where a U won't.</p>
+          <dl class="sbg-facts">
+            <div><dt>Footprint</dt><dd>127 × 73 in.</dd></div>
+            <div data-sbg-nojs><dt>Also built as</dt><dd>Large, 155 × 73 in.</dd></div>
+            <div><dt>Height</dt><dd>32.5 in., 37.5 in. with the headrests up</dd></div>
+            <div><dt>Minimum wall</dt><dd>11 ft or more<span data-sbg-nojs>; 13.5 ft for the Large</span></dd></div>
+          </dl>
+          <div class="sbg-two">
+            <div><h4>Right for</h4><ul class="sbg-list-check"><li>Rooms with one clear TV wall</li><li>Couples and small families</li><li>Layouts where a walkway passes one end of the sofa</li></ul></div>
+            <div><h4>Think twice if</h4><ul class="sbg-list-check sbg-list-check--no"><li>More than four people sit down most nights</li></ul></div>
+          </div>
+          {%- assign p = s.p_leather_l_chaise -%}
+          {%- if p != blank -%}
+          <a class="sbg-prod" href="{{ p.url }}" data-sbg-track="shape_product_p_leather_l_chaise">
+            <span class="sbg-prod__img">{%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 480 }}" alt="{{ p.title | escape }}" width="480" height="320" loading="lazy">{%- endif -%}</span>
+            <span><span class="sbg-prod__title">{{ p.title | escape }}</span><span class="sbg-prod__price"><span class="sbg-price{% if p.compare_at_price_min > p.price_min %} sbg-price--sale{% endif %}">From {{ p.price_min | money_without_trailing_zeros }}</span>{%- if p.compare_at_price_min > p.price_min -%}<s class="sbg-compare">{{ p.compare_at_price_min | money_without_trailing_zeros }}</s>{%- endif -%}</span></span>
+          </a>
+          {%- endif -%}
+          <div class="sbg-pickrow" data-sbg-js><button type="button" class="button" data-sbg-set="shape:l-chaise">Choose L-Chaise</button><span class="sbg-picked"><svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>In your brief</span><a class="sbg-link sbg-small" href="{{ c }}/l-chaise-sectionals">See all L-Chaise sectionals</a></div>
+        </div>
+      </div>
+
+      {%- comment -%} L-Shape {%- endcomment -%}
+      <div class="sbg-panel" role="tabpanel" id="sbg-p-l-shape" aria-labelledby="sbg-t-l-shape" data-shape="l-shape" data-sbg-home="los-angeles|statement">
+        <div class="sbg-planbox">
+          <svg class="sbg-plan" viewBox="0 0 236 124" role="img" aria-label="Top-down plan of an L-Shape sectional, 144.5 by 86.5 inches" xmlns="http://www.w3.org/2000/svg"><rect class="sbg-p-grid" x="0" y="0" width="236" height="124" fill="url(#sbg-dots)"/><g transform="translate(30.75 24)"><path class="sbg-p-body" d="M0 4Q0 0 4 0L140.5 0Q144.5 0 144.5 4L144.5 82.5Q144.5 86.5 140.5 86.5L111 86.5Q107 86.5 107 82.5L107 41.5Q107 37.5 103 37.5L4 37.5Q0 37.5 0 33.5Z"/><rect class="sbg-p-tray" x="3.5" y="13" width="8" height="17" rx="1.5"/><rect class="sbg-p-seat" x="15" y="9.5" width="35" height="28" rx="3"/><rect class="sbg-p-seat" x="50" y="9.5" width="28.5" height="28" rx="3"/><rect class="sbg-p-seat" x="78.5" y="9.5" width="28.5" height="28" rx="3"/><rect class="sbg-p-seat" x="107" y="9.5" width="28" height="33.5" rx="3"/><rect class="sbg-p-seat" x="107" y="43" width="28" height="28.5" rx="3"/></g><g class="sbg-p-dim"><path d="M30.75 16H175.25M30.75 13V19M175.25 13V19"/><text x="103" y="11.5" text-anchor="middle">144.5 in.</text></g><g class="sbg-p-dim"><path d="M184.25 24V110.5M181.25 24H187.25M181.25 110.5H187.25"/><text x="189.25" y="69.75">86.5 in.</text></g></svg>
+          <p class="sbg-planbox__note">Los Angeles II, top view. One dot per foot.</p>
+          <div class="sbg-sz" data-sbg-szbox data-sbg-js role="group" aria-label="Size" hidden><div class="sbg-seg"></div></div>
+          <div class="sbg-face" data-sbg-face data-sbg-js role="group" aria-label="Facing"><div class="sbg-seg"><button type="button" class="sbg-seg__b" data-sbg-facing="left" aria-pressed="true">Left Facing</button><button type="button" class="sbg-seg__b" data-sbg-facing="right" aria-pressed="false">Right Facing</button></div><span class="sbg-face__hint">As you face the sofa.</span></div>
+        </div>
+        <div class="sbg-panel__info">
+          <h3 class="h4">L-Shape</h3>
+          <p>Two sofa runs that meet in a corner. The most seats for the floor area, with every seat upright.</p>
+          <dl class="sbg-facts">
+            <div><dt>Footprint</dt><dd>144.5 × 86.5 in.</dd></div>
+            <div><dt>Height</dt><dd>32.5 in., 37.5 in. with the headrests up</dd></div>
+            <div><dt>Minimum wall</dt><dd>12.5 ft on the long side</dd></div>
+          </dl>
+          <div class="sbg-two">
+            <div><h4>Right for</h4><ul class="sbg-list-check"><li>Hosting: guests face each other across the corner</li><li>Filling a corner without blocking a window</li><li>Large households that sit more than they lie down</li></ul></div>
+            <div><h4>Think twice if</h4><ul class="sbg-list-check sbg-list-check--no"><li>Someone always wants to lie flat. Pick a chaise shape, or add an ottoman.</li></ul></div>
+          </div>
+          {%- assign p = s.p_leather_l_shape -%}
+          {%- if p != blank -%}
+          <a class="sbg-prod" href="{{ p.url }}" data-sbg-track="shape_product_p_leather_l_shape">
+            <span class="sbg-prod__img">{%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 480 }}" alt="{{ p.title | escape }}" width="480" height="320" loading="lazy">{%- endif -%}</span>
+            <span><span class="sbg-prod__title">{{ p.title | escape }}</span><span class="sbg-prod__price"><span class="sbg-price{% if p.compare_at_price_min > p.price_min %} sbg-price--sale{% endif %}">From {{ p.price_min | money_without_trailing_zeros }}</span>{%- if p.compare_at_price_min > p.price_min -%}<s class="sbg-compare">{{ p.compare_at_price_min | money_without_trailing_zeros }}</s>{%- endif -%}</span></span>
+          </a>
+          {%- endif -%}
+          <div class="sbg-pickrow" data-sbg-js><button type="button" class="button" data-sbg-set="shape:l-shape">Choose L-Shape</button><span class="sbg-picked"><svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>In your brief</span><a class="sbg-link sbg-small" href="{{ c }}/l-shape-sectionals">See all L-Shape sectionals</a></div>
+        </div>
+      </div>
+
+      {%- comment -%} Curve {%- endcomment -%}
+      <div class="sbg-panel" role="tabpanel" id="sbg-p-curve" aria-labelledby="sbg-t-curve" data-shape="curve" data-sbg-home="las-vegas|statement">
+        <div class="sbg-planbox">
+          <svg class="sbg-plan" viewBox="0 0 236 134" role="img" aria-label="Top-down plan of the Las Vegas Curve sectional, 143.5 by 96.5 inches" xmlns="http://www.w3.org/2000/svg"><rect class="sbg-p-grid" x="0" y="0" width="236" height="134" fill="url(#sbg-dots)"/><g transform="translate(31.25 24)"><path class="sbg-p-body" d="M24.57 0H95.33A48.17 48.26 0 0 1 143.5 48.26A91.16 91.33 0 0 1 129.75 96.5L94.36 54.36H54.25A5.11 5.12 0 0 0 49.14 59.48V76.74Q49.14 80.74 45.14 80.74H4Q0 80.74 0 76.74V24.62A24.57 24.62 0 0 1 24.57 0Z"/><path class="sbg-p-chaise" d="M24.57 16.74H51.25Q54.25 16.74 54.25 19.74V54.36A5.11 5.12 0 0 0 49.14 59.48V77.74Q49.14 80.74 46.14 80.74H19.71Q16.71 80.74 16.71 77.74V24.62A7.86 7.88 0 0 1 24.57 16.74Z"/><rect class="sbg-p-seat" x="54.25" y="16.74" width="40.1" height="37.62" rx="3"/><path class="sbg-p-seat" d="M94.36 16.74H95.33A31.46 31.52 0 0 1 126.79 48.26A74.45 74.59 0 0 1 118.29 82.86L94.36 54.36Z"/></g><g class="sbg-p-dim"><path d="M31.25 16H174.75M31.25 13V19M174.75 13V19"/><text x="103" y="11.5" text-anchor="middle">143.5 in.</text></g><g class="sbg-p-dim"><path d="M183.75 24V120.5M180.75 24H186.75M180.75 120.5H186.75"/><text x="188.75" y="74.75">96.5 in.</text></g></svg>
+          <p class="sbg-planbox__note">Las Vegas Curve, top view. One dot per foot.</p>
+          <div class="sbg-face" data-sbg-face data-sbg-js role="group" aria-label="Facing"><div class="sbg-seg"><button type="button" class="sbg-seg__b" data-sbg-facing="left" aria-pressed="true">Left Facing</button><button type="button" class="sbg-seg__b" data-sbg-facing="right" aria-pressed="false">Right Facing</button></div><span class="sbg-face__hint">As you face the sofa.</span></div>
+        </div>
+        <div class="sbg-panel__info">
+          <h3 class="h4">Curve</h3>
+          <p>The Las Vegas: a wraparound back that turns the seats toward each other. A conversation piece in both senses.</p>
+          <dl class="sbg-facts">
+            <div><dt>Footprint</dt><dd>143.5 × 96.5 in.</dd></div>
+            <div><dt>Chaise side</dt><dd>80.5 in. deep</dd></div>
+            <div><dt>Height</dt><dd>32.5 in.</dd></div>
+            <div><dt>Seat depth</dt><dd>23.5 in., one depth</dd></div>
+            <div><dt>Minimum wall</dt><dd>12.5 ft, plus space to walk around the curve</dd></div>
+          </dl>
+          <div class="sbg-two">
+            <div><h4>Right for</h4><ul class="sbg-list-check"><li>Living rooms where the sofa is the centerpiece</li><li>Entertaining: the curve pulls a group together</li><li>Rooms with space around the sofa</li></ul></div>
+            <div><h4>Think twice if</h4><ul class="sbg-list-check sbg-list-check--no"><li>The sofa must sit flat against the wall of a narrow room</li><li>You want recliners or a sleeper. They aren't offered on this model.</li></ul></div>
+          </div>
+          {%- assign p = s.p_leather_curve -%}
+          {%- if p != blank -%}
+          <a class="sbg-prod" href="{{ p.url }}" data-sbg-track="shape_product_p_leather_curve">
+            <span class="sbg-prod__img">{%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 480 }}" alt="{{ p.title | escape }}" width="480" height="320" loading="lazy">{%- endif -%}</span>
+            <span><span class="sbg-prod__title">{{ p.title | escape }}</span><span class="sbg-prod__price"><span class="sbg-price{% if p.compare_at_price_min > p.price_min %} sbg-price--sale{% endif %}">From {{ p.price_min | money_without_trailing_zeros }}</span>{%- if p.compare_at_price_min > p.price_min -%}<s class="sbg-compare">{{ p.compare_at_price_min | money_without_trailing_zeros }}</s>{%- endif -%}</span></span>
+          </a>
+          {%- endif -%}
+          <div class="sbg-pickrow" data-sbg-js><button type="button" class="button" data-sbg-set="shape:curve">Choose Curve</button><span class="sbg-picked"><svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>In your brief</span><a class="sbg-link sbg-small" href="{{ c }}/las-vegas-sofa-collection-bullhoff">See the Las Vegas collection</a></div>
+        </div>
+      </div>
+
+      {%- comment -%} Sofa Set {%- endcomment -%}
+      <div class="sbg-panel" role="tabpanel" id="sbg-p-set" aria-labelledby="sbg-t-set" data-shape="set" data-sbg-home="los-angeles|statement">
+        <div class="sbg-planbox">
+          <svg class="sbg-plan" viewBox="0 0 236 155" role="img" aria-label="Top-down plan of a sofa set: 3-seater, 2-seater and optional armchair" xmlns="http://www.w3.org/2000/svg"><rect class="sbg-p-grid" x="0" y="0" width="236" height="155" fill="url(#sbg-dots)"/><g transform="translate(25.25 24)"><path class="sbg-p-body" d="M0 4Q0 0 4 0L99 0Q103 0 103 4L103 33.5Q103 37.5 99 37.5L4 37.5Q0 37.5 0 33.5Z"/><rect class="sbg-p-seat" x="15" y="9.5" width="24.33" height="28" rx="3"/><rect class="sbg-p-seat" x="39.33" y="9.5" width="24.33" height="28" rx="3"/><rect class="sbg-p-seat" x="63.67" y="9.5" width="24.33" height="28" rx="3"/><rect class="sbg-p-tray" x="3.5" y="13" width="8" height="17" rx="1.5"/><path class="sbg-p-body" d="M118 34Q118 30 122 30L151.5 30Q155.5 30 155.5 34L155.5 113Q155.5 117 151.5 117L122 117Q118 117 118 113Z"/><rect class="sbg-p-seat" x="118" y="45" width="28" height="28.5" rx="3"/><rect class="sbg-p-seat" x="118" y="73.5" width="28" height="28.5" rx="3"/><path class="sbg-p-body sbg-p-opt" d="M0 66Q0 62 4 62L33.5 62Q37.5 62 37.5 66L37.5 107Q37.5 111 33.5 111L4 111Q0 111 0 107Z"/><rect class="sbg-p-seat sbg-p-opt" x="9.5" y="74" width="28" height="25" rx="3"/></g><g class="sbg-p-dim"><path d="M25.25 16H128.25M25.25 13V19M128.25 13V19"/><text x="76.75" y="11.5" text-anchor="middle">103 in.</text></g><g class="sbg-p-dim"><path d="M189.75 54V141M186.75 54H192.75M186.75 141H192.75"/><text x="194.75" y="100">87 in.</text></g></svg>
+          <p class="sbg-planbox__note">Los Angeles Sofa Set, top view: 3-seater, 2-seater and the optional armchair (dashed). One dot per foot.</p>
+        </div>
+        <div class="sbg-panel__info">
+          <h3 class="h4">Sofa Set</h3>
+          <p>Separate pieces instead of one: a 3-seater with a 2-seater, an armchair, or both. You decide how they face.</p>
+          <dl class="sbg-facts">
+            <div><dt>Pieces</dt><dd>3-seater 103 in., 2-seater 87 in., armchair 49 in. wide</dd></div>
+            <div><dt>Combinations</dt><dd>3+1, 3+2 or 3+2+1</dd></div>
+            <div><dt>Depth of each piece</dt><dd>37.5 in.</dd></div>
+          </dl>
+          <div class="sbg-two">
+            <div><h4>Right for</h4><ul class="sbg-list-check"><li>Formal living rooms</li><li>Rooms with several doors or windows to work around</li><li>Anyone who moves or rearranges often</li></ul></div>
+            <div><h4>Think twice if</h4><ul class="sbg-list-check sbg-list-check--no"><li>Movie nights for five: nobody gets a chaise or a corner</li></ul></div>
+          </div>
+          {%- assign p = s.p_leather_set -%}
+          {%- if p != blank -%}
+          <a class="sbg-prod" href="{{ p.url }}" data-sbg-track="shape_product_p_leather_set">
+            <span class="sbg-prod__img">{%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 480 }}" alt="{{ p.title | escape }}" width="480" height="320" loading="lazy">{%- endif -%}</span>
+            <span><span class="sbg-prod__title">{{ p.title | escape }}</span><span class="sbg-prod__price"><span class="sbg-price{% if p.compare_at_price_min > p.price_min %} sbg-price--sale{% endif %}">From {{ p.price_min | money_without_trailing_zeros }}</span>{%- if p.compare_at_price_min > p.price_min -%}<s class="sbg-compare">{{ p.compare_at_price_min | money_without_trailing_zeros }}</s>{%- endif -%}</span></span>
+          </a>
+          {%- endif -%}
+          <div class="sbg-pickrow" data-sbg-js><button type="button" class="button" data-sbg-set="shape:set">Choose Sofa Set</button><span class="sbg-picked"><svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>In your brief</span><a class="sbg-link sbg-small" href="{{ c }}/sofa-sets">See all sofa sets</a></div>
+        </div>
+      </div>
+
+      {%- comment -%} 3-Seater {%- endcomment -%}
+      <div class="sbg-panel" role="tabpanel" id="sbg-p-three" aria-labelledby="sbg-t-three" data-shape="three" data-sbg-home="los-angeles|statement">
+        <div class="sbg-planbox">
+          <svg class="sbg-plan" viewBox="0 0 236 75" role="img" aria-label="Top-down plan of a 3-seater sofa, 103 by 37.5 inches" xmlns="http://www.w3.org/2000/svg"><rect class="sbg-p-grid" x="0" y="0" width="236" height="75" fill="url(#sbg-dots)"/><g transform="translate(51.5 24)"><path class="sbg-p-body" d="M0 4Q0 0 4 0L99 0Q103 0 103 4L103 33.5Q103 37.5 99 37.5L4 37.5Q0 37.5 0 33.5Z"/><rect class="sbg-p-tray" x="3.5" y="13" width="8" height="17" rx="1.5"/><rect class="sbg-p-seat" x="15" y="9.5" width="24.33" height="28" rx="3"/><rect class="sbg-p-seat" x="39.33" y="9.5" width="24.33" height="28" rx="3"/><rect class="sbg-p-seat" x="63.67" y="9.5" width="24.33" height="28" rx="3"/></g><g class="sbg-p-dim"><path d="M51.5 16H154.5M51.5 13V19M154.5 13V19"/><text x="103" y="11.5" text-anchor="middle">103 in.</text></g><g class="sbg-p-dim"><path d="M163.5 24V61.5M160.5 24H166.5M160.5 61.5H166.5"/><text x="168.5" y="45.25">37.5 in.</text></g></svg>
+          <p class="sbg-planbox__note">Los Angeles 3-Seater, top view. One dot per foot.</p>
+        </div>
+        <div class="sbg-panel__info">
+          <h3 class="h4">3-Seater</h3>
+          <p>One sofa, 84 to 103 in. wide depending on the collection and style. The piece that fits almost anywhere.</p>
+          <dl class="sbg-facts">
+            <div><dt>Footprint</dt><dd>103 × 37.5 in.</dd></div>
+            <div><dt>Height</dt><dd>32.5 in., 37.5 in. with the headrests up</dd></div>
+            <div><dt>Minimum wall</dt><dd>9 ft or more</dd></div>
+          </dl>
+          <div class="sbg-two">
+            <div><h4>Right for</h4><ul class="sbg-list-check"><li>Apartments, dens and offices</li><li>Pairing with armchairs</li><li>A guest bed: 3-seaters take the larger 63 × 73 in. sleeper</li></ul></div>
+            <div><h4>Think twice if</h4><ul class="sbg-list-check sbg-list-check--no"><li>More than two people lounge on it every day</li></ul></div>
+          </div>
+          {%- assign p = s.p_leather_three -%}
+          {%- if p != blank -%}
+          <a class="sbg-prod" href="{{ p.url }}" data-sbg-track="shape_product_p_leather_three">
+            <span class="sbg-prod__img">{%- if p.featured_image -%}<img src="{{ p.featured_image | image_url: width: 480 }}" alt="{{ p.title | escape }}" width="480" height="320" loading="lazy">{%- endif -%}</span>
+            <span><span class="sbg-prod__title">{{ p.title | escape }}</span><span class="sbg-prod__price"><span class="sbg-price{% if p.compare_at_price_min > p.price_min %} sbg-price--sale{% endif %}">From {{ p.price_min | money_without_trailing_zeros }}</span>{%- if p.compare_at_price_min > p.price_min -%}<s class="sbg-compare">{{ p.compare_at_price_min | money_without_trailing_zeros }}</s>{%- endif -%}</span></span>
+          </a>
+          {%- endif -%}
+          <div class="sbg-pickrow" data-sbg-js><button type="button" class="button" data-sbg-set="shape:three">Choose 3-Seater</button><span class="sbg-picked"><svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>In your brief</span><a class="sbg-link sbg-small" href="{{ c }}/3-seater-sofas">See all 3-seater sofas</a></div>
+        </div>
+      </div>
+
+      <div class="sbg-tip">
+        <svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.500 11V8a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3M3 11.500a1.500 1.500 0 0 1 3 0V14h12v-2.500a1.500 1.500 0 0 1 3 0V17H3zM6 17v2M18 17v2"/></svg>
+        <p><strong>Chaise left or right?</strong> The configurator names the side as you face the sofa. Put the chaise on the side people don't walk past, usually the wall or window side, so nobody has to walk around it to sit down.</p>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ------------------------------ 2. Size ------------------------------ {%- endcomment -%}
+  <section id="sbg-size" class="sbg-sec sbg-chapter" data-sbg-chapter="size" aria-labelledby="sbg-size-h">
+    <div class="sbg-wrap">
+      <div class="sbg-chapter__head">
+        <span class="sbg-chapter__n" aria-hidden="true">2</span>
+        <h2 class="h2" id="sbg-size-h">Measure the room, then the way in</h2>
+        <p class="sbg-lead">A wall measurement alone is where most sizing mistakes begin. Check the footprint against the room, the clearances around it and the route from your front door.</p>
+      </div>
+
+      <div class="sbg-block sbg-fit" data-sbg-fit data-sbg-js>
+        <div class="sbg-fit__controls">
+          <div>
+            <h3 class="h4">Will it fit? A first check</h3>
+            <p style="margin-top:.6rem">Enter your room. The plan draws it to scale with your sofa from chapter 1, centered on the wall.</p>
+          </div>
+          <div>
+            <span class="sbg-label">From chapter 1</span>
+            <p class="sbg-fit__from"><span data-fit-from>Los Angeles, Statement</span> <a class="sbg-link" href="#sbg-shape" data-sbg-track="fit_change">Change</a></p>
+          </div>
+          <div>
+            <span class="sbg-label" id="sbg-fit-shape-l-{{ section.id }}">Shape</span>
+            <div class="sbg-chips" role="group" aria-labelledby="sbg-fit-shape-l-{{ section.id }}" data-fit-shapes></div>
+          </div>
+          <div>
+            <span class="sbg-label" id="sbg-fit-size-l-{{ section.id }}" data-fit-size-label>Size</span>
+            <div class="sbg-opts" role="radiogroup" aria-labelledby="sbg-fit-size-l-{{ section.id }}" data-fit-sizes></div>
+          </div>
+          <div class="sbg-range">
+            <label for="sbg-fit-w-{{ section.id }}"><span>Room width <span class="sbg-muted sbg-small">(wall behind the sofa)</span></span><span data-fit-out="w" role="status">16 ft</span></label>
+            <input type="range" id="sbg-fit-w-{{ section.id }}" min="8" max="30" step="0.5" value="16" data-fit="w">
+          </div>
+          <div class="sbg-range">
+            <label for="sbg-fit-d-{{ section.id }}"><span>Room depth <span class="sbg-muted sbg-small">(to the opposite wall)</span></span><span data-fit-out="d" role="status">14 ft</span></label>
+            <input type="range" id="sbg-fit-d-{{ section.id }}" min="8" max="30" step="0.5" value="14" data-fit="d">
+          </div>
+        </div>
+        <div>
+          <div class="sbg-fit__head" tabindex="-1" data-fit-head>
+            <span class="sbg-fit__kicker">Your sofa</span>
+            <p class="h5" data-fit-name></p>
+            <p class="sbg-fit__dims" data-fit-dims></p>
+          </div>
+          <div class="sbg-face sbg-fit__face" data-fit-face role="group" aria-label="Facing"><div class="sbg-seg"><button type="button" class="sbg-seg__b" data-sbg-facing="left" aria-pressed="true">Left Facing</button><button type="button" class="sbg-seg__b" data-sbg-facing="right" aria-pressed="false">Right Facing</button></div><span class="sbg-face__hint">As you face the sofa.</span></div>
+          <div class="sbg-fit__plan">
+            <svg class="sbg-fit__svg" viewBox="0 0 400 320" role="img" aria-label="Scale plan of your room with the selected sofa" data-fit-svg xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+          <p class="sbg-fit__room" data-fit-room></p>
+          <div class="sbg-verdict" data-fit-verdict>
+            <div data-fit-say aria-live="polite"></div>
+            <p class="sbg-verdict__more" data-fit-custom hidden>Have it built to fit: our Custom-Made Service builds to your dimensions. <a class="sbg-link" href="{{ u_custom }}" data-sbg-track="fit_custom">Request a custom size</a></p>
+          </div>
+          <div class="sbg-fit__alt" data-fit-alt hidden></div>
+          <div class="sbg-pickrow"><button type="button" class="button" data-fit-use>Use this size in my brief</button><span class="sbg-picked" data-fit-picked hidden><svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>In your brief</span></div>
+          <p class="sbg-small sbg-muted" style="margin-top:.9rem">A first check, not a guarantee. Tape the footprint on your floor before you order.</p>
+        </div>
+        <script type="application/json" data-sbg-sizes>{% raw %}{"q":{"california|statement|u-chaise|large":{"nb":3,"nr":3},"chicago|refined|l-shape|large":{"nr":3},"chicago|statement|l-shape|large":{"nr":3},"los-angeles|refined|l-chaise|large":{"nb":3},"los-angeles|refined|u-chaise|large":{"nb":3,"nr":2},"los-angeles|statement|l-chaise|large":{"nb":3},"los-angeles|statement|u-chaise|large":{"nb":3,"nr":2},"new-york|refined|l-chaise|compact":{"nb":1},"new-york|statement|l-chaise|compact":{"nb":1},"phoenix|refined|u-chaise|large":{"nb":3,"nr":3},"phoenix|statement|u-chaise|large":{"nb":3,"nr":3},"texas|refined|l-shape|large":{"nb":3},"texas|statement|l-shape|large":{"nb":3}},"s":{"los-angeles":28,"texas":35.5,"chicago":26,"phoenix":28,"florida":28,"new-york":27,"california":27,"las-vegas":40},"sx":{"chicago|refined|l-shape|standard":27,"chicago|statement|l-shape|standard":27,"los-angeles|refined|three|standard":0,"los-angeles|statement|three|standard":0,"texas|refined|three|standard":0,"texas|statement|three|standard":0},"nc":["california|statement|l-chaise|standard"],"nd":["las-vegas|statement","texas|statement"]}{% endraw %}</script>
+      </div>
+
+      <div class="sbg-sub sbg-life">
+        <h3 class="h4">Leave room for everyday life</h3>
+        <div class="sbg-life__grid">
+          <div class="sbg-life__item">
+            <svg class="sbg-life__fig" viewBox="0 0 132 68" aria-hidden="true" focusable="false"><path class="sbg-p-body" d="M5 6H55Q59 6 59 10V58Q59 62 55 62H5Z"/><rect class="sbg-p-seat" x="5" y="14" width="44" height="40" rx="3"/><path class="sbg-life__m" d="M62 34H118"/><path class="sbg-life__w" d="M122 5V63"/><path class="sbg-life__a" d="M90 8V24M86 20l4 4 4-4"/></svg>
+            <div>
+              <p class="sbg-life__n">30–36 in.</p>
+              <p class="sbg-life__t">For a daily walkway</p>
+              <p class="sbg-life__d">Measure from the outermost arm or chaise to the wall or furniture people pass.</p>
+            </div>
+          </div>
+          <div class="sbg-life__item">
+            <svg class="sbg-life__fig" viewBox="0 0 132 68" aria-hidden="true" focusable="false"><path class="sbg-p-body" d="M10 4H122Q126 4 126 8V30H6V8Q6 4 10 4Z"/><rect class="sbg-p-seat" x="14" y="12" width="52" height="18" rx="3"/><rect class="sbg-p-seat" x="66" y="12" width="52" height="18" rx="3"/><path class="sbg-life__m" d="M66 33V48"/><rect class="sbg-life__tb" x="32" y="50" width="68" height="14" rx="3"/></svg>
+            <div>
+              <p class="sbg-life__n">16–18 in.</p>
+              <p class="sbg-life__t">To the coffee table</p>
+              <p class="sbg-life__d">Measure from the front of the seat to the nearest table edge, then sit down and try the reach.</p>
+            </div>
+          </div>
+        </div>
+        <div class="sbg-tip">
+          <svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.500 11V8a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3M3 11.500a1.500 1.500 0 0 1 3 0V14h12v-2.500a1.500 1.500 0 0 1 3 0V17H3zM6 17v2M18 17v2"/></svg>
+          <p><strong>Try the outline for a day.</strong> Mark the arms and chaise ends with painter's tape. Walk your usual route with the coffee table in place. If you're adding a recliner or sleeper, mark its full open depth, too.</p>
+        </div>
+      </div>
+
+      <div class="sbg-sub sbg-qa">
+        <details class="sbg-more" data-sbg-foot>
+          <summary><span><span class="h5">Compare every <span data-sbg-foot-name>Los Angeles Statement</span> size</span><span class="sbg-qa__a">Width, depth and minimum wall for each shape.</span></span><span class="sbg-faq__chev" aria-hidden="true"><svg viewBox="0 0 8 6"><path d="m1 1.5 3 3 3-3"/></svg></span></summary>
+          <div class="sbg-qa__body">
+            <div class="sbg-tablewrap">
+              <table class="sbg-table">
+                <thead><tr><th scope="col">Shape and size</th><th scope="col">Width × depth</th><th scope="col">Min. wall</th></tr></thead>
+                <tbody><tr><th scope="row">Sofa Set<span>3-seater, 2-seater, armchair</span></th><td>103, 87, 49 × 37.5 in.</td><td>9 ft</td></tr><tr><th scope="row">3-Seater</th><td>103 × 37.5 in.</td><td>9 ft</td></tr><tr><th scope="row">L-Chaise</th><td>127 × 73 in.</td><td>11 ft</td></tr><tr><th scope="row">U-Chaise</th><td>144.5 × 86.5 in.</td><td>12.5 ft</td></tr><tr><th scope="row">L-Shape</th><td>144.5 × 86.5 in.</td><td>12.5 ft</td></tr><tr><th scope="row">L-Chaise Large</th><td>155 × 73 in.</td><td>13.5 ft</td></tr><tr><th scope="row">U-Chaise Large</th><td>173 × 115 in.</td><td>15 ft</td></tr></tbody>
+              </table>
+            </div>
+            <p class="sbg-small sbg-muted">Width is the wall side, depth is how far the chaise or return reaches into the room. Deeper seats and longer chaises add to these numbers; the configurator shows the final dimensions.</p>
+          </div>
+        </details>
+        <details class="sbg-more">
+          <summary><span><span class="h5">Will the largest section make the turn?</span><span class="sbg-qa__a">It arrives in sections and is assembled in your room.</span></span><span class="sbg-faq__chev" aria-hidden="true"><svg viewBox="0 0 8 6"><path d="m1 1.5 3 3 3-3"/></svg></span></summary>
+          <div class="sbg-qa__body">
+            <p>Your sofa is delivered in sections and assembled by the delivery team in the room you choose, upstairs included, wherever access is safe. A sectional doesn't have to pass through a door in one piece.</p>
+            <p>Measure the narrowest point: door width, hallway turns, stair width, elevator depth. If the chaise or a 3-seater section looks too long, order it in two parts; discreet metal connectors join them.</p>
+            <p><a class="sbg-link" href="{{ u_delivery }}">Delivery and returns</a></p>
+          </div>
+        </details>
+        <details class="sbg-more">
+          <summary><span><span class="h5">What if I need a different size?</span><span class="sbg-qa__a">The configurator extends most models; custom sizes cover the rest.</span></span><span class="sbg-faq__chev" aria-hidden="true"><svg viewBox="0 0 8 6"><path d="m1 1.5 3 3 3-3"/></svg></span></summary>
+          <div class="sbg-qa__body">
+            <p data-sbg-cfg>In the configurator you can add seats (28 in. each), extend the chaise and deepen every seat, and keep the 100-day trial. Beyond that, our Custom-Made Service builds to your dimensions. Custom-sized orders are final sale.</p>
+            <p><a class="sbg-link" href="{{ u_custom }}">Request a custom size</a></p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ------------------------------ 3. Seat depth ------------------------------ {%- endcomment -%}
+  {%- comment -%}
+    The photo of the single seat is the file bullhoff-seat-depth.jpg under Content > Files (1536 x 1024 px), found by its
+    name like the three customer rooms at the top. The deeper seats are drawn from this one photo, to scale: its straight
+    middle part is stretched, and the numbers for that belong to the framing of this photo (to change the photo, replace
+    the file under the same name and keep the framing). Without the file the chapter shows the depths without pictures.
+    The chapter is delivered for Los Angeles; the script shows the sofa of step 1.
+  {%- endcomment -%}
+  {%- assign seat_img = images['bullhoff-seat-depth.jpg'] -%}
+  <section id="sbg-depth" class="sbg-sec sbg-chapter" data-sbg-chapter="depth" aria-labelledby="sbg-depth-h">
+    <div class="sbg-wrap">
+      <div class="sbg-chapter__head">
+        <span class="sbg-chapter__n" aria-hidden="true">3</span>
+        <h2 class="h2" id="sbg-depth-h">Pick the seat depth for how you sit</h2>
+        <p class="sbg-lead">Seat depth changes how a sofa feels more than cushion firmness does. Most BULLHOFF collections offer three depths, and the one you choose applies to every seat.</p>
+      </div>
+
+      <div class="sbg-dp{% if seat_img.width %} sbg-dp--photo{% endif %}" data-sbg-depth{% if seat_img.width %} style="--sbg-seat:url('{{ seat_img | image_url: width: 1200 }}')"{% endif %}>
+        <div class="sbg-depth__ask" data-sbg-js data-depth-ask>
+          <div>
+            <span class="sbg-label" id="sbg-dh-{{ section.id }}">How tall is the tallest person using it daily?</span>
+            <div class="sbg-chips" role="group" aria-labelledby="sbg-dh-{{ section.id }}">
+              <button type="button" class="sbg-chip" data-depth-h="short" aria-pressed="false">Under 5&prime;6&Prime;</button>
+              <button type="button" class="sbg-chip" data-depth-h="mid" aria-pressed="false">5&prime;6&Prime; to 6&prime;0&Prime;</button>
+              <button type="button" class="sbg-chip" data-depth-h="tall" aria-pressed="false">Over 6&prime;0&Prime;</button>
+            </div>
+          </div>
+          <div>
+            <span class="sbg-label" id="sbg-ds-{{ section.id }}">How do you sit most of the time?</span>
+            <div class="sbg-chips" role="group" aria-labelledby="sbg-ds-{{ section.id }}">
+              <button type="button" class="sbg-chip" data-depth-s="upright" aria-pressed="false">Upright</button>
+              <button type="button" class="sbg-chip" data-depth-s="curled" aria-pressed="false">Curled up</button>
+              <button type="button" class="sbg-chip" data-depth-s="stretched" aria-pressed="false">Stretched out</button>
+            </div>
+          </div>
+        </div>
+        <p class="sbg-verdict" data-depth-note aria-live="polite" hidden></p>
+        <div class="sbg-dcards" data-depth-cards>
+          <div class="sbg-dp__top">
+            <h3 class="h4 sbg-dp__h" data-depth-title>Los Angeles seat depths</h3>
+            <p class="sbg-dp__cap sbg-dp__cap--top">{% if seat_img.width %}A single seat, to scale. {% endif %}To compare with the sofa you have now, measure from the front of the back cushion to the front edge of the seat.</p>
+          </div>
+          {%- if seat_img.width -%}
+          <figure class="sbg-dstage"><div class="sbg-seat" data-seat="stage" role="img" aria-label="Side view of a single seat, 25 in. deep" style="--xc:78.676%;--xf:78.676%;--bw:28.476%;--cl:74.866%"><i class="sbg-seat__a"></i><i class="sbg-seat__b"></i><i class="sbg-seat__c"></i><i class="sbg-seat__d sbg-seat__d--0"></i><i class="sbg-seat__d sbg-seat__d--c" hidden></i><i class="sbg-seat__d sbg-seat__d--1"></i><i class="sbg-seat__l"></i><i class="sbg-seat__g"></i><i class="sbg-seat__t sbg-seat__t--0"></i><i class="sbg-seat__t sbg-seat__t--1"></i><b class="sbg-seat__num"><span data-seat-num>25</span> in.</b><span class="sbg-tag sbg-tag--hi sbg-seat__plus" data-seat-plus hidden>+4 in.</span></div><figcaption class="sbg-dp__cap">A single seat, to scale. To compare with the sofa you have now, measure from the front of the back cushion to the front edge of the seat.</figcaption></figure>
+          {%- endif -%}
+          <div class="sbg-dcard" data-depth-card="classic">
+            {%- if seat_img.width -%}<div class="sbg-seat" data-seat="classic" role="img" aria-label="Side view of a single seat, 25 in. deep" style="--xc:78.676%;--xf:78.676%;--bw:28.476%;--cl:74.866%"><i class="sbg-seat__a"></i><i class="sbg-seat__b"></i><i class="sbg-seat__c"></i><i class="sbg-seat__d sbg-seat__d--0"></i><i class="sbg-seat__d sbg-seat__d--c" hidden></i><i class="sbg-seat__d sbg-seat__d--1"></i><i class="sbg-seat__l"></i><i class="sbg-seat__g"></i><i class="sbg-seat__t sbg-seat__t--0"></i><i class="sbg-seat__t sbg-seat__t--1"></i><b class="sbg-seat__num"><span data-seat-num>25</span> in.</b><span class="sbg-tag sbg-tag--hi sbg-seat__plus" data-seat-plus hidden>+4 in.</span></div>{%- endif -%}
+            <div class="sbg-dcard__body">
+              <h4 class="sbg-dcard__head"><span data-depth-name>Classic</span> <span class="sbg-dcard__in" data-depth-in>25 in.</span><span class="sbg-dcard__q" data-depth-q>Standard depth</span></h4>
+              <p class="sbg-dcard__txt" data-depth-txt>Start here if you like to sit upright with your feet on the floor. Your back stays against the cushion, and the seat is easy to get up from.</p>
+              <span class="sbg-tag sbg-tag--hi sbg-dcard__flag">Suggested for you</span>
+              <div class="sbg-pickrow" data-sbg-js><button type="button" class="button" data-sbg-set="depth:classic" data-tier="classic" aria-pressed="false">Choose Classic</button><span class="sbg-picked"><svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>In your brief</span></div>
+            </div>
+          </div>
+          <div class="sbg-dcard" data-depth-card="premium">
+            {%- if seat_img.width -%}<div class="sbg-seat" data-seat="premium" role="img" aria-label="Side view of a single seat, 29 in. deep" style="--xc:78.676%;--xf:85.211%;--bw:35.104%;--cl:81.401%"><i class="sbg-seat__a"></i><i class="sbg-seat__b"></i><i class="sbg-seat__c"></i><i class="sbg-seat__d sbg-seat__d--0"></i><i class="sbg-seat__d sbg-seat__d--c"></i><i class="sbg-seat__d sbg-seat__d--1"></i><i class="sbg-seat__l"></i><i class="sbg-seat__g"></i><i class="sbg-seat__t sbg-seat__t--0"></i><i class="sbg-seat__t sbg-seat__t--1"></i><b class="sbg-seat__num"><span data-seat-num>29</span> in.</b><span class="sbg-tag sbg-tag--hi sbg-seat__plus" data-seat-plus>+4 in.</span></div>{%- endif -%}
+            <div class="sbg-dcard__body">
+              <h4 class="sbg-dcard__head"><span data-depth-name>Premium</span> <span class="sbg-dcard__in" data-depth-in>29 in.</span><span class="sbg-dcard__q" data-depth-q>+4 in. from Classic</span></h4>
+              <p class="sbg-dcard__txt" data-depth-txt>Four more inches give you room to tuck your legs up. It is the deepest seat that works with power recliners and the sleeper.</p>
+              <span class="sbg-tag sbg-tag--hi sbg-dcard__flag">Suggested for you</span>
+              <div class="sbg-pickrow" data-sbg-js><button type="button" class="button" data-sbg-set="depth:premium" data-tier="premium" aria-pressed="false">Choose Premium</button><span class="sbg-picked"><svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>In your brief</span></div>
+            </div>
+          </div>
+          <div class="sbg-dcard" data-depth-card="luxe">
+            {%- if seat_img.width -%}<div class="sbg-seat" data-seat="luxe" role="img" aria-label="Side view of a single seat, 30.5 in. deep" style="--xc:78.676%;--xf:87.662%;--bw:37.59%;--cl:83.852%"><i class="sbg-seat__a"></i><i class="sbg-seat__b"></i><i class="sbg-seat__c"></i><i class="sbg-seat__d sbg-seat__d--0"></i><i class="sbg-seat__d sbg-seat__d--c"></i><i class="sbg-seat__d sbg-seat__d--1"></i><i class="sbg-seat__l"></i><i class="sbg-seat__g"></i><i class="sbg-seat__t sbg-seat__t--0"></i><i class="sbg-seat__t sbg-seat__t--1"></i><b class="sbg-seat__num"><span data-seat-num>30.5</span> in.</b><span class="sbg-tag sbg-tag--hi sbg-seat__plus" data-seat-plus>+5.5 in.</span></div>{%- endif -%}
+            <div class="sbg-dcard__body">
+              <h4 class="sbg-dcard__head"><span data-depth-name>Luxe</span> <span class="sbg-dcard__in" data-depth-in>30.5 in.</span><span class="sbg-dcard__q" data-depth-q>+5.5 in. from Classic</span></h4>
+              <p class="sbg-dcard__txt" data-depth-txt>Choose Luxe if you like to stretch out. It adds another 1.5 in. to Premium and is not available with power recliners or the sleeper.</p>
+              <span class="sbg-tag sbg-tag--hi sbg-dcard__flag">Suggested for you</span>
+              <div class="sbg-pickrow" data-sbg-js><button type="button" class="button" data-sbg-set="depth:luxe" data-tier="luxe" aria-pressed="false">Choose Luxe</button><span class="sbg-picked"><svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>In your brief</span></div>
+            </div>
+          </div>
+          <div class="sbg-tip sbg-tip--note sbg-dp__one" data-depth-one data-sbg-js role="note" hidden>
+            <svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.500 11V8a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3M3 11.500a1.500 1.500 0 0 1 3 0V14h12v-2.500a1.500 1.500 0 0 1 3 0V17H3zM6 17v2M18 17v2"/></svg>
+            <p></p>
+          </div>
+        </div>
+        <p class="sbg-dp__note" data-depth-add><svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 15.500 15.500 3l5.500 5.500L8.500 21zM7 11.500l2 2M10 8.500l2 2M13 5.500l2 2"/></svg><span>Premium and Luxe add 4 or 5.5 in. to the sofa's depth, on a sectional also to its width.</span></p>
+        <script type="application/json" data-sbg-depths>{"b":{"los-angeles":25,"texas":25.5,"chicago":23.5,"phoenix":25,"florida":23.5,"new-york":25,"california":23.5,"las-vegas":23.5},"add":[4,5.5],"one":["las-vegas|statement","texas|statement"],"r":["chicago|refined","chicago|statement","los-angeles|refined","los-angeles|statement","phoenix|refined","phoenix|statement","texas|refined"],"k":["texas|refined","texas|statement"],"g":[1496,566,1177,25,700,1120,6]}</script>
+      </div>
+
+      <details class="sbg-more sbg-sub" data-sbg-open-wide>
+        <summary><span class="h5">See depths for all collections</span><span class="sbg-faq__chev" aria-hidden="true"><svg viewBox="0 0 8 6"><path d="m1 1.5 3 3 3-3"/></svg></span></summary>
+        <div class="sbg-tablewrap">
+          <table class="sbg-table sbg-dtable">
+            <thead><tr><th scope="col">Collection</th><th scope="col">Classic</th><th scope="col">Premium</th><th scope="col">Luxe</th></tr></thead>
+            <tbody>
+              <tr data-depth-row="los-angeles phoenix new-york"><th scope="row">Los Angeles, Phoenix, New York</th><td>25 in.</td><td>29 in.</td><td>30.5 in.</td></tr>
+              <tr data-depth-row="chicago florida california"><th scope="row">Chicago, Florida, California</th><td>23.5 in.</td><td>27.5 in.</td><td>29 in.</td></tr>
+              <tr data-depth-row="texas|refined"><th scope="row">Texas Refined</th><td>25.5 in.</td><td>29.5 in.</td><td>31 in.</td></tr>
+              <tr data-depth-row="texas|statement"><th scope="row">Texas Statement</th><td colspan="3">25.5 in., one depth, with ultra-wide 35 in. seats</td></tr>
+              <tr data-depth-row="las-vegas"><th scope="row">Las Vegas</th><td colspan="3">23.5 in., one depth</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <div class="sbg-dtips">
+        <div>
+          <h3 class="h5">How a BULLHOFF seat feels</h3>
+          <p>Every seat is medium-plus in firmness: soft enough to sink into, firm enough to support you. The seat cushions are layered high-density foam (2.5–3.5 lb/ft³) that keeps its shape year after year.<span data-depth-back hidden> On Texas you also choose the back cushion style: CLASSIC (boxed) or SOFT (knife-edge).</span></p>
+        </div>
+        <div>
+          <h3 class="h5">Sharing the sofa at different heights?</h3>
+          <p>Choose for the taller person and keep a cushion behind the shorter one. The throw pillows that come with many models do the job.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ------------------------------ 4. Material ------------------------------ {%- endcomment -%}
+  <section id="sbg-material" class="sbg-sec sbg-chapter" data-sbg-chapter="material" aria-labelledby="sbg-material-h">
+    <div class="sbg-wrap">
+      <div class="sbg-chapter__head">
+        <span class="sbg-chapter__n" aria-hidden="true">4</span>
+        <h2 class="h2" id="sbg-material-h">Leather or fabric?</h2>
+        <p class="sbg-lead">Both are made for daily use. The difference is how they handle spills, pets and time.</p>
+      </div>
+
+      {%- comment -%} Two materials, each with its photo and its button. Below 1000px: two tiles side by side, then three
+        fold-outs. From 1000px: two columns, each with its fold-out, then the comparison in the same two columns. {%- endcomment -%}
+      <div class="sbg-mat" data-sbg-mat>
+        <div class="sbg-mat__opt sbg-mat__opt--l" data-mat-card="leather">
+          {% if s.leather_buffalo_image != blank %}<div class="sbg-mat__photo">{%- if s.leather_buffalo_image != blank -%}<img src="{{ s.leather_buffalo_image | image_url: width: 1400 }}" srcset="{{ s.leather_buffalo_image | image_url: width: 700 }} 700w, {{ s.leather_buffalo_image | image_url: width: 1400 }} 1400w" sizes="(min-width: 1440px) 660px, 46vw" alt="{{ s.leather_buffalo_image.alt | default: "Close-up of leather" | escape }}" width="{{ s.leather_buffalo_image.width }}" height="{{ s.leather_buffalo_image.height }}" loading="lazy">{%- endif -%}</div>{% endif %}
+          <h3 class="h4 sbg-mat__name">Leather</h3>
+          {%- if s.leather_caption != blank -%}<p class="sbg-mat__cap">{{ s.leather_caption | escape }}</p>{%- endif -%}
+          <p class="sbg-mat__txt">Wipes clean and ages well. <span data-mat-colors data-two="los-angeles,california,chicago,las-vegas" data-plain="17 colors.">17 colors, plus 23 two-tone combinations.</span></p>
+          <div class="sbg-pickrow" data-sbg-js><button type="button" class="button" data-sbg-set="material:leather">Choose leather</button><span class="sbg-picked"><svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>In your brief</span></div>
+        </div>
+        <div class="sbg-mat__opt sbg-mat__opt--f" data-mat-card="fabric">
+          {% if s.fabric_linen_image != blank %}<div class="sbg-mat__photo">{%- if s.fabric_linen_image != blank -%}<img src="{{ s.fabric_linen_image | image_url: width: 1400 }}" srcset="{{ s.fabric_linen_image | image_url: width: 700 }} 700w, {{ s.fabric_linen_image | image_url: width: 1400 }} 1400w" sizes="(min-width: 1440px) 660px, 46vw" alt="{{ s.fabric_linen_image.alt | default: "Close-up of performance fabric" | escape }}" width="{{ s.fabric_linen_image.width }}" height="{{ s.fabric_linen_image.height }}" loading="lazy">{%- endif -%}</div>{% endif %}
+          <h3 class="h4 sbg-mat__name">Performance fabric</h3>
+          {%- if s.fabric_caption != blank -%}<p class="sbg-mat__cap">{{ s.fabric_caption | escape }}</p>{%- endif -%}
+          <p class="sbg-mat__txt">Soft and warm at first touch. Seven performance fabrics in 32 colors.</p>
+          <div class="sbg-pickrow" data-sbg-js><button type="button" class="button" data-sbg-set="material:fabric">Choose fabric</button><span class="sbg-picked"><svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>In your brief</span></div>
+        </div>
+        <div class="sbg-tip sbg-tip--note sbg-mat__note" data-sbg-nofab data-sbg-js role="note" hidden>
+          <svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.500 11V8a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3M3 11.500a1.500 1.500 0 0 1 3 0V14h12v-2.500a1.500 1.500 0 0 1 3 0V17H3zM6 17v2M18 17v2"/></svg>
+          <p></p>
+        </div>
+
+        <details class="sbg-more sbg-mat__vs" data-mat-vs>
+          <summary><h3 class="sbg-mat__t sbg-mat__vsh"><span class="sbg-mat__vsh-s">Not sure? Leather and fabric side by side</span><span class="sbg-mat__vsh-w">Side by side</span></h3><span class="sbg-faq__chev" aria-hidden="true"><svg viewBox="0 0 8 6"><path d="m1 1.5 3 3 3-3"/></svg></span></summary>
+          <div class="sbg-vs">
+            <div class="sbg-vs__head" aria-hidden="true"><span>Leather</span><span>Performance fabric</span></div>
+            <div class="sbg-vs__row"><h4>Spills</h4><p><b>Leather: </b>The closed surface of Comfort leather keeps liquids on top. Wipe, done.</p><p><b>Fabric: </b>MODENA, GALLIANO and NUBUCK have a stain-resistant finish. Blot spills right away.</p></div>
+            <div class="sbg-vs__row"><h4>Pet hair</h4><p><b>Leather: </b>Doesn't cling; one wipe.</p><p><b>Fabric: </b>Clings more; plan on a quick vacuum.</p></div>
+            <div class="sbg-vs__row"><h4>Claws</h4><p><b>Leather: </b>Claws can mark any leather.</p><p><b>Fabric: </b>MODENA and NUBUCK are microfiber fabrics: the pick for cat households.</p></div>
+            <div class="sbg-vs__row"><h4>First touch</h4><p><b>Leather: </b>Cool for a moment, then it takes on your body temperature.</p><p><b>Fabric: </b>Warm and soft right away.</p></div>
+            <div class="sbg-vs__row"><h4>Ten years on</h4><p><b>Leather: </b>Buffalo leather develops a patina; Comfort leather keeps its classic look.</p><p><b>Fabric: </b>Holds its look; abrasion-rated from 50,000 to more than 100,000 rubs.</p></div>
+          </div>
+        </details>
+
+        <details class="sbg-more sbg-mat__more sbg-mat__more--l" data-mat-more="leather">
+          <summary><h3 class="sbg-mat__sumh"><span class="sbg-mat__t">Compare leather options</span><span class="sbg-mat__state" data-mat-state="leather"></span></h3><span class="sbg-faq__chev" aria-hidden="true"><svg viewBox="0 0 8 6"><path d="m1 1.5 3 3 3-3"/></svg></span></summary>
+          <div class="sbg-mat__in">
+            <div class="sbg-mrow" data-mat-row>
+              <div class="sbg-mrow__body">
+                <h4 class="sbg-mrow__head"><span data-mat-name>Comfort leather</span> <span class="sbg-mrow__fact">11 colors</span></h4>
+                <p class="sbg-mrow__txt">Genuine Italian leather, about 1.2–1.4 mm thick. Its pigmented, closed surface stops liquids from soaking in: the easy-care choice for kids, dogs and red wine.</p>
+              </div>
+              <div class="sbg-pickrow" data-sbg-js><button type="button" class="button" aria-pressed="false" data-kind="comfort" data-sbg-set="material:leather-comfort">Choose<span class="sbg-mrow__for"> Comfort leather</span></button><span class="sbg-picked"><svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>In your brief</span></div>
+            </div>
+            <div class="sbg-mrow" data-mat-row>
+              <div class="sbg-mrow__body">
+                <h4 class="sbg-mrow__head"><span data-mat-name>Top-grain Buffalo leather</span> <span class="sbg-mrow__fact">17 colors</span></h4>
+                <p class="sbg-mrow__txt">Italian top-grain leather, about 1.4–1.8 mm thick. Softer to the touch and breathable, with a patina that deepens over the years. Taupe, Burgundy, Ocean, Lightblue, Mint and Evergreen come only in full Buffalo leather.</p>
+              </div>
+              <div class="sbg-pickrow" data-sbg-js><button type="button" class="button" aria-pressed="false" data-kind="buffalo" data-sbg-set="material:leather-buffalo">Choose<span class="sbg-mrow__for"> Top-grain Buffalo leather</span></button><span class="sbg-picked"><svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>In your brief</span></div>
+            </div>
+            <div class="sbg-mback">
+              <h4 class="sbg-mback__q">Will the back of your sofa be visible?</h4>
+              <div class="sbg-mback__item"><svg class="sbg-cover" viewBox="-10 -10 123 56" role="img" aria-label="Top view: leather on seats, backrests and armrests; Softline on back and sides" xmlns="http://www.w3.org/2000/svg"><path class="sbg-c-top" d="M0 4Q0 0 4 0L99 0Q103 0 103 4L103 33.5Q103 37.5 99 37.5L4 37.5Q0 37.5 0 33.5Z"/><rect class="sbg-c-cushion" x="14" y="9.5" width="25" height="28" rx="3"/><rect class="sbg-c-cushion" x="39" y="9.5" width="25" height="28" rx="3"/><rect class="sbg-c-cushion" x="64" y="9.5" width="25" height="28" rx="3"/><rect class="sbg-c-none" x="3" y="13" width="8" height="17" rx="1.5"/><path class="sbg-c-edge sbg-c-edge--soft" d="M-3 37.5V4Q-3 -3 4 -3H99Q106 -3 106 4V37.5"/></svg><p><b>Leather with Softline.</b> Genuine leather on the seats, backrests and armrests; back, sides and base in Softline, a high-quality synthetic leather. Right when the sofa stands against a wall.</p></div>
+              <div class="sbg-mback__item"><svg class="sbg-cover" viewBox="-10 -10 123 56" role="img" aria-label="Top view: leather on every side" xmlns="http://www.w3.org/2000/svg"><path class="sbg-c-top" d="M0 4Q0 0 4 0L99 0Q103 0 103 4L103 33.5Q103 37.5 99 37.5L4 37.5Q0 37.5 0 33.5Z"/><rect class="sbg-c-cushion" x="14" y="9.5" width="25" height="28" rx="3"/><rect class="sbg-c-cushion" x="39" y="9.5" width="25" height="28" rx="3"/><rect class="sbg-c-cushion" x="64" y="9.5" width="25" height="28" rx="3"/><rect class="sbg-c-none" x="3" y="13" width="8" height="17" rx="1.5"/><path class="sbg-c-edge sbg-c-edge--leather" d="M-3 37.5V4Q-3 -3 4 -3H99Q106 -3 106 4V37.5"/></svg><p><b>Full leather.</b> Genuine leather on every visible side. Choose it for open-plan rooms, or a sofa that stands free in the space.</p></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="sbg-more sbg-mat__more sbg-mat__more--f" data-mat-more="fabric">
+          <summary><h3 class="sbg-mat__sumh"><span class="sbg-mat__t">Compare fabric families</span><span class="sbg-mat__state" data-mat-state="fabric"></span></h3><span class="sbg-faq__chev" aria-hidden="true"><svg viewBox="0 0 8 6"><path d="m1 1.5 3 3 3-3"/></svg></span></summary>
+          <div class="sbg-mat__in">
+            <div class="sbg-tip sbg-tip--note sbg-mat__note2" data-sbg-nofab data-sbg-js role="note" hidden>
+              <svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.500 11V8a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3M3 11.500a1.500 1.500 0 0 1 3 0V14h12v-2.500a1.500 1.500 0 0 1 3 0V17H3zM6 17v2M18 17v2"/></svg>
+              <p></p>
+            </div>
+            <div class="sbg-mrow" data-mat-row>
+              <div class="sbg-mrow__body">
+                <h4 class="sbg-mrow__head"><span data-mat-name>Family &amp; Pet</span> <span class="sbg-mrow__fact">Kids, pets, daily use</span></h4>
+                <p class="sbg-mrow__txt">MODENA matte velvet and NUBUCK textured velvet. Stain-resistant or water-repellent finishes, rated 50,000 to 100,000+ rubs.</p>
+              </div>
+              <div class="sbg-pickrow" data-sbg-js><button type="button" class="button" aria-pressed="false" data-kind="family" data-sbg-set="material:fabric-family">Choose<span class="sbg-mrow__for"> Family &amp; Pet</span></button><span class="sbg-picked"><svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>In your brief</span></div>
+            </div>
+            <div class="sbg-mrow" data-mat-row>
+              <div class="sbg-mrow__body">
+                <h4 class="sbg-mrow__head"><span data-mat-name>Modern Style</span> <span class="sbg-mrow__fact">Texture, modern look</span></h4>
+                <p class="sbg-mrow__txt">MILANO woven chenille, GALLIANO textured weave and IMPERIAL bouclé. GALLIANO has a stain-resistant finish.</p>
+              </div>
+              <div class="sbg-pickrow" data-sbg-js><button type="button" class="button" aria-pressed="false" data-kind="modern" data-sbg-set="material:fabric-modern">Choose<span class="sbg-mrow__for"> Modern Style</span></button><span class="sbg-picked"><svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>In your brief</span></div>
+            </div>
+            <div class="sbg-mrow" data-mat-row>
+              <div class="sbg-mrow__body">
+                <h4 class="sbg-mrow__head"><span data-mat-name>Natural Linen</span> <span class="sbg-mrow__fact">Light, natural look</span></h4>
+                <p class="sbg-mrow__txt">VENICE and FLORENCE: the relaxed look of linen and cotton in a performance fabric.</p>
+              </div>
+              <div class="sbg-pickrow" data-sbg-js><button type="button" class="button" aria-pressed="false" data-kind="linen" data-sbg-set="material:fabric-linen">Choose<span class="sbg-mrow__for"> Natural Linen</span></button><span class="sbg-picked"><svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>In your brief</span></div>
+            </div>
+            <p class="sbg-mat__cert">All seven fabrics are OEKO-TEX® Standard 100 certified and meet California TB 117-2013.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="sbg-block sbg-block--sand sbg-mband">
+        <div>
+          <h3 class="h4">See it in your own light</h3>
+          <p class="sbg-mband__txt">Place the swatches beside your floor or rug. Compare them in daylight and again with the lamps on.</p>
+        </div>
+        <div class="sbg-mband__cta">
+          <a class="button button--lg" href="{{ u_swatches }}" data-sbg-track="material_swatches">Order free swatches</a>
+          <p class="sbg-mband__note">Swatches are free; the $3 shipping is credited toward your sofa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ------------------------------ 5. Features ------------------------------ {%- endcomment -%}
+  <section id="sbg-features" class="sbg-sec sbg-chapter" data-sbg-chapter="features" aria-labelledby="sbg-features-h">
+    <div class="sbg-wrap">
+      <div class="sbg-chapter__head">
+        <span class="sbg-chapter__n" aria-hidden="true">5</span>
+        <h2 class="h2" id="sbg-features-h">Add what you'll use every day</h2>
+        <p class="sbg-lead">Think about your favorite seat, the guests who stay over and where you set down a glass. Explore each option and add the ones you'd use to your brief.</p>
+      </div>
+
+      {%- comment -%}
+        Three upgrades, one open at a time (without the script all three stand open). From 1000px the photo of the open
+        one stands beside the list; below, each photo stands in its own item. The chapter follows the sofa of step 1:
+        data-up-data says which sofas offer cupholders (c, x), which recliners move the headrest too (h) and which
+        models the note names (n); recliners and the sleeper come with the sofas chapter 3 lists (data-sbg-depths, r).
+      {%- endcomment -%}
+      {%- capture up_ph_recline -%}{%- if s.recliner_image != blank -%}<div class="sbg-up__frame">{%- if s.recliner_image != blank -%}<img src="{{ s.recliner_image | image_url: width: 1440 }}" srcset="{{ s.recliner_image | image_url: width: 720 }} 720w, {{ s.recliner_image | image_url: width: 1440 }} 1440w" sizes="(min-width: 1440px) 703px, (min-width: 700px) 50vw, 92vw" alt="{{ s.recliner_image.alt | default: "Power recliner extended on a BULLHOFF Los Angeles sectional" | escape }}" width="{{ s.recliner_image.width }}" height="{{ s.recliner_image.height }}" loading="lazy">{%- endif -%}</div>{%- assign up_src = s.recliner_image | image_url: width: 1440 -%}{%- if up_src contains 'Los-Angeles-New-Lifestyle-5.' -%}<figcaption class="sbg-up__cap">Los Angeles sectional with a power recliner extended.</figcaption>{%- endif -%}{%- endif -%}{%- endcapture -%}
+      {%- capture up_ph_sleeper -%}{%- if s.sleeper_image != blank -%}<div class="sbg-up__frame">{%- if s.sleeper_image != blank -%}<img src="{{ s.sleeper_image | image_url: width: 1440 }}" srcset="{{ s.sleeper_image | image_url: width: 720 }} 720w, {{ s.sleeper_image | image_url: width: 1440 }} 1440w" sizes="(min-width: 1440px) 703px, (min-width: 700px) 50vw, 92vw" alt="{{ s.sleeper_image.alt | default: "Pull-out bed unfolding from a BULLHOFF Los Angeles sectional" | escape }}" width="{{ s.sleeper_image.width }}" height="{{ s.sleeper_image.height }}" loading="lazy">{%- endif -%}</div>{%- assign up_src = s.sleeper_image | image_url: width: 1440 -%}{%- if up_src contains 'Los-Angeles-New-Lifestyle-6b.' -%}<figcaption class="sbg-up__cap">The pull-out bed unfolding from a Los Angeles sectional.</figcaption>{%- endif -%}{%- endif -%}{%- endcapture -%}
+      {%- capture up_ph_cupholders -%}{%- if s.cupholder_image != blank -%}<div class="sbg-up__frame">{%- if s.cupholder_image != blank -%}<img src="{{ s.cupholder_image | image_url: width: 1440 }}" srcset="{{ s.cupholder_image | image_url: width: 720 }} 720w, {{ s.cupholder_image | image_url: width: 1440 }} 1440w" sizes="(min-width: 1440px) 703px, (min-width: 700px) 50vw, 92vw" alt="{{ s.cupholder_image.alt | default: "Sofa arm with two recessed cupholders between two seats" | escape }}" width="{{ s.cupholder_image.width }}" height="{{ s.cupholder_image.height }}" loading="lazy">{%- endif -%}</div>{%- assign up_src = s.cupholder_image | image_url: width: 1440 -%}{%- if up_src contains 'Rec-Arm-Big-2.' -%}<figcaption class="sbg-up__cap">The 10&nbsp;in. sofa arm with two recessed cupholders.</figcaption>{%- endif -%}{%- endif -%}{%- endcapture -%}
+      <div class="sbg-up{% if up_ph_recline == blank and up_ph_sleeper == blank and up_ph_cupholders == blank %} sbg-up--plain{% endif %}" data-sbg-up>
+        <script type="application/json" data-up-data>{"c":{"california|statement":1,"chicago|refined":2,"chicago|statement":2,"florida|refined":1,"las-vegas|statement":0,"los-angeles|refined":2,"los-angeles|statement":2,"new-york|refined":0,"new-york|statement":0,"phoenix|refined":2,"phoenix|statement":2,"texas|refined":2,"texas|statement":1},"x":{"texas|statement|three":0},"h":["los-angeles|refined","los-angeles|statement","phoenix|refined","phoenix|statement"],"n":"Los Angeles, Texas Refined, Chicago or Phoenix"}</script>
+        <div class="sbg-up__stage" data-up-stage>
+          {%- if up_ph_recline != blank -%}<figure class="sbg-up__fig is-on" data-up-fig="recline">{{ up_ph_recline }}</figure>{%- endif -%}
+          {%- if up_ph_sleeper != blank -%}<figure class="sbg-up__fig" data-up-fig="sleeper">{{ up_ph_sleeper }}</figure>{%- endif -%}
+          {%- if up_ph_cupholders != blank -%}<figure class="sbg-up__fig" data-up-fig="cupholders">{{ up_ph_cupholders }}</figure>{%- endif -%}
+        </div>
+        <div class="sbg-up__side">
+          <div class="sbg-up__list">
+            <div class="sbg-tip sbg-tip--note sbg-up__note" data-up-note data-sbg-js role="note" hidden>
+              <svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.500 11V8a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3M3 11.500a1.500 1.500 0 0 1 3 0V14h12v-2.500a1.500 1.500 0 0 1 3 0V17H3zM6 17v2M18 17v2"/></svg>
+              <p></p>
+            </div>
+            <div class="sbg-up__item is-open" data-up-item="recline">
+              <div class="sbg-up__row">
+                <div class="sbg-up__head">
+                  <h3 class="h5 sbg-up__name"><button type="button" class="sbg-up__tog" id="sbg-up-t-recline" data-up-toggle aria-controls="sbg-up-recline">Power recliners</button></h3>
+                  <p class="sbg-up__sub">For the seat you settle into every evening.</p>
+                </div>
+                <span class="sbg-picked"><svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>In your brief</span>
+                <button type="button" class="button sbg-up__add" data-sbg-js data-sbg-feature="recline"><span data-up-label>Add</span><span class="sbg-sr" data-up-for> power recliners</span></button>
+                <span class="sbg-faq__chev sbg-up__chev" aria-hidden="true"><svg viewBox="0 0 8 6"><path d="m1 1.5 3 3 3-3"/></svg></span>
+              </div>
+              <div class="sbg-up__body{% if up_ph_recline != blank %} sbg-up__body--ph{% endif %}" id="sbg-up-recline" role="region" aria-labelledby="sbg-up-t-recline">
+                {%- if up_ph_recline != blank -%}<figure class="sbg-up__fig sbg-up__fig--in">{{ up_ph_recline }}</figure>{%- endif -%}
+                <div class="sbg-up__copy">
+                  <p class="sbg-up__txt" data-up-text>Choose which seats recline. The back reclines, the footrest extends and the headrest adjusts at the touch of a button, so one person can stretch out while the next seat stays upright.</p>
+                  <dl class="sbg-up__facts"><div><dt>Space to open</dt><dd>Allow 4&nbsp;in. behind the sofa and room in front for the footrest.</dd></div><div><dt>Power</dt><dd>A rechargeable battery pack is included, so the sofa can sit away from a wall outlet. USB-C charging is at the seat.</dd></div></dl>
+                  <p class="sbg-up__more"><a class="sbg-link" href="{{ u_recliners }}">Explore reclining sectionals</a></p>
+                </div>
+              </div>
+            </div>
+            <div class="sbg-up__item" data-up-item="sleeper">
+              <div class="sbg-up__row">
+                <div class="sbg-up__head">
+                  <h3 class="h5 sbg-up__name"><button type="button" class="sbg-up__tog" id="sbg-up-t-sleeper" data-up-toggle aria-controls="sbg-up-sleeper">Pull-out sleeper</button></h3>
+                  <p class="sbg-up__sub">For the occasional overnight guest.</p>
+                </div>
+                <span class="sbg-picked"><svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>In your brief</span>
+                <button type="button" class="button sbg-up__add" data-sbg-js data-sbg-feature="sleeper"><span data-up-label>Add</span><span class="sbg-sr" data-up-for> a pull-out sleeper</span></button>
+                <span class="sbg-faq__chev sbg-up__chev" aria-hidden="true"><svg viewBox="0 0 8 6"><path d="m1 1.5 3 3 3-3"/></svg></span>
+              </div>
+              <div class="sbg-up__body{% if up_ph_sleeper != blank %} sbg-up__body--ph{% endif %}" id="sbg-up-sleeper" role="region" aria-labelledby="sbg-up-t-sleeper">
+                {%- if up_ph_sleeper != blank -%}<figure class="sbg-up__fig sbg-up__fig--in">{{ up_ph_sleeper }}</figure>{%- endif -%}
+                <div class="sbg-up__copy">
+                  <p class="sbg-up__txt" data-up-text>The bed unfolds from the two-seat section. Leave room to pull it out and a place to move the coffee table when a guest stays.</p>
+                  <dl class="sbg-up__facts"><div><dt>Sleeping surface</dt><dd data-up-bed>48&nbsp;×&nbsp;73&nbsp;in. on most sectionals, 63&nbsp;×&nbsp;73&nbsp;in. on 3-Seaters.</dd></div><div><dt>Mattress</dt><dd>A steel frame supports a medium-firm mattress about 5&nbsp;in. thick, designed for occasional nights.</dd></div></dl>
+                  <p class="sbg-up__more"><a class="sbg-link" href="{{ u_sleepers }}">Explore sleeper sectionals</a></p>
+                </div>
+              </div>
+            </div>
+            <div class="sbg-up__item" data-up-item="cupholders">
+              <div class="sbg-up__row">
+                <div class="sbg-up__head">
+                  <h3 class="h5 sbg-up__name"><button type="button" class="sbg-up__tog" id="sbg-up-t-cupholders" data-up-toggle aria-controls="sbg-up-cupholders">Cupholder arms</button></h3>
+                  <p class="sbg-up__sub">For a drink or phone within reach.</p>
+                </div>
+                <span class="sbg-picked"><svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>In your brief</span>
+                <button type="button" class="button sbg-up__add" data-sbg-js data-sbg-feature="cupholders"><span data-up-label>Add</span><span class="sbg-sr" data-up-for> cupholder arms</span></button>
+                <span class="sbg-faq__chev sbg-up__chev" aria-hidden="true"><svg viewBox="0 0 8 6"><path d="m1 1.5 3 3 3-3"/></svg></span>
+              </div>
+              <div class="sbg-up__body{% if up_ph_cupholders != blank %} sbg-up__body--ph{% endif %}" id="sbg-up-cupholders" role="region" aria-labelledby="sbg-up-t-cupholders">
+                {%- if up_ph_cupholders != blank -%}<figure class="sbg-up__fig sbg-up__fig--in">{{ up_ph_cupholders }}</figure>{%- endif -%}
+                <div class="sbg-up__copy">
+                  <p class="sbg-up__txt" data-up-text>Picture where your hand reaches from your usual seat. An arm pad with cupholders rests on the sofa arm and keeps the seats together. An arm between two seats gives both people a place for a drink.</p>
+                  <dl class="sbg-up__facts"><div><dt>On the arm</dt><dd>The arm pad with two cupholders sits on top of the sofa arm.</dd></div><div><dt>Between seats</dt><dd data-up-arms>Choose a 10&nbsp;in. arm with two cupholders or a 12&nbsp;in. arm that adds wireless charging. Each adds its width to the sofa.</dd></div></dl>
+                  <p class="sbg-up__more"><a class="sbg-link" href="{{ u_addons }}">Explore arms, trays and accessories</a></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <label class="sbg-up__none" data-sbg-js><input type="checkbox" data-sbg-nofeat><span>Keep my sofa without these upgrades</span></label>
+        </div>
+        <details class="sbg-more sbg-up__combine" data-up-combine>
+          <summary><h3 class="h5">Can I combine recliners, a sleeper and deeper seats?</h3><span class="sbg-faq__chev" aria-hidden="true"><svg viewBox="0 0 8 6"><path d="m1 1.5 3 3 3-3"/></svg></span></summary>
+          <div class="sbg-up__combo">
+            <div><h4 class="sbg-up__ch">Seat depth</h4><p>Premium (+4&nbsp;in.) is the deepest seat for a recliner or sleeper. Luxe (+5.5&nbsp;in.) comes with fixed seats only. Adding either one to a Luxe brief changes the depth to Premium.</p><p class="sbg-up__more"><a class="sbg-link" href="#sbg-depth">Revisit seat depth</a></p></div>
+            <div><h4 class="sbg-up__ch">Seat placement</h4><p data-up-place>A sleeper isn't available when recliners sit in the center seats. Two recliners on either side of the corner seat can't open at the same time. Confirm the seat positions for your exact model.</p></div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ------------------------------ Your brief ------------------------------ {%- endcomment -%}
+  <section id="sbg-brief" class="sbg-sec" aria-labelledby="sbg-brief-h">
+    <div class="sbg-wrap">
+      <div class="sbg-block sbg-block--dark sbg-brief" data-sbg-brief>
+        <div>
+          <h2 class="h2" id="sbg-brief-h">Your sofa brief</h2>
+          <p class="sbg-brief__intro" data-sbg-js>Five decisions on one page. Change any of them and the matching sofa updates.</p>
+          <dl class="sbg-brief__rows" data-sbg-js>
+            <div><dt>Shape</dt><dd data-sbg-row="shape" class="is-open">Not decided yet</dd><dd class="sbg-brief__go"><a href="#sbg-shape">Chapter 1</a></dd></div>
+            <div><dt>Size</dt><dd data-sbg-row="size" class="is-open">Not decided yet</dd><dd class="sbg-brief__go"><a href="#sbg-size">Chapter 2</a></dd></div>
+            <div><dt>Seat depth</dt><dd data-sbg-row="depth" class="is-open">Not decided yet</dd><dd class="sbg-brief__go"><a href="#sbg-depth">Chapter 3</a></dd></div>
+            <div><dt>Material</dt><dd data-sbg-row="material" class="is-open">Not decided yet</dd><dd class="sbg-brief__go"><a href="#sbg-material">Chapter 4</a></dd></div>
+            <div><dt>Features</dt><dd data-sbg-row="features" class="is-open">Not decided yet</dd><dd class="sbg-brief__go"><a href="#sbg-features">Chapter 5</a></dd></div>
+          </dl>
+          <p class="sbg-toast" data-sbg-toast aria-live="polite"></p>
+          <button type="button" class="sbg-textbtn" data-sbg-clear data-sbg-js hidden>Clear my brief and start over</button>
+        </div>
+        <div class="sbg-match" data-sbg-match>
+          {%- assign p = s.p_leather_u_chaise -%}
+          <p class="subheading" data-sbg-match-label>Our most-wanted design</p>
+          <a class="sbg-match__img" data-sbg-match-link href="{% if p != blank %}{{ p.url }}{% else %}{{ c }}/best-sellers{% endif %}">
+            {%- if p != blank and p.featured_image -%}
+              <img data-sbg-match-img src="{{ p.featured_image | image_url: width: 900 }}" alt="{{ p.title | escape }}" width="900" height="600" loading="lazy">
+            {%- else -%}
+              <img data-sbg-match-img alt="" width="900" height="600" loading="lazy" hidden>
+            {%- endif -%}
+          </a>
+          <p class="sbg-match__title" data-sbg-match-title>{% if p != blank %}{{ p.title | escape }}{% else %}BULLHOFF best sellers{% endif %}</p>
+          <p data-sbg-match-price>
+            {%- if p != blank -%}
+              <span class="sbg-price{% if p.compare_at_price_min > p.price_min %} sbg-price--sale{% endif %}">From {{ p.price_min | money_without_trailing_zeros }}</span>
+              {%- if p.compare_at_price_min > p.price_min -%}<s class="sbg-compare">{{ p.compare_at_price_min | money_without_trailing_zeros }}</s>{%- endif -%}
+            {%- endif -%}
+          </p>
+          <p class="sbg-small" data-sbg-match-note>Made to order, ships in {{ lead_time }}. White glove delivery and a 100-day home trial are included.</p>
+          <div class="sbg-actions">
+            <a class="button" data-sbg-match-cta data-sbg-track="brief_configure" href="{% if p != blank %}{{ p.url }}{% else %}{{ c }}/best-sellers{% endif %}">Configure this sofa</a>
+            <a class="button button--secondary" href="{{ u_swatches }}" data-sbg-track="brief_swatches">Order free swatches</a>
+          </div>
+          <div class="sbg-match__more" data-sbg-js data-sbg-more hidden>
+            <button type="button" class="sbg-textbtn" data-sbg-copy>Copy a link to this brief</button>
+            {%- if s.email != blank -%}<a class="sbg-textbtn" data-sbg-mail data-sbg-track="brief_email" href="mailto:{{ s.email | escape }}">Email it to our design team</a>{%- endif -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ------------------------------ Collections ------------------------------ {%- endcomment -%}
+  <section id="sbg-collections" class="sbg-sec" aria-labelledby="sbg-colls-h">
+    <div class="sbg-wrap">
+      <h2 class="h3" id="sbg-colls-h">Eight collections, told apart</h2>
+      <p class="sbg-measure" style="margin:.75rem 0 1.5rem">Each collection is its own design. Several come in two looks: Statement keeps the bold details, Refined is the quieter version of the same sofa.</p>
+      <ul class="sbg-colls">
+        <li class="sbg-coll"><a class="sbg-coll__name sbg-link" href="{{ c }}/los-angeles-sofa-collection-bullhoff">Los Angeles</a><p>The signature design: extra-wide arms with a removable wooden tray, an LED-lit glass shelf and free-standing headrests.</p><p class="sbg-coll__meta"><span class="sbg-tag">5 shapes</span><span class="sbg-tag">25 / 29 / 30.5 in.</span><span class="sbg-tag sbg-tag--hi">Recliner and sleeper</span></p></li>
+        <li class="sbg-coll"><a class="sbg-coll__name sbg-link" href="{{ c }}/texas-sofa-collection-bullhoff">Texas</a><p>Ultra-wide 35 in. seats on an extra-deep frame, with soft cushions.</p><p class="sbg-coll__meta"><span class="sbg-tag">L-&#8288;Shape in two sizes, sets, 3-&#8288;seater</span><span class="sbg-tag">25.5&nbsp;in., Refined also 29.5&nbsp;/&nbsp;31&nbsp;in.</span><span class="sbg-tag sbg-tag--hi">Recliner and sleeper on selected models</span></p></li>
+        <li class="sbg-coll"><a class="sbg-coll__name sbg-link" href="{{ c }}/chicago-sofa-collection-bullhoff">Chicago</a><p>Sculpted wide arms, adjustable headrests and an LED-lit glass shelf under the armrest.</p><p class="sbg-coll__meta"><span class="sbg-tag">L-&#8288;Shape in two sizes, sets, 3-&#8288;seater</span><span class="sbg-tag">23.5 / 27.5 / 29 in.</span><span class="sbg-tag sbg-tag--hi">Recliner and sleeper</span></p></li>
+        <li class="sbg-coll"><a class="sbg-coll__name sbg-link" href="{{ c }}/phoenix-sofa-collection-bullhoff">Phoenix</a><p>Deep seating, adjustable headrests, quilted armrests and a generous chaise.</p><p class="sbg-coll__meta"><span class="sbg-tag">U-&#8288;Chaise in two sizes, sets, 3-&#8288;seater</span><span class="sbg-tag">25 / 29 / 30.5 in.</span><span class="sbg-tag sbg-tag--hi">Recliner and sleeper</span></p></li>
+        <li class="sbg-coll"><a class="sbg-coll__name sbg-link" href="{{ c }}/florida-sofa-collection-bullhoff">Florida</a><p>A low-slung design with wood details: an open armrest with a removable tray and a hidden drawer beside the chaise.</p><p class="sbg-coll__meta"><span class="sbg-tag">L-Chaise, U-Chaise</span><span class="sbg-tag">23.5 / 27.5 / 29 in.</span></p></li>
+        <li class="sbg-coll"><a class="sbg-coll__name sbg-link" href="{{ c }}/new-york-sofa-collection-bullhoff">New York</a><p>Clean lines and metal accents, on a low base or high legs. Home of the most compact chaise sofa, 97.5 in. wide.</p><p class="sbg-coll__meta"><span class="sbg-tag">L-&#8288;Chaise in two sizes, U-&#8288;Chaise, sets, 3-&#8288;seater</span><span class="sbg-tag">25 / 29 / 30.5 in.</span></p></li>
+        <li class="sbg-coll"><a class="sbg-coll__name sbg-link" href="{{ c }}/california-sofa-collection-bullhoff">California</a><p>A two-tone silhouette with height-adjustable headrests, built-in shelving and LED lighting.</p><p class="sbg-coll__meta"><span class="sbg-tag">L-&#8288;Chaise, L-&#8288;Shape, U-&#8288;Chaise in two sizes, sets</span><span class="sbg-tag">23.5 / 27.5 / 29 in.</span></p></li>
+        <li class="sbg-coll"><a class="sbg-coll__name sbg-link" href="{{ c }}/las-vegas-sofa-collection-bullhoff">Las Vegas</a><p>The curve: a wraparound back and five back cushions you place where you want them.</p><p class="sbg-coll__meta"><span class="sbg-tag">Curve</span><span class="sbg-tag">23.5 in.</span></p></li>
+      </ul>
+    </div>
+  </section>
+
+  {%- comment -%} ------------------------------ Included with every sofa ------------------------------ {%- endcomment -%}
+  <section id="sbg-included" class="sbg-sec" aria-labelledby="sbg-incl-h">
+    <div class="sbg-wrap">
+      <h2 class="h3" id="sbg-incl-h">What comes with every sofa</h2>
+      <ul class="sbg-incl" style="margin-top:1.75rem">
+        <li><svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7zM6.5 18a1.75 1.75 0 1 0 0-3.5 1.75 1.75 0 0 0 0 3.5zM17 18a1.75 1.75 0 1 0 0-3.5A1.75 1.75 0 0 0 17 18z"/></svg><span><b>White glove delivery</b>A two-person team brings it into the room you choose, assembles it and takes the packaging away. Free within the contiguous United States.</span></li>
+        <li><svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 10.5 12 3.5l8.5 7M5.5 9v10.5h13V9M9.5 19.5v-6h5v6"/></svg><span><b>100-day home trial</b>It starts the day your sofa arrives. If it isn't right, we arrange a free pickup and refund you in full. <span class="sbg-small sbg-muted">For sofas ordered through the online configurator; custom orders and unboxed in-stock pieces are final sale.</span> <a class="sbg-link sbg-incl__more" href="{{ u_delivery }}" data-sbg-track="included_returns">Delivery and returns</a></span></li>
+        <li><svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 4.5 6v5.5c0 4.5 3 7.7 7.5 9.5 4.5-1.8 7.5-5 7.5-9.5V6zM8.7 12.2l2.3 2.3 4.3-4.6"/></svg><span><b>10-year frame warranty</b>On the kiln-dried, FSC-certified hardwood frame. Cover and foam are covered for 2 years.</span></li>
+        <li><svg class="sbg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7.5V12l3 2"/></svg><span><b>Made to order, ships in <span class="sbg-nw">{{ lead_time }}</span></b>Built for your configuration, not pulled from a warehouse shelf. In-stock pieces ship within 4 weeks. Pay over time with Affirm if you prefer.</span></li>
+      </ul>
+
+      <div class="sbg-sub sbg-block sbg-quote">
+        <figure>
+          <blockquote><p>“Yes, it took 13 weeks. Would I wait again? In a heartbeat. The sofa looks just as beautiful as it does in the photos, if not even better in person.”</p></blockquote>
+          <figcaption><cite>Daniel &amp; Priya, verified buyers</cite>
+          <p class="sbg-small" style="margin-top:1rem">{% if s.customers_text != blank %}{{ s.customers_text | escape }}. {% endif %}<a class="sbg-link" href="{{ u_reviews }}">Read customer reviews</a></p></figcaption>
+        </figure>
+        {% if s.home_image_1 != blank or s.home_image_2 != blank or s.home_image_3 != blank or s.home_image_4 != blank %}<ul class="sbg-homes" aria-label="BULLHOFF sofas in customers' homes">
+          {% if s.home_image_1 != blank %}<li>{%- if s.home_image_1 != blank -%}<img src="{{ s.home_image_1 | image_url: width: 500 }}" srcset="{{ s.home_image_1 | image_url: width: 250 }} 250w, {{ s.home_image_1 | image_url: width: 500 }} 500w" sizes="(min-width: 700px) 33vw, 92vw" alt="{{ s.home_image_1.alt | default: "BULLHOFF sectional in a customer's living room" | escape }}" width="{{ s.home_image_1.width }}" height="{{ s.home_image_1.height }}" loading="lazy">{%- endif -%}</li>{% endif %}
+          {% if s.home_image_2 != blank %}<li>{%- if s.home_image_2 != blank -%}<img src="{{ s.home_image_2 | image_url: width: 500 }}" srcset="{{ s.home_image_2 | image_url: width: 250 }} 250w, {{ s.home_image_2 | image_url: width: 500 }} 500w" sizes="(min-width: 700px) 33vw, 92vw" alt="{{ s.home_image_2.alt | default: "BULLHOFF sectional in a customer's living room" | escape }}" width="{{ s.home_image_2.width }}" height="{{ s.home_image_2.height }}" loading="lazy">{%- endif -%}</li>{% endif %}
+          {% if s.home_image_3 != blank %}<li>{%- if s.home_image_3 != blank -%}<img src="{{ s.home_image_3 | image_url: width: 500 }}" srcset="{{ s.home_image_3 | image_url: width: 250 }} 250w, {{ s.home_image_3 | image_url: width: 500 }} 500w" sizes="(min-width: 700px) 33vw, 92vw" alt="{{ s.home_image_3.alt | default: "BULLHOFF sectional in a customer's living room" | escape }}" width="{{ s.home_image_3.width }}" height="{{ s.home_image_3.height }}" loading="lazy">{%- endif -%}</li>{% endif %}
+          {% if s.home_image_4 != blank %}<li>{%- if s.home_image_4 != blank -%}<img src="{{ s.home_image_4 | image_url: width: 500 }}" srcset="{{ s.home_image_4 | image_url: width: 250 }} 250w, {{ s.home_image_4 | image_url: width: 500 }} 500w" sizes="(min-width: 700px) 33vw, 92vw" alt="{{ s.home_image_4.alt | default: "BULLHOFF sectional in a customer's home theater" | escape }}" width="{{ s.home_image_4.width }}" height="{{ s.home_image_4.height }}" loading="lazy">{%- endif -%}</li>{% endif %}
+        </ul>{% endif %}
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" data-sbg-data>{"products":{ {{ products_json }} },"lead":{{ lead_time | json }},"swatches":{{ u_swatches | json }},"recliners":{{ u_recliners | json }},"sleepers":{{ u_sleepers | json }},"email":{{ s.email | json }},"variants":{% raw %}{"three_standard":{"w":103,"d":37.5,"model":"Los Angeles 3-Seater","g":"<path class=\"sbg-p-body\" d=\"M0 4Q0 0 4 0L99 0Q103 0 103 4L103 33.5Q103 37.5 99 37.5L4 37.5Q0 37.5 0 33.5Z\"/><rect class=\"sbg-p-seat\" x=\"14\" y=\"9.5\" width=\"25\" height=\"28\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"39\" y=\"9.5\" width=\"25\" height=\"28\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"64\" y=\"9.5\" width=\"25\" height=\"28\" rx=\"3\"/><rect class=\"sbg-p-tray\" x=\"3\" y=\"13\" width=\"8\" height=\"17\" rx=\"1.5\"/>"},"l-chaise_compact":{"w":97.5,"d":71,"model":"New York IV","g":"<path class=\"sbg-p-body\" d=\"M0 4Q0 0 4 0L93.5 0Q97.5 0 97.5 4L97.5 32Q97.5 36 93.5 36L44 36Q40 36 40 40L40 67Q40 71 36 71L4 71Q0 71 0 67Z\"/><rect class=\"sbg-p-chaise\" x=\"5\" y=\"9\" width=\"31\" height=\"57\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"40\" y=\"9\" width=\"23\" height=\"27\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"63\" y=\"9\" width=\"23\" height=\"27\" rx=\"3\"/>"},"l-chaise_standard":{"w":127,"d":73,"model":"Los Angeles III","g":"<path class=\"sbg-p-body\" d=\"M0 4Q0 0 4 0L123 0Q127 0 127 4L127 33.5Q127 37.5 123 37.5L49 37.5Q45 37.5 45 41.5L45 69Q45 73 41 73L4 73Q0 73 0 69Z\"/><rect class=\"sbg-p-chaise\" x=\"5\" y=\"9.5\" width=\"36\" height=\"58.5\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"45\" y=\"9.5\" width=\"34\" height=\"28\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"79\" y=\"9.5\" width=\"34\" height=\"28\" rx=\"3\"/><rect class=\"sbg-p-tray\" x=\"116\" y=\"13\" width=\"8\" height=\"17\" rx=\"1.5\"/>"},"l-chaise_large":{"w":155,"d":73,"model":"Los Angeles III-LG","g":"<path class=\"sbg-p-body\" d=\"M0 4Q0 0 4 0L151 0Q155 0 155 4L155 33.5Q155 37.5 151 37.5L49 37.5Q45 37.5 45 41.5L45 69Q45 73 41 73L4 73Q0 73 0 69Z\"/><rect class=\"sbg-p-chaise\" x=\"5\" y=\"9.5\" width=\"36\" height=\"58.5\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"45\" y=\"9.5\" width=\"32\" height=\"28\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"77\" y=\"9.5\" width=\"32\" height=\"28\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"109\" y=\"9.5\" width=\"32\" height=\"28\" rx=\"3\"/><rect class=\"sbg-p-tray\" x=\"144\" y=\"13\" width=\"8\" height=\"17\" rx=\"1.5\"/>"},"u-chaise_standard":{"w":144.5,"d":86.5,"model":"Los Angeles","g":"<path class=\"sbg-p-body\" d=\"M0 4Q0 0 4 0L140.5 0Q144.5 0 144.5 4L144.5 69Q144.5 73 140.5 73L105.5 73Q101.5 73 101.5 69L101.5 41.5Q101.5 37.5 97.5 37.5L41.5 37.5Q37.5 37.5 37.5 41.5L37.5 82.5Q37.5 86.5 33.5 86.5L4 86.5Q0 86.5 0 82.5Z\"/><rect class=\"sbg-p-seat\" x=\"9.5\" y=\"9.5\" width=\"28\" height=\"28\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"9.5\" y=\"37.5\" width=\"28\" height=\"33\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"37.5\" y=\"9.5\" width=\"32\" height=\"28\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"69.5\" y=\"9.5\" width=\"32\" height=\"28\" rx=\"3\"/><rect class=\"sbg-p-chaise\" x=\"105.5\" y=\"9.5\" width=\"30\" height=\"58.5\" rx=\"3\"/><rect class=\"sbg-p-tray\" x=\"10\" y=\"74.5\" width=\"17\" height=\"8\" rx=\"1.5\"/>"},"u-chaise_large":{"w":173,"d":115,"model":"Los Angeles LG","g":"<path class=\"sbg-p-body\" d=\"M0 4Q0 0 4 0L169 0Q173 0 173 4L173 69Q173 73 169 73L134 73Q130 73 130 69L130 41.5Q130 37.5 126 37.5L41.5 37.5Q37.5 37.5 37.5 41.5L37.5 111Q37.5 115 33.5 115L4 115Q0 115 0 111Z\"/><rect class=\"sbg-p-seat\" x=\"9.5\" y=\"9.5\" width=\"28\" height=\"28\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"9.5\" y=\"37.5\" width=\"28\" height=\"31\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"9.5\" y=\"68.5\" width=\"28\" height=\"31\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"37.5\" y=\"9.5\" width=\"30.83\" height=\"28\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"68.33\" y=\"9.5\" width=\"30.83\" height=\"28\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"99.17\" y=\"9.5\" width=\"30.83\" height=\"28\" rx=\"3\"/><rect class=\"sbg-p-chaise\" x=\"134\" y=\"9.5\" width=\"30\" height=\"58.5\" rx=\"3\"/><rect class=\"sbg-p-tray\" x=\"10\" y=\"103\" width=\"17\" height=\"8\" rx=\"1.5\"/>"},"l-shape_standard":{"w":144.5,"d":86.5,"model":"Los Angeles II","g":"<path class=\"sbg-p-body\" d=\"M0 4Q0 0 4 0L140.5 0Q144.5 0 144.5 4L144.5 82.5Q144.5 86.5 140.5 86.5L111 86.5Q107 86.5 107 82.5L107 41.5Q107 37.5 103 37.5L4 37.5Q0 37.5 0 33.5Z\"/><rect class=\"sbg-p-seat\" x=\"14\" y=\"9.5\" width=\"31\" height=\"28\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"45\" y=\"9.5\" width=\"31\" height=\"28\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"76\" y=\"9.5\" width=\"31\" height=\"28\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"107\" y=\"9.5\" width=\"28\" height=\"28\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"107\" y=\"37.5\" width=\"28\" height=\"33\" rx=\"3\"/><rect class=\"sbg-p-tray\" x=\"3\" y=\"13\" width=\"8\" height=\"17\" rx=\"1.5\"/>"},"l-shape_large":{"w":171,"d":135.5,"model":"Texas LG","g":"<path class=\"sbg-p-body\" d=\"M0 4Q0 0 4 0L167 0Q171 0 171 4L171 131.5Q171 135.5 167 135.5L131 135.5Q127 135.5 127 131.5L127 48Q127 44 123 44L4 44Q0 44 0 40Z\"/><rect class=\"sbg-p-seat\" x=\"12\" y=\"9\" width=\"38.33\" height=\"33\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"50.33\" y=\"9\" width=\"38.33\" height=\"33\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"88.67\" y=\"9\" width=\"38.33\" height=\"33\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"127\" y=\"9\" width=\"35\" height=\"35\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"127\" y=\"44\" width=\"35\" height=\"40\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"127\" y=\"84\" width=\"35\" height=\"40\" rx=\"3\"/>"},"curve_standard":{"w":143.5,"d":96.5,"model":"Las Vegas","g":"<path class=\"sbg-p-body\" d=\"M46 0H139.5Q143.5 0 143.5 4V71Q143.5 75 139.5 75H109.5Q105.5 75 105.5 71V42Q105.5 38 101.5 38H48A10 10 0 0 0 38 48V92.5Q38 96.5 34 96.5H4Q0 96.5 0 92.5V46A46 46 0 0 1 46 0Z\"/><path class=\"sbg-p-seat\" d=\"M9.5 48V46A36.5 36.5 0 0 1 46 9.5H48V35H46A11 11 0 0 0 35 46V48Z\"/><rect class=\"sbg-p-seat\" x=\"9.5\" y=\"48\" width=\"25.5\" height=\"40\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"48\" y=\"9.5\" width=\"28.75\" height=\"25.5\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"76.75\" y=\"9.5\" width=\"28.75\" height=\"25.5\" rx=\"3\"/><rect class=\"sbg-p-chaise\" x=\"109.5\" y=\"9.5\" width=\"30\" height=\"61\" rx=\"3\"/>"},"set_standard":{"w":155.5,"d":117,"model":"Los Angeles Set","g":"<path class=\"sbg-p-body\" d=\"M0 4Q0 0 4 0L99 0Q103 0 103 4L103 33.5Q103 37.5 99 37.5L4 37.5Q0 37.5 0 33.5Z\"/><rect class=\"sbg-p-seat\" x=\"14\" y=\"9.5\" width=\"25\" height=\"28\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"39\" y=\"9.5\" width=\"25\" height=\"28\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"64\" y=\"9.5\" width=\"25\" height=\"28\" rx=\"3\"/><rect class=\"sbg-p-tray\" x=\"3\" y=\"13\" width=\"8\" height=\"17\" rx=\"1.5\"/><path class=\"sbg-p-body\" d=\"M118 34Q118 30 122 30L151.5 30Q155.5 30 155.5 34L155.5 113Q155.5 117 151.5 117L122 117Q118 117 118 113Z\"/><rect class=\"sbg-p-seat\" x=\"118\" y=\"44\" width=\"28\" height=\"29.5\" rx=\"3\"/><rect class=\"sbg-p-seat\" x=\"118\" y=\"73.5\" width=\"28\" height=\"29.5\" rx=\"3\"/><path class=\"sbg-p-body sbg-p-opt\" d=\"M0 66Q0 62 4 62L33.5 62Q37.5 62 37.5 66L37.5 107Q37.5 111 33.5 111L4 111Q0 111 0 107Z\"/><rect class=\"sbg-p-seat sbg-p-opt\" x=\"9.5\" y=\"74\" width=\"28\" height=\"25\" rx=\"3\"/>"}}{% endraw %},"fabric":{% raw %}{"california|statement|u-chaise|standard":"california-fabric-u-chaise-sectional","chicago|refined|l-shape|large":"chicago-lg-modern-fabric-l-sectional-large","chicago|refined|l-shape|standard":"chicago-modern-fabric-l-sectional","chicago|refined|set":"chicago-modern-fabric-sofa-set","chicago|refined|three|standard":"chicago-modern-fabric-3-seater-sofa","chicago|statement|l-shape|large":"chicago-lg-fabric-l-sectional-large","chicago|statement|l-shape|standard":"chicago-fabric-l-sectional","florida|refined|l-chaise|standard":"florida-modern-fabric-chaise-sofa","florida|refined|u-chaise|standard":"florida-lg-modern-fabric-u-chaise-sectional","las-vegas|statement|curve|standard":"las-vegas-fabric-u-chaise-sectional","los-angeles|refined|l-chaise|large":"los-angeles-iii-lg-modern-fabric-chaise-sectional","los-angeles|refined|l-chaise|standard":"los-angeles-iii-modern-fabric-chaise-sofa","los-angeles|refined|l-shape|standard":"los-angeles-ii-modern-fabric-l-sectional","los-angeles|refined|set":"los-angeles-modern-fabric-sofa-set","los-angeles|refined|three|standard":"los-angeles-modern-fabric-3-seater-sofa","los-angeles|refined|u-chaise|large":"los-angeles-lg-modern-fabric-u-chaise-sectional-large","los-angeles|refined|u-chaise|standard":"los-angeles-modern-fabric-u-chaise-sectional","los-angeles|statement|l-chaise|large":"los-angeles-iii-lg-fabric-chaise-sectional","los-angeles|statement|l-chaise|standard":"los-angeles-iii-fabric-chaise-sofa","los-angeles|statement|l-shape|standard":"los-angeles-ii-fabric-l-sectional","los-angeles|statement|set":"los-angeles-fabric-sofa-set","los-angeles|statement|three|standard":"los-angeles-fabric-3-seater-sofa","los-angeles|statement|u-chaise|large":"los-angeles-lg-fabric-u-chaise-sectional-large","los-angeles|statement|u-chaise|standard":"los-angeles-fabric-u-chaise-sectional","new-york|refined|l-chaise|compact":"new-york-iv-modern-fabric-chaise-sofa","new-york|refined|l-chaise|standard":"new-york-iii-modern-fabric-chaise-sofa","new-york|refined|set":"new-york-modern-fabric-sofa-set","new-york|refined|three|standard":"new-york-modern-fabric-3-seater-sofa","new-york|refined|u-chaise|standard":"new-york-modern-fabric-u-chaise-sectional","new-york|statement|l-chaise|compact":"new-york-iv-fabric-chaise-sofa","new-york|statement|l-chaise|standard":"new-york-iii-fabric-chaise-sofa","new-york|statement|u-chaise|standard":"new-york-fabric-double-chaise-sectional","phoenix|refined|set":"phoenix-modern-fabric-sofa-set","phoenix|refined|three|standard":"phoenix-modern-fabric-3-seater-sofa","phoenix|refined|u-chaise|large":"phoenix-lg-modern-fabric-u-chaise-sectional-large","phoenix|refined|u-chaise|standard":"phoenix-modern-fabric-u-chaise-sectional","texas|refined|l-shape|large":"texas-lg-modern-fabric-l-sectional-large","texas|refined|l-shape|standard":"texas-modern-fabric-l-sectional","texas|refined|set":"texas-modern-fabric-sofa-set","texas|refined|three|standard":"texas-modern-fabric-3-seater-sofa","texas|statement|l-shape|large":"texas-lg-fabric-l-sectional-large","texas|statement|l-shape|standard":"texas-fabric-l-sectional","texas|statement|set":"texas-fabric-sofa-set","texas|statement|three|standard":"texas-fabric-3-seater-sofa"}{% endraw %}}</script>
+</div>
+
+{%- comment -%} ------------------------------ Structured data ------------------------------ {%- endcomment -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": {{ s.heading | json }},
+      "description": {{ s.intro | json }},
+      "inLanguage": "en-US",
+      "mainEntityOfPage": {{ request.origin | append: request.path | json }},
+      "author": { "@type": "Organization", "name": {{ shop.name | json }}, "url": {{ request.origin | json }} },
+      "publisher": { "@type": "Organization", "name": {{ shop.name | json }}, "url": {{ request.origin | json }} }
+      {%- if s.hero_image != blank -%}, "image": {{ s.hero_image | image_url: width: 1600 | prepend: 'https:' | json }}{%- endif -%}
+      {%- if page.published_at -%}, "datePublished": {{ page.published_at | date: '%Y-%m-%d' | json }}{%- endif -%}
+    }
+  ]
+}
+</script>
+
+{% schema %}
+{
+  "name": "Sofa buying guide",
+  "tag": "div",
+  "class": "shopify-section--sbg",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Introduction"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading (H1)",
+      "default": "How to choose the right sectional sofa"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Introduction",
+      "default": "Five decisions settle whether a sofa suits your room and the way you sit: shape, size, seat depth, material and features. This guide takes them in order, with the measurements and trade-offs for each."
+    },
+    {
+      "type": "text",
+      "id": "rating_text",
+      "label": "Rating line",
+      "default": "4.8/5 from 1,756 reviews",
+      "info": "Shown next to the stars. Update it when your review total changes."
+    },
+    {
+      "type": "text",
+      "id": "customers_text",
+      "label": "Customers line",
+      "default": "30,000+ customers worldwide"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_finder",
+      "label": "Show the six-question finder",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Facts used across the page"
+    },
+    {
+      "type": "text",
+      "id": "lead_time",
+      "label": "Made-to-order lead time",
+      "default": "10–14 weeks"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email address",
+      "default": "info@premium-sofas.com"
+    },
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero image"
+    },
+    {
+      "type": "image_picker",
+      "id": "recliner_image",
+      "label": "Chapter 5: recliner photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "sleeper_image",
+      "label": "Chapter 5: sleeper photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "cupholder_image",
+      "label": "Chapter 5: cupholder photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "leather_buffalo_image",
+      "label": "Chapter 4: leather photo"
+    },
+    {
+      "type": "text",
+      "id": "leather_caption",
+      "label": "Chapter 4: leather photo, caption",
+      "info": "Names the material the photo shows. Change it together with the photo; leave it empty for no caption."
+    },
+    {
+      "type": "image_picker",
+      "id": "fabric_linen_image",
+      "label": "Chapter 4: fabric photo"
+    },
+    {
+      "type": "text",
+      "id": "fabric_caption",
+      "label": "Chapter 4: fabric photo, caption",
+      "info": "Names the material the photo shows. Change it together with the photo; leave it empty for no caption."
+    },
+    {
+      "type": "image_picker",
+      "id": "home_image_1",
+      "label": "Customer home 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "home_image_2",
+      "label": "Customer home 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "home_image_3",
+      "label": "Customer home 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "home_image_4",
+      "label": "Customer home 4"
+    },
+    {
+      "type": "header",
+      "content": "Matching sofas: leather",
+      "info": "The guide shows these products with their live price and image."
+    },
+    {
+      "type": "product",
+      "id": "p_leather_three",
+      "label": "Leather: 3-Seater"
+    },
+    {
+      "type": "product",
+      "id": "p_leather_set",
+      "label": "Leather: Sofa Set"
+    },
+    {
+      "type": "product",
+      "id": "p_leather_l_chaise_compact",
+      "label": "Leather: L-Chaise Compact"
+    },
+    {
+      "type": "product",
+      "id": "p_leather_l_chaise",
+      "label": "Leather: L-Chaise"
+    },
+    {
+      "type": "product",
+      "id": "p_leather_l_chaise_large",
+      "label": "Leather: L-Chaise Large"
+    },
+    {
+      "type": "product",
+      "id": "p_leather_l_shape",
+      "label": "Leather: L-Shape"
+    },
+    {
+      "type": "product",
+      "id": "p_leather_l_shape_large",
+      "label": "Leather: L-Shape Large"
+    },
+    {
+      "type": "product",
+      "id": "p_leather_u_chaise",
+      "label": "Leather: U-Chaise"
+    },
+    {
+      "type": "product",
+      "id": "p_leather_u_chaise_large",
+      "label": "Leather: U-Chaise Large"
+    },
+    {
+      "type": "product",
+      "id": "p_leather_curve",
+      "label": "Leather: Curve"
+    },
+    {
+      "type": "header",
+      "content": "Matching sofas: fabric",
+      "info": "The guide shows these products with their live price and image."
+    },
+    {
+      "type": "product",
+      "id": "p_fabric_three",
+      "label": "Fabric: 3-Seater"
+    },
+    {
+      "type": "product",
+      "id": "p_fabric_set",
+      "label": "Fabric: Sofa Set"
+    },
+    {
+      "type": "product",
+      "id": "p_fabric_l_chaise_compact",
+      "label": "Fabric: L-Chaise Compact"
+    },
+    {
+      "type": "product",
+      "id": "p_fabric_l_chaise",
+      "label": "Fabric: L-Chaise"
+    },
+    {
+      "type": "product",
+      "id": "p_fabric_l_chaise_large",
+      "label": "Fabric: L-Chaise Large"
+    },
+    {
+      "type": "product",
+      "id": "p_fabric_l_shape",
+      "label": "Fabric: L-Shape"
+    },
+    {
+      "type": "product",
+      "id": "p_fabric_l_shape_large",
+      "label": "Fabric: L-Shape Large"
+    },
+    {
+      "type": "product",
+      "id": "p_fabric_u_chaise",
+      "label": "Fabric: U-Chaise"
+    },
+    {
+      "type": "product",
+      "id": "p_fabric_u_chaise_large",
+      "label": "Fabric: U-Chaise Large"
+    },
+    {
+      "type": "product",
+      "id": "p_fabric_curve",
+      "label": "Fabric: Curve"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sofa buying guide"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer",
+      "custom.overlay"
+    ]
+  }
+}
+{% endschema %}

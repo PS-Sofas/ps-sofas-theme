@@ -1,0 +1,488 @@
+{%- comment -%}
+  Premium Sofas · Page end · V1 (December 2026)
+  The shared end of a page. One file for every page of the shop; each page's JSON template holds
+  its own texts, its questions ("Frage" blocks) and its cards ("Karte" blocks).
+    1. Questions: two columns from 1000 px; the left column stays in view while the list scrolls.
+    2. The dark band, edge to edge: closing words, review line, two buttons, contact details.
+    3. Keep reading: links to more pages as cards.
+  A part without content is left out: no question blocks, an empty band heading, no card blocks.
+  The FAQ data for search engines (FAQPage) is written here, from the question blocks.
+  Clicks are measured only when "Name des Ereignisses" is filled. Then every element that carries
+  data-pse-track sends { event, label } to the dataLayer and to Shopify.analytics.
+  Card pictures: pick them in the theme editor, or upload the files from the package to
+  Content > Files and enter the file name in the block.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign tel = s.c_phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | remove: '.'
+  assign msg_link = s.c_msg_link | default: '/pages/contact'
+  assign has_band = false
+  if s.b_title != blank
+    assign has_band = true
+  endif
+  assign has_contact = false
+  if s.c_phone != blank or s.c_email != blank or s.c_msg_label != blank
+    assign has_contact = true
+  endif
+  assign q_link = s.q_btn_link
+  if q_link == blank and has_band
+    assign q_link = '#talk-to-us'
+  endif
+  assign faq_n = 0
+  assign card_n = 0
+-%}
+{%- capture faq_items -%}
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'faq' -%}
+      {%- if block.settings.question != blank -%}
+        {%- assign faq_n = faq_n | plus: 1 %}
+        <details{% if faq_n == 1 %} open{% endif %} {{ block.shopify_attributes }}><summary>{{ block.settings.question | escape }}</summary><div class="pse-rich">{{ block.settings.answer }}</div></details>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- capture cards -%}
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'card' -%}
+      {%- if block.settings.title != blank and block.settings.link != blank -%}
+        {%- assign card_n = card_n | plus: 1 -%}
+        {%- assign card_key = block.settings.label | default: block.settings.title | handleize -%}
+        {%- capture card_img -%}
+          {%- if block.settings.image != blank -%}
+            <img src="{{ block.settings.image | image_url: width: 720 }}" srcset="{{ block.settings.image | image_url: width: 360 }} 360w, {{ block.settings.image | image_url: width: 540 }} 540w, {{ block.settings.image | image_url: width: 720 }} 720w, {{ block.settings.image | image_url: width: 900 }} 900w" sizes="(min-width: 1440px) 432px, (min-width: 700px) 31vw, 112px" alt="" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" loading="lazy" decoding="async">
+          {%- elsif block.settings.image_file != blank -%}
+            <img src="{{ block.settings.image_file | file_img_url: '720x' }}" srcset="{{ block.settings.image_file | file_img_url: '360x' }} 360w, {{ block.settings.image_file | file_img_url: '540x' }} 540w, {{ block.settings.image_file | file_img_url: '720x' }} 720w, {{ block.settings.image_file | file_img_url: '900x' }} 900w" sizes="(min-width: 1440px) 432px, (min-width: 700px) 31vw, 112px" alt="" width="900" height="600" loading="lazy" decoding="async">
+          {%- endif -%}
+        {%- endcapture %}
+        <a class="pse-card{% if card_img == blank %} pse-card--plain{% endif %}" href="{{ block.settings.link | escape }}" data-pse-track="more_{{ card_key }}" {{ block.shopify_attributes }}>
+          {{- card_img -}}
+          <span class="pse-card__body">
+            {%- if block.settings.label != blank -%}<span class="pse-card__label">{{ block.settings.label | escape }}</span>{%- endif -%}
+            <strong>{{ block.settings.title | escape }}</strong>
+            {%- if block.settings.text != blank -%}<span class="pse-card__text">{{ block.settings.text | escape }}</span>{%- endif -%}
+            {%- if block.settings.link_label != blank -%}<span class="pse-card__go">{{ block.settings.link_label | escape }}<span aria-hidden="true">&nbsp;→</span></span>{%- endif -%}
+          </span>
+        </a>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+<style>{% raw %}.pse,.pse *,.pse *::before,.pse *::after{box-sizing:border-box}.pse{--pse-ink:rgb(var(--text-color,39 39 39));--pse-bg:rgb(var(--background,255 255 255));--pse-soft:#4c4845;--pse-line:#bdb8af;--pse-surface:#f9f9f9;--pse-sand:#f4f0ea;--pse-chip:#ebe8e3;--pse-gold-deep:#7c5f28;--pse-dark:rgb(39 39 39);--pse-gold-light:#dcc48f;--pse-star:#e0b96a;--pse-r:var(--rounded,.75rem);--pse-r-sm:var(--rounded-sm,.375rem);--pse-r-btn:var(--rounded-button,.375rem);--pse-gutter:var(--container-gutter,20px);background:var(--pse-bg);color:var(--pse-ink);font-family:var(--text-font-family,Nunito,sans-serif);font-style:normal;font-weight:var(--text-font-weight,300);font-size:16px;line-height:1.6;letter-spacing:normal;text-align:left;text-transform:none;overflow-wrap:break-word}@media (min-width:700px){.pse{--pse-gutter:var(--container-gutter,32px);font-size:17px}}@media (min-width:1000px){.pse{--pse-gutter:var(--container-gutter,48px)}}.pse :where(h2,p,figure){margin:0;padding:0}.pse :where(a){color:inherit;text-decoration:none}.pse :where(b,strong){font-weight:600}.pse :where(img){max-width:100%;height:auto;border:0}.pse-wrap{max-width:calc(1344px + 2*var(--pse-gutter));margin-inline:auto;padding-inline:var(--pse-gutter)}.pse h2{font-family:var(--heading-font-family,Nunito,sans-serif);font-style:normal;font-weight:var(--heading-font-weight,600);font-size:28px;line-height:1.12;letter-spacing:normal;text-transform:none;color:inherit;text-wrap:balance}@media (min-width:700px){.pse h2{font-size:36px}}@media (min-width:1100px){.pse h2{font-size:44px}}.pse-eyebrow{font-weight:600;font-size:15px;line-height:1.6}.pse-link,.pse-rich a{font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.pse-rich p+p,.pse-rich p+ul,.pse-rich ul+p{margin-top:8px}.pse-rich ul{margin:0;padding:0 0 0 1.2em;list-style:disc}.pse :focus-visible{outline:2px solid var(--pse-gold-deep);outline-offset:3px;border-radius:2px}.pse [tabindex="-1"]:focus{outline:0}.pse-sec{padding-block:48px}@media (min-width:700px){.pse-sec{padding-block:72px}}@media (min-width:1100px){.pse-sec{padding-block:88px}}.pse .pse-btn{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;background:transparent;color:var(--pse-ink);border:1px solid var(--pse-ink);border-radius:var(--pse-r-btn);font-family:inherit;font-weight:500;font-size:14px;line-height:1.3;letter-spacing:normal;text-transform:uppercase;text-align:center;text-decoration:none;cursor:pointer}.pse .pse-btn:hover{background:var(--pse-sand)}.pse .pse-btn--white{background:#fff;color:#272727;border-color:#fff}.pse .pse-btn--white:hover{background:#f1ede6;border-color:#f1ede6}.pse .pse-btn--line{background:transparent;color:#fff;border-color:rgb(255 255 255 / .75)}.pse .pse-btn--line:hover{background:rgb(255 255 255 / .12)}.pse-q__grid{display:grid;gap:26px}.pse-q__list{min-width:0}.pse-q__lead{margin-top:12px;font-size:17px;line-height:1.5;max-width:44ch}.pse-q__btn{margin-top:20px}.pse-q__items{border-bottom:1px solid var(--pse-line)}.pse-q__items details{border-top:1px solid var(--pse-line)}.pse-q__items summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 0;font-weight:600;font-size:17.5px;line-height:1.35;cursor:pointer}.pse-q__items summary::-webkit-details-marker{display:none}.pse-q__items summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:var(--pse-chip) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23272727' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/13px no-repeat}.pse-q__items summary:hover::after{background-color:#dedad3}.pse-q__items details[open] summary::after{background-color:var(--pse-ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 15 6-6 6 6'/%3E%3C/svg%3E")}.pse-q__items details>div{padding:0 46px 22px 0;font-size:16.5px;line-height:1.6;max-width:70ch}.pse-q__legal{padding-top:20px;font-size:14px;line-height:1.55;color:var(--pse-soft)}.pse-q__legal-h{font-weight:600;color:var(--pse-ink);margin-bottom:4px}.pse-q__legal a{font-weight:inherit;text-underline-offset:2px}.pse-band{background:var(--pse-dark);color:#fff;padding-block:52px}.pse-band :focus-visible{outline-color:var(--pse-gold-light)}.pse-band__grid{display:grid;gap:36px}.pse-band .pse-eyebrow{color:var(--pse-gold-light)}.pse-band h2{margin-top:8px}.pse-band__text{margin-top:14px;font-size:17px;line-height:1.55;color:rgb(255 255 255 / .86);max-width:48ch}.pse-proof{margin-top:18px;font-size:15.5px;line-height:1.5}.pse-stars{color:var(--pse-star);letter-spacing:2px;margin-right:6px}.pse-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.pse-actions:empty{display:none}.pse-band__note{margin-top:14px;font-size:15px;line-height:1.5;color:rgb(255 255 255 / .8)}.pse-contact .pse-eyebrow{margin-bottom:6px}.pse-contact__item{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:16px;align-items:start;padding:17px 0;border-top:1px solid rgb(255 255 255 / .2)}.pse-contact__item:last-child{border-bottom:1px solid rgb(255 255 255 / .2)}.pse-contact__item svg{display:block;width:24px;height:24px;margin-top:1px;fill:none;stroke:var(--pse-gold-light);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.pse-contact__item b{display:block;font-weight:600;font-size:18px;line-height:1.35;overflow-wrap:anywhere}.pse-contact__item span span{display:block;font-size:15px;line-height:1.45;color:rgb(255 255 255 / .8)}.pse-contact__item:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.pse-more__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}.pse-more__head h2{margin-top:8px}.pse-more__all{font-size:16px;line-height:1.5}.pse-more__all a{display:inline-block;padding-block:10px;margin-block:-10px}.pse-more__grid{display:grid;gap:12px;margin-top:24px}.pse-card{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:14px;align-items:center;background:var(--pse-surface);border-radius:var(--pse-r);padding:12px;color:var(--pse-ink)}.pse-card--plain{grid-template-columns:minmax(0,1fr);padding:16px 18px}.pse-card img{display:block;width:112px;aspect-ratio:1/1;object-fit:cover;border-radius:var(--pse-r-sm)}.pse-card__body{display:block}.pse-card__label{display:block;font-weight:600;font-size:14px;line-height:1.3;color:var(--pse-gold-deep)}.pse-card strong{display:block;font-weight:600;font-size:18px;line-height:1.25;margin-top:2px}.pse-card__text{display:none}.pse-card__go{display:block;margin-top:6px;font-weight:600;font-size:15px;line-height:1.4;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.pse-card:hover .pse-card__go{text-decoration-thickness:2px}@media (min-width:700px){.pse-more__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}.pse-more__grid--1,.pse-more__grid--2,.pse-more__grid--4{grid-template-columns:repeat(2,minmax(0,1fr))}.pse-card,.pse-card--plain{display:block;padding:0;overflow:hidden}.pse-card img{width:100%;aspect-ratio:3/2;border-radius:0}.pse-card__body{padding:18px 18px 20px}.pse-card strong{font-size:20px;margin-top:4px}.pse-card__text{display:block;margin-top:8px;font-size:16px;line-height:1.5}.pse-card__go{margin-top:14px}}@media (min-width:1000px){.pse-q__grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:64px;align-items:start}.pse-q__aside{position:sticky;top:calc(var(--sticky-area-height,0px) + 32px)}.pse-q__lead{font-size:19px;margin-top:18px}.pse-q__btn{margin-top:28px}.pse-q__items summary{font-size:20px;padding:24px 0}.pse-q__items details>div{font-size:17px;padding:0 72px 26px 0}.pse-band{padding-block:88px}.pse-band__grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:64px;align-items:center}.pse-band__grid--single{grid-template-columns:minmax(0,1fr)}.pse-band__text{font-size:19px;margin-top:18px}.pse-actions{margin-top:30px}.pse-more__grid{gap:24px;margin-top:44px}.pse-more__grid--1,.pse-more__grid--2{grid-template-columns:repeat(3,minmax(0,1fr))}.pse-more__grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}.pse-card__body{padding:22px 24px 24px}.pse-card strong{font-size:22px}}@media (min-width:1200px){.pse-q__grid,.pse-band__grid{column-gap:96px}}{% endraw %}</style>
+<div class="pse" id="pse-{{ section.id }}"{% if s.track_event != blank %} data-pse-event="{{ s.track_event | escape }}"{% endif %}>
+{%- if faq_items != blank %}
+
+<section class="pse-sec pse-q" id="questions"{% if s.q_title != blank %} aria-labelledby="pse-q-h-{{ section.id }}"{% else %} aria-label="Questions"{% endif %}>
+  <div class="pse-wrap pse-q__grid">
+    <div class="pse-q__aside">
+      {%- if s.q_eyebrow != blank -%}<p class="pse-eyebrow">{{ s.q_eyebrow | escape }}</p>{%- endif %}
+      {%- if s.q_title != blank -%}<h2 id="pse-q-h-{{ section.id }}">{{ s.q_title | escape }}</h2>{%- endif %}
+      {%- if s.q_text != blank -%}<p class="pse-q__lead">{{ s.q_text | escape }}</p>{%- endif %}
+      {%- if s.q_btn_label != blank and q_link != blank -%}<p class="pse-q__btn"><a class="pse-btn" href="{{ q_link | escape }}" data-pse-track="help_ask">{{ s.q_btn_label | escape }}</a></p>{%- endif %}
+    </div>
+    <div class="pse-q__list">
+      <div class="pse-q__items">{{ faq_items }}
+      </div>
+      {%- if s.legal_text != blank %}
+      <div class="pse-q__legal">
+        {%- if s.legal_title != blank -%}<p class="pse-q__legal-h">{{ s.legal_title | escape }}</p>{%- endif -%}
+        <div class="pse-rich">{{ s.legal_text }}</div>
+      </div>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+{%- if has_band %}
+
+<section class="pse-band" id="talk-to-us" aria-labelledby="pse-band-h-{{ section.id }}">
+  <div class="pse-wrap pse-band__grid{% unless has_contact %} pse-band__grid--single{% endunless %}">
+    <div>
+      {%- if s.b_eyebrow != blank -%}<p class="pse-eyebrow">{{ s.b_eyebrow | escape }}</p>{%- endif %}
+      <h2 id="pse-band-h-{{ section.id }}">{{ s.b_title | escape }}</h2>
+      {%- if s.b_text != blank -%}<p class="pse-band__text">{{ s.b_text | escape }}</p>{%- endif %}
+      {%- if s.b_proof != blank -%}<p class="pse-proof"><span class="pse-stars" aria-hidden="true">★★★★★</span>{{ s.b_proof | escape }}</p>{%- endif %}
+      <div class="pse-actions">
+        {%- if s.b_btn1_label != blank and s.b_btn1_link != blank -%}<a class="pse-btn pse-btn--white" href="{{ s.b_btn1_link | escape }}" data-pse-track="{{ s.b_btn1_track | escape }}">{{ s.b_btn1_label | escape }}</a>{%- endif -%}
+        {%- if s.b_btn2_label != blank and s.b_btn2_link != blank -%}<a class="pse-btn pse-btn--line" href="{{ s.b_btn2_link | escape }}" data-pse-track="{{ s.b_btn2_track | escape }}">{{ s.b_btn2_label | escape }}</a>{%- endif -%}
+      </div>
+      {%- if s.b_note != blank -%}<p class="pse-band__note">{{ s.b_note | escape }}</p>{%- endif %}
+    </div>
+    {%- if has_contact %}
+    <div class="pse-contact">
+      {%- if s.c_eyebrow != blank -%}<p class="pse-eyebrow">{{ s.c_eyebrow | escape }}</p>{%- endif %}
+      {%- if s.c_phone != blank %}
+      <a class="pse-contact__item" href="tel:{{ tel | escape }}" data-pse-track="help_call"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.4 3.6 5.3 3c-1.6-.4-2.8 1.4-2.3 3.8 1.3 7.5 6.7 12.9 14.2 14.2 2.4.4 4.2-.8 3.8-2.4l-.6-2c-.2-.7-1-1.1-1.8-1.2l-2.5-.3c-.6-.1-1.2.2-1.6.7l-1.1 1.3a14.8 14.8 0 0 1-6.6-6.6l1.3-1.1c.5-.4.8-1 .7-1.6l-.3-2.5c-.1-.8-.5-1.5-1.1-1.7z"/></svg><span><b>{{ s.c_phone | escape }}</b>{% if s.c_hours != blank %}<span>{{ s.c_hours | escape }}</span>{% endif %}</span></a>
+      {%- endif -%}
+      {%- if s.c_email != blank %}
+      <a class="pse-contact__item" href="mailto:{{ s.c_email | escape }}" data-pse-track="help_email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><span><b>{{ s.c_email | escape }}</b></span></a>
+      {%- endif -%}
+      {%- if s.c_msg_label != blank %}
+      <a class="pse-contact__item" href="{{ msg_link | escape }}" data-pse-track="help_message"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5h16v10.5H10.5L6 19.5V16H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span><b>{{ s.c_msg_label | escape }}</b></span></a>
+      {%- endif %}
+    </div>
+    {%- endif %}
+  </div>
+</section>
+{%- endif %}
+{%- if cards != blank %}
+
+<section class="pse-sec pse-more"{% if s.g_title != blank %} aria-labelledby="pse-more-h-{{ section.id }}"{% else %} aria-label="Keep reading"{% endif %}>
+  <div class="pse-wrap">
+    <div class="pse-more__head">
+      <div>
+        {%- if s.g_eyebrow != blank -%}<p class="pse-eyebrow">{{ s.g_eyebrow | escape }}</p>{%- endif %}
+        {%- if s.g_title != blank -%}<h2 id="pse-more-h-{{ section.id }}">{{ s.g_title | escape }}</h2>{%- endif %}
+      </div>
+      {%- if s.g_all_label != blank and s.g_all_link != blank -%}<p class="pse-more__all"><a class="pse-link" href="{{ s.g_all_link | escape }}" data-pse-track="more_all">{{ s.g_all_label | escape }}</a><span aria-hidden="true">&nbsp;→</span></p>{%- endif %}
+    </div>
+    <div class="pse-more__grid pse-more__grid--{{ card_n }}">{{ cards }}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+</div>
+{%- if faq_items != blank %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{%- assign faq_first = true -%}
+{%- for block in section.blocks -%}
+  {%- if block.type == 'faq' -%}
+    {%- if block.settings.question != blank -%}
+      {%- unless faq_first -%},{%- endunless -%}
+      {%- assign faq_first = false -%}
+      {"@type":"Question","name":{{ block.settings.question | strip_html | strip | json }},"acceptedAnswer":{"@type":"Answer","text":{{ block.settings.answer | replace: '</p><p>', '</p> <p>' | strip_html | strip | json }}}}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+]}
+</script>
+{%- endif %}
+<script>{% raw %}
+(function(){
+  if(window.__psePageEnd)return;
+  window.__psePageEnd=true;
+  function box(el){return el&&el.closest?el.closest('.pse'):null;}
+  /* theme editor: a selected question opens */
+  document.addEventListener('shopify:block:select',function(e){
+    var d=e.target;
+    if(d&&d.tagName==='DETAILS'&&box(d))d.open=true;
+  });
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t||!t.closest)return;
+    /* measuring, only when the section names an event */
+    var el=t.closest('[data-pse-track]'),root=box(el);
+    if(root){
+      var name=root.getAttribute('data-pse-event'),label=el.getAttribute('data-pse-track');
+      if(name&&label){
+        try{(window.dataLayer=window.dataLayer||[]).push({event:name,label:label});}catch(err){}
+        try{if(window.Shopify&&Shopify.analytics&&Shopify.analytics.publish)Shopify.analytics.publish(name,{label:label});}catch(err){}
+      }
+    }
+    /* links inside the page end that point to a place on the page glide there */
+    var a=t.closest('a[href^="#"]');
+    if(!a||!box(a)||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var id=a.getAttribute('href').slice(1),target=id?document.getElementById(id):null;
+    if(!target)return;
+    if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    e.preventDefault();
+    /* stop below the theme's sticky header: the page's own scroll padding, or the header height where the theme sets none */
+    var cs=window.getComputedStyle(document.documentElement);
+    var gap=Math.max(parseFloat(cs.scrollPaddingTop)||0,parseFloat(cs.getPropertyValue('--sticky-area-height'))||0);
+    var y=Math.max(0,target.getBoundingClientRect().top+window.pageYOffset-gap);
+    if('scrollBehavior' in document.documentElement.style)window.scrollTo({top:y,behavior:'smooth'});else window.scrollTo(0,y);
+    if(!target.hasAttribute('tabindex'))target.setAttribute('tabindex','-1');
+    try{target.focus({preventScroll:true});}catch(err){}
+  });
+})();
+{% endraw %}</script>
+{% schema %}
+{
+  "name": "Seitenende",
+  "class": "shopify-section--ps-page-end",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "max_blocks": 50,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Fragen"
+    },
+    {
+      "type": "paragraph",
+      "content": "Jede Frage ist ein Block „Frage“: hinzufügen, löschen und sortieren in der linken Leiste. Ohne Fragen bleibt der Abschnitt weg. Die erste Frage steht offen."
+    },
+    {
+      "type": "text",
+      "id": "q_eyebrow",
+      "label": "Zeile über der Überschrift",
+      "default": "Before you choose"
+    },
+    {
+      "type": "textarea",
+      "id": "q_title",
+      "label": "Überschrift",
+      "default": "Short answers to the questions that matter on a high-value order."
+    },
+    {
+      "type": "textarea",
+      "id": "q_text",
+      "label": "Satz unter der Überschrift",
+      "default": "Don't see your question? Our team is glad to help."
+    },
+    {
+      "type": "text",
+      "id": "q_btn_label",
+      "label": "Button: Text (leer = kein Button)",
+      "default": "Ask a sofa specialist"
+    },
+    {
+      "type": "text",
+      "id": "q_btn_link",
+      "label": "Button: Ziel",
+      "info": "Leer lassen: Der Button springt zum dunklen Abschlussfeld."
+    },
+    {
+      "type": "header",
+      "content": "Kleingedrucktes unter den Fragen"
+    },
+    {
+      "type": "text",
+      "id": "legal_title",
+      "label": "Überschrift"
+    },
+    {
+      "type": "richtext",
+      "id": "legal_text",
+      "label": "Text (leer = ausblenden)",
+      "info": "Zum Beispiel die Financing disclosures der Payment-Seite."
+    },
+    {
+      "type": "header",
+      "content": "Dunkles Abschlussfeld"
+    },
+    {
+      "type": "text",
+      "id": "b_eyebrow",
+      "label": "Zeile über der Überschrift",
+      "default": "One last question?"
+    },
+    {
+      "type": "textarea",
+      "id": "b_title",
+      "label": "Überschrift (leer = ganzes Feld ausblenden)",
+      "default": "Talk to a sofa specialist."
+    },
+    {
+      "type": "textarea",
+      "id": "b_text",
+      "label": "Text",
+      "default": "Ask about your configuration, your room or your order."
+    },
+    {
+      "type": "text",
+      "id": "b_proof",
+      "label": "Bewertungszeile (leer = ausblenden)",
+      "default": "4.8/5 from 1,756 reviews · 30,000+ customers worldwide"
+    },
+    {
+      "type": "text",
+      "id": "b_btn1_label",
+      "label": "Button 1: Text (leer = kein Button)",
+      "default": "Shop sectionals"
+    },
+    {
+      "type": "text",
+      "id": "b_btn1_link",
+      "label": "Button 1: Ziel",
+      "default": "/collections/sectionals"
+    },
+    {
+      "type": "text",
+      "id": "b_btn2_label",
+      "label": "Button 2: Text (leer = kein Button)",
+      "default": "Order free swatches"
+    },
+    {
+      "type": "text",
+      "id": "b_btn2_link",
+      "label": "Button 2: Ziel",
+      "default": "/pages/free-swatches"
+    },
+    {
+      "type": "text",
+      "id": "b_note",
+      "label": "Kleine Zeile unter den Buttons (leer = keine)"
+    },
+    {
+      "type": "header",
+      "content": "Kontakt im Abschlussfeld"
+    },
+    {
+      "type": "text",
+      "id": "c_eyebrow",
+      "label": "Zeile über dem Kontakt",
+      "default": "Talk to us"
+    },
+    {
+      "type": "text",
+      "id": "c_phone",
+      "label": "Telefon (leer = ausblenden)",
+      "default": "+1 (302) 956-1191"
+    },
+    {
+      "type": "text",
+      "id": "c_hours",
+      "label": "Telefonzeiten",
+      "default": "Mon–Fri 9am–8pm ET, Sat 10am–5pm ET"
+    },
+    {
+      "type": "text",
+      "id": "c_email",
+      "label": "E-Mail (leer = ausblenden)",
+      "default": "info@premium-sofas.com"
+    },
+    {
+      "type": "text",
+      "id": "c_msg_label",
+      "label": "Nachricht: Text (leer = ausblenden)",
+      "default": "Send us a message"
+    },
+    {
+      "type": "text",
+      "id": "c_msg_link",
+      "label": "Nachricht: Ziel",
+      "default": "/pages/contact"
+    },
+    {
+      "type": "header",
+      "content": "Weiterlesen"
+    },
+    {
+      "type": "paragraph",
+      "content": "Jede Karte ist ein Block „Karte“. Ohne Karten bleibt der Abschnitt weg."
+    },
+    {
+      "type": "text",
+      "id": "g_eyebrow",
+      "label": "Zeile über der Überschrift",
+      "default": "Keep reading"
+    },
+    {
+      "type": "text",
+      "id": "g_title",
+      "label": "Überschrift",
+      "default": "Everything around your order, in one place."
+    },
+    {
+      "type": "text",
+      "id": "g_all_label",
+      "label": "Link neben der Überschrift: Text (leer = ausblenden)",
+      "default": "Visit the Help Center"
+    },
+    {
+      "type": "text",
+      "id": "g_all_link",
+      "label": "Link neben der Überschrift: Ziel",
+      "default": "/pages/help-center"
+    },
+    {
+      "type": "header",
+      "content": "Messung der Klicks"
+    },
+    {
+      "type": "paragraph",
+      "content": "Nur nötig, wenn Klicks gemessen werden. Mit einem Namen schreibt jeder Klick auf Button, Kontakt, Karte und Link das Ereignis mit seiner Kennung in den dataLayer und in Shopify Analytics."
+    },
+    {
+      "type": "text",
+      "id": "track_event",
+      "label": "Name des Ereignisses (leer = keine Messung)"
+    },
+    {
+      "type": "text",
+      "id": "b_btn1_track",
+      "label": "Kennung von Button 1",
+      "default": "help_shop"
+    },
+    {
+      "type": "text",
+      "id": "b_btn2_track",
+      "label": "Kennung von Button 2",
+      "default": "help_swatches"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Frage",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Frage"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Antwort"
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "name": "Karte",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Kleine Zeile über dem Titel"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titel"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "info": "Erscheint ab Tablet-Breite. Am Handy zeigt die Karte Bild, Zeile, Titel und Link."
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Linktext",
+          "default": "Read the guide"
+        },
+        {
+          "type": "text",
+          "id": "link",
+          "label": "Ziel",
+          "info": "Zum Beispiel /pages/delivery-and-returns. Ohne Titel oder Ziel bleibt die Karte weg."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Bild"
+        },
+        {
+          "type": "text",
+          "id": "image_file",
+          "label": "Oder: Dateiname unter Inhalte > Dateien",
+          "info": "Gilt, solange oben kein Bild gewählt ist. Zum Beispiel ps-end-delivery.jpg"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Seitenende"
+    }
+  ]
+}
+{% endschema %}
