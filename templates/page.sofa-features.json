@@ -1,0 +1,232 @@
+{
+  "sections": {
+    "main": {
+      "type": "ps-sofa-features",
+      "blocks": {
+        "los_angeles": {
+          "type": "sofa",
+          "settings": {
+            "title": "Los Angeles",
+            "form": "Leather U-chaise",
+            "url": "/products/leather-sectional-sofa-los-angeles",
+            "image": "ps-features-sofa-los-angeles.webp",
+            "alt": "A woman relaxing on the chaise of a cognac Los Angeles sectional.",
+            "all_tag": "Optional power recline",
+            "all_text": "Two seats side by side can recline at the same time. Each person controls their own seat.",
+            "power_tag": "Optional · Side by side",
+            "power_text": "Two adjacent seats can recline at the same time. Each person controls their own seat.",
+            "sleep_tag": "Optional · 48″ wide",
+            "sleep_text": "A 48″ × 73″ mattress pulls out from the two-seat section for overnight guests.",
+            "sleep_image": "ps-features-sofa-los-angeles-sleeper.webp",
+            "sleep_alt": "A gray Los Angeles U-chaise sectional with a two-seat center.",
+            "light_tag": "Chaise & armrest",
+            "light_text": "LEDs light the frosted glass by the chaise and the shelf inside the arm. Recharge them via USB.",
+            "light_image": "ps-features-sofa-los-angeles-light.webp",
+            "light_alt": "Frosted glass on the chaise of a Los Angeles sectional.",
+            "light_mark": "86.6,66.8",
+            "head_tag": "Two loose headrests",
+            "head_text": "Set a headrest behind your favorite seat, then move it to the chaise when you want to stretch out.",
+            "head_mark": "17.2,32.7"
+          }
+        },
+        "phoenix": {
+          "type": "sofa",
+          "settings": {
+            "title": "Phoenix",
+            "form": "Leather U-chaise",
+            "url": "/products/phoenix-leather-u-chaise-sectional",
+            "image": "ps-features-sofa-phoenix.webp",
+            "alt": "The Phoenix armrest glowing beside a sunlit leather chaise.",
+            "all_tag": "Built-in lighting",
+            "all_text": "Soft light shines through the frosted glass on the chaise and inside the armrest.",
+            "power_tag": "Optional · U-chaise",
+            "power_text": "Add a powered seat so two people can put their feet up, one on the chaise and one in the recliner.",
+            "power_image": "ps-features-sofa-phoenix-recline.webp",
+            "power_alt": "Phoenix sectional with a long chaise and a row of seats along the back.",
+            "sleep_tag": "Optional · 48″ wide",
+            "sleep_text": "The pull-out bed folds into the two-seat section, leaving the chaise free when guests stay over.",
+            "sleep_image": "ps-features-sofa-phoenix-recline.webp",
+            "sleep_alt": "The two-seat section of a Phoenix sofa beside the chaise.",
+            "light_tag": "Chaise & armrest",
+            "light_text": "Use the remote to light the glass shelf by the chaise and the recess in the armrest.",
+            "light_mark": "13.6,62.2",
+            "head_tag": "Adjustable",
+            "head_text": "Adjust the headrest behind your seat for extra support while you read or watch TV.",
+            "head_image": "ps-features-sofa-phoenix-headrests.webp",
+            "head_alt": "Ivory leather Phoenix sectional with raised headrests.",
+            "head_mark": "84.8,32.6"
+          }
+        },
+        "chicago": {
+          "type": "sofa",
+          "settings": {
+            "title": "Chicago",
+            "form": "Leather L-sectional",
+            "url": "/products/leather-l-shape-sectional-sofa-chicago",
+            "image": "ps-features-sofa-chicago.webp",
+            "alt": "An ivory Chicago sectional with a black glass shelf beneath each armrest.",
+            "all_tag": "Cushion loops",
+            "all_text": "Slip the leather loops over the backrest to keep the five loose cushions in place.",
+            "power_tag": "Optional · L-shaped layout",
+            "power_text": "Choose a reclining seat for this L-shaped sectional with low, open shelves beneath the arms.",
+            "power_image": "ps-features-sofa-chicago-recline.webp",
+            "power_alt": "Chicago in cognac leather with an L-shaped seating area and glass shelves.",
+            "light_tag": "Below the armrests",
+            "light_text": "Soft light from the underside of each arm falls on the black glass shelf below.",
+            "light_mark": "9.6,61.8",
+            "head_tag": "Adjustable",
+            "head_text": "Adjust the headrest and use a loose cushion for extra support behind your back.",
+            "head_image": "ps-features-sofa-chicago-headrests.webp",
+            "head_alt": "A Chicago sectional with headrests along the back.",
+            "head_mark": "27.5,29",
+            "sleep_tag": "Optional · 48″ wide",
+            "sleep_text": "Guests sleep on a separate 48″ × 73″ mattress that unfolds from the two-seat section."
+          }
+        },
+        "texas": {
+          "type": "sofa",
+          "settings": {
+            "title": "Texas",
+            "form": "Refined · Leather L-sectional",
+            "url": "/products/texas-modern-leather-l-sectional",
+            "image": "ps-features-sofa-texas.webp",
+            "alt": "A Texas Refined sectional with extra-wide seats in warm brown leather.",
+            "all_tag": "Optional sleeper",
+            "all_text": "The extra-wide seats make room for a pull-out mattress that’s 63″ wide.",
+            "power_tag": "Optional · Wide seats",
+            "power_text": "Pair the extra-wide seats with power recline. Use the seat switch or remote to find your position.",
+            "sleep_tag": "Optional · 63″ wide",
+            "sleep_text": "The Texas mattress gives guests 15″ more room across than the sleeper on Los Angeles or Phoenix."
+          }
+        },
+        "california_ii": {
+          "type": "sofa",
+          "settings": {
+            "title": "California II",
+            "form": "Leather L-sectional",
+            "url": "/products/california-ii-leather-l-sectional",
+            "image": "ps-features-sofa-california-ii.webp",
+            "alt": "Cognac leather sectional with books tucked into the open end of the arm.",
+            "all_tag": "Built-in storage",
+            "all_text": "An open shelf faces the room. A drawer at the front keeps smaller things out of sight.",
+            "drawer_tag": "In the armrest",
+            "drawer_text": "A drawer opens from the front of one arm. The opposite arm has an open shelf for books.",
+            "drawer_image": "ps-features-sofa-california-ii-drawer.webp",
+            "drawer_alt": "California II with a narrow drawer at the front of the left arm and an open shelf on the right.",
+            "drawer_mark": "15.6,64.1",
+            "light_tag": "Illuminated shelf",
+            "light_text": "A remote turns on the light inside the arm, illuminating the open shelf and its black glass base.",
+            "light_image": "ps-features-sofa-california-ii-light.webp",
+            "light_alt": "The side shelf and black glass base of a blue California II sectional.",
+            "light_mark": "12.3,53.8",
+            "head_tag": "Height-adjustable",
+            "head_text": "Raise or lower the three headrests to suit the people sitting side by side.",
+            "head_mark": "21.1,39"
+          }
+        },
+        "florida_lg": {
+          "type": "sofa",
+          "settings": {
+            "title": "Florida LG",
+            "form": "Leather U-chaise",
+            "url": "/products/florida-lg-leather-u-chaise-sectional",
+            "image": "ps-features-sofa-florida-lg.webp",
+            "alt": "A wood drawer built into a cream Florida LG sofa beside the chaise.",
+            "all_tag": "Built-in drawer",
+            "all_text": "A wood drawer beside the chaise keeps your glasses and the remote close while you stretch out.",
+            "drawer_tag": "Beside the chaise",
+            "drawer_text": "The wood drawer sits between the chaise and the next seat, within reach from either side.",
+            "drawer_mark": "49.3,56.2"
+          }
+        },
+        "new_york": {
+          "type": "sofa",
+          "settings": {
+            "title": "New York",
+            "form": "Leather double chaise",
+            "url": "/products/leather-doublechaise-sectional-couch-new-york",
+            "image": "ps-features-sofa-new-york.webp",
+            "alt": "A cognac New York sectional with a chaise at each end and two raised headrests.",
+            "all_tag": "Double chaise",
+            "all_text": "A chaise at each end gives two people their own place to stretch out.",
+            "light_tag": "Beneath the glass shelf",
+            "light_text": "LEDs glow beneath the frosted glass shelf at the chaise. Recharge them via USB and switch them with the remote.",
+            "light_mark": "14.5,69.5",
+            "head_tag": "Two loose headrests",
+            "head_text": "Two headrests rest freely on the backrest. Place them at the seats where you lean back.",
+            "head_mark": "21,34"
+          }
+        },
+        "las_vegas": {
+          "type": "sofa",
+          "settings": {
+            "title": "Las Vegas",
+            "form": "Fabric curve sectional",
+            "url": "/products/las-vegas-fabric-u-chaise-sectional",
+            "image": "ps-features-sofa-las-vegas.webp",
+            "alt": "A cream fabric sectional with loose cushions following the curve of the back.",
+            "all_tag": "Movable cushions",
+            "all_text": "Arrange five back cushions along the curve, or slide one to the side for arm support.",
+            "head_tag": "Two loose headrests",
+            "head_text": "Take a headrest with you when you change seats along the curve. Both lift away when you want a low back.",
+            "head_mark": "11,37"
+          }
+        }
+      },
+      "block_order": [
+        "los_angeles",
+        "phoenix",
+        "chicago",
+        "texas",
+        "california_ii",
+        "florida_lg",
+        "new_york",
+        "las_vegas"
+      ],
+      "settings": {
+        "video_recline": "shopify://files/videos/ps-features-recline.mp4",
+        "video_sleeper": "shopify://files/videos/ps-features-sleeper.mp4",
+        "img_hero": "shopify://shop_images/ps-features-hero.webp",
+        "img_charging_card": "shopify://shop_images/ps-features-arm-charging.webp",
+        "img_cupholders": "shopify://shop_images/ps-features-arm-cupholders.webp",
+        "img_tray_card": "shopify://shop_images/ps-features-arm-tray.webp",
+        "img_charging_detail": "shopify://shop_images/ps-features-detail-charging.webp",
+        "img_center_arm_detail": "shopify://shop_images/ps-features-detail-center-arm.webp",
+        "img_tray_detail": "shopify://shop_images/ps-features-detail-tray.webp",
+        "img_recline_detail": "shopify://shop_images/ps-features-detail-recline.webp",
+        "img_headrest_detail": "shopify://shop_images/ps-features-detail-headrest.webp",
+        "img_shelf_detail": "shopify://shop_images/ps-features-detail-shelf.webp",
+        "img_seat": "shopify://shop_images/ps-features-seat-depth.webp",
+        "img_addons": "shopify://shop_images/ps-features-addons-ottoman.webp",
+        "img_inspection": "shopify://shop_images/ps-features-inspection.webp",
+        "rail_intro": "Compare eight layouts by feature. Select a sofa to see its options.",
+        "rail_peek": false,
+        "button_style": "draft",
+        "url_recliners": "/collections/recliners",
+        "url_charging_arm": "/products/12-sofa-arm-cupholders-wireless-charging",
+        "url_cupholder_arm": "/products/10-sofa-arm-with-2-cup-holders",
+        "url_trays": "/collections/sofa-trays-cupholder-arms",
+        "url_light": "/products/leather-sectional-couch-los-angeles-iii-lg",
+        "url_drawer": "/products/florida-lg-leather-u-chaise-sectional",
+        "url_shelf_1": "/products/california-lg-leather-u-chaise-sectional-large",
+        "url_shelf_2": "/products/california-ii-leather-l-sectional",
+        "url_sleepers": "/collections/sleepers-sectionals",
+        "url_double_chaise": "/products/new-york-fabric-double-chaise-sectional",
+        "url_cushions": "/products/las-vegas-fabric-u-chaise-sectional",
+        "url_custom": "/pages/custom-made-sofas",
+        "url_configurator": "/products/leather-sectional-sofa-los-angeles",
+        "url_ottomans": "/collections/modern-luxury-ottomans-stools",
+        "url_coffee_tables": "/collections/luxury-coffeetables",
+        "url_armchairs": "/collections/luxury-sofa-armchairs-leather-and-fabric",
+        "url_pillows": "/collections/throw-pillows-leather-fabric-cushions",
+        "url_addons": "/collections/luxury-accessories",
+        "url_contact": "/pages/contact",
+        "url_inspection": "/pages/about-us#:~:text=Final%20Inspection%20Record",
+        "url_consultation": "/pages/free-sofa-design-consultation"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
