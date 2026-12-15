@@ -1,919 +1,308 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "main": {
-      "type": "main-page",
-      "disabled": true,
-      "settings": {
-        "content_width": "80ch"
-      }
-    },
-    "image_with_text_overlay_J9ew4c": {
-      "type": "image-with-text-overlay",
+      "type": "ps-custom-made",
       "blocks": {
-        "subheading_nkK9AW": {
-          "type": "subheading",
+        "card_size": {
+          "type": "card",
           "settings": {
-            "text": "Made For You."
+            "image": "shopify://shop_images/ps-custom-made-size.jpg",
+            "alt": "Measuring a sofa with a tape measure",
+            "title": "Size & proportions",
+            "text": "Narrower to fit a wall, a shorter chaise to keep a walkway clear, or a longer side to fill the room.",
+            "label_1": "Overall width",
+            "label_2": "Chaise length",
+            "label_3": "Section width",
+            "link_label": "Discuss my dimensions"
           }
         },
-        "heading_PGdPCK": {
-          "type": "heading",
+        "card_layout": {
+          "type": "card",
           "settings": {
-            "text": "Custom-made by masters of their craft.",
-            "heading_tag": "h1"
+            "image": "shopify://shop_images/ps-custom-made-layout.jpg",
+            "alt": "A white leather sectional seen from above",
+            "title": "Layout & seating",
+            "text": "Add a seat, build a second chaise, or extend one side. We arrange the sections around the way you sit.",
+            "label_1": "Extra seats",
+            "label_2": "Second chaise",
+            "label_3": "Longer side",
+            "link_label": "Discuss my layout"
           }
         },
-        "richtext_g78XGV": {
-          "type": "richtext",
-          "disabled": true,
+        "card_elements": {
+          "type": "card",
           "settings": {
-            "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
+            "image": "shopify://shop_images/ps-custom-made-elements.jpg",
+            "alt": "Two craftspeople shaping a curved wooden frame part in the workshop",
+            "title": "Individual elements",
+            "text": "Love the sofa, but need one armrest wider? Prefer an angled corner to a straight one? We change a single element and leave the rest as designed.",
+            "label_1": "Armrest width",
+            "label_2": "Corner shape",
+            "label_3": "A detail from another model",
+            "link_label": "Discuss my idea"
+          }
+        },
+        "home_1": {
+          "type": "home",
+          "settings": {
+            "image": "shopify://shop_images/ps-custom-made-home-1.jpg",
+            "alt": "Black-and-white California leather sectional in a customer’s living room",
+            "model": "California Sectional",
+            "owner": "Carter A. · North Carolina",
+            "pill_1": "Overall width +14 in.",
+            "pill_2": "Chaise 6 in. shorter"
+          }
+        },
+        "home_2": {
+          "type": "home",
+          "settings": {
+            "image": "shopify://shop_images/ps-custom-made-home-2.jpg",
+            "alt": "Long blue Los Angeles leather recliner sectional in a family room",
+            "model": "Los Angeles Recliner",
+            "owner": "Megan T. · Texas",
+            "pill_1": "Two extra seats",
+            "pill_2": "Longer side"
+          }
+        },
+        "home_3": {
+          "type": "home",
+          "settings": {
+            "image": "shopify://shop_images/ps-custom-made-home-3.jpg",
+            "alt": "Los Angeles leather sectional with two chaises in a customer’s home",
+            "model": "Los Angeles Sectional",
+            "owner": "Daniel R. · Florida",
+            "pill_1": "Second chaise",
+            "pill_2": "Both chaises 8 in. shorter"
+          }
+        },
+        "home_4": {
+          "type": "home",
+          "settings": {
+            "image": "shopify://shop_images/ps-custom-made-home-4.jpg",
+            "alt": "Ivory Los Angeles recliner sectional in a customer’s living room",
+            "model": "Los Angeles Recliner",
+            "owner": "Chloe N. · Pennsylvania",
+            "pill_1": "Overall width 122 in.",
+            "pill_2": "Chaise 8 in. shorter"
+          }
+        },
+        "review": {
+          "type": "review",
+          "settings": {
+            "text": "Excellent quality, crafted to our custom specifications. Delivery and installation perfectly smooth. Customer service helpful from start to finish.",
+            "author": "Lisa Rubiner",
+            "note": "Verified buyer",
+            "rating": "4.8 / 5 from 1,700+ verified reviews",
+            "link_label": "Read customer reviews",
+            "link_url": "/pages/customer-reviews"
+          }
+        },
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Start with your idea",
+            "text": "A rough measurement or a link to a second sofa can help us see what you mean."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Work it out with a designer",
+            "text": "We reply within 1 business day, look at the fit, check how the parts work together, and discuss alternatives if needed."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Review a drawing and a quote",
+            "text": "See the proposed changes, dimensions, and price. There’s no obligation to order."
+          }
+        },
+        "phone": {
+          "type": "phone",
+          "settings": {
+            "title": "Prefer to talk it through?",
+            "number": "(302) 956-1191",
+            "tel": "+13029561191",
+            "hours": "Mon–Fri 9 am–8 pm · Sat 10 am–5 pm ET"
+          }
+        },
+        "term_price": {
+          "type": "term",
+          "settings": {
+            "label": "Price",
+            "text": "We price the changes for your chosen model and send you a written quote to review before you order."
+          }
+        },
+        "term_timing": {
+          "type": "term",
+          "settings": {
+            "label": "Timing",
+            "text": "Our usual made-to-order estimate is <strong>10–14 weeks</strong>. Custom sizing can add <strong>2–4 weeks</strong>. Some special requests can add up to six weeks. We’ll discuss the estimate for your design. <a href=\"/policies/shipping-policy\">Shipping details</a>"
+          }
+        },
+        "term_approval": {
+          "type": "term",
+          "settings": {
+            "label": "Approval",
+            "text": "Review your drawing and flag anything you’d like to adjust. We confirm the final custom specifications with you by email before production."
+          }
+        },
+        "term_returns": {
+          "type": "term",
+          "settings": {
+            "label": "Returns",
+            "text": "Changes agreed outside the online configurator are <strong>final sale</strong> and excluded from the 100-day trial and free returns. Verified defects or transit damage are covered under the shop’s <a href=\"/policies/refund-policy\">refund policy</a>."
+          }
+        },
+        "tip_swatches": {
+          "type": "tip",
+          "settings": {
+            "icon": "swatch",
+            "title": "See swatches at home",
+            "text": "Compare the colors in your room. Swatch kits are free, and the shipping fee is credited toward your sofa.",
+            "link_label": "Choose swatches",
+            "link_url": "/pages/free-swatches"
+          }
+        },
+        "tip_delivery": {
+          "type": "tip",
+          "settings": {
+            "icon": "door",
+            "title": "Check the delivery path",
+            "text": "Measure the narrowest doorway, any tight turn, and the stairs. Share those measurements if you’d like help checking access before ordering."
+          }
+        },
+        "tip_warranty": {
+          "type": "tip",
+          "settings": {
+            "icon": "shield",
+            "title": "Know your warranty",
+            "text": "Your sofa’s written limited warranty still covers eligible defects. Standard coverage includes 10 years on the frame and 2 years on the cover and foam.",
+            "link_label": "Review warranty terms",
+            "link_url": "/policies/terms-of-service"
+          }
+        },
+        "product_page": {
+          "type": "product_page",
+          "settings": {
+            "image": "shopify://shop_images/ps-custom-made-product-page.jpg",
+            "alt": "Fabric swatches beside a tablet showing the sofa configurator",
+            "eyebrow": "No request needed",
+            "heading": "Already on the product page",
+            "text": "These choices are part of ordering online, and they keep your 100-day home trial.",
+            "tags": "Shape & size\nChaise side\nSeat depth\nRecliner & sleeper\nLeather or fabric\nAccent color",
+            "note": "Recliner and sleeper are available on selected models.",
+            "link_label": "Shop sectionals",
+            "link_url": "/collections/sectionals"
+          }
+        },
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "What if I haven’t picked a model or taken measurements?",
+            "answer": "<p>Start with what you do know. Tell us where the sofa will go, how many people you’d like to seat, or which detail caught your eye. We’ll help narrow down the models and explain which dimensions to take next.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Which measurements should I send?",
+            "answer": "<p>The width and depth of the space are enough to start. Add anything the sofa has to clear, such as a doorway, a window, or a heating vent, and the narrowest point on the way in. A quick sketch or a photo of the room helps too.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I combine more than one change?",
+            "answer": "<p>Yes. A different width, an extra seat, and a wider armrest can all go into one request. We check how the changes work together and show them in a single drawing.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "How can I show you a detail from another sofa?",
+            "answer": "<p>Share the model name or paste a product link into your request. For example, tell us you’d like to start with the Los Angeles and use the angled front of the Phoenix corner cushion. We’ll review how the cushion, frame, and neighboring seats would fit together.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "What if my idea can’t be built the way I describe it?",
+            "answer": "<p>Some ideas run into limits set by the frame, a recliner mechanism, or the proportions of the model. If yours does, we explain why and suggest the closest alternative before any drawing is made.</p>"
           }
         }
       },
       "block_order": [
-        "subheading_nkK9AW",
-        "heading_PGdPCK",
-        "richtext_g78XGV"
+        "card_size",
+        "card_layout",
+        "card_elements",
+        "home_1",
+        "home_2",
+        "home_3",
+        "home_4",
+        "review",
+        "step_1",
+        "step_2",
+        "step_3",
+        "phone",
+        "term_price",
+        "term_timing",
+        "term_approval",
+        "term_returns",
+        "tip_swatches",
+        "tip_delivery",
+        "tip_warranty",
+        "product_page",
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5"
       ],
       "settings": {
-        "full_width": true,
-        "classname": "",
-        "allow_transparent_header": false,
-        "enable_parallax": false,
-        "image_size": "sm",
-        "image": "shopify://shop_images/custom-page-1-desk.jpg",
-        "mobile_image": "shopify://shop_images/custom-page-1-mob2_18956f98-c088-4ec2-a216-968aea3b00c8.jpg",
-        "mobile_text_position": "place-self-center text-center",
-        "desktop_text_position": "sm:place-self-center sm:text-center",
-        "text_color": "#ffffff",
-        "overlay_color": "#000000",
-        "overlay_opacity": 45
-      }
-    },
-    "media_with_text_ezMQkg": {
-      "type": "media-with-text",
-      "blocks": {
-        "image_XX4Fk3": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/Custom-Made-4b-F2.jpg",
-            "media_width": 55,
-            "media_position": "start",
-            "text_position": "place-self-center-start text-start",
-            "icon": "none",
-            "icon_width": 48,
-            "subheading": "Fully custom-made service",
-            "title": "Designed to bring your vision to life.",
-            "place_heading_first": false,
-            "content": "<p>At premium-sofas.com, we believe that your home should reflect your unique style and needs. That’s why we offer a fully custom-made service.</p><p>Whether it’s adjusting the dimensions to fit your space, selecting from a curated palette of colors, or working hand-in-hand with our design team, we make sure every detail suits your lifestyle. Your dream sofa becomes reality — crafted with care, precision, and purpose.</p>",
-            "link_text": "",
-            "link_url": "",
-            "background": "{{ shop.brand.colors.secondary[0].background }}",
-            "background_gradient": "",
-            "text_color": "{{ shop.brand.colors.primary[0].foreground }}",
-            "text_gradient": "",
-            "button_background": "",
-            "button_text_color": ""
-          }
-        },
-        "image_6iDj4G": {
-          "type": "image",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/about-us-image-grid-2_png.webp",
-            "media_width": 55,
-            "media_position": "end",
-            "text_position": "place-self-center-start text-start",
-            "icon": "none",
-            "icon_width": 48,
-            "subheading": "Premium Quality",
-            "title": "About us Heading",
-            "place_heading_first": false,
-            "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>",
-            "link_text": "",
-            "link_url": "",
-            "background": "{{ shop.brand.colors.secondary[0].background }}",
-            "background_gradient": "",
-            "text_color": "{{ shop.brand.colors.primary[0].foreground }}",
-            "text_gradient": "",
-            "button_background": "",
-            "button_text_color": ""
-          }
-        }
-      },
-      "block_order": [
-        "image_XX4Fk3",
-        "image_6iDj4G"
-      ],
-      "custom_css": [
-        "@media only screen and (max-width: 749px) {img {border-radius: 10px; }}"
-      ],
-      "settings": {
-        "css_class": "",
-        "alternate_media_position": false,
-        "spacing": "small",
-        "full_width": false,
-        "mobile_full_width": false,
-        "media_ratio": "",
-        "media_scale": 100
-      }
-    },
-    "press_rFpmDR": {
-      "type": "press",
-      "blocks": {
-        "quote_zJ6ify": {
-          "type": "quote",
-          "settings": {
-            "logo_width": 100,
-            "author": "",
-            "content": "Write some content about what they says about your store. Write some content about what they says about your store.",
-            "show_rating": false,
-            "rating": 4
-          }
-        }
-      },
-      "block_order": [
-        "quote_zJ6ify"
-      ],
-      "disabled": true,
-      "settings": {
-        "full_width": true,
-        "content_size": "medium",
-        "background": "",
-        "background_gradient": "",
-        "text_color": "",
-        "heading_color": "",
-        "heading_gradient": "",
-        "logo_item_background": "",
-        "logo_item_border": ""
-      }
-    },
-    "impact_text_cmUtjG": {
-      "type": "impact-text",
-      "blocks": {
-        "item_qCwH6R": {
-          "type": "item",
-          "settings": {
-            "title": "Step 1",
-            "subheading": "Define your style",
-            "content": "<p>Choose your preferred collection, one or two designs from our website, as well as your desired color and material.</p>",
-            "button_text": "",
-            "button_url": "",
-            "animate_impact_text": false,
-            "animate_impact_text_duration": 2
-          }
-        },
-        "item_RBR94Y": {
-          "type": "item",
-          "settings": {
-            "title": "Step 2",
-            "subheading": "Submit your request",
-            "content": "<p>Send us your request along with the <br/>exact dimensions you’d like for your sofa.</p>",
-            "button_text": "",
-            "button_url": "",
-            "animate_impact_text": false,
-            "animate_impact_text_duration": 2
-          }
-        },
-        "item_ApbcFK": {
-          "type": "item",
-          "settings": {
-            "title": "Step 3",
-            "subheading": "Refine and confirm",
-            "content": "<p>Receive a custom quote from our design team and discuss further options tailored to your needs.</p>",
-            "button_text": "",
-            "button_url": "",
-            "animate_impact_text": false,
-            "animate_impact_text_duration": 2
-          }
-        }
-      },
-      "block_order": [
-        "item_qCwH6R",
-        "item_RBR94Y",
-        "item_ApbcFK"
-      ],
-      "settings": {
-        "full_width": false,
-        "stack_mobile": false,
-        "text_alignment": "start",
-        "impact_text_style": "fill",
-        "text_divider": "line",
-        "impact_text_size_ratio": 1,
-        "background": "rgba(0,0,0,0)",
-        "background_gradient": "",
-        "heading_text_color": "{{ shop.brand.colors.primary[0].foreground }}",
-        "heading_gradient": "",
-        "text_color": "",
-        "button_background": "",
-        "button_text_color": ""
-      }
-    },
-    "contact_EEXkgE": {
-      "type": "contact",
-      "blocks": {
-        "text_aYrGVJ": {
-          "type": "text",
-          "settings": {
-            "title": "Phone Number",
-            "use_long_text": false,
-            "required": false
-          }
-        },
-        "dropdown_QarmW3": {
-          "type": "dropdown",
-          "settings": {
-            "title": "Collection",
-            "values": "Los Angeles, Texas, Chicago, California, Las Vegas, Florida, Phoenix, New York, Houston, New Jersey"
-          }
-        },
-        "text_qQBWR8": {
-          "type": "text",
-          "settings": {
-            "title": "What are the maximum dimensions for your sofa?",
-            "use_long_text": false,
-            "required": false
-          }
-        },
-        "text_pJhTr9": {
-          "type": "text",
-          "disabled": true,
-          "settings": {
-            "title": "Please describe your requirements.",
-            "use_long_text": true,
-            "required": false
-          }
-        }
-      },
-      "block_order": [
-        "text_aYrGVJ",
-        "dropdown_QarmW3",
-        "text_qQBWR8",
-        "text_pJhTr9"
-      ],
-      "settings": {
-        "full_width": true,
-        "subheading": "Contact Us",
-        "title": "Let's customize your sofa!",
-        "content": "<p>Please describe your requirements.</p>",
-        "text_position": "center",
-        "contact_form_size": "large",
-        "background": "",
-        "background_gradient": "",
-        "text_color": "",
-        "heading_color": "",
-        "heading_gradient": "",
-        "contact_background": "#f9f8f5",
-        "contact_text_color": "#000000",
-        "button_background": "",
-        "button_text_color": ""
-      }
-    },
-    "rich_text_xwKrCg": {
-      "type": "rich-text",
-      "blocks": {
-        "richtext_L4adGK": {
-          "type": "richtext",
-          "settings": {
-            "css_class": "",
-            "content": "<h1>Handbuilt by masters of their craft.</h1>"
-          }
-        },
-        "divider_Ddb7wG": {
-          "type": "divider",
-          "settings": {}
-        },
-        "richtext_ia4Lkt": {
-          "type": "richtext",
-          "settings": {
-            "css_class": "",
-            "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store. Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store. Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store. Use this text to share information about your brand with your customers. </p>"
-          }
-        }
-      },
-      "block_order": [
-        "richtext_L4adGK",
-        "divider_Ddb7wG",
-        "richtext_ia4Lkt"
-      ],
-      "disabled": true,
-      "settings": {
-        "css_class": "",
-        "full_width": true,
-        "content_width": "small",
-        "text_position": "start",
-        "background": "{{ shop.brand.colors.secondary[1].background }}",
-        "background_gradient": "",
-        "text_color": "",
-        "enable_side_space": false
-      }
-    },
-    "multiple_images_with_text_FYGAqL": {
-      "type": "multiple-images-with-text",
-      "blocks": {
-        "item_giY8xM": {
-          "type": "item",
-          "settings": {
-            "image": "shopify://shop_images/pyllow-sofa-feature-statement-design-1000x10004aNknntm3Gn6M.png",
-            "image_rotation_degrees": -2,
-            "subheading": "Materials",
-            "title": "The finest materials",
-            "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>",
-            "button_url": "",
-            "button_text": "",
-            "text_position_mobile": "center",
-            "enable_side_space": false
-          }
-        },
-        "item_eXaxA4": {
-          "type": "item",
-          "settings": {
-            "image": "shopify://shop_images/ChatGPT_Image_Jun_11_2025_11_44_18_AM.png",
-            "image_rotation_degrees": -2,
-            "subheading": "Quality",
-            "title": "The finest fabrics",
-            "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>",
-            "button_url": "",
-            "button_text": "",
-            "text_position_mobile": "center",
-            "enable_side_space": false
-          }
-        },
-        "item_jy89pc": {
-          "type": "item",
-          "settings": {
-            "image": "shopify://shop_images/sofa-feature-leather-1000x1000E6hof13VRP9qI.png",
-            "image_rotation_degrees": -2,
-            "subheading": "Craftsmanship",
-            "title": "The finest fabrics",
-            "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>",
-            "button_url": "",
-            "button_text": "",
-            "text_position_mobile": "center",
-            "enable_side_space": false
-          }
-        }
-      },
-      "block_order": [
-        "item_giY8xM",
-        "item_eXaxA4",
-        "item_jy89pc"
-      ],
-      "disabled": true,
-      "settings": {
-        "css_class": "",
-        "full_width": true,
-        "images_layout": "collage",
-        "text_position": "multiple-images-with-text-right-text",
-        "collage_images_alignment": "shifted",
-        "background": "",
-        "background_gradient": "",
-        "text_color": "",
-        "button_background": "",
-        "button_text_color": ""
-      }
-    },
-    "image_with_text_overlay_3mtzFx": {
-      "type": "image-with-text-overlay",
-      "blocks": {
-        "subheading_zN3fwb": {
-          "type": "subheading",
-          "settings": {
-            "text": "Sustainability"
-          }
-        },
-        "heading_dMRjBH": {
-          "type": "heading",
-          "settings": {
-            "text": "Image with text overlay",
-            "heading_tag": "h1"
-          }
-        },
-        "richtext_may34K": {
-          "type": "richtext",
-          "settings": {
-            "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "subheading_zN3fwb",
-        "heading_dMRjBH",
-        "richtext_may34K"
-      ],
-      "disabled": true,
-      "settings": {
-        "full_width": false,
-        "classname": "",
-        "allow_transparent_header": false,
-        "enable_parallax": false,
-        "image_size": "sm",
-        "image": "shopify://shop_images/about-us-media-section_png_014788b2-77f5-4712-9b7f-c19485272541.webp",
-        "mobile_text_position": "place-self-center text-center",
-        "desktop_text_position": "sm:place-self-center sm:text-center",
-        "text_color": "#ffffff",
-        "overlay_color": "#28331f",
-        "overlay_opacity": 60
-      }
-    },
-    "text_with_icons_zLbfKj": {
-      "type": "text-with-icons",
-      "blocks": {
-        "item_VMnk3T": {
-          "type": "item",
-          "settings": {
-            "icon": "picto-coupon",
-            "mobile_icon_width": 24,
-            "icon_width": 24,
-            "icon_background_type": "none",
-            "icon_background": "",
-            "icon_color": "",
-            "title": "Free shipping",
-            "content": "<p>Free worldwide shipping and returns - customs and duties taxes included</p>"
-          }
-        },
-        "item_i3ATMU": {
-          "type": "item",
-          "settings": {
-            "icon": "picto-coupon",
-            "mobile_icon_width": 24,
-            "icon_width": 24,
-            "icon_background_type": "none",
-            "icon_background": "",
-            "icon_color": "",
-            "title": "Customer service",
-            "content": "<p>We are available from monday to friday to answer your questions.</p>"
-          }
-        },
-        "item_P6NaYJ": {
-          "type": "item",
-          "settings": {
-            "icon": "picto-coupon",
-            "mobile_icon_width": 24,
-            "icon_width": 24,
-            "icon_background_type": "none",
-            "icon_background": "",
-            "icon_color": "",
-            "title": "Secure payment",
-            "content": "<p>Your payment information is processed securely.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "item_VMnk3T",
-        "item_i3ATMU",
-        "item_P6NaYJ"
-      ],
-      "disabled": true,
-      "custom_css": [
-        "@media screen and (min-width: 1000px) {.text-with-icons__item {display: flex; } .section-full.bg-custom {padding-top: 10px !important; padding-bottom: 0px !important; margin-top: 0px !important; padding-bottom: 10px !important; }}",
-        "@media screen and (max-width: 999px) {.text-with-icons__item {gap: 5px; } .section-full.bg-custom {padding-top: 10px !important; padding-bottom: 0px !important; margin-top: 0px !important; padding-bottom: 10px !important; }}",
-        ".section-full.bg-custom {padding-top: 20px;}"
-      ],
-      "settings": {
-        "full_width": true,
-        "stack_on_mobile": false,
-        "title": "",
-        "heading_tag": "h5",
-        "text_alignment": "center",
-        "icon_spacing": "small",
-        "background": "{{ shop.brand.colors.secondary[1].background }}",
-        "background_gradient": "",
-        "text_color": "",
-        "mobile_autoplay": false
-      }
-    },
-    "multi_column_C87HyN": {
-      "type": "multi-column",
-      "blocks": {
-        "item_DAe74Y": {
-          "type": "item",
-          "settings": {
-            "image_dynamic": "",
-            "column_size": "3",
-            "title": "Brand value",
-            "title_dynamic": "",
-            "heading_tag": "h4",
-            "content": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
-            "content_dynamic": "",
-            "link_url": "",
-            "link_url_dynamic": "",
-            "link_text": "",
-            "link_style": "link",
-            "whole_block_link": false,
-            "btn_background": "",
-            "btn_text_color": ""
-          }
-        },
-        "item_Jb3Af3": {
-          "type": "item",
-          "settings": {
-            "image_dynamic": "",
-            "column_size": "3",
-            "title": "Brand value",
-            "title_dynamic": "",
-            "heading_tag": "h4",
-            "content": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
-            "content_dynamic": "",
-            "link_url": "",
-            "link_url_dynamic": "",
-            "link_text": "",
-            "link_style": "link",
-            "whole_block_link": false,
-            "btn_background": "",
-            "btn_text_color": ""
-          }
-        },
-        "item_F4pJEF": {
-          "type": "item",
-          "settings": {
-            "image_dynamic": "",
-            "column_size": "3",
-            "title": "Brand value",
-            "title_dynamic": "",
-            "heading_tag": "h4",
-            "content": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
-            "content_dynamic": "",
-            "link_url": "",
-            "link_url_dynamic": "",
-            "link_text": "",
-            "link_style": "link",
-            "whole_block_link": false,
-            "btn_background": "",
-            "btn_text_color": ""
-          }
-        }
-      },
-      "block_order": [
-        "item_DAe74Y",
-        "item_Jb3Af3",
-        "item_F4pJEF"
-      ],
-      "disabled": true,
-      "settings": {
-        "css_class": "",
-        "full_width": true,
-        "enable_slides_autoplay": false,
-        "stack_on_mobile": false,
-        "sliding_on_desktop": false,
-        "gap": "medium",
-        "text_alignment": "start",
-        "subheading": "",
-        "title": "",
-        "content": "",
-        "background": "rgba(0,0,0,0)",
-        "background_gradient": "",
-        "text_color": "",
-        "desktop_slides_per_view": ""
-      }
-    },
-    "media_with_text_yyA6a8": {
-      "type": "media-with-text",
-      "blocks": {
-        "image_Qa36iW": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/vetsak-beanbag-cozy-chilling_jpg.webp",
-            "media_width": 55,
-            "media_position": "start",
-            "text_position": "place-self-center-start text-start",
-            "icon": "none",
-            "icon_width": 48,
-            "subheading": "Premium Quality",
-            "title": "About us Heading",
-            "place_heading_first": false,
-            "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>",
-            "link_text": "",
-            "link_url": "",
-            "background": "{{ shop.brand.colors.secondary[0].background }}",
-            "background_gradient": "",
-            "text_color": "{{ shop.brand.colors.primary[0].foreground }}",
-            "text_gradient": "",
-            "button_background": "",
-            "button_text_color": ""
-          }
-        },
-        "image_ciiANt": {
-          "type": "image",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/about-us-image-grid-2_png.webp",
-            "media_width": 55,
-            "media_position": "end",
-            "text_position": "place-self-center-start text-start",
-            "icon": "none",
-            "icon_width": 48,
-            "subheading": "Premium Quality",
-            "title": "About us Heading",
-            "place_heading_first": false,
-            "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>",
-            "link_text": "",
-            "link_url": "",
-            "background": "{{ shop.brand.colors.secondary[0].background }}",
-            "background_gradient": "",
-            "text_color": "{{ shop.brand.colors.primary[0].foreground }}",
-            "text_gradient": "",
-            "button_background": "",
-            "button_text_color": ""
-          }
-        }
-      },
-      "block_order": [
-        "image_Qa36iW",
-        "image_ciiANt"
-      ],
-      "disabled": true,
-      "settings": {
-        "css_class": "",
-        "alternate_media_position": false,
-        "spacing": "small",
-        "full_width": false,
-        "mobile_full_width": false,
-        "media_ratio": "",
-        "media_scale": 100
-      }
-    },
-    "collection_list_77EULq": {
-      "type": "collection-list",
-      "blocks": {
-        "collection_gLmX3V": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "image": "shopify://shop_images/Custom-LA-19.jpg",
-            "subheading": "Collection",
-            "title": "Los Angeles",
-            "cta_text": "",
-            "url": "shopify://collections/los-angeles-sofa-collection-bullhoff",
-            "heading_tag": "h4",
-            "text_position": "place-self-end-start text-start",
-            "text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 8
-          }
-        },
-        "collection_TYVEm3": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "image": "shopify://shop_images/Special-Custom-CA-1.jpg",
-            "subheading": "Collection",
-            "title": "California",
-            "cta_text": "",
-            "url": "shopify://collections/california-sofa-collection-bullhoff",
-            "heading_tag": "h4",
-            "text_position": "place-self-end-start text-start",
-            "text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 0
-          }
-        },
-        "collection_NcUFzV": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "image": "shopify://shop_images/Custom-LA-36.jpg",
-            "subheading": "Collection",
-            "title": "Los Angeles",
-            "cta_text": "",
-            "url": "shopify://collections/los-angeles-sofa-collection-bullhoff",
-            "heading_tag": "h4",
-            "text_position": "place-self-end-start text-start",
-            "text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 8
-          }
-        },
-        "collection_aJAVcN": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "image": "shopify://shop_images/Custom-LA-8.jpg",
-            "subheading": "Collection",
-            "title": "Los Angeles",
-            "cta_text": "",
-            "url": "shopify://products/leather-sectional-sofa-los-angeles",
-            "heading_tag": "h4",
-            "text_position": "place-self-end-start text-start",
-            "text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 8
-          }
-        },
-        "collection_Q4bRRW": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "image": "shopify://shop_images/Custom-LV-33.jpg",
-            "subheading": "Collection",
-            "title": "Las Vegas",
-            "cta_text": "",
-            "url": "shopify://collections/las-vegas-sofa-collection-bullhoff",
-            "heading_tag": "h4",
-            "text_position": "place-self-end-start text-start",
-            "text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 30
-          }
-        },
-        "collection_xAweLn": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "image": "shopify://shop_images/Custom-LA-9.jpg",
-            "subheading": "Collection",
-            "title": "Los Angeles",
-            "cta_text": "",
-            "url": "shopify://collections/los-angeles-sofa-collection-bullhoff",
-            "heading_tag": "h4",
-            "text_position": "place-self-end-start text-start",
-            "text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 8
-          }
-        },
-        "collection_qmWt3j": {
-          "type": "collection",
-          "disabled": true,
-          "settings": {
-            "collection": "",
-            "image": "shopify://shop_images/image-01_1a809c4a-eb50-47a2-a15f-c41d05537e32_png.webp",
-            "subheading": "",
-            "title": "Name",
-            "cta_text": "",
-            "url": "",
-            "heading_tag": "h4",
-            "text_position": "place-self-end-start text-start",
-            "text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 8
-          }
-        },
-        "collection_aQqfqN": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "image": "shopify://shop_images/Custom-LA-35.jpg",
-            "subheading": "Collection",
-            "title": "Los Angeles",
-            "cta_text": "",
-            "url": "shopify://collections/los-angeles-sofa-collection-bullhoff",
-            "heading_tag": "h4",
-            "text_position": "place-self-end-start text-start",
-            "text_color": "#ffffff",
-            "overlay_color": "#000000",
-            "overlay_opacity": 30
-          }
-        }
-      },
-      "block_order": [
-        "collection_gLmX3V",
-        "collection_TYVEm3",
-        "collection_NcUFzV",
-        "collection_aJAVcN",
-        "collection_Q4bRRW",
-        "collection_xAweLn",
-        "collection_qmWt3j",
-        "collection_aQqfqN"
-      ],
-      "settings": {
-        "css_class": "",
-        "styled_slider": false,
-        "full_width": true,
-        "stack_collections": false,
-        "collections_per_row_mobile": "1",
-        "collections_per_row": 4,
-        "show_progress_bar": true,
-        "subheading": "",
-        "title": "Custom Made. Customer Loved.",
-        "content": "<p>Take a look at our sofa gallery – every piece you see was custom-built to fit our customers’ homes, styles, and needs. <strong>Your sofa. Your dimensions. Your choice.</strong></p>",
-        "content_mobile": "",
-        "link_url": "",
-        "link_text": "",
-        "background": "#f9f8f5",
-        "background_gradient": "",
-        "text_color": "",
-        "heading_color": "",
-        "heading_gradient": "",
-        "media_ratio": ""
-      }
-    },
-    "timeline_AJAhiX": {
-      "type": "timeline",
-      "blocks": {
-        "slide_ewWP8k": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/about-us-media-section_png_014788b2-77f5-4712-9b7f-c19485272541.webp",
-            "navigation_label": "1953",
-            "subheading": "Subheading",
-            "title": "Write some content about what they says about your store.",
-            "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
-          }
-        },
-        "slide_fj6Jrh": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/about-us-media-section_png_014788b2-77f5-4712-9b7f-c19485272541.webp",
-            "navigation_label": "1953",
-            "subheading": "Subheading",
-            "title": "Write some content about what they says about your store.",
-            "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
-          }
-        },
-        "slide_8hN7Jd": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/about-us-media-section_png_014788b2-77f5-4712-9b7f-c19485272541.webp",
-            "navigation_label": "1953",
-            "subheading": "Subheading",
-            "title": "Write some content about what they says about your store.",
-            "content": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "slide_ewWP8k",
-        "slide_fj6Jrh",
-        "slide_8hN7Jd"
-      ],
-      "disabled": true,
-      "settings": {
-        "full_width": true,
-        "background": "",
-        "background_gradient": "",
-        "text_color": ""
-      }
-    },
-    "image_with_text_overlay_pMghYh": {
-      "type": "image-with-text-overlay",
-      "blocks": {
-        "subheading_LijXTY": {
-          "type": "subheading",
-          "settings": {
-            "text": "Subheading"
-          }
-        },
-        "heading_LknVAT": {
-          "type": "heading",
-          "settings": {
-            "text": "From Dellaware to the world",
-            "heading_tag": "h2"
-          }
-        },
-        "richtext_zAycTE": {
-          "type": "richtext",
-          "settings": {
-            "content": "<p>Shop Info<br/>Shop Info <br/>Address <br/>Store Location</p>"
-          }
-        }
-      },
-      "block_order": [
-        "subheading_LijXTY",
-        "heading_LknVAT",
-        "richtext_zAycTE"
-      ],
-      "disabled": true,
-      "settings": {
-        "full_width": true,
-        "classname": "",
-        "allow_transparent_header": false,
-        "enable_parallax": false,
-        "image_size": "lg",
-        "image": "shopify://shop_images/grid-content-footer-12_png_f0002094-16cc-4868-a216-d8040e6df16f.webp",
-        "mobile_text_position": "place-self-start text-start",
-        "desktop_text_position": "sm:place-self-start sm:text-start",
-        "text_color": "#ffffff",
-        "overlay_color": "#000000",
-        "overlay_opacity": 30
+        "hero_eyebrow": "BULLHOFF Custom-Made Service",
+        "hero_title_1": "The sofa you love.",
+        "hero_title_2": "Made to fit.",
+        "hero_text": "Love a BULLHOFF design but need a different size, an extra seat, or a wider armrest? Tell us what you’d change. Our design team will work through the details with you.",
+        "hero_button": "Start my request",
+        "hero_link": "See what can change",
+        "hero_image": "shopify://shop_images/ps-custom-made-hero.jpg",
+        "hero_image_alt": "Ivory Los Angeles U-Chaise sectional in a sunlit living room",
+        "hero_tag": "Los Angeles U-Chaise",
+        "promise_1": "A drawing with every dimension",
+        "promise_2": "A written quote",
+        "promise_3": "A reply within 1 business day",
+        "cards_eyebrow": "Made to measure",
+        "cards_heading": "What would you like to change?",
+        "cards_text": "Start with the detail that matters to you. We’ll work through the rest together.",
+        "homes_eyebrow": "Customer homes",
+        "homes_heading": "Made to fit. Moved in.",
+        "homes_text": "Custom BULLHOFF sofas, photographed in the homes they were made for.",
+        "request_eyebrow": "Your request",
+        "request_heading": "Tell us what to change.",
+        "request_text": "A sentence and a rough measurement are enough to start.",
+        "steps_heading": "How it works",
+        "terms_link": "See timing, approval & order terms",
+        "form_heading": "Start your request",
+        "form_text": "You’re asking for a proposal. You decide whether to order after you see it.",
+        "models": "Los Angeles\nTexas\nChicago\nCalifornia\nLas Vegas\nFlorida\nPhoenix\nNew York",
+        "submit_label": "Request my drawing and price",
+        "assure_1": "Reply within 1 business day",
+        "assure_2": "No obligation",
+        "success_heading": "Thank you.",
+        "success_text": "Your request is with our design team. You’ll hear from us within 1 business day.",
+        "terms_eyebrow": "Your custom proposal",
+        "terms_title_1": "What to expect",
+        "terms_title_2": "before you order.",
+        "terms_text": "Take time to review your proposal. Here’s what to expect if you decide to go ahead.",
+        "faq_eyebrow": "Good to know",
+        "faq_heading": "Planning questions.",
+        "faq_button": "Start my request"
       }
     }
   },
   "order": [
-    "main",
-    "image_with_text_overlay_J9ew4c",
-    "media_with_text_ezMQkg",
-    "press_rFpmDR",
-    "impact_text_cmUtjG",
-    "contact_EEXkgE",
-    "rich_text_xwKrCg",
-    "multiple_images_with_text_FYGAqL",
-    "image_with_text_overlay_3mtzFx",
-    "text_with_icons_zLbfKj",
-    "multi_column_C87HyN",
-    "media_with_text_yyA6a8",
-    "collection_list_77EULq",
-    "timeline_AJAhiX",
-    "image_with_text_overlay_pMghYh"
+    "main"
   ]
 }
