@@ -48,7 +48,12 @@
     endif
   endif
 -%}
+{%- comment -%} The theme loads its text font only in 300 and 600; the page also uses 700. {%- endcomment -%}
+{%- assign psdr_bold = settings.text_font | font_modify: 'weight', '700' -%}
 <style>
+{%- if psdr_bold -%}
+  {{ psdr_bold | font_face: font_display: 'swap' }}
+{%- endif %}
 /* PS Delivery & Returns. Every rule is limited to this section (class prefix psdr). */
 .psdr {
   --ink: #272727;
