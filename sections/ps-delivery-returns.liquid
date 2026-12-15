@@ -3,7 +3,7 @@
   Version V9, December 2026.
   This one file holds the markup, the styles, the small script and the settings.
   All texts, links and image file names are set in templates/page.delivery-returns.json or in the theme editor.
-  The images are read from Content > Files by their file name.
+  The images are chosen with the image pickers; if a picker is empty, the file name field is looked up in Content > Files.
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
@@ -18,24 +18,32 @@
         assign tl_block = block
     endcase
   endfor
-  if s.hero_image != blank
+  if s.hero_photo != blank
+    assign hero_img = s.hero_photo
+  elsif s.hero_image != blank
     assign hero_img = images[s.hero_image]
   endif
   if dl_block
     assign d = dl_block.settings
-    if d.image != blank
+    if d.photo != blank
+      assign dl_img = d.photo
+    elsif d.image != blank
       assign dl_img = images[d.image]
     endif
   endif
   if rt_block
     assign r = rt_block.settings
-    if r.image != blank
+    if r.photo != blank
+      assign rt_img = r.photo
+    elsif r.image != blank
       assign rt_img = images[r.image]
     endif
   endif
   if tl_block
     assign t = tl_block.settings
-    if t.image != blank
+    if t.photo != blank
+      assign tl_img = t.photo
+    elsif t.image != blank
       assign tl_img = images[t.image]
     endif
   endif
@@ -772,11 +780,17 @@
       "default": "White Glove delivery is included. We set up your sofa in your room and take the boxes with us. On eligible orders, your 100 days to try it at home start the day it arrives."
     },
     {
+      "type": "image_picker",
+      "id": "hero_photo",
+      "label": "Bild",
+      "info": "Aus Inhalte > Dateien wählen. Ist hier kein Bild gewählt, gilt der Dateiname darunter."
+    },
+    {
       "type": "text",
       "id": "hero_image",
-      "label": "Bild: Dateiname unter Inhalte > Dateien",
+      "label": "Bild (Ersatz): Dateiname unter Inhalte > Dateien",
       "default": "ps-delivery-returns-hero.jpg",
-      "info": "Genau so, wie die Datei in Shopify unter Inhalte > Dateien heißt."
+      "info": "Nur nötig, wenn oben kein Bild gewählt ist. Genau so, wie die Datei in Shopify unter Inhalte > Dateien heißt."
     },
     {
       "type": "text",
@@ -941,9 +955,15 @@
           "default": "A two-person team handles the heavy lifting. Here’s what’s included in your sofa price."
         },
         {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Bild",
+          "info": "Aus Inhalte > Dateien wählen. Ist hier kein Bild gewählt, gilt der Dateiname darunter."
+        },
+        {
           "type": "text",
           "id": "image",
-          "label": "Bild: Dateiname unter Inhalte > Dateien",
+          "label": "Bild (Ersatz): Dateiname unter Inhalte > Dateien",
           "default": "ps-delivery-returns-white-glove.jpg"
         },
         {
@@ -1097,9 +1117,15 @@
           "default": "Your trial starts on delivery day. Settle into your usual spot and see the upholstery in your own light. If your eligible sofa doesn’t feel right, we’ll pick it up for free."
         },
         {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Bild",
+          "info": "Aus Inhalte > Dateien wählen. Ist hier kein Bild gewählt, gilt der Dateiname darunter."
+        },
+        {
           "type": "text",
           "id": "image",
-          "label": "Bild: Dateiname unter Inhalte > Dateien",
+          "label": "Bild (Ersatz): Dateiname unter Inhalte > Dateien",
           "default": "ps-delivery-returns-home-trial.jpg"
         },
         {
@@ -1219,9 +1245,15 @@
           "default": "That’s typical for a made-to-order sofa, from your order to delivery day. Check the product page for the estimate for your configuration."
         },
         {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Bild",
+          "info": "Aus Inhalte > Dateien wählen. Ist hier kein Bild gewählt, gilt der Dateiname darunter."
+        },
+        {
           "type": "text",
           "id": "image",
-          "label": "Bild: Dateiname unter Inhalte > Dateien",
+          "label": "Bild (Ersatz): Dateiname unter Inhalte > Dateien",
           "default": "ps-delivery-returns-workshop.jpg",
           "info": "Nur am Desktop zu sehen."
         },
