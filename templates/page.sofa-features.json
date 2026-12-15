@@ -184,8 +184,6 @@
         "las_vegas"
       ],
       "settings": {
-        "video_recline": "shopify://files/videos/ps-features-recline.mp4",
-        "video_sleeper": "shopify://files/videos/ps-features-sleeper.mp4",
         "img_hero": "shopify://shop_images/ps-features-hero.webp",
         "img_charging_card": "shopify://shop_images/ps-features-arm-charging.webp",
         "img_cupholders": "shopify://shop_images/ps-features-arm-cupholders.webp",
