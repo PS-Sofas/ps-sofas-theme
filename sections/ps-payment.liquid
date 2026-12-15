@@ -1,0 +1,822 @@
+{%- comment -%}
+  Premium Sofas · Payment & Financing · V12 (December 2026)
+  Section for templates/page.bezahlung.json. All copy lives in the section settings and blocks.
+  The questions, the contact band and the links to more pages are a section of their own: ps-page-end.
+  "How each way works": the amounts are calculated from the price of the example product. The full
+  amount and the halves use the shop's money format; the monthly amounts are written out with cents
+  here, because the shop's format shows whole dollars only.
+  Affirm: the "See if you qualify" button (and, with the live line switched on, the price line) is
+  filled and bound by Affirm's own script (app embed). Without that script both stay hidden and the
+  page reads complete.
+  Pictures: pick them in the theme editor, or upload the files from the package to
+  Content > Files and keep their names (ps-payment-*.jpg).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign url_cancel = s.c1_link | default: shop.subscription_policy.url | default: '/policies/subscription-policy'
+  assign url_refund = s.c2_link | default: shop.refund_policy.url | default: '/policies/refund-policy'
+
+  assign eg = s.eg_product
+  assign eg_img = s.eg_image | default: eg.featured_image
+  assign eg_name = s.eg_name | default: eg.title
+  assign eg_url = eg.url
+  if eg != blank
+    assign eg_cents = eg.price_min
+  else
+    assign eg_cents = s.eg_amount | times: 100 | round
+  endif
+  assign has_eg = false
+  if eg_cents > 0
+    assign has_eg = true
+  endif
+  assign eg_full = eg_cents | money_without_trailing_zeros
+  assign eg_half = eg_cents | divided_by: 2.0 | round | money_without_trailing_zeros
+  assign half_len = eg_half | strip_html | strip | size
+  assign cur = cart.currency.symbol | default: '$'
+  assign term_list = s.m_terms | split: ','
+  assign m_count = 0
+  assign m_long = false
+-%}
+{%- capture m_cells -%}
+  {%- for term in term_list -%}
+    {%- assign months = term | strip | times: 1.0 -%}
+    {%- if months > 0 and m_count < 3 -%}
+      {%- assign m_count = m_count | plus: 1 -%}
+      {%- assign per_cents = eg_cents | divided_by: months | round | floor -%}
+      {%- assign per_dollars = per_cents | divided_by: 100 -%}
+      {%- assign per_rest = per_cents | modulo: 100 -%}
+      {%- assign per_thousands = per_dollars | divided_by: 1000 -%}
+      {%- assign per_units = per_dollars | modulo: 1000 -%}
+      {%- capture per_month -%}
+        {{- cur -}}
+        {%- if per_thousands > 0 -%}{{ per_thousands }},{{ per_units | prepend: '00' | slice: -3, 3 }}{%- else -%}{{ per_units }}{%- endif -%}
+        {%- if per_rest > 0 -%}.{{ per_rest | prepend: '0' | slice: -2, 2 }}{%- endif -%}
+      {%- endcapture -%}
+      {%- assign per_len = per_month | size -%}
+      {%- if per_len > 7 -%}{%- assign m_long = true -%}{%- endif -%}
+      <div><dt>{{ term | strip | escape }} {{ s.m_unit | escape }}</dt><dd>{{ per_month }}</dd></div>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- capture icon_down -%}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>{%- endcapture -%}
+{%- capture qualify -%}
+  {%- if s.m_btn != blank -%}<div class="psp-qualify"><button type="button" class="psp-btn affirm-product-modal" data-page-type="landing" data-amount="{{ eg_cents }}">{{ s.m_btn | escape }}</button></div>{%- endif -%}
+{%- endcapture -%}
+<style>{% raw %}.psp,.psp *,.psp *::before,.psp *::after{box-sizing:border-box}.psp{--psp-ink:rgb(var(--text-color,39 39 39));--psp-bg:rgb(var(--background,255 255 255));--psp-soft:#4c4845;--psp-line:#e4e2de;--psp-line-strong:#bdb8af;--psp-surface:#f9f9f9;--psp-sand:#f4f0ea;--psp-taupe:#8f8472;--psp-gold:#ac894c;--psp-gold-deep:#7c5f28;--psp-cream:#f5edd0;--psp-r:var(--rounded,.75rem);--psp-r-sm:var(--rounded-sm,.375rem);--psp-r-btn:var(--rounded-button,.375rem);--psp-gutter:var(--container-gutter,20px);background:var(--psp-bg);color:var(--psp-ink);font-family:var(--text-font-family,Nunito,sans-serif);font-style:normal;font-weight:var(--text-font-weight,300);font-size:16px;line-height:1.6;letter-spacing:normal;text-align:left;text-transform:none}@media (min-width:700px){.psp{--psp-gutter:var(--container-gutter,32px);font-size:17px}}@media (min-width:1000px){.psp{--psp-gutter:var(--container-gutter,48px)}}@media (prefers-reduced-motion:no-preference){html:has(.psp){scroll-behavior:smooth}}@media (prefers-reduced-motion:reduce){.psp *,.psp *::before,.psp *::after{transition:none !important}}.psp :where(h1,h2,h3,p,ul,ol,dl,dt,dd,figure){margin:0;padding:0}.psp :where(ul,ol){list-style:none}.psp-wrap{max-width:calc(1344px + 2*var(--psp-gutter));margin-inline:auto;padding-inline:var(--psp-gutter)}.psp h1,.psp h2,.psp h3{font-family:var(--heading-font-family,Nunito,sans-serif);font-style:normal;font-weight:var(--heading-font-weight,600);line-height:1.12;letter-spacing:normal;text-transform:none;color:inherit;text-wrap:balance}.psp h1{font-size:36px}.psp h2{font-size:28px}.psp h3{font-size:21px;line-height:1.2}@media (min-width:700px){.psp h1{font-size:48px}.psp h2{font-size:36px}.psp h3{font-size:24px}}@media (min-width:1100px){.psp h1{font-size:60px}.psp h2{font-size:44px}}.psp :where(a){color:inherit;text-decoration:none}.psp :where(b,strong){font-weight:600}.psp :where(img){max-width:100%;height:auto;border:0}.psp-link,.psp-rich a{font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.psp :focus-visible{outline:2px solid var(--psp-gold-deep);outline-offset:3px;border-radius:2px}.psp-sec{padding-block:48px}@media (min-width:700px){.psp-sec{padding-block:72px}}@media (min-width:1100px){.psp-sec{padding-block:88px}}.psp-sub{margin-top:12px;max-width:58ch;font-size:17px;line-height:1.5}@media (min-width:1100px){.psp-sub{font-size:21px;margin-top:18px}}.psp-num{color:var(--psp-gold);font-weight:600;font-variant-numeric:lining-nums}.psp-small{font-size:15px;line-height:1.5;color:var(--psp-soft)}.psp .psp-btn{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;background:rgb(var(--button-background-primary,39 39 39));color:rgb(var(--button-text-primary,255 255 255));border:1px solid rgb(var(--button-background-primary,39 39 39));border-radius:var(--psp-r-btn);font-family:inherit;font-weight:500;font-size:14px;line-height:1.3;letter-spacing:normal;text-transform:uppercase;text-align:center;text-decoration:none;cursor:pointer}.psp-hero{padding-block:22px 0}.psp-hero__grid{display:grid;gap:26px}.psp-eyebrow{font-weight:600;font-size:15px}.psp-hero h1{margin-top:8px}.psp-lead{margin-top:12px;font-size:17px;line-height:1.5;max-width:36ch}.psp-ways{margin-top:22px;border-bottom:1px solid var(--psp-line-strong)}.psp-way{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px;align-items:baseline;padding:14px 0;border-top:1px solid var(--psp-line-strong)}.psp-way .psp-num{font-size:19px;line-height:1.3;min-width:12px}.psp-way strong{display:block;font-weight:600;font-size:19px;line-height:1.3}.psp-way__line{display:block;font-size:16px;line-height:1.45;color:var(--psp-soft)}.psp-way__go{align-self:center;width:34px;height:34px;border:1px solid var(--psp-line-strong);border-radius:50%;display:grid;place-items:center}.psp-way__go svg{width:16px;height:16px;fill:none;stroke:var(--psp-ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block}.psp-way:hover .psp-way__go{background:var(--psp-sand)}.psp-hero__photo{border-radius:var(--psp-r);overflow:hidden;background:var(--psp-sand)}.psp-hero__photo img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}@media (min-width:1000px){.psp-hero{padding-block:64px 0}.psp-hero__grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);column-gap:72px;align-items:center}.psp-hero h1{margin-top:14px}.psp-lead{font-size:21px;margin-top:20px}.psp-ways{margin-top:36px}.psp-way{padding:20px 0;column-gap:14px}.psp-way .psp-num{font-size:22px;min-width:14px}.psp-way strong{font-size:22px}.psp-way__line{font-size:17px}.psp-way__go{width:40px;height:40px}.psp-hero__photo img{aspect-ratio:4/3}}@media (max-width:349px){.psp-way{grid-template-columns:auto minmax(0,1fr)}.psp-way__go{display:none}}.psp-when{background:var(--psp-sand)}.psp-steps{margin-top:24px;max-width:680px}.psp-step{position:relative;padding:0 0 32px 38px}.psp-step:last-child{padding-bottom:0}.psp-step::before{content:"";position:absolute;left:0;top:3px;width:14px;height:14px;border-radius:50%;border:2px solid var(--psp-gold-deep);background:var(--psp-sand);z-index:1}.psp-step--pay::before{background:var(--psp-gold-deep)}.psp-step::after{content:"";position:absolute;left:6px;top:17px;bottom:-3px;width:2px;background:#cbb893}.psp-step:last-child::after{display:none}.psp-step__when{font-weight:600;font-size:15px;line-height:1.3;color:var(--psp-gold-deep)}.psp .psp-step h3{font-size:23px;line-height:1.2;margin-top:3px}.psp-step__text{margin-top:8px;font-size:16.5px;line-height:1.5;clear:right;max-width:60ch;text-wrap:pretty}.psp-step__img{float:right;width:88px;aspect-ratio:3/2;object-fit:cover;border-radius:var(--psp-r-sm);margin:2px 0 10px 14px;display:block;background:#e9e3da}.psp-due{clear:right;margin-top:14px}.psp-due>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--psp-line-strong)}.psp-due dt{display:flex;align-items:baseline;gap:10px;font-size:17px;line-height:26px}.psp-due dt .psp-num{font-size:17px;min-width:11px}.psp-due dd{font-weight:600;font-size:21px;line-height:26px;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}.psp-due dd.psp-due__words{font-size:17px}.psp-step__note{border-top:1px solid var(--psp-line-strong);padding-top:11px;font-size:15px;line-height:1.5;color:var(--psp-soft)}@media (max-width:349px){.psp-due dt,.psp-due dt .psp-num,.psp-due dd.psp-due__words{font-size:16px}.psp-step__img{width:76px}}@media (min-width:700px){.psp-step__text{clear:none;display:flow-root}}@media (min-width:1000px){.psp-steps{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:64px;margin-top:44px;max-width:none}.psp-step:first-child{grid-column:1;grid-row:1 / span 3;align-self:start;background:#fff;border-radius:var(--psp-r);padding:28px 28px 26px}.psp-step:first-child::before,.psp-step:first-child::after{display:none}.psp-step:not(:first-child){grid-column:2;padding:8px 0 28px 40px}.psp-step:not(:first-child)::before{top:11px}.psp-step:not(:first-child)::after{top:25px;bottom:-11px}.psp-step:last-child{padding-bottom:8px}.psp .psp-step h3{font-size:26px}.psp-step__text{font-size:17px;max-width:52ch}.psp-step__img{width:110px;margin:0 0 0 20px}.psp-step:first-child .psp-step__img{width:96px;margin-bottom:18px}.psp-due{margin-top:20px}.psp-due>div{padding:13px 0}.psp-due dt,.psp-due dd{line-height:30px}.psp-due dd{font-size:22px}.psp-step__note{padding-top:13px}}@media (min-width:1200px){.psp-steps{column-gap:80px}.psp-step:first-child{padding:36px 36px 32px}.psp .psp-step h3{font-size:28px}.psp-step__img{width:134px;margin-left:24px}.psp-step:first-child .psp-step__img{width:150px;margin-bottom:20px}.psp-due>div{padding:14px 0}.psp-due dt,.psp-due dt .psp-num,.psp-due dd.psp-due__words{font-size:18px}.psp-due dd{font-size:24px}.psp-step__note{padding-top:14px}}.psp-pay{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:22px}.psp-paycard{background:var(--psp-surface);border-radius:var(--psp-r);padding:17px 17px 16px;display:flex;flex-direction:column;gap:9px;min-width:0}.psp-paycard__icons{--psp-ico:32px;display:flex;flex-wrap:wrap;gap:6px}.psp-paycard__icons svg{display:block;height:var(--psp-ico);width:auto}.psp-badge{display:inline-flex;align-items:center;height:var(--psp-ico);padding:0 10px;border:1px solid var(--psp-line-strong);border-radius:4px;background:#fff;font-weight:600;font-size:13px;line-height:1;white-space:nowrap}.psp .psp-paycard h3{font-size:17px;line-height:1.3}.psp-paycard p{margin-top:-5px;font-size:15px;line-height:1.45;color:var(--psp-soft)}.psp-paycard--secure{background:var(--psp-sand)}.psp-paycard--secure p{color:var(--psp-ink)}.psp-paycard__lock{width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center}.psp-paycard__lock svg{width:17px;height:17px;fill:none;stroke:var(--psp-ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block}@media (max-width:359px){.psp-paycard__icons{--psp-ico:26px}}@media (min-width:700px){.psp-pay{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:16px;margin-top:40px}.psp-paycard{padding:24px 24px 22px;gap:12px}.psp-paycard__icons{--psp-ico:28px}.psp-paycard__lock{width:36px;height:36px}.psp .psp-paycard h3{font-size:20px}.psp-paycard p{font-size:16px;margin-top:-6px}}@media (min-width:1100px){.psp-pay{grid-template-columns:repeat(3,minmax(0,1fr))}.psp-paycard{padding:26px 26px 24px;gap:13px}.psp-paycard__icons{--psp-ico:30px}}@media (min-width:1200px){.psp-paycard__icons{--psp-ico:34px}}@media (min-width:1280px){.psp-paycard__icons{--psp-ico:36px}}.psp-how__row{border-top:1px solid var(--psp-line);padding:24px 0 26px}.psp-how__row--head{border-top:0;padding:0 0 22px}.psp-how__eg{margin-top:18px;background:var(--psp-sand);border-radius:var(--psp-r);padding:12px;display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:14px;align-items:center}.psp-how__eg--plain{grid-template-columns:minmax(0,1fr);padding:14px 16px}.psp-how__eg img{grid-column:1;grid-row:1;width:104px;aspect-ratio:3/2;object-fit:contain;border-radius:var(--psp-r-sm);display:block;background:#fff}.psp-how__eg-label{font-size:14.5px;line-height:1.3;color:var(--psp-gold-deep);font-weight:600}.psp-how__eg-name{margin-top:2px;font-weight:600;font-size:17px;line-height:1.25;text-wrap:balance}.psp-how__eg-price{margin-top:3px;font-size:15px;line-height:1.3}.psp-how__eg-link{margin-top:4px;font-size:15px;line-height:1.3}.psp .psp-how__h{display:flex;align-items:baseline;gap:10px;font-size:24px;line-height:1.2}.psp-how__h .psp-num{font-size:19px;line-height:1}.psp-how__text p{margin-top:8px;font-size:16.5px;line-height:1.5;max-width:60ch}.psp-how__text .psp-how__small{margin-top:6px;font-size:15px;line-height:1.45;color:var(--psp-soft)}.psp-how__text .psp-how__more{margin-top:10px;font-size:15.5px}.psp-how__more a,.psp-how__eg-link a{display:inline-block;padding-block:8px;margin-block:-8px}.psp-amts{margin-top:18px;border-left:3px solid var(--psp-gold);padding-left:14px}.psp-amts__title{font-weight:600;font-size:16px;line-height:1.3;margin-bottom:8px}.psp-amts__grid{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);column-gap:14px}.psp-amts__grid>div+div{border-left:1px solid var(--psp-line-strong);padding-left:14px}.psp-amts dt{font-size:14.5px;line-height:1.3;color:var(--psp-soft)}.psp-amts dd{margin-top:2px;font-size:28px;line-height:1.15;font-weight:600;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}.psp-amts--many dd{font-size:21px}.psp-amts__note{margin-top:10px;font-size:14px;line-height:1.45;color:var(--psp-soft);max-width:60ch}.psp-affirm{font-size:17px;line-height:1.6;color:var(--psp-ink)}.psp-affirm a{color:inherit;text-decoration:none;font-weight:inherit}.psp-affirm .affirm-ala-price{font-weight:600;font-size:21px;line-height:1;color:inherit}@media (max-width:699px){.psp-affirm .__apr_badge{display:flex;width:-moz-fit-content;width:fit-content;margin:0 0 6px}}.psp-affirm-wait{font-size:16.5px;line-height:1.5}.psp--affirm-live .psp-affirm-wait{display:none}.psp-qualify{display:none;margin-top:12px}.psp--affirm-ready .psp-qualify{display:block}@media (max-width:379px){.psp-amts--many dd{font-size:19px}.psp-amts__grid{column-gap:10px}.psp-amts__grid>div+div{padding-left:10px}}@media (max-width:339px){.psp-amts--many dd{font-size:17px}}@media (min-width:1000px){.psp-how__row,.psp-how__row--head{display:grid;grid-template-columns:minmax(0,13fr) minmax(0,12fr);padding:0;align-items:stretch}.psp-how__row--head h2{align-self:center;padding:8px 48px 30px 0}.psp-how__text{padding:28px 48px 30px 0}.psp-how__amt,.psp-how__eg,.psp-how__eg--plain{background:var(--psp-sand);padding:26px 28px;margin:0}.psp-how__amt{display:flex;flex-direction:column;justify-content:center}.psp-how__eg{border-radius:var(--psp-r) var(--psp-r) 0 0;grid-template-columns:minmax(0,1fr) 130px;column-gap:20px}.psp-how__eg--plain{grid-template-columns:minmax(0,1fr)}.psp-how__eg img{grid-column:2;width:130px}.psp-how__row:last-child .psp-how__amt{border-radius:0 0 var(--psp-r) var(--psp-r)}.psp-how__eg-name{font-size:20px}.psp-how__eg-price,.psp-how__eg-link{font-size:16px}.psp-how__eg-price{margin-top:6px}.psp .psp-how__h{font-size:28px;gap:12px}.psp-how__h .psp-num{font-size:22px}.psp-how__text p{font-size:17px;max-width:52ch}.psp-how__text .psp-how__small{font-size:15px}.psp-amts{margin-top:0;border-left:0;padding-left:0}.psp-amts dt{font-size:15px}.psp-amts dd{font-size:30px}.psp-amts--many dd{font-size:21px}.psp-amts__grid{column-gap:18px}.psp-amts__grid>div+div{padding-left:18px}.psp-amts__title{font-size:18px;margin-bottom:12px}.psp-affirm{font-size:19px}.psp-affirm .affirm-ala-price{font-size:26px}.psp-affirm-wait{font-size:18px}.psp-amts__note{font-size:14.5px}}@media (min-width:1200px){.psp-how__row--head h2{padding-right:64px}.psp-how__text{padding-right:64px}.psp-how__amt,.psp-how__eg,.psp-how__eg--plain{padding:26px 44px}.psp-how__eg{grid-template-columns:minmax(0,1fr) 150px;column-gap:28px}.psp-how__eg img{width:150px}.psp-amts dd{font-size:36px}.psp-amts--many dd{font-size:28px}.psp-amts__grid{column-gap:20px}.psp-amts__grid>div+div{padding-left:20px}}@media (min-width:1360px){.psp-amts__grid{column-gap:32px}.psp-amts__grid>div+div{padding-left:32px}}@media (max-width:699px){.psp-amts--long .psp-amts__grid{grid-auto-flow:row;grid-auto-columns:auto;max-width:300px}.psp-amts--long .psp-amts__grid>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:7px 0}.psp-amts--long .psp-amts__grid>div+div{border-left:0;padding-left:0;border-top:1px solid var(--psp-line-strong)}.psp-amts--long dt{font-size:15px}.psp-amts--long dd{margin-top:0;font-size:22px}}@media (min-width:1000px){.psp-amts--long.psp-amts--many .psp-amts__grid{grid-auto-flow:row;grid-auto-columns:auto;max-width:300px}.psp-amts--long.psp-amts--many .psp-amts__grid>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:7px 0}.psp-amts--long.psp-amts--many .psp-amts__grid>div+div{border-left:0;padding-left:0;border-top:1px solid var(--psp-line-strong)}.psp-amts--long.psp-amts--many dt{font-size:15px}.psp-amts--long.psp-amts--many dd{margin-top:0;font-size:22px}}.psp-change{background:var(--psp-surface)}.psp-change__grid{display:grid;gap:14px;margin-top:26px}.psp-card{background:#fff;border:1px solid var(--psp-line);border-radius:var(--psp-r);padding:22px 20px}.psp-card h3{margin-bottom:10px}.psp-card p{font-size:16px;line-height:1.55}.psp-card p+p,.psp-card .psp-rich+p{margin-top:10px}.psp-card .psp-small{font-size:15px}.psp-refund{margin-top:20px;max-width:78ch;font-size:16px}@media (min-width:900px){.psp-change__grid{grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}.psp-card{padding:36px 40px}.psp-card p{font-size:17px}.psp-card .psp-small{font-size:15px}.psp-refund{font-size:17px;margin-top:28px}}{% endraw %}</style>
+<div class="psp" id="psp-{{ section.id }}">
+
+<section class="psp-hero" aria-labelledby="psp-title">
+  <div class="psp-wrap psp-hero__grid">
+    <div>
+      {%- if s.eyebrow != blank -%}<p class="psp-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif %}
+      <h1 id="psp-title">{{ s.title | escape }}</h1>
+      {%- if s.lead != blank -%}<p class="psp-lead">{{ s.lead | escape }}</p>{%- endif %}
+      <ol class="psp-ways">
+        <li><a class="psp-way" href="#pay-in-full"><span class="psp-num" aria-hidden="true">1</span><span><strong>{{ s.way1_title | escape }}</strong><span class="psp-way__line">{{ s.way1_line | escape }}</span></span><span class="psp-way__go" aria-hidden="true">{{ icon_down }}</span></a></li>
+        <li><a class="psp-way" href="#split-50-50"><span class="psp-num" aria-hidden="true">2</span><span><strong>{{ s.way2_title | escape }}</strong><span class="psp-way__line">{{ s.way2_line | escape }}</span></span><span class="psp-way__go" aria-hidden="true">{{ icon_down }}</span></a></li>
+        <li><a class="psp-way" href="#monthly"><span class="psp-num" aria-hidden="true">3</span><span><strong>{{ s.way3_title | escape }}</strong><span class="psp-way__line">{{ s.way3_line | escape }}</span></span><span class="psp-way__go" aria-hidden="true">{{ icon_down }}</span></a></li>
+      </ol>
+    </div>
+    <figure class="psp-hero__photo">
+      {%- if s.hero_image != blank -%}
+        <img src="{{ s.hero_image | image_url: width: 1280 }}" srcset="{{ s.hero_image | image_url: width: 640 }} 640w, {{ s.hero_image | image_url: width: 960 }} 960w, {{ s.hero_image | image_url: width: 1280 }} 1280w, {{ s.hero_image | image_url: width: 1920 }} 1920w" sizes="(min-width: 1000px) 50vw, 100vw" alt="{{ s.hero_image.alt | default: 'BULLHOFF Los Angeles sectional in cognac leather in a sunlit living room' | escape }}" width="{{ s.hero_image.width }}" height="{{ s.hero_image.height }}" loading="eager" fetchpriority="high" decoding="async">
+      {%- else -%}
+        <img src="{{ 'ps-payment-hero.jpg' | file_img_url: '1280x' }}" srcset="{{ 'ps-payment-hero.jpg' | file_img_url: '640x' }} 640w, {{ 'ps-payment-hero.jpg' | file_img_url: '960x' }} 960w, {{ 'ps-payment-hero.jpg' | file_img_url: '1280x' }} 1280w, {{ 'ps-payment-hero.jpg' | file_img_url: '1500x' }} 1500w" sizes="(min-width: 1000px) 50vw, 100vw" alt="BULLHOFF Los Angeles sectional in cognac leather in a sunlit living room" width="1500" height="1000" loading="eager" fetchpriority="high" decoding="async">
+      {%- endif -%}
+    </figure>
+  </div>
+</section>
+
+<section class="psp-sec" id="accepted" aria-labelledby="psp-pay-h">
+  <div class="psp-wrap">
+    <h2 id="psp-pay-h">{{ s.pay_title | escape }}</h2>
+    {%- if s.pay_sub != blank -%}<p class="psp-sub">{{ s.pay_sub | escape }}</p>{%- endif %}
+    <ul class="psp-pay">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'method' -%}
+          {%- assign icon_list = block.settings.icons | split: ',' -%}
+          {%- capture icons -%}
+            {%- for icon in icon_list -%}
+              {%- assign icon_key = icon | strip -%}
+              {%- if icon_key != blank -%}
+                {%- capture icon_svg -%}{{ icon_key | payment_type_svg_tag }}{%- endcapture -%}
+                {%- if icon_svg contains '<svg' -%}{{ icon_svg | replace: 'pi-', 'psp-pi-' }}{%- else -%}<span class="psp-badge">{{ icon_key | replace: '_', ' ' | capitalize | escape }}</span>{%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endcapture %}
+      <li class="psp-paycard" {{ block.shopify_attributes }}>
+        {%- if icons != blank -%}<div class="psp-paycard__icons">{{ icons }}</div>{%- endif -%}
+        {%- if block.settings.title != blank -%}<h3>{{ block.settings.title | escape }}</h3>{%- endif -%}
+        {%- if block.settings.text != blank -%}<p>{{ block.settings.text | escape }}</p>{%- endif -%}
+      </li>
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if s.sec_title != blank %}
+      <li class="psp-paycard psp-paycard--secure">
+        <span class="psp-paycard__lock" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/></svg></span>
+        <h3>{{ s.sec_title | escape }}</h3>
+        {%- if s.sec_text != blank -%}<p>{{ s.sec_text | escape }}</p>{%- endif -%}
+      </li>
+      {%- endif %}
+    </ul>
+  </div>
+</section>
+
+<section class="psp-sec psp-when" id="schedule" aria-labelledby="psp-when-h">
+  <div class="psp-wrap">
+    <h2 id="psp-when-h">{{ s.tl_title | escape }}</h2>
+    {%- if s.tl_sub != blank -%}<p class="psp-sub">{{ s.tl_sub | escape }}</p>{%- endif %}
+    <ol class="psp-steps">
+      <li class="psp-step psp-step--pay">
+        {%- if s.img_order != blank -%}
+          <img class="psp-step__img" src="{{ s.img_order | image_url: width: 320 }}" alt="{{ s.img_order.alt | default: 'Swatches beside a sofa configuration on a tablet' | escape }}" width="{{ s.img_order.width }}" height="{{ s.img_order.height }}" loading="lazy" decoding="async">
+        {%- else -%}
+          <img class="psp-step__img" src="{{ 'ps-payment-order.jpg' | file_img_url: '320x' }}" alt="Swatches beside a sofa configuration on a tablet" width="560" height="420" loading="lazy" decoding="async">
+        {%- endif %}
+        <p class="psp-step__when">{{ s.st1_when | escape }}</p>
+        <h3>{{ s.st1_title | escape }}</h3>
+        <dl class="psp-due">
+          <div><dt><span class="psp-num" aria-hidden="true">1</span>{{ s.way1_title | escape }}</dt><dd>100%</dd></div>
+          <div><dt><span class="psp-num" aria-hidden="true">2</span>{{ s.way2_title | escape }}</dt><dd>50%</dd></div>
+          <div><dt><span class="psp-num" aria-hidden="true">3</span>{{ s.way3_title | escape }}</dt><dd class="psp-due__words">{{ s.st1_v3 | escape }}</dd></div>
+        </dl>
+        {%- if s.st1_note != blank -%}<p class="psp-step__note">{{ s.st1_note | escape }}</p>{%- endif %}
+      </li>
+      <li class="psp-step psp-step--pay">
+        <p class="psp-step__when">{{ s.st2_when | escape }}</p>
+        <h3>{{ s.st2_title | escape }}</h3>
+        {%- if s.st2_text != blank -%}<p class="psp-step__text">{{ s.st2_text | escape }}</p>{%- endif %}
+      </li>
+      <li class="psp-step">
+        <p class="psp-step__when">{{ s.st3_when | escape }}</p>
+        <h3>{{ s.st3_title | escape }}</h3>
+        {%- if s.st3_text != blank -%}<p class="psp-step__text">{{ s.st3_text | escape }}</p>{%- endif %}
+      </li>
+      <li class="psp-step">
+        {%- if s.img_delivery != blank -%}
+          <img class="psp-step__img" src="{{ s.img_delivery | image_url: width: 320 }}" alt="{{ s.img_delivery.alt | default: "BULLHOFF Los Angeles sectional in a customer's living room" | escape }}" width="{{ s.img_delivery.width }}" height="{{ s.img_delivery.height }}" loading="lazy" decoding="async">
+        {%- else -%}
+          <img class="psp-step__img" src="{{ 'ps-payment-home.jpg' | file_img_url: '320x' }}" alt="BULLHOFF Los Angeles sectional in a customer's living room" width="560" height="420" loading="lazy" decoding="async">
+        {%- endif %}
+        <p class="psp-step__when">{{ s.st4_when | escape }}</p>
+        <h3>{{ s.st4_title | escape }}</h3>
+        {%- if s.st4_text != blank -%}<p class="psp-step__text">{{ s.st4_text | escape }}</p>{%- endif %}
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="psp-sec" id="how-it-works" aria-labelledby="psp-how-h">
+  <div class="psp-wrap">
+    <div class="psp-how">
+      <div class="psp-how__row psp-how__row--head">
+        <h2 id="psp-how-h">{{ s.how_title | escape }}</h2>
+        {%- if has_eg %}
+        <div class="psp-how__eg{% if eg_img == blank %} psp-how__eg--plain{% endif %}">
+          <div>
+            {%- if s.eg_label != blank -%}<p class="psp-how__eg-label">{{ s.eg_label | escape }}</p>{%- endif -%}
+            {%- if eg_name != blank -%}<p class="psp-how__eg-name">{{ eg_name | escape }}</p>{%- endif -%}
+            <p class="psp-how__eg-price"><b>{{ eg_full }}</b>{% if s.eg_price_note != blank %} {{ s.eg_price_note | escape }}{% endif %}</p>
+            {%- if eg_url != blank and s.eg_link_label != blank -%}<p class="psp-how__eg-link"><a class="psp-link" href="{{ eg_url }}">{{ s.eg_link_label | escape }}</a><span aria-hidden="true"> →</span></p>{%- endif -%}
+          </div>
+          {%- if eg_img != blank -%}
+            <img src="{{ eg_img | image_url: width: 300 }}" srcset="{{ eg_img | image_url: width: 300 }} 300w, {{ eg_img | image_url: width: 600 }} 600w" sizes="150px" alt="{{ eg_img.alt | default: eg_name | escape }}" width="{{ eg_img.width }}" height="{{ eg_img.height }}" loading="lazy" decoding="async">
+          {%- endif -%}
+        </div>
+        {%- endif %}
+      </div>
+
+      <article class="psp-how__row" id="pay-in-full" aria-labelledby="psp-w1-h">
+        <div class="psp-how__text">
+          <h3 class="psp-how__h" id="psp-w1-h"><span class="psp-num" aria-hidden="true">1</span><span>{{ s.way1_title | escape }}</span></h3>
+          <div class="psp-rich">{{ s.w1_text }}</div>
+          {%- if s.w1_more != blank -%}<p class="psp-how__more"><a class="psp-link" href="#accepted">{{ s.w1_more | escape }}</a><span aria-hidden="true"> ↑</span></p>{%- endif %}
+        </div>
+        {%- if has_eg %}
+        <div class="psp-how__amt">
+          <div class="psp-amts">
+            <dl class="psp-amts__grid"><div><dt>{{ s.w1_l1 | escape }}</dt><dd>{{ eg_full }}</dd></div></dl>
+          </div>
+        </div>
+        {%- endif %}
+      </article>
+
+      <article class="psp-how__row" id="split-50-50" aria-labelledby="psp-w2-h">
+        <div class="psp-how__text">
+          <h3 class="psp-how__h" id="psp-w2-h"><span class="psp-num" aria-hidden="true">2</span><span>{{ s.way2_title | escape }}</span></h3>
+          <div class="psp-rich">{{ s.w2_text }}</div>
+          {%- if s.w2_small != blank -%}<p class="psp-how__small">{{ s.w2_small | escape }}</p>{%- endif %}
+        </div>
+        {%- if has_eg %}
+        <div class="psp-how__amt">
+          <div class="psp-amts{% if half_len > 7 %} psp-amts--long{% endif %}">
+            <dl class="psp-amts__grid"><div><dt>{{ s.w2_l1 | escape }}</dt><dd>{{ eg_half }}</dd></div><div><dt>{{ s.w2_l2 | escape }}</dt><dd>{{ eg_half }}</dd></div></dl>
+          </div>
+        </div>
+        {%- endif %}
+      </article>
+
+      <article class="psp-how__row" id="monthly" aria-labelledby="psp-w3-h">
+        <div class="psp-how__text">
+          <h3 class="psp-how__h" id="psp-w3-h"><span class="psp-num" aria-hidden="true">3</span><span>{{ s.way3_title | escape }}</span></h3>
+          <div class="psp-rich">{{ s.w3_text }}</div>
+          {%- if s.w3_small != blank -%}<p class="psp-how__small">{{ s.w3_small | escape }}</p>{%- endif %}
+        </div>
+        {%- if has_eg %}
+        <div class="psp-how__amt">
+          {%- if s.m_mode == 'affirm' %}
+          <div class="psp-amts psp-amts--live">
+            <p class="psp-affirm affirm-as-low-as" data-page-type="landing" data-amount="{{ eg_cents }}" data-affirm-type="logo" data-affirm-color="blue" data-learnmore-show="false"></p>
+            {%- if s.m_live_wait != blank -%}<p class="psp-affirm-wait">{{ s.m_live_wait | escape }}</p>{%- endif -%}
+            {%- if s.m_live_note != blank -%}<p class="psp-amts__note">{{ s.m_live_note | escape }}</p>{%- endif -%}
+            {{ qualify }}
+          </div>
+          {%- else %}
+          <div class="psp-amts{% if m_count > 2 %} psp-amts--many{% endif %}{% if m_long %} psp-amts--long{% endif %}">
+            {%- if m_cells != blank -%}
+              {%- if s.m_title != blank -%}<p class="psp-amts__title">{{ s.m_title | escape }}</p>{%- endif %}
+            <dl class="psp-amts__grid">{{ m_cells }}</dl>
+            {%- endif -%}
+            {%- if s.m_note != blank -%}<p class="psp-amts__note">{{ s.m_note | escape }}</p>{%- endif -%}
+            {{ qualify }}
+          </div>
+          {%- endif %}
+        </div>
+        {%- endif %}
+      </article>
+    </div>
+    <script>{% raw %}
+(function(){
+  /* Affirm's own script fills the price line and binds the button. The example card and the button stay hidden until it has. */
+  function setup(root){
+    if(!root||root.getAttribute('data-psp-ready'))return;
+    root.setAttribute('data-psp-ready','1');
+    var promo=root.querySelector('.affirm-as-low-as');
+    function filled(){return !!(promo&&promo.textContent.replace(/\s+/g,''));}
+    function markLive(){root.classList.add('psp--affirm-live');}
+    if(promo){
+      if(filled())markLive();
+      else if(window.MutationObserver){
+        var mo=new MutationObserver(function(){if(filled()){markLive();mo.disconnect();}});
+        mo.observe(promo,{childList:true,subtree:true,characterData:true});
+      }
+    }
+    var tries=0;
+    (function wait(){
+      var a=window.affirm;
+      if(a&&a.ui&&typeof a.ui.ready==='function'){
+        a.ui.ready(function(){
+          try{window.affirm.ui.refresh();}catch(err){}
+          root.classList.add('psp--affirm-ready');
+        });
+        return;
+      }
+      if(++tries<80)window.setTimeout(wait,250);
+    })();
+  }
+  function run(){[].slice.call(document.querySelectorAll('.psp')).forEach(setup);}
+  run();
+  if(!window.__pspPaymentBound){
+    window.__pspPaymentBound=true;
+    document.addEventListener('shopify:section:load',run);
+  }
+})();
+{% endraw %}</script>
+  </div>
+</section>
+
+<section class="psp-sec psp-change" id="if-plans-change" aria-labelledby="psp-change-h">
+  <div class="psp-wrap">
+    <h2 id="psp-change-h">{{ s.c_title | escape }}</h2>
+    {%- if s.c_sub != blank -%}<p class="psp-sub">{{ s.c_sub | escape }}</p>{%- endif %}
+    <div class="psp-change__grid">
+      <div class="psp-card">
+        <h3>{{ s.c1_title | escape }}</h3>
+        <div class="psp-rich">{{ s.c1_text }}</div>
+        <p class="psp-small">{{ s.c1_small | escape }}{% if s.c1_link_label != blank %} <a class="psp-link" href="{{ url_cancel }}">{{ s.c1_link_label | escape }}</a>{% endif %}</p>
+      </div>
+      <div class="psp-card">
+        <h3>{{ s.c2_title | escape }}</h3>
+        <div class="psp-rich">{{ s.c2_text }}</div>
+        <p class="psp-small">{{ s.c2_small | escape }}{% if s.c2_link_label != blank %} <a class="psp-link" href="{{ url_refund }}">{{ s.c2_link_label | escape }}</a>{% endif %}</p>
+      </div>
+    </div>
+    {%- if s.c_refund != blank -%}<p class="psp-refund">{{ s.c_refund | escape }}</p>{%- endif %}
+  </div>
+</section>
+
+</div>
+{% schema %}
+{
+  "name": "Payment & Financing",
+  "class": "shopify-section--ps-payment",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "max_blocks": 40,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Einstieg"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Zeile über der Überschrift",
+      "default": "Payment & financing"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Überschrift",
+      "default": "Three ways to pay for your sofa"
+    },
+    {
+      "type": "text",
+      "id": "lead",
+      "label": "Satz unter der Überschrift",
+      "default": "Same sofa, same white glove delivery, same 100-day home trial."
+    },
+    {
+      "type": "text",
+      "id": "way1_title",
+      "label": "Weg 1: Name",
+      "default": "Pay in full",
+      "info": "Der Name steht oben, in der Zeitachse und bei „How each way works“."
+    },
+    {
+      "type": "text",
+      "id": "way1_line",
+      "label": "Weg 1: Kurzzeile",
+      "default": "One payment at checkout."
+    },
+    {
+      "type": "text",
+      "id": "way2_title",
+      "label": "Weg 2: Name",
+      "default": "Split 50/50"
+    },
+    {
+      "type": "text",
+      "id": "way2_line",
+      "label": "Weg 2: Kurzzeile",
+      "default": "Half now, half before delivery."
+    },
+    {
+      "type": "text",
+      "id": "way3_title",
+      "label": "Weg 3: Name",
+      "default": "Pay monthly"
+    },
+    {
+      "type": "text",
+      "id": "way3_line",
+      "label": "Weg 3: Kurzzeile",
+      "default": "With Affirm, as low as 0% APR."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Bild oben",
+      "info": "Leer lassen: dann wird ps-payment-hero.jpg aus den Shop-Dateien gezeigt."
+    },
+    {
+      "type": "header",
+      "content": "Zahlungsarten"
+    },
+    {
+      "type": "text",
+      "id": "pay_title",
+      "label": "Überschrift",
+      "default": "Accepted at checkout"
+    },
+    {
+      "type": "textarea",
+      "id": "pay_sub",
+      "label": "Satz unter der Überschrift",
+      "default": "Pay in full with the method you already use, or pay monthly with Affirm."
+    },
+    {
+      "type": "paragraph",
+      "content": "Jede Karte ist ein Block „Zahlungsart“: hinzufügen, löschen und sortieren in der linken Leiste. Die letzte Karte (Secure checkout) steht hier."
+    },
+    {
+      "type": "text",
+      "id": "sec_title",
+      "label": "Letzte Karte: Titel (leer = Karte ausblenden)",
+      "default": "Secure checkout"
+    },
+    {
+      "type": "textarea",
+      "id": "sec_text",
+      "label": "Letzte Karte: Text",
+      "default": "Card details go into encrypted checkout fields only. We never see or store your full card number, and we'll never ask you to email it."
+    },
+    {
+      "type": "header",
+      "content": "Zeitachse"
+    },
+    {
+      "type": "text",
+      "id": "tl_title",
+      "label": "Überschrift",
+      "default": "What you pay, and when"
+    },
+    {
+      "type": "text",
+      "id": "tl_sub",
+      "label": "Satz unter der Überschrift",
+      "default": "Timing for made-to-order sofas, counted from the day you order."
+    },
+    {
+      "type": "paragraph",
+      "content": "Station 1 zeigt die drei Wege mit ihren Namen aus dem Einstieg. „100%“ und „50%“ stehen fest in der Section."
+    },
+    {
+      "type": "text",
+      "id": "st1_when",
+      "label": "Station 1: Zeitpunkt",
+      "default": "Order day"
+    },
+    {
+      "type": "text",
+      "id": "st1_title",
+      "label": "Station 1: Titel",
+      "default": "Due at checkout"
+    },
+    {
+      "type": "text",
+      "id": "st1_v3",
+      "label": "Station 1: Wert bei Weg 3",
+      "default": "Varies by plan"
+    },
+    {
+      "type": "textarea",
+      "id": "st1_note",
+      "label": "Station 1: Hinweis unter den drei Zeilen",
+      "default": "Affirm shows any down payment and your due dates before you confirm. Monthly payments can start before delivery."
+    },
+    {
+      "type": "image_picker",
+      "id": "img_order",
+      "label": "Station 1: Bild",
+      "info": "Leer lassen: ps-payment-order.jpg aus den Shop-Dateien."
+    },
+    {
+      "type": "text",
+      "id": "st2_when",
+      "label": "Station 2: Zeitpunkt",
+      "default": "About 60 days"
+    },
+    {
+      "type": "text",
+      "id": "st2_title",
+      "label": "Station 2: Titel",
+      "default": "Final payment for Split 50/50"
+    },
+    {
+      "type": "text",
+      "id": "st2_text",
+      "label": "Station 2: Text",
+      "default": "The remaining half of your order is due before your sofa ships."
+    },
+    {
+      "type": "text",
+      "id": "st3_when",
+      "label": "Station 3: Zeitpunkt",
+      "default": "Estimated 10–14 weeks"
+    },
+    {
+      "type": "text",
+      "id": "st3_title",
+      "label": "Station 3: Titel",
+      "default": "Your sofa ships"
+    },
+    {
+      "type": "textarea",
+      "id": "st3_text",
+      "label": "Station 3: Text",
+      "default": "Each sofa's product page shows its shipping estimate. We'll contact you to schedule delivery."
+    },
+    {
+      "type": "text",
+      "id": "st4_when",
+      "label": "Station 4: Zeitpunkt",
+      "default": "On delivery day"
+    },
+    {
+      "type": "text",
+      "id": "st4_title",
+      "label": "Station 4: Titel",
+      "default": "Nothing to pay at the door"
+    },
+    {
+      "type": "textarea",
+      "id": "st4_text",
+      "label": "Station 4: Text",
+      "default": "White glove delivery is included. For eligible orders, your 100-day home trial starts the day your sofa arrives."
+    },
+    {
+      "type": "image_picker",
+      "id": "img_delivery",
+      "label": "Station 4: Bild",
+      "info": "Leer lassen: ps-payment-home.jpg aus den Shop-Dateien."
+    },
+    {
+      "type": "header",
+      "content": "So funktioniert jeder Weg"
+    },
+    {
+      "type": "text",
+      "id": "how_title",
+      "label": "Überschrift",
+      "default": "How each way works"
+    },
+    {
+      "type": "paragraph",
+      "content": "Alle Beträge in diesem Abschnitt werden aus dem Preis des Beispielprodukts berechnet. Ändert sich der Preis, ändern sich die Beträge mit."
+    },
+    {
+      "type": "product",
+      "id": "eg_product",
+      "label": "Beispielprodukt",
+      "info": "Gerechnet wird mit seinem günstigsten Preis."
+    },
+    {
+      "type": "text",
+      "id": "eg_label",
+      "label": "Zeile über dem Namen",
+      "default": "Example order"
+    },
+    {
+      "type": "text",
+      "id": "eg_name",
+      "label": "Name (leer = Produktname)"
+    },
+    {
+      "type": "image_picker",
+      "id": "eg_image",
+      "label": "Bild (leer = Produktbild)",
+      "info": "Kleines Bild neben dem Beispiel."
+    },
+    {
+      "type": "text",
+      "id": "eg_price_note",
+      "label": "Zusatz hinter dem Preis",
+      "default": "before tax"
+    },
+    {
+      "type": "text",
+      "id": "eg_link_label",
+      "label": "Linktext zum Produkt",
+      "default": "View this sofa"
+    },
+    {
+      "type": "number",
+      "id": "eg_amount",
+      "label": "Preis in Dollar, falls kein Produkt gewählt ist",
+      "default": 5990
+    },
+    {
+      "type": "header",
+      "content": "Weg 1: Pay in full"
+    },
+    {
+      "type": "richtext",
+      "id": "w1_text",
+      "label": "Text",
+      "default": "<p>Choose your card or digital wallet <strong>at checkout</strong>. The full amount is due when you order.</p>"
+    },
+    {
+      "type": "text",
+      "id": "w1_more",
+      "label": "Link zu den Zahlungsarten (leer = ausblenden)",
+      "default": "See accepted payment methods"
+    },
+    {
+      "type": "text",
+      "id": "w1_l1",
+      "label": "Beschriftung des Betrags",
+      "default": "At checkout"
+    },
+    {
+      "type": "header",
+      "content": "Weg 2: Split 50/50"
+    },
+    {
+      "type": "richtext",
+      "id": "w2_text",
+      "label": "Text",
+      "default": "<p>For a made-to-order sofa, select the <strong>50% option in your cart</strong>, below the checkout button. The balance is due about 60 days after you order, before your sofa ships.</p>"
+    },
+    {
+      "type": "textarea",
+      "id": "w2_small",
+      "label": "Kleine Zeile darunter",
+      "default": "Same price, with no interest or credit check. Choose either 50/50 or a monthly plan."
+    },
+    {
+      "type": "text",
+      "id": "w2_l1",
+      "label": "Beschriftung der ersten Hälfte",
+      "default": "At checkout"
+    },
+    {
+      "type": "text",
+      "id": "w2_l2",
+      "label": "Beschriftung der zweiten Hälfte",
+      "default": "About day 60"
+    },
+    {
+      "type": "header",
+      "content": "Weg 3: Pay monthly"
+    },
+    {
+      "type": "richtext",
+      "id": "w3_text",
+      "label": "Text",
+      "default": "<p>Choose <strong>Affirm at checkout</strong>. Before you accept a plan, you'll see any down payment, your rate, the due dates and the total you'll pay.</p>"
+    },
+    {
+      "type": "text",
+      "id": "w3_small",
+      "label": "Kleine Zeile darunter",
+      "default": "Checking eligibility won't affect your credit score."
+    },
+    {
+      "type": "select",
+      "id": "m_mode",
+      "label": "Anzeige neben dem Text",
+      "options": [
+        {
+          "value": "table",
+          "label": "Ratentabelle (berechnet)"
+        },
+        {
+          "value": "affirm",
+          "label": "Live-Zeile von Affirm"
+        }
+      ],
+      "default": "table",
+      "info": "Die Ratentabelle braucht die Freigabe von Affirm. Bis sie da ist oder falls Affirm sie ablehnt: Live-Zeile von Affirm wählen."
+    },
+    {
+      "type": "text",
+      "id": "m_title",
+      "label": "Ratentabelle: Titel",
+      "default": "Monthly payment at 0% APR"
+    },
+    {
+      "type": "text",
+      "id": "m_terms",
+      "label": "Ratentabelle: Laufzeiten in Monaten",
+      "default": "6,12,24",
+      "info": "Mit Komma getrennt, höchstens drei. Monatsbetrag = Preis geteilt durch Laufzeit."
+    },
+    {
+      "type": "text",
+      "id": "m_unit",
+      "label": "Ratentabelle: Wort hinter der Laufzeit",
+      "default": "months"
+    },
+    {
+      "type": "textarea",
+      "id": "m_note",
+      "label": "Ratentabelle: Hinweis darunter",
+      "default": "Example for the sofa above, before tax and with $0 down. Payments are rounded. Actual rates range from 0% to 36% APR and depend on eligibility."
+    },
+    {
+      "type": "text",
+      "id": "m_live_wait",
+      "label": "Live-Zeile: Text, solange Affirm nicht geladen ist",
+      "default": "Affirm shows your monthly payment at checkout."
+    },
+    {
+      "type": "textarea",
+      "id": "m_live_note",
+      "label": "Live-Zeile: Hinweis darunter",
+      "default": "Rates from 0% to 36% APR, based on eligibility. A down payment may be required."
+    },
+    {
+      "type": "text",
+      "id": "m_btn",
+      "label": "Button (öffnet das Affirm-Fenster)",
+      "default": "See if you qualify",
+      "info": "Erscheint nur, wenn Affirm im Shop geladen ist."
+    },
+    {
+      "type": "header",
+      "content": "If your plans change"
+    },
+    {
+      "type": "text",
+      "id": "c_title",
+      "label": "Überschrift",
+      "default": "If your plans change"
+    },
+    {
+      "type": "text",
+      "id": "c_sub",
+      "label": "Satz unter der Überschrift",
+      "default": "Clear terms at every stage, whichever way you pay."
+    },
+    {
+      "type": "text",
+      "id": "c1_title",
+      "label": "Karte 1: Titel",
+      "default": "Before delivery"
+    },
+    {
+      "type": "richtext",
+      "id": "c1_text",
+      "label": "Karte 1: Text",
+      "default": "<p>You can cancel by emailing us your order number. Until your order reaches our shipping hub, the cancellation fee is 3% of the purchase price, or 8% if you chose a monthly plan. After that, it is 10% of the order total.</p><p>The rest is refunded to your original payment method, typically within 7–14 business days.</p>"
+    },
+    {
+      "type": "text",
+      "id": "c1_small",
+      "label": "Karte 1: Kleingedrucktes",
+      "default": "Custom and in-stock orders have their own terms."
+    },
+    {
+      "type": "text",
+      "id": "c1_link_label",
+      "label": "Karte 1: Linktext",
+      "default": "Cancellation policy"
+    },
+    {
+      "type": "url",
+      "id": "c1_link",
+      "label": "Karte 1: Linkziel",
+      "info": "Leer lassen: die Cancellation Policy des Shops."
+    },
+    {
+      "type": "text",
+      "id": "c2_title",
+      "label": "Karte 2: Titel",
+      "default": "After delivery"
+    },
+    {
+      "type": "richtext",
+      "id": "c2_text",
+      "label": "Karte 2: Text",
+      "default": "<p>Live with your sofa for 100 days. If it isn't right, we arrange and pay for the pickup, then refund the purchase price within 10 business days of pickup. There is no restocking fee.</p>"
+    },
+    {
+      "type": "textarea",
+      "id": "c2_small",
+      "label": "Karte 2: Kleingedrucktes",
+      "default": "For standard orders from our online configurator, returned clean and undamaged. Custom modifications and unboxed in-stock pieces are final sale."
+    },
+    {
+      "type": "text",
+      "id": "c2_link_label",
+      "label": "Karte 2: Linktext",
+      "default": "Return & refund policy"
+    },
+    {
+      "type": "url",
+      "id": "c2_link",
+      "label": "Karte 2: Linkziel",
+      "info": "Leer lassen: die Refund Policy des Shops."
+    },
+    {
+      "type": "textarea",
+      "id": "c_refund",
+      "label": "Satz unter den Karten",
+      "default": "Refunds go back the way you paid. If you chose a monthly plan, we refund Affirm, and Affirm adjusts or closes your plan."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "method",
+      "name": "Zahlungsart",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Name"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Zeile darunter"
+        },
+        {
+          "type": "text",
+          "id": "icons",
+          "label": "Symbole",
+          "info": "Shopify-Namen, mit Komma getrennt. Zum Beispiel: visa, master, american_express, discover, diners_club, shopify_pay, paypal, venmo, apple_pay, google_pay, amazon, affirm, klarna"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Payment & Financing"
+    }
+  ]
+}
+{% endschema %}
