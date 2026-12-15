@@ -1,0 +1,1459 @@
+{%- comment -%}
+  PS Delivery & Returns: the complete "Delivery & Returns" page for premium-sofas.com (theme: Impact).
+  Version V9, December 2026.
+  This one file holds the markup, the styles, the small script and the settings.
+  All texts, links and image file names are set in templates/page.delivery-returns.json or in the theme editor.
+  The images are read from Content > Files by their file name.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign mail = s.email | strip
+  for block in section.blocks
+    case block.type
+      when 'delivery'
+        assign dl_block = block
+      when 'returns'
+        assign rt_block = block
+      when 'timeline'
+        assign tl_block = block
+    endcase
+  endfor
+  if s.hero_image != blank
+    assign hero_img = images[s.hero_image]
+  endif
+  if dl_block
+    assign d = dl_block.settings
+    if d.image != blank
+      assign dl_img = images[d.image]
+    endif
+  endif
+  if rt_block
+    assign r = rt_block.settings
+    if r.image != blank
+      assign rt_img = images[r.image]
+    endif
+  endif
+  if tl_block
+    assign t = tl_block.settings
+    if t.image != blank
+      assign tl_img = images[t.image]
+    endif
+  endif
+-%}
+<style>
+/* PS Delivery & Returns. Every rule is limited to this section (class prefix psdr). */
+.psdr {
+  --ink: #272727;
+  --muted: #565350;
+  --white: #ffffff;
+  --soft: #f9f8f5;
+  --greige: #dad4cb;
+  --gold: #ac894c;
+  --gold-text: #7d5f26;
+  --gold-deep: #97753a;
+  --gold-pale: #f1e4af;
+  --gold-tint: #f5edd0;
+  --line: rgba(39, 39, 39, .17);
+  --gutter: 48px;
+  --radius: 12px;
+  container-type: inline-size;
+  position: relative;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--text-font-family, inherit);
+  font-weight: 300;
+  font-style: normal;
+  font-size: 16.5px;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: left;
+  overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.psdr *, .psdr *::before, .psdr *::after { box-sizing: border-box; }
+.psdr h1, .psdr h2, .psdr h3, .psdr h4, .psdr p, .psdr ul, .psdr ol, .psdr dl, .psdr dt, .psdr dd, .psdr figure, .psdr section, .psdr nav, .psdr header, .psdr details, .psdr li { margin: 0; padding: 0; }
+.psdr h1, .psdr h2, .psdr h3, .psdr h4 { font-family: var(--heading-font-family, inherit); font-style: normal; letter-spacing: normal; text-transform: none; color: inherit; }
+.psdr h1, .psdr h2 { font-weight: 600; text-wrap: balance; }
+.psdr ul, .psdr ol { list-style: none; }
+.psdr dt, .psdr dd { font-weight: inherit; }
+.psdr label { margin: 0; font-weight: inherit; }
+.psdr svg { overflow: hidden; }
+.psdr p, .psdr li, .psdr dd { text-wrap: pretty; }
+.psdr img { display: block; max-width: 100%; height: auto; border: 0; }
+.psdr a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.psdr b, .psdr strong { font-weight: 700; }
+.psdr small { font-size: inherit; }
+.psdr a:focus-visible, .psdr summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.psdr summary { cursor: pointer; list-style: none; }
+.psdr summary::-webkit-details-marker { display: none; }
+.psdr summary::marker { content: ""; }
+.psdr .psdr-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.psdr .psdr-wrap { width: min(calc(100% - var(--gutter) * 2), 1280px); margin-inline: auto; }
+.psdr .psdr-ico { display: block; width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }/* ---------- shared ---------- */
+
+
+.psdr .psdr-eyebrow { font-weight: 700; font-size: 13px; line-height: 1.4; letter-spacing: .15em; text-transform: uppercase; color: var(--gold-text); }
+.psdr .psdr-photo { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--greige); }
+.psdr .psdr-photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.psdr .psdr-tlink { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 16px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.psdr .psdr-tlink .psdr-ico { width: 16px; height: 16px; }
+.psdr .psdr-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 12px 22px; border-radius: 6px; background: var(--ink); color: var(--white); font-weight: 700; font-size: 14px; line-height: 1.3; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background-color .15s ease; }
+.psdr .psdr-btn:hover, .psdr .psdr-btn:focus-visible { background: #000; color: var(--white); }
+.psdr .psdr-btn .psdr-ico { width: 16px; height: 16px; stroke-width: 2; }
+.psdr .psdr-fold { border-top: 1px solid var(--line); }
+.psdr .psdr-fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 8px 0; font-weight: 700; font-size: 17px; line-height: 1.35; }
+.psdr .psdr-fold > summary .psdr-ico, .psdr .psdr-fold-ico { width: 19px; height: 19px; color: var(--gold-deep); }
+.psdr .psdr-fold > summary .psdr-ico use, .psdr .psdr-fold-ico use { transform-box: fill-box; transform-origin: 50% 50%; transition: transform .2s ease; }
+.psdr .psdr-fold[open] > summary .psdr-ico use, .psdr .psdr-prepare[open] .psdr-fold-ico use { transform: rotate(45deg); }
+.psdr .psdr-fold-body { padding: 0 0 22px; font-size: 16px; line-height: 1.55; color: var(--muted); }
+.psdr .psdr-fold-body p { max-width: 78ch; }
+.psdr .psdr-fold-body p + p { margin-top: 9px; }
+.psdr .psdr-fold-body b, .psdr .psdr-fold-body a { color: var(--ink); }
+.psdr .psdr-fold-body p a { padding-block: 7px; font-weight: 700; }
+.psdr .psdr-fold-body .psdr-tlink { margin-top: 10px; min-height: 40px; font-size: 15.5px; }
+.psdr .psdr-fold-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px; }
+.psdr .psdr-fold-cols h4 { font-weight: 700; font-size: 16.5px; line-height: 1.4; margin-bottom: 4px; color: var(--ink); }/* ---------- head ---------- */
+
+
+.psdr .psdr-head { display: grid; grid-template-columns: minmax(0, .91fr) minmax(0, 1.09fr); min-height: clamp(440px, calc(418px + 10.2vw), 640px); background: var(--soft); }
+.psdr .psdr-head-text { align-self: center; padding: 72px 58px 78px max(var(--gutter), calc((100vw - 1280px) / 2)); padding-left: max(var(--gutter), calc((100cqw - 1280px) / 2)); }
+.psdr .psdr-head h1 { font-size: clamp(47px, 5.85vw, 94px); line-height: 1.02; letter-spacing: -.022em; margin: 20px 0 20px; }
+.psdr .psdr-lead { max-width: 45ch; font-size: 19px; line-height: 1.56; }
+.psdr .psdr-head-photo { position: relative; overflow: hidden; background: var(--greige); }
+.psdr .psdr-head-photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 40% 62%; }
+.psdr .psdr-strip { background: var(--ink); color: var(--white); }
+.psdr .psdr-strip-in { display: grid; grid-template-columns: repeat(3, 1fr); }
+.psdr .psdr-strip a { display: block; padding: 11px 0 13px 40px; border-left: 1px solid rgba(255, 255, 255, .22); color: var(--white); text-decoration: none; }
+.psdr .psdr-strip a:first-child { padding-left: 0; border-left: 0; }
+.psdr .psdr-strip a:hover .psdr-val { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.psdr .psdr-strip a:focus-visible { outline-color: var(--white); outline-offset: -4px; }
+.psdr .psdr-strip .psdr-cap { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 12px; line-height: 1.35; letter-spacing: .15em; text-transform: uppercase; color: var(--gold-pale); }
+.psdr .psdr-strip .psdr-cap .psdr-ico { width: 13px; height: 13px; stroke-width: 2; }
+.psdr .psdr-strip .psdr-val { display: block; font-weight: 600; font-size: 21px; line-height: 1.2; margin-top: 1px; }/* ---------- delivery ---------- */
+
+
+.psdr .psdr-dl, .psdr .psdr-rt, .psdr .psdr-tl, .psdr .psdr-help, .psdr .psdr-arrival { scroll-margin-top: calc(var(--sticky-area-height, 0px) + 12px); }
+.psdr .psdr-dl { background: var(--white); padding: 88px 0 86px; }
+.psdr .psdr-dl-spread { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr); grid-template-areas: "title photo" "body photo"; column-gap: clamp(44px, 6.95vw, 100px); align-items: start; }
+.psdr .psdr-dl-title { grid-area: title; }
+.psdr .psdr-dl-title h2 { font-size: clamp(33px, 3.27vw, 47px); line-height: 1.12; letter-spacing: -.015em; margin: 14px 0 17px; }
+.psdr .psdr-dl-body { grid-area: body; }
+.psdr .psdr-standfirst { max-width: 44ch; font-size: 18.5px; line-height: 1.5; color: var(--muted); }
+.psdr .psdr-dl-photo { grid-area: photo; align-self: stretch; min-height: 450px; }
+.psdr .psdr-dl-photo img { object-position: 50% 57%; }
+.psdr .psdr-svc { margin-top: 20px; }
+.psdr .psdr-svc li { display: flex; align-items: flex-start; gap: 16px; padding: 15px 0; border-top: 1px solid var(--line); }
+.psdr .psdr-svc .psdr-ico { width: 25px; height: 25px; margin-top: 1px; color: var(--gold-deep); stroke-width: 1.4; }
+.psdr .psdr-svc h3 { font-weight: 700; font-size: 18px; line-height: 1.35; }
+.psdr .psdr-svc p { max-width: 49ch; margin-top: 3px; font-size: 16.5px; line-height: 1.45; color: var(--muted); }
+.psdr .psdr-coverage { display: flex; align-items: flex-start; gap: 9px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15.5px; line-height: 1.45; color: var(--muted); }
+.psdr .psdr-coverage .psdr-ico { width: 16px; height: 16px; margin-top: 3px; }
+.psdr .psdr-coverage a { padding-block: 7px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.psdr .psdr-visit { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr); gap: 26px clamp(44px, 6.95vw, 100px); align-items: start; margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--line); }
+.psdr .psdr-visit-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 5px 0; font-family: inherit; font-weight: 700; font-size: 21px; line-height: 1.4; }
+.psdr .psdr-cl { display: grid; gap: 5px; }
+.psdr .psdr-cl label { position: relative; display: flex; align-items: flex-start; gap: 12px; padding: 5px 0; font-size: 16px; line-height: 1.45; color: var(--muted); cursor: pointer; }
+.psdr .psdr-cl input { position: absolute; top: 7px; left: 0; width: 19px; height: 19px; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+.psdr .psdr-cl b { font-weight: 700; color: var(--ink); }
+.psdr .psdr-box { flex: none; display: grid; place-items: center; width: 19px; height: 19px; margin-top: 2px; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--white); color: transparent; transition: background-color .12s ease; }
+.psdr .psdr-box .psdr-ico { width: 13px; height: 13px; stroke-width: 3; }
+.psdr .psdr-cl input:checked + .psdr-box { background: var(--ink); color: var(--white); }
+.psdr .psdr-cl input:focus-visible + .psdr-box { outline: 2px solid var(--ink); outline-offset: 3px; }
+.psdr .psdr-arrival > p { font-size: 16.5px; line-height: 1.47; }
+.psdr .psdr-damage { margin: 14px 0 10px; padding: 14px 18px 6px; background: var(--gold-tint); border-left: 2px solid var(--gold); }
+.psdr .psdr-damage h4 { font-family: inherit; font-weight: 700; font-size: 16.5px; line-height: 1.4; margin-bottom: 3px; }
+.psdr .psdr-damage p { font-size: 16px; line-height: 1.47; }
+.psdr .psdr-damage .psdr-tlink { min-height: 42px; font-size: 15.5px; }
+.psdr .psdr-arrival > .psdr-later { font-size: 15.5px; line-height: 1.48; color: var(--muted); }
+.psdr .psdr-dl .psdr-fold { margin-top: 20px; border-bottom: 1px solid var(--line); }
+.psdr .psdr-dl .psdr-fold > summary { min-height: 64px; }/* ---------- home trial & returns ---------- */
+
+
+.psdr .psdr-rt { background: var(--soft); padding: 78px 0 74px; }
+.psdr .psdr-rt-feature { display: grid; grid-template-columns: minmax(0, .87fr) minmax(0, 1fr); grid-template-areas: "portrait intro" "portrait elig" "portrait actions"; gap: 18px clamp(40px, 5.85vw, 84px); align-items: start; }
+.psdr .psdr-rt-portrait { grid-area: portrait; align-self: stretch; min-height: 320px; }
+.psdr .psdr-rt-portrait img { object-position: 54% 42%; }
+.psdr .psdr-rt-intro { grid-area: intro; }
+.psdr .psdr-rt-intro h2 { font-size: clamp(36px, 3.69vw, 53px); line-height: 1.12; letter-spacing: -.018em; margin: 9px 0 11px; }
+.psdr .psdr-rt-intro > p:last-child { max-width: 46ch; font-size: 18px; line-height: 1.48; }
+.psdr .psdr-rt-actions { grid-area: actions; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 4px; }
+.psdr .psdr-rt-phone { display: inline-flex; align-items: center; min-height: 46px; font-weight: 700; font-size: 16px; text-underline-offset: 5px; }
+.psdr .psdr-rt-elig { grid-area: elig; }
+.psdr .psdr-rt-elig h3, .psdr .psdr-rt-path h3 { font-family: inherit; font-weight: 700; font-size: 23px; line-height: 1.28; margin-bottom: 11px; }
+.psdr .psdr-types > div { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 2px 12px; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--line); }
+.psdr .psdr-types dt { font-weight: 700; font-size: 16.5px; line-height: 1.4; }
+.psdr .psdr-types .psdr-out { font-weight: 600; font-size: 14px; line-height: 1.35; color: var(--muted); }
+.psdr .psdr-types .psdr-exp { grid-column: 1 / -1; max-width: 60ch; font-size: 15.5px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+.psdr .psdr-types > div.psdr-yes { margin-bottom: 6px; padding: 14px 18px 15px; border: 1px solid rgba(172, 137, 76, .6); border-radius: var(--radius); background: var(--white); }
+.psdr .psdr-types > div.psdr-yes + div { border-top: 0; }
+.psdr .psdr-types > div.psdr-yes dt { font-size: 17px; }
+.psdr .psdr-types > div.psdr-yes .psdr-out { font-weight: 700; font-size: 15px; color: var(--ink); }
+.psdr .psdr-types > div.psdr-yes .psdr-out .psdr-ico { display: inline-block; width: 17px; height: 17px; margin-right: 6px; vertical-align: -3px; stroke-width: 2.3; color: var(--gold-deep); }
+.psdr .psdr-types > div.psdr-yes .psdr-exp { color: var(--ink); }
+.psdr .psdr-rt-path { margin-top: 50px; }
+.psdr .psdr-rt-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3.2vw, 46px); counter-reset: psdr-step; }
+.psdr .psdr-rt-steps li { counter-increment: psdr-step; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 11px; align-content: start; padding-top: 14px; border-top: 1px solid var(--line); }
+.psdr .psdr-rt-steps li::before { content: counter(psdr-step); display: grid; place-items: center; width: 25px; height: 25px; border: 1px solid rgba(172, 137, 76, .7); border-radius: 50%; font-weight: 700; font-size: 12.5px; line-height: 1; color: var(--gold-text); }
+.psdr .psdr-rt-steps h4 { font-family: inherit; font-weight: 700; font-size: 17.5px; line-height: 1.4; margin-bottom: 4px; }
+.psdr .psdr-rt-steps p { font-size: 16.5px; line-height: 1.5; color: var(--muted); }
+.psdr .psdr-rt-notes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px clamp(40px, 5.3vw, 76px); align-items: start; margin-top: 36px; padding-top: 5px; border-top: 1px solid var(--line); }
+.psdr .psdr-rt-notes .psdr-fold { border-top: 0; }
+.psdr .psdr-rt-notes .psdr-fold > summary { min-height: 50px; font-size: 16.5px; }
+.psdr .psdr-rt-dmg { padding-top: 12px; font-size: 15.5px; line-height: 1.5; }
+.psdr .psdr-rt-dmg b { font-weight: 700; }
+.psdr .psdr-rt-dmg a { display: flex; width: fit-content; align-items: center; min-height: 40px; font-weight: 700; }/* ---------- timeline ---------- */
+
+
+.psdr .psdr-tl { background: var(--white); padding: 76px 0 26px; }
+.psdr .psdr-tl-intro { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr); gap: clamp(36px, 5vw, 72px); align-items: center; }
+.psdr .psdr-tl-intro h2 { font-size: clamp(35px, 4.17vw, 60px); line-height: 1.07; letter-spacing: -.022em; margin: 14px 0 15px; }
+.psdr .psdr-tl-lead { max-width: 48ch; font-size: 18.5px; line-height: 1.55; color: var(--muted); }
+.psdr .psdr-tl-photo { height: 222px; }
+.psdr .psdr-tl-photo img { object-position: 44% 42%; }
+.psdr .psdr-upd { display: grid; grid-template-areas: "title status" "steps steps"; grid-template-columns: minmax(0, 1fr) auto; gap: 22px 24px; align-items: center; margin-top: 62px; }
+.psdr .psdr-upd > h3 { grid-area: title; font-weight: 600; font-size: 30px; line-height: 1.2; letter-spacing: -.01em; }
+.psdr .psdr-upd-status { grid-area: status; justify-self: end; }
+.psdr .psdr-upd-steps { grid-area: steps; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(34px, 4.31vw, 62px); }
+.psdr .psdr-upd-steps li { position: relative; }
+.psdr .psdr-upd-steps li:not(:last-child)::after { content: ""; position: absolute; top: 21px; left: 52px; right: calc(clamp(34px, 4.31vw, 62px) * -1 + 10px); border-top: 1px solid var(--greige); }
+.psdr .psdr-marker { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 14px; border: 1px solid rgba(172, 137, 76, .6); border-radius: 50%; background: var(--soft); color: var(--gold-deep); }
+.psdr .psdr-marker .psdr-ico { width: 21px; height: 21px; }
+.psdr .psdr-upd-steps h4 { font-family: inherit; font-weight: 700; font-size: 20px; line-height: 1.25; margin-bottom: 6px; }
+.psdr .psdr-upd-steps p { max-width: 38ch; font-size: 16.5px; line-height: 1.55; color: var(--muted); }
+.psdr .psdr-tl .psdr-fold { margin-top: 44px; }
+
+.psdr .psdr-only-m { display: none; }
+.psdr .psdr-nb { white-space: nowrap; }/* ---------- contact block ---------- */
+
+
+.psdr .psdr-help { background: var(--soft); padding: 84px 0 88px; }
+.psdr .psdr-help-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); column-gap: clamp(48px, 11.81vw, 170px); align-items: center; }
+.psdr .psdr-help h2 { font-size: clamp(33px, 3.27vw, 47px); line-height: 1.12; letter-spacing: -.015em; margin: 14px 0 16px; }
+.psdr .psdr-help-copy > p:last-child { max-width: 44ch; font-size: 18.5px; line-height: 1.5; color: var(--muted); }
+.psdr .psdr-help-row { display: flex; align-items: center; gap: 16px; min-height: 72px; border-bottom: 1px solid var(--line); text-decoration: none; }
+.psdr .psdr-help-row:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.psdr .psdr-help-row > .psdr-ico:first-child { width: 24px; height: 24px; color: var(--gold-deep); }
+.psdr .psdr-help-row > .psdr-ico:last-child { width: 18px; height: 18px; margin-left: auto; }
+.psdr .psdr-help-row small { display: block; font-size: 14px; line-height: 1.4; color: var(--muted); }
+.psdr .psdr-help-row strong { display: block; font-weight: 700; font-size: 19px; line-height: 1.3; }
+.psdr .psdr-help-hours { margin-top: 13px; font-size: 15px; color: var(--muted); }
+.psdr .psdr-help-hours .psdr-sep { margin: 0 .5em; }/* ---------- tablet, upright ---------- */
+
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  .psdr { --gutter: 36px; }
+  .psdr .psdr-head-text { padding: 56px 32px 60px var(--gutter); }
+  .psdr .psdr-lead { font-size: 17.5px; }
+  .psdr .psdr-dl-spread { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "photo" "body"; row-gap: 22px; }
+  .psdr .psdr-dl-title h2 { margin-bottom: 0; }
+  .psdr .psdr-dl-photo { min-height: 0; height: clamp(300px, 44vw, 420px); }
+  .psdr .psdr-standfirst, .psdr .psdr-svc p { max-width: none; }
+  .psdr .psdr-rt-steps { gap: 24px; }
+  .psdr .psdr-help-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 44px; }
+}/* ---------- phone ---------- */
+
+
+@media (max-width: 760px) {
+  .psdr { --gutter: 20px; }
+  .psdr .psdr-only-m { display: inline; }
+  .psdr .psdr-only-d { display: none; }
+  .psdr .psdr-eyebrow { font-size: 12.5px; }
+
+  .psdr .psdr-head { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .psdr .psdr-head-text { padding: 32px var(--gutter) 30px; }
+  .psdr .psdr-head h1 { font-size: 47px; line-height: 1.04; margin: 12px 0 12px; }
+  .psdr .psdr-lead { max-width: none; font-size: 16.5px; line-height: 1.5; }
+  .psdr .psdr-head-photo { height: clamp(196px, 50.3vw, 340px); }
+  .psdr .psdr-head-photo img { object-position: 45% 62%; }
+  .psdr .psdr-strip-in { width: 100%; grid-template-columns: 1.1fr .88fr 1.08fr; }
+  .psdr .psdr-strip a { padding: 7px 6px 9px 14px; }
+  .psdr .psdr-strip a:first-child { padding-left: var(--gutter); }
+  .psdr .psdr-strip .psdr-cap { font-size: 13px; line-height: 1.3; letter-spacing: 0; text-transform: none; }
+  .psdr .psdr-strip .psdr-cap .psdr-ico { display: none; }
+  .psdr .psdr-strip .psdr-val { font-size: 16.5px; font-weight: 700; margin-top: 0; white-space: nowrap; }
+
+  .psdr .psdr-fold-cols { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .psdr .psdr-fold-body { padding-bottom: 18px; }
+
+  .psdr .psdr-dl { padding: 42px 0 40px; }
+  .psdr .psdr-dl-spread { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "photo" "body"; gap: 17px; }
+  .psdr .psdr-dl-title h2 { font-size: 29px; margin: 10px 0 0; }
+  .psdr .psdr-dl-photo { min-height: 0; height: clamp(182px, 46.7vw, 330px); }
+  .psdr .psdr-standfirst { font-size: 17px; line-height: 1.42; }
+  .psdr .psdr-svc { margin-top: 14px; }
+  .psdr .psdr-svc li { gap: 13px; padding: 13px 0; }
+  .psdr .psdr-svc h3 { font-size: 17.5px; }
+  .psdr .psdr-visit { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 20px; padding-top: 10px; }
+  .psdr .psdr-visit-head { font-size: 19px; }
+  .psdr .psdr-arrival { padding-top: 10px; border-top: 1px solid var(--line); }
+  .psdr .psdr-dl .psdr-fold { margin-top: 14px; }
+  .psdr .psdr-dl .psdr-fold > summary { min-height: 58px; font-size: 16.5px; }
+
+  .psdr .psdr-rt { padding: 44px 0 40px; }
+  .psdr .psdr-rt-feature { grid-template-columns: minmax(0, 1.6fr) minmax(84px, .8fr); grid-template-areas: "intro portrait" "elig elig" "actions actions"; gap: 14px; }
+  .psdr .psdr-rt-portrait { min-height: 0; }
+  .psdr .psdr-rt-portrait img { object-position: 46% 40%; }
+  .psdr .psdr-rt-intro h2 { font-size: 33px; margin: 7px 0 8px; }
+  .psdr .psdr-rt-intro h2 span { display: block; }
+  .psdr .psdr-rt-intro > p:last-child { font-size: 16.5px; }
+  .psdr .psdr-rt-actions { gap: 4px 16px; margin-top: 2px; }
+  .psdr .psdr-types > div.psdr-yes { padding: 12px 14px 13px; }
+  .psdr .psdr-types > div.psdr-yes .psdr-out { font-size: 14px; }
+  .psdr .psdr-types > div.psdr-yes .psdr-out .psdr-ico { width: 15px; height: 15px; margin-right: 5px; }
+  .psdr .psdr-btn { padding-inline: 16px; }
+  .psdr .psdr-rt-elig h3, .psdr .psdr-rt-path h3 { font-size: 21px; margin-bottom: 8px; }
+  .psdr .psdr-rt-path { margin-top: 28px; }
+  .psdr .psdr-rt-steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .psdr .psdr-rt-steps li { padding-block: 11px; }
+  .psdr .psdr-rt-notes { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 0; padding-top: 0; }
+  .psdr .psdr-rt-notes .psdr-fold > summary { min-height: 56px; }
+  .psdr .psdr-rt-dmg { border-top: 1px solid var(--line); }
+
+  .psdr .psdr-tl { padding: 42px 0 8px; }
+  .psdr .psdr-tl-intro { display: block; }
+  .psdr .psdr-tl-photo { display: none; }
+  .psdr .psdr-tl-intro h2 { font-size: 35px; margin: 10px 0 11px; }
+  .psdr .psdr-tl-lead { font-size: 16.5px; }
+  .psdr .psdr-upd { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "steps" "status"; gap: 18px; margin-top: 32px; }
+  .psdr .psdr-upd > h3 { font-size: 23px; }
+  .psdr .psdr-upd-steps { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .psdr .psdr-upd-steps li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 13px; align-items: start; }
+  .psdr .psdr-upd-steps li:not(:last-child)::after { top: 41px; bottom: -17px; left: 18px; right: auto; border: 0; border-left: 1px solid var(--greige); }
+  .psdr .psdr-marker { width: 36px; height: 36px; margin: 0; }
+  .psdr .psdr-marker .psdr-ico { width: 18px; height: 18px; }
+  .psdr .psdr-upd-steps h4 { font-size: 18.5px; margin: 4px 0 4px; }
+  .psdr .psdr-upd-steps p { max-width: none; line-height: 1.47; }
+  .psdr .psdr-upd-status { justify-self: start; margin-left: 49px; }
+  .psdr .psdr-tl .psdr-fold { margin-top: 18px; }
+  .psdr .psdr-tl .psdr-fold > summary { min-height: 58px; font-size: 16.5px; }
+
+  .psdr .psdr-help { padding: 42px 0 44px; }
+  .psdr .psdr-help-grid { grid-template-columns: minmax(0, 1fr); row-gap: 18px; }
+  .psdr .psdr-help h2 { font-size: 33px; margin: 10px 0 12px; }
+  .psdr .psdr-help-copy > p:last-child { font-size: 16.5px; }
+  .psdr .psdr-help-row { min-height: 66px; }
+  .psdr .psdr-help-row strong { font-size: 18px; }
+}
+@media (max-width: 380px) {
+  .psdr .psdr-types > div.psdr-yes { column-gap: 8px; padding-inline: 12px; }
+  .psdr .psdr-types > div.psdr-yes dt { font-size: 16px; }
+  .psdr .psdr-types > div.psdr-yes .psdr-out { font-size: 13.5px; }
+}
+@media (max-width: 359px) {
+  .psdr .psdr-strip a { padding-left: 10px; padding-right: 4px; }
+  .psdr .psdr-strip a:first-child { padding-left: 14px; }
+  .psdr .psdr-strip .psdr-cap { font-size: 12px; }
+  .psdr .psdr-strip .psdr-val { font-size: 14.5px; }
+  .psdr .psdr-rt-feature { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "elig" "actions"; }
+  .psdr .psdr-rt-portrait { display: none; }
+  .psdr .psdr-btn { gap: 8px; padding-inline: 12px; font-size: 12.5px; letter-spacing: .04em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .psdr * { transition: none !important; }
+}
+</style>
+
+<div class="psdr" data-psdr>
+  <svg class="psdr-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="psdr-i-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+    <symbol id="psdr-i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+    <symbol id="psdr-i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="psdr-i-check" viewBox="0 0 24 24"><path d="M4.5 12.5 9.5 17.5 19.5 7"/></symbol>
+    <symbol id="psdr-i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="psdr-i-home" viewBox="0 0 24 24"><path d="m2 11 10-8 10 8M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+    <symbol id="psdr-i-door" viewBox="0 0 24 24"><path d="M3 21h18M6 21V3h12v18M10 21V7l5-2v16m-2-8h.1"/></symbol>
+    <symbol id="psdr-i-sofa" viewBox="0 0 24 24"><path d="M4.5 12V8c0-2 1.5-3 3.5-3h8c2 0 3.5 1 3.5 3v4M5 16v-4a2 2 0 0 0-4 0v5a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v4H5ZM5 19v2m14-2v2"/></symbol>
+    <symbol id="psdr-i-box" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Zm-9 5v10l9 5 9-5V7m-9 5v10m-5-17 9 5"/></symbol>
+    <symbol id="psdr-i-phone" viewBox="0 0 24 24"><path d="M7.1 3.2 4.8 3a1.8 1.8 0 0 0-2 2c.7 8.3 7 15.1 16 16.2a1.8 1.8 0 0 0 2-1.9l-.2-2.5a1 1 0 0 0-.8-1l-3.1-.9c-.5-.1-.9 0-1.2.3l-1.6 1.5a14.6 14.6 0 0 1-6.6-6.6l1.5-1.6c.3-.3.4-.7.3-1.2l-.9-3.2a1.3 1.3 0 0 0-1.1-.9Z"/></symbol>
+    <symbol id="psdr-i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  </defs></svg>
+
+  {%- comment -%} ===== Kopf der Seite ===== {%- endcomment -%}
+  <section class="psdr-head">
+    <div class="psdr-head-text">
+      {%- if s.hero_eyebrow != blank -%}
+        <p class="psdr-eyebrow">{{ s.hero_eyebrow | escape }}</p>
+      {%- endif -%}
+      <h1>
+        {{- s.hero_title_1 | escape -}}
+        {%- if s.hero_title_2 != blank -%}<br>{{ s.hero_title_2 | escape }}{%- endif -%}
+      </h1>
+      {%- if s.hero_text != blank -%}
+        <p class="psdr-lead">{{ s.hero_text | escape }}</p>
+      {%- endif -%}
+    </div>
+    <figure class="psdr-head-photo">
+      {%- if hero_img.width -%}
+        {{ hero_img | image_url: width: 2400 | image_tag: widths: '750, 1100, 1500, 2000, 2400', sizes: '(min-width: 761px) 55vw, 100vw', alt: s.hero_image_alt, loading: 'eager', fetchpriority: 'high' }}
+      {%- endif -%}
+    </figure>
+  </section>
+
+  {%- comment -%} ===== Dunkle Leiste ===== {%- endcomment -%}
+  <nav class="psdr-strip" aria-label="On this page">
+    <div class="psdr-wrap psdr-strip-in">
+      <a href="#delivery"><span class="psdr-cap">{{ s.strip_1_label | escape }} <svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-down"/></svg></span><span class="psdr-val">{{ s.strip_1_value | escape }}</span></a>
+      <a href="#returns"><span class="psdr-cap">{{ s.strip_2_label | escape }} <svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-down"/></svg></span><span class="psdr-val">{{ s.strip_2_value | escape }}</span></a>
+      <a href="#timeline"><span class="psdr-cap">{{ s.strip_3_label | escape }} <svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-down"/></svg></span><span class="psdr-val">{{ s.lead_time | escape }}</span></a>
+    </div>
+  </nav>
+
+  {%- comment -%} ===== Lieferteil ===== {%- endcomment -%}
+  {%- if dl_block -%}
+  <section class="psdr-dl" id="delivery" {{ dl_block.shopify_attributes }}>
+    <div class="psdr-wrap">
+      <div class="psdr-dl-spread">
+        <div class="psdr-dl-title">
+          {%- if d.eyebrow != blank -%}
+            <p class="psdr-eyebrow">{{ d.eyebrow | escape }}</p>
+          {%- endif -%}
+          <h2>
+            {{- d.title_1 | escape -}}
+            {%- if d.title_2 != blank -%}<br>{{ d.title_2 | escape }}{%- endif -%}
+          </h2>
+        </div>
+        <figure class="psdr-dl-photo psdr-photo">
+          {%- if dl_img.width -%}
+            {{ dl_img | image_url: width: 1400 | image_tag: widths: '500, 800, 1100, 1400', sizes: '(min-width: 761px) 45vw, 100vw', alt: d.image_alt, loading: 'lazy' }}
+          {%- endif -%}
+        </figure>
+        <div class="psdr-dl-body">
+          {%- if d.text != blank -%}
+            <p class="psdr-standfirst">{{ d.text | escape }}</p>
+          {%- endif -%}
+          <ul class="psdr-svc">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'service' -%}
+                <li {{ block.shopify_attributes }}>
+                  <svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-{{ block.settings.icon }}"/></svg>
+                  <div>
+                    <h3>{{ block.settings.title | escape }}</h3>
+                    <p>{{ block.settings.text | escape }}</p>
+                  </div>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+          <p class="psdr-coverage">
+            <svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-pin"/></svg>
+            <span>{{ d.coverage | escape }} {% if d.coverage_link != blank -%}<a href="mailto:{{ mail | escape }}?subject=White%20Glove%20delivery%20to%20my%20ZIP%20code&amp;body=My%20ZIP%20code%3A%20%0ASofa%20I%20am%20considering%3A%20%0AAccess%20or%20building%20questions%3A%20">{{ d.coverage_link | escape }}</a>{%- endif -%}</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="psdr-visit">
+        <details class="psdr-prepare" open>
+          <summary class="psdr-visit-head"><span>{{ d.prep_title | escape }}</span><svg class="psdr-ico psdr-fold-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-plus"/></svg></summary>
+          <ul class="psdr-cl">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'check' -%}
+                <li {{ block.shopify_attributes }}>
+                  <label>
+                    <input type="checkbox" data-psdr-check="{{ block.id }}">
+                    <span class="psdr-box" aria-hidden="true"><svg class="psdr-ico" focusable="false"><use href="#psdr-i-check"/></svg></span>
+                    <span><b>{{ block.settings.lead | escape }}</b> {{ block.settings.text | escape }}</span>
+                  </label>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </details>
+        <div class="psdr-arrival" id="arrival-check">
+          <h3 class="psdr-visit-head">{{ d.arrival_title | escape }}</h3>
+          {%- if d.arrival_text != blank -%}
+            <p>{{ d.arrival_text | escape }}</p>
+          {%- endif -%}
+          <div class="psdr-damage">
+            <h4>{{ d.damage_title | escape }}</h4>
+            <p>{{ d.damage_text }}</p>
+            {%- if d.damage_link != blank -%}
+              <a class="psdr-tlink" href="mailto:{{ mail | escape }}?subject=Sofa%20delivery%20damage%20or%20defect&amp;body=Order%20number%3A%20%0ADelivery%20date%3A%20%0AWhat%20I%20noticed%3A%20%0APlease%20attach%20photos.">{{ d.damage_link | escape }} <svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-arrow"/></svg></a>
+            {%- endif -%}
+          </div>
+          {%- if d.later_text != blank -%}
+            <p class="psdr-later">{{ d.later_text | escape | replace: 'final-sale', '<span class="psdr-nb">final-sale</span>' }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <details class="psdr-fold">
+        <summary><span>{{ d.fold_title | escape }}</span><svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-plus"/></svg></summary>
+        <div class="psdr-fold-body">
+          <p><b>{{ d.fold_1_lead | escape }}</b> {{ d.fold_1_text | escape }}</p>
+          <p><b>{{ d.fold_2_lead | escape }}</b> {{ d.fold_2_text | escape }}</p>
+          {%- if d.fold_link != blank and s.shipping_policy_url != blank -%}
+            <a class="psdr-tlink" href="{{ s.shipping_policy_url | escape }}">{{ d.fold_link | escape }} <svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-arrow"/></svg></a>
+          {%- endif -%}
+        </div>
+      </details>
+    </div>
+  </section>
+  {%- endif -%}
+
+  {%- comment -%} ===== Rückgabeteil ===== {%- endcomment -%}
+  {%- if rt_block -%}
+  <section class="psdr-rt" id="returns" {{ rt_block.shopify_attributes }}>
+    <div class="psdr-wrap">
+      <div class="psdr-rt-feature">
+        <figure class="psdr-rt-portrait psdr-photo">
+          {%- if rt_img.width -%}
+            {{ rt_img | image_url: width: 1300 | image_tag: widths: '300, 500, 800, 1100, 1300', sizes: '(min-width: 761px) 42vw, 34vw', alt: r.image_alt, loading: 'lazy' }}
+          {%- endif -%}
+        </figure>
+        <div class="psdr-rt-intro">
+          {%- if r.eyebrow != blank -%}
+            <p class="psdr-eyebrow">{{ r.eyebrow | escape }}</p>
+          {%- endif -%}
+          <h2>{{ r.title_1 | escape }} <span>{{ r.title_2 | escape }}</span></h2>
+          <p>{{ r.text | escape }}</p>
+        </div>
+        <div class="psdr-rt-elig">
+          <h3>{{ r.elig_title | escape }}</h3>
+          <dl class="psdr-types">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'case' -%}
+                {%- capture case_text -%}
+                  {{- block.settings.text_1 | escape -}}
+                  {%- if block.settings.text_2 != blank -%}<br class="psdr-only-d"> {{ block.settings.text_2 | escape }}{%- endif -%}
+                {%- endcapture -%}
+                <div{% if block.settings.highlight %} class="psdr-yes"{% endif %} {{ block.shopify_attributes }}>
+                  <dt>{{ block.settings.title | escape }}</dt>
+                  <dd class="psdr-out">
+                    {%- if block.settings.highlight -%}<svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-check"/></svg>{%- endif -%}
+                    {{- block.settings.result | escape -}}
+                  </dd>
+                  <dd class="psdr-exp">{{ case_text | replace: 'Made-to-order', '<span class="psdr-nb">Made-to-order</span>' | replace: 'in-stock', '<span class="psdr-nb">in-stock</span>' }}</dd>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </dl>
+        </div>
+        <div class="psdr-rt-actions">
+          {%- if r.btn != blank -%}
+            <a class="psdr-btn" href="mailto:{{ mail | escape }}?subject=Sofa%20return%20or%20exchange&amp;body=Order%20number%3A%20%0AReason%20for%20return%20or%20exchange%3A%20">{{ r.btn | escape }} <svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-arrow"/></svg></a>
+          {%- endif -%}
+          {%- if s.phone_display != blank -%}
+            <a class="psdr-rt-phone" href="tel:{{ s.phone_link | strip | escape }}">{{ r.phone_label | escape }} {{ s.phone_display | escape }}</a>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="psdr-rt-path">
+        <h3>{{ r.path_title | escape }}</h3>
+        <ol class="psdr-rt-steps">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'return_step' -%}
+              <li {{ block.shopify_attributes }}>
+                <div>
+                  <h4>{{ block.settings.title | escape }}</h4>
+                  <p>{{ block.settings.text | escape }}</p>
+                </div>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ol>
+      </div>
+
+      <div class="psdr-rt-notes">
+        <details class="psdr-fold">
+          <summary><span>{{ r.fold_title | escape }}</span><svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-plus"/></svg></summary>
+          <div class="psdr-fold-body">
+            {%- if r.fold_text_1 != blank -%}
+              <p>{{ r.fold_text_1 | escape }}</p>
+            {%- endif -%}
+            {%- if r.fold_text_2 != blank -%}
+              <p>{{ r.fold_text_2 | escape }}</p>
+            {%- endif -%}
+            {%- if r.fold_link != blank and s.refund_policy_url != blank -%}
+              <a class="psdr-tlink" href="{{ s.refund_policy_url | escape }}">{{ r.fold_link | escape }} <svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-arrow"/></svg></a>
+            {%- endif -%}
+          </div>
+        </details>
+        <p class="psdr-rt-dmg"><b>{{ r.dmg_lead | escape }}</b> {{ r.dmg_text | escape | replace: 'final-sale', '<span class="psdr-nb">final-sale</span>' }} {% if r.dmg_link != blank -%}<a href="#arrival-check">{{ r.dmg_link | escape }}</a>{%- endif -%}</p>
+      </div>
+    </div>
+  </section>
+  {%- endif -%}
+
+  {%- comment -%} ===== Zeitplan ===== {%- endcomment -%}
+  {%- if tl_block -%}
+  <section class="psdr-tl" id="timeline" {{ tl_block.shopify_attributes }}>
+    <div class="psdr-wrap">
+      <header class="psdr-tl-intro">
+        <div>
+          {%- if t.eyebrow != blank -%}
+            <p class="psdr-eyebrow">{{ t.eyebrow | escape }}</p>
+          {%- endif -%}
+          <h2>{{ s.lead_time | escape }} <br class="psdr-only-m">{{ t.title_rest | escape }}</h2>
+          {%- if t.text != blank -%}
+            <p class="psdr-tl-lead">{{ t.text | escape }}</p>
+          {%- endif -%}
+        </div>
+        <figure class="psdr-tl-photo psdr-photo">
+          {%- if tl_img.width -%}
+            {{ tl_img | image_url: width: 900 | image_tag: widths: '450, 700, 900', sizes: '(min-width: 761px) 30vw, 1px', alt: t.image_alt, loading: 'lazy' }}
+          {%- endif -%}
+        </figure>
+      </header>
+
+      <div class="psdr-upd">
+        <h3>{{ t.updates_title | escape }}</h3>
+        {%- if t.link != blank -%}
+          <a class="psdr-tlink psdr-upd-status" href="mailto:{{ mail | escape }}?subject=Timing%20for%20my%20sofa%20order&amp;body=Order%20number%3A%20%0AMy%20question%3A%20">{{ t.link | escape }} <svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-arrow"/></svg></a>
+        {%- endif -%}
+        <ol class="psdr-upd-steps">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'timeline_step' -%}
+              <li {{ block.shopify_attributes }}>
+                <span class="psdr-marker"><svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-{{ block.settings.icon }}"/></svg></span>
+                <div>
+                  <h4>{{ block.settings.title | escape }}</h4>
+                  <p>{{ block.settings.text | escape }}</p>
+                </div>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ol>
+      </div>
+
+      <details class="psdr-fold">
+        <summary><span>{{ t.fold_title | escape }}</span><svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-plus"/></svg></summary>
+        <div class="psdr-fold-body psdr-fold-cols">
+          <div>
+            <h4>{{ t.fold_1_title | escape }}</h4>
+            <p>{{ t.fold_1_text | escape }}</p>
+            {%- if t.fold_1_link != blank and s.instock_url != blank -%}
+              <a class="psdr-tlink" href="{{ s.instock_url | escape }}">{{ t.fold_1_link | escape }} <svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-arrow"/></svg></a>
+            {%- endif -%}
+          </div>
+          <div>
+            <h4>{{ t.fold_2_title | escape }}</h4>
+            <p>{{ t.fold_2_text | escape }}</p>
+          </div>
+          <div>
+            <h4>{{ t.fold_3_title | escape }}</h4>
+            <p>{% if t.fold_3_link != blank -%}<a href="mailto:{{ mail | escape }}?subject=Change%20or%20cancellation%20request&amp;body=Order%20number%3A%20%0AI%20would%20like%20to%20request%3A%20">{{ t.fold_3_link | escape }}</a>{%- endif %} {{ t.fold_3_text | escape }}</p>
+            {%- if t.fold_3_policy != blank and s.cancellation_policy_url != blank -%}
+              <a class="psdr-tlink" href="{{ s.cancellation_policy_url | escape }}">{{ t.fold_3_policy | escape }} <svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-arrow"/></svg></a>
+            {%- endif -%}
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+  {%- endif -%}
+
+  {%- comment -%} ===== Kontaktblock ===== {%- endcomment -%}
+  {%- if s.show_contact -%}
+    <section class="psdr-help" id="customer-care">
+      <div class="psdr-wrap psdr-help-grid">
+        <div class="psdr-help-copy">
+          {%- if s.help_eyebrow != blank -%}
+            <p class="psdr-eyebrow">{{ s.help_eyebrow | escape }}</p>
+          {%- endif -%}
+          <h2>{{ s.help_title | escape }}</h2>
+          {%- if s.help_text != blank -%}
+            <p>{{ s.help_text | escape }}</p>
+          {%- endif -%}
+        </div>
+        <div class="psdr-help-actions">
+          {%- if s.phone_display != blank -%}
+            <a class="psdr-help-row" href="tel:{{ s.phone_link | strip | escape }}"><svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-phone"/></svg><span><small>{{ s.help_phone_label | escape }}</small><strong>{{ s.phone_display | escape }}</strong></span><svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-arrow"/></svg></a>
+          {%- endif -%}
+          {%- if mail != blank -%}
+            <a class="psdr-help-row" href="mailto:{{ mail | escape }}"><svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-mail"/></svg><span><small>{{ s.help_email_label | escape }}</small><strong>{{ mail | escape }}</strong></span><svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-arrow"/></svg></a>
+          {%- endif -%}
+          {%- if s.hours_1 != blank -%}
+            <p class="psdr-help-hours"><span class="psdr-nb">{{ s.hours_1 | escape }}</span>{% if s.hours_2 != blank %}<span class="psdr-sep" aria-hidden="true">·</span><span class="psdr-nb">{{ s.hours_2 | escape }}</span>{% endif %}</p>
+          {%- endif -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  <script>
+    (function () {
+      var KEY = 'bullhoff-delivery-prep-v1';
+      function read() {
+        try { return JSON.parse(window.localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; }
+      }
+      function write(state) {
+        try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage not available: the checklist still works for this visit */ }
+      }
+      function init(root) {
+        if (root.getAttribute('data-psdr') === 'ready') { return; }
+        root.setAttribute('data-psdr', 'ready');
+        var boxes = root.querySelectorAll('[data-psdr-check]');
+        var state = read();
+        Array.prototype.forEach.call(boxes, function (box) {
+          var id = box.getAttribute('data-psdr-check');
+          if (state[id]) { box.checked = true; }
+          box.addEventListener('change', function () {
+            var now = read();
+            if (box.checked) { now[id] = true; } else { delete now[id]; }
+            write(now);
+          });
+        });
+      }
+      function run() {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-psdr]'), init);
+      }
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', run); } else { run(); }
+      document.addEventListener('shopify:section:load', run);
+    })();
+  </script>
+</div>
+
+{% schema %}
+{
+  "name": "PS Delivery & Returns",
+  "tag": "div",
+  "class": "shopify-section--ps-delivery-returns",
+  "max_blocks": 24,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Wichtige Angaben (gelten an mehreren Stellen der Seite)"
+    },
+    {
+      "type": "text",
+      "id": "lead_time",
+      "label": "Lieferzeit",
+      "default": "10–14 weeks",
+      "info": "Steht in der dunklen Leiste und in der Überschrift „… to your door“. Gemeint ist die gesamte Zeit von der Bestellung bis zur Lieferung."
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "E-Mail-Adresse",
+      "default": "info@premium-sofas.com",
+      "info": "Alle E-Mail-Links der Seite benutzen diese Adresse."
+    },
+    {
+      "type": "text",
+      "id": "phone_display",
+      "label": "Telefonnummer (so wird sie angezeigt)",
+      "default": "(302) 956-1191"
+    },
+    {
+      "type": "text",
+      "id": "phone_link",
+      "label": "Telefonnummer (zum Wählen, ohne Leerzeichen)",
+      "default": "+13029561191"
+    },
+    {
+      "type": "header",
+      "content": "Kopf der Seite"
+    },
+    {
+      "type": "text",
+      "id": "hero_eyebrow",
+      "label": "Kleine Zeile über der Überschrift",
+      "default": "Delivery & Returns"
+    },
+    {
+      "type": "text",
+      "id": "hero_title_1",
+      "label": "Überschrift, Zeile 1",
+      "default": "Your sofa,"
+    },
+    {
+      "type": "text",
+      "id": "hero_title_2",
+      "label": "Überschrift, Zeile 2",
+      "default": "settled in."
+    },
+    {
+      "type": "textarea",
+      "id": "hero_text",
+      "label": "Text",
+      "default": "White Glove delivery is included. We set up your sofa in your room and take the boxes with us. On eligible orders, your 100 days to try it at home start the day it arrives."
+    },
+    {
+      "type": "text",
+      "id": "hero_image",
+      "label": "Bild: Dateiname unter Inhalte > Dateien",
+      "default": "ps-delivery-returns-hero.jpg",
+      "info": "Genau so, wie die Datei in Shopify unter Inhalte > Dateien heißt."
+    },
+    {
+      "type": "text",
+      "id": "hero_image_alt",
+      "label": "Bild: Beschreibung für Screenreader",
+      "default": "A cognac leather sectional by a sunlit window"
+    },
+    {
+      "type": "header",
+      "content": "Dunkle Leiste unter dem Kopf"
+    },
+    {
+      "type": "text",
+      "id": "strip_1_label",
+      "label": "Feld 1: kleine Zeile",
+      "default": "Free delivery"
+    },
+    {
+      "type": "text",
+      "id": "strip_1_value",
+      "label": "Feld 1: große Zeile",
+      "default": "White Glove"
+    },
+    {
+      "type": "text",
+      "id": "strip_2_label",
+      "label": "Feld 2: kleine Zeile",
+      "default": "Home trial"
+    },
+    {
+      "type": "text",
+      "id": "strip_2_value",
+      "label": "Feld 2: große Zeile",
+      "default": "100 days"
+    },
+    {
+      "type": "text",
+      "id": "strip_3_label",
+      "label": "Feld 3: kleine Zeile",
+      "default": "Delivery in",
+      "info": "Die große Zeile von Feld 3 ist die Lieferzeit von oben."
+    },
+    {
+      "type": "header",
+      "content": "Adressen der Policies und der In-Stock-Kategorie"
+    },
+    {
+      "type": "text",
+      "id": "shipping_policy_url",
+      "label": "Adresse der Shipping Policy",
+      "default": "/policies/shipping-policy"
+    },
+    {
+      "type": "text",
+      "id": "refund_policy_url",
+      "label": "Adresse der Return & Refund Policy",
+      "default": "/policies/refund-policy"
+    },
+    {
+      "type": "text",
+      "id": "cancellation_policy_url",
+      "label": "Adresse der Cancellation Policy",
+      "default": "/policies/subscription-policy",
+      "info": "Im Shop liegt die Cancellation Policy unter dieser Adresse."
+    },
+    {
+      "type": "text",
+      "id": "instock_url",
+      "label": "Spalte 1: Adresse der In-Stock-Kategorie",
+      "default": "/collections/in-stock-sectional-sofas"
+    },
+    {
+      "type": "header",
+      "content": "Kontaktblock am Seitenende"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_contact",
+      "label": "Kontaktblock anzeigen",
+      "default": true,
+      "info": "Ausschalten, falls die Seite später einen anderen Abschluss mit eigenem Kontaktteil bekommt."
+    },
+    {
+      "type": "text",
+      "id": "help_eyebrow",
+      "label": "Kleine Zeile über der Überschrift",
+      "default": "BULLHOFF customer care"
+    },
+    {
+      "type": "text",
+      "id": "help_title",
+      "label": "Überschrift",
+      "default": "Let’s talk it through."
+    },
+    {
+      "type": "textarea",
+      "id": "help_text",
+      "label": "Text",
+      "default": "A narrow staircase, a moving date, a question about your order? Tell us what you’re planning. If you’ve already ordered, include your order number."
+    },
+    {
+      "type": "text",
+      "id": "help_phone_label",
+      "label": "Kleine Zeile über der Telefonnummer",
+      "default": "Call our team"
+    },
+    {
+      "type": "text",
+      "id": "help_email_label",
+      "label": "Kleine Zeile über der E-Mail-Adresse",
+      "default": "Email customer care"
+    },
+    {
+      "type": "text",
+      "id": "hours_1",
+      "label": "Servicezeiten, Teil 1",
+      "default": "Mon–Fri 9 am–8 pm ET"
+    },
+    {
+      "type": "text",
+      "id": "hours_2",
+      "label": "Servicezeiten, Teil 2",
+      "default": "Sat 10 am–5 pm ET"
+    },
+    {
+      "type": "paragraph",
+      "content": "Die drei großen Bereiche darunter sind Blöcke: „Lieferteil“, „Rückgabeteil“ und „Zeitplan“. Ihre Texte stehen dort."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "delivery",
+      "name": "Lieferteil",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Kopfbereich"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Kleine Zeile über der Überschrift",
+          "default": "Free White Glove delivery"
+        },
+        {
+          "type": "text",
+          "id": "title_1",
+          "label": "Überschrift, Zeile 1",
+          "default": "Show us the room."
+        },
+        {
+          "type": "text",
+          "id": "title_2",
+          "label": "Überschrift, Zeile 2",
+          "default": "We’ll take it from here."
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text unter der Überschrift",
+          "default": "A two-person team handles the heavy lifting. Here’s what’s included in your sofa price."
+        },
+        {
+          "type": "text",
+          "id": "image",
+          "label": "Bild: Dateiname unter Inhalte > Dateien",
+          "default": "ps-delivery-returns-white-glove.jpg"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Bild: Beschreibung für Screenreader",
+          "default": "Two delivery professionals positioning a cream sofa in a living room"
+        },
+        {
+          "type": "paragraph",
+          "content": "Die drei Leistungen darunter sind Blöcke vom Typ „Leistung“."
+        },
+        {
+          "type": "text",
+          "id": "coverage",
+          "label": "Zeile zum Liefergebiet",
+          "default": "Included at serviced addresses in the contiguous U.S."
+        },
+        {
+          "type": "text",
+          "id": "coverage_link",
+          "label": "Liefergebiet: Text des E-Mail-Links",
+          "default": "Ask about your ZIP code"
+        },
+        {
+          "type": "header",
+          "content": "Checkliste und Schadenshinweis"
+        },
+        {
+          "type": "text",
+          "id": "prep_title",
+          "label": "Überschrift der Checkliste",
+          "default": "Before the team arrives"
+        },
+        {
+          "type": "paragraph",
+          "content": "Die Punkte der Checkliste sind Blöcke vom Typ „Checklisten-Punkt“."
+        },
+        {
+          "type": "text",
+          "id": "arrival_title",
+          "label": "Überschrift rechts",
+          "default": "Before the team leaves"
+        },
+        {
+          "type": "textarea",
+          "id": "arrival_text",
+          "label": "Text rechts",
+          "default": "Look over the upholstery, count the pieces and try any recliners or other moving parts."
+        },
+        {
+          "type": "text",
+          "id": "damage_title",
+          "label": "Schadenshinweis: Überschrift",
+          "default": "See damage on arrival?"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "damage_text",
+          "label": "Schadenshinweis: Text",
+          "default": "For visible damage, email us photos and your order number within <strong>24 hours of delivery</strong>. We’ll repair, replace or otherwise resolve verified transit damage at no cost to you.",
+          "info": "Die Frist muss zur Return & Refund Policy passen."
+        },
+        {
+          "type": "text",
+          "id": "damage_link",
+          "label": "Schadenshinweis: Text des E-Mail-Links",
+          "default": "Report damage"
+        },
+        {
+          "type": "textarea",
+          "id": "later_text",
+          "label": "Text unter dem Schadenshinweis",
+          "default": "If you find concealed damage or a manufacturing defect later, contact us as soon as reasonably possible. This also applies to final-sale items."
+        },
+        {
+          "type": "header",
+          "content": "Aufklapper"
+        },
+        {
+          "type": "text",
+          "id": "fold_title",
+          "label": "Titel des Aufklappers",
+          "default": "Special access, old-sofa removal & rescheduling"
+        },
+        {
+          "type": "text",
+          "id": "fold_1_lead",
+          "label": "Absatz 1: fetter Anfang",
+          "default": "Special handling."
+        },
+        {
+          "type": "textarea",
+          "id": "fold_1_text",
+          "label": "Absatz 1: Text",
+          "default": "Arrange old-furniture removal, hoisting or crane service, wall mounting, and structural or electrical work separately unless we’ve confirmed the service in writing."
+        },
+        {
+          "type": "text",
+          "id": "fold_2_lead",
+          "label": "Absatz 2: fetter Anfang",
+          "default": "Changing your appointment."
+        },
+        {
+          "type": "textarea",
+          "id": "fold_2_text",
+          "label": "Absatz 2: Text",
+          "default": "Reschedule directly with the delivery partner. A missed appointment or a change with less than 48 hours’ notice may incur a fee limited to actual costs, up to 10% of the purchase price.",
+          "info": "Frist und Gebühr müssen zur Shipping Policy passen."
+        },
+        {
+          "type": "text",
+          "id": "fold_link",
+          "label": "Text des Links zur Shipping Policy",
+          "default": "Full delivery terms"
+        }
+      ]
+    },
+    {
+      "type": "returns",
+      "name": "Rückgabeteil",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Kopfbereich"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Kleine Zeile über der Überschrift",
+          "default": "Home trial & returns"
+        },
+        {
+          "type": "text",
+          "id": "title_1",
+          "label": "Überschrift, Teil 1",
+          "default": "100 days"
+        },
+        {
+          "type": "text",
+          "id": "title_2",
+          "label": "Überschrift, Teil 2",
+          "default": "at home.",
+          "info": "Am Handy steht Teil 2 in einer eigenen Zeile."
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text unter der Überschrift",
+          "default": "Your trial starts on delivery day. Settle into your usual spot and see the upholstery in your own light. If your eligible sofa doesn’t feel right, we’ll pick it up for free."
+        },
+        {
+          "type": "text",
+          "id": "image",
+          "label": "Bild: Dateiname unter Inhalte > Dateien",
+          "default": "ps-delivery-returns-home-trial.jpg"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Bild: Beschreibung für Screenreader",
+          "default": "A woman beside a gray sectional in a sunlit living room"
+        },
+        {
+          "type": "text",
+          "id": "elig_title",
+          "label": "Überschrift der Liste „Was qualifiziert sich“",
+          "default": "Does my sofa qualify?"
+        },
+        {
+          "type": "paragraph",
+          "content": "Die Zeilen dieser Liste sind Blöcke vom Typ „Fall der Rückgabe-Liste“."
+        },
+        {
+          "type": "text",
+          "id": "btn",
+          "label": "Text des Buttons",
+          "default": "Start a return or exchange",
+          "info": "Der Button öffnet eine E-Mail an die Adresse von oben."
+        },
+        {
+          "type": "text",
+          "id": "phone_label",
+          "label": "Wort vor der Telefonnummer",
+          "default": "Call"
+        },
+        {
+          "type": "text",
+          "id": "path_title",
+          "label": "Überschrift der drei Schritte",
+          "default": "How an eligible return works"
+        },
+        {
+          "type": "paragraph",
+          "content": "Die drei Schritte sind Blöcke vom Typ „Rückgabe-Schritt“."
+        },
+        {
+          "type": "header",
+          "content": "Aufklapper und Hinweis"
+        },
+        {
+          "type": "text",
+          "id": "fold_title",
+          "label": "Titel des Aufklappers",
+          "default": "What condition should my sofa be in?"
+        },
+        {
+          "type": "textarea",
+          "id": "fold_text_1",
+          "label": "Absatz 1",
+          "default": "Return it clean and usable, with every part, accessory and any original packaging you still have. Damage, stains, odors, missing parts or excessive wear may reduce the refund."
+        },
+        {
+          "type": "textarea",
+          "id": "fold_text_2",
+          "label": "Absatz 2",
+          "default": "If you paid any original shipping, delivery or handling fees, those charges are generally nonrefundable except for verified defective merchandise."
+        },
+        {
+          "type": "text",
+          "id": "fold_link",
+          "label": "Text des Links zur Return & Refund Policy",
+          "default": "Read the full refund policy"
+        },
+        {
+          "type": "text",
+          "id": "dmg_lead",
+          "label": "Hinweis rechts: fetter Anfang",
+          "default": "Damage or a defect?"
+        },
+        {
+          "type": "text",
+          "id": "dmg_text",
+          "label": "Hinweis rechts: Text",
+          "default": "We review every report, even for final-sale items."
+        },
+        {
+          "type": "text",
+          "id": "dmg_link",
+          "label": "Hinweis rechts: Text des Links",
+          "default": "See how to report a problem",
+          "info": "Der Link springt zum Schadenshinweis im Lieferteil."
+        }
+      ]
+    },
+    {
+      "type": "timeline",
+      "name": "Zeitplan",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Kopfbereich"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Kleine Zeile über der Überschrift",
+          "default": "Delivery timeline"
+        },
+        {
+          "type": "text",
+          "id": "title_rest",
+          "label": "Überschrift nach der Lieferzeit",
+          "default": "to your door",
+          "info": "Davor steht automatisch die Lieferzeit von oben."
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text unter der Überschrift",
+          "default": "That’s typical for a made-to-order sofa, from your order to delivery day. Check the product page for the estimate for your configuration."
+        },
+        {
+          "type": "text",
+          "id": "image",
+          "label": "Bild: Dateiname unter Inhalte > Dateien",
+          "default": "ps-delivery-returns-workshop.jpg",
+          "info": "Nur am Desktop zu sehen."
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Bild: Beschreibung für Screenreader (darf leer bleiben)"
+        },
+        {
+          "type": "text",
+          "id": "updates_title",
+          "label": "Überschrift der drei Stationen",
+          "default": "When you’ll hear from us"
+        },
+        {
+          "type": "text",
+          "id": "link",
+          "label": "Text des E-Mail-Links",
+          "default": "Ask about my order"
+        },
+        {
+          "type": "paragraph",
+          "content": "Die drei Stationen sind Blöcke vom Typ „Station im Zeitplan“."
+        },
+        {
+          "type": "header",
+          "content": "Aufklapper"
+        },
+        {
+          "type": "text",
+          "id": "fold_title",
+          "label": "Titel des Aufklappers",
+          "default": "In-stock sofas, custom-made orders & cancellations"
+        },
+        {
+          "type": "text",
+          "id": "fold_1_title",
+          "label": "Spalte 1: Überschrift",
+          "default": "In-stock sofas"
+        },
+        {
+          "type": "textarea",
+          "id": "fold_1_text",
+          "label": "Spalte 1: Text",
+          "default": "In-stock pieces skip production. Look at the individual listing for its current estimate."
+        },
+        {
+          "type": "text",
+          "id": "fold_1_link",
+          "label": "Spalte 1: Text des Links",
+          "default": "Browse in-stock sofas"
+        },
+        {
+          "type": "text",
+          "id": "fold_2_title",
+          "label": "Spalte 2: Überschrift",
+          "default": "Custom-made orders"
+        },
+        {
+          "type": "textarea",
+          "id": "fold_2_text",
+          "label": "Spalte 2: Text",
+          "default": "Special dimensions, colors or layout changes agreed by email add about two to four weeks. We’ll contact you about any significant delay.",
+          "info": "Die Zeitangabe muss zur Shipping Policy und zur Seite Custom-Made Service passen."
+        },
+        {
+          "type": "text",
+          "id": "fold_3_title",
+          "label": "Spalte 3: Überschrift",
+          "default": "Need to change or cancel?"
+        },
+        {
+          "type": "text",
+          "id": "fold_3_link",
+          "label": "Spalte 3: Text des E-Mail-Links (Satzanfang)",
+          "default": "Email us with your order number"
+        },
+        {
+          "type": "textarea",
+          "id": "fold_3_text",
+          "label": "Spalte 3: Rest des Textes",
+          "default": "as soon as possible. Fees can depend on the order type, stage and payment method."
+        },
+        {
+          "type": "text",
+          "id": "fold_3_policy",
+          "label": "Spalte 3: Text des Links zur Cancellation Policy",
+          "default": "Cancellation policy"
+        }
+      ]
+    },
+    {
+      "type": "service",
+      "name": "Leistung",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Symbol",
+          "options": [
+            {
+              "value": "door",
+              "label": "Tür"
+            },
+            {
+              "value": "sofa",
+              "label": "Sofa"
+            },
+            {
+              "value": "box",
+              "label": "Karton"
+            }
+          ],
+          "default": "door"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Überschrift"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "check",
+      "name": "Checklisten-Punkt",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "lead",
+          "label": "Fetter Anfang"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "case",
+      "name": "Fall der Rückgabe-Liste",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Bezeichnung"
+        },
+        {
+          "type": "text",
+          "id": "result",
+          "label": "Ergebnis rechts"
+        },
+        {
+          "type": "textarea",
+          "id": "text_1",
+          "label": "Satz 1"
+        },
+        {
+          "type": "textarea",
+          "id": "text_2",
+          "label": "Satz 2 (am Desktop in neuer Zeile)"
+        },
+        {
+          "type": "checkbox",
+          "id": "highlight",
+          "label": "Hervorheben (weißes Feld mit Häkchen)",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "return_step",
+      "name": "Rückgabe-Schritt",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Überschrift"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "timeline_step",
+      "name": "Station im Zeitplan",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Symbol",
+          "options": [
+            {
+              "value": "mail",
+              "label": "Brief"
+            },
+            {
+              "value": "sofa",
+              "label": "Sofa"
+            },
+            {
+              "value": "home",
+              "label": "Haus"
+            }
+          ],
+          "default": "mail"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Überschrift"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
