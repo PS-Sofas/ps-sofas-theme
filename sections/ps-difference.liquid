@@ -1,0 +1,942 @@
+{%- comment -%}
+  Premium Sofas Difference ("Why Us" page) · V1.1 · December 2026
+  One section holds the whole page. All styles are scoped to the wrapper .psd, class names start with "psd-".
+  The page uses no JavaScript: the comparison table and the five points of chapter 3 fold on phones through a
+  hidden checkbox and a label. Texts that repeat on the page, images and link targets are section settings;
+  customer homes and customer voices are blocks.
+{%- endcomment -%}
+{%- liquid
+  comment
+    Link targets of the page. Change an address here if a page or collection moves.
+    The customer gallery and the warranty page can also be set in the theme editor.
+  endcomment
+  assign url_swatches = '/pages/free-swatches'
+  assign url_consultation = '/pages/free-sofa-design-consultation'
+  assign url_sectionals = '/collections/sectionals'
+  assign url_recliners = '/collections/recliners'
+  assign url_in_stock = '/collections/in-stock-sectional-sofas'
+  assign url_addons = '/collections/luxury-accessories'
+  assign url_custom = '/pages/custom-made-sofas'
+  assign url_quality = '/pages/quality-and-craftsmanship'
+  assign url_payment = '/pages/payment'
+  assign url_delivery = '/pages/delivery-and-returns'
+  assign url_homes = section.settings.url_homes | default: '/pages/customer-reviews'
+  assign url_reviews = '/pages/customer-reviews'
+  assign url_warranty = section.settings.url_warranty | default: pages['warranty'].url | default: ''
+
+  assign hero_a = section.settings.hero_image
+  assign hero_b = section.settings.hero_image_2
+  assign design_image = section.settings.design_image
+  assign detail_1 = section.settings.detail_image_1
+  assign detail_2 = section.settings.detail_image_2
+  assign swatch_image = section.settings.swatch_image
+  assign closing_image = section.settings.closing_image
+  assign hero_a_alt = hero_a.alt | default: 'Los Angeles Statement sectional in cognac leather with a lit arm shelf in a sunlit living room'
+  assign hero_b_alt = hero_b.alt | default: 'Los Angeles power reclining sectional in stone leather with two recliner seats extended'
+  assign design_alt = design_image.alt | default: 'Overhead view of a white BULLHOFF sectional with one power recliner extended'
+  assign detail_1_alt = detail_1.alt | default: 'Los Angeles Statement sectional in cognac leather with a lit glass shelf in the arm'
+  assign detail_2_alt = detail_2.alt | default: 'Close view of a headrest on its chrome post, set into a cognac leather back'
+  assign swatch_alt = swatch_image.alt | default: 'Fan of leather and fabric swatches beside a tablet showing the sofa configurator'
+  assign closing_alt = closing_image.alt | default: 'Los Angeles Statement sectional in ivory leather in a sunlit double-height living room'
+  assign home_blocks = section.blocks | where: 'type', 'home'
+  assign voice_blocks = section.blocks | where: 'type', 'voice'
+-%}
+<style>
+.psd{--psd-ink:rgb(var(--text-primary,39 39 39));--psd-text:#4a4946;--psd-muted:#6a6864;--psd-soft:#f9f8f5;--psd-linen:#eeeae4;--psd-greige:#dad4cb;--psd-gold:#f1e4af;--psd-gold-tint:#f5edd0;--psd-gold-edge:#e4d6a2;--psd-gold-line:#ac894c;--psd-on-img:#f6f3ec;--psd-gut:clamp(20px,4.2vw,60px);--psd-font:var(--text-font-family,Nunito,"Segoe UI",system-ui,-apple-system,Arial,sans-serif);--psd-radius-btn:var(--rounded-button,6px);background:#fff;color:var(--psd-ink);font:300 18px/1.6 var(--psd-font);letter-spacing:normal;text-transform:none;text-align:left;overflow-x:clip}
+.psd *,.psd *::before,.psd *::after{box-sizing:border-box}
+.psd img{max-width:100%;height:auto;display:block}
+.psd h1,.psd h2,.psd h3{font-family:inherit;font-style:normal;font-weight:600;letter-spacing:-.02em;text-transform:none;color:inherit;margin:0;padding:0;text-wrap:balance}
+.psd p,.psd figure,.psd blockquote{margin:0;padding:0}
+.psd blockquote{border:0;background:none;font-style:normal;quotes:none}
+.psd ul,.psd ol{margin:0;padding:0;list-style:none}
+.psd li{margin:0;padding:0}
+.psd a{color:inherit;text-decoration:none}
+.psd b,.psd strong{font-weight:600}
+.psd i{font-style:normal}
+.psd table{border-collapse:separate;border-spacing:0;margin:0}
+.psd th,.psd td{border:0;padding:0;font-weight:inherit;background:none}
+.psd a:focus-visible,.psd label:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.psd .psd-wrap{max-width:1280px;margin:0 auto;padding-inline:var(--psd-gut)}
+.psd .psd-band{padding-block:clamp(48px,6.2vw,92px)}
+.psd .psd-eyebrow{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.psd .psd-eyebrow::before{content:"";width:28px;height:2px;background:var(--psd-gold-line);flex:none}
+.psd .psd-eyebrow--ch::before{display:none}.psd .psd-eyebrow--ch b{font-size:21px;line-height:1;letter-spacing:0}.psd .psd-eyebrow--ch i{width:28px;height:2px;background:var(--psd-gold-line);flex:none}
+.psd .psd-head{max-width:820px;margin-bottom:clamp(26px,3.4vw,48px)}
+.psd .psd-h2{font-size:clamp(29px,3.3vw,46px);line-height:1.1;margin-top:14px}
+.psd .psd-lead{font-size:clamp(17.5px,1.4vw,20px);line-height:1.6;color:var(--psd-text);margin-top:16px;max-width:36em}
+.psd .psd-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 24px;border-radius:var(--psd-radius-btn);font:600 13.5px/1.2 var(--psd-font);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;cursor:pointer;text-align:center;transition:opacity .2s}
+.psd .psd-btn:hover{opacity:.86}
+.psd .psd-btn--dark{background:var(--psd-ink);color:#fff}.psd .psd-btn--gold{background:var(--psd-gold);color:var(--psd-ink)}.psd .psd-btn--line{border-color:var(--psd-ink);color:var(--psd-ink);background:transparent}.psd .psd-btn--on-img{border-color:rgba(246,243,236,.7);color:#fff;background:rgba(22,20,18,.5)}
+.psd .psd-link{font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.psd .psd-link:hover{text-decoration-thickness:2px}
+.psd .psd-tag{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--psd-ink)}
+.psd .psd-cap{font-size:14.5px;color:var(--psd-muted);margin-top:8px}
+.psd .psd-card{border:1px solid var(--psd-greige);border-radius:12px;padding:clamp(20px,2.4vw,32px);background:#fff}
+.psd .psd-voice{margin:0;display:grid;gap:10px;max-width:46em}.psd .psd-voice .psd-stars{color:var(--psd-gold-line);letter-spacing:3px;font-size:15px}.psd .psd-voice blockquote{margin:0;font-size:clamp(17.5px,1.4vw,19.5px);line-height:1.55;color:var(--psd-ink)}.psd .psd-voice figcaption{font-size:15px;color:var(--psd-muted)}.psd .psd-voice figcaption b{color:var(--psd-ink)}
+.psd .psd-d-hide{display:none}
+@media (max-width:860px){
+  .psd{font-size:17px}.psd .psd-m-hide{display:none!important}.psd .psd-d-hide{display:block}
+  .psd .psd-band{padding-block:36px}
+}
+@media (prefers-reduced-motion:reduce){.psd *,.psd *::before,.psd *::after{animation:none!important;transition:none!important}}
+.psd .psd-hero{position:relative;background:#1d1c1a;color:var(--psd-on-img);isolation:isolate;overflow:hidden}
+.psd .psd-hero__media{position:absolute;inset:0;z-index:-2}
+.psd .psd-hero__bg{position:absolute;top:0;left:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.psd .psd-hero__bg--a{object-position:70% 36%}
+.psd .psd-hero__bg--b{left:15%;width:125%;object-position:0 68%;opacity:0;animation:psd-heroB 12s ease-in-out infinite}
+@keyframes psd-heroB{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+@keyframes psd-heroA{0%,40%{opacity:1}50%,90%{opacity:0}100%{opacity:1}}
+.psd .psd-hero__chip{position:absolute;right:var(--psd-gut);bottom:22px;white-space:nowrap;background:rgba(255,255,255,.94);color:var(--psd-ink);font-size:13.5px;font-weight:600;padding:7px 12px;border-radius:6px}
+.psd .psd-hero__chip--a{animation:psd-heroA 12s ease-in-out infinite}.psd .psd-hero__media--single .psd-hero__chip--a{animation:none}.psd .psd-hero__chip--b{opacity:0;animation:psd-heroB 12s ease-in-out infinite}
+.psd .psd-hero__shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(22,20,18,.94) 0%,rgba(22,20,18,.9) 28%,rgba(22,20,18,.68) 46%,rgba(22,20,18,.26) 60%,rgba(22,20,18,0) 74%)}
+.psd .psd-hero__in{min-height:clamp(520px,45vw,660px);display:flex;flex-direction:column;justify-content:center;gap:24px;padding-block:clamp(48px,5vw,72px)}
+.psd .psd-hero__in > *{max-width:min(600px,50vw)}
+.psd .psd-hero .psd-eyebrow{color:var(--psd-gold)}.psd .psd-hero .psd-eyebrow::before{background:var(--psd-gold)}
+.psd .psd-hero h1{font-size:clamp(34px,3.75vw,54px);line-height:1.07;color:#fff}
+.psd .psd-hero__sub{font-size:clamp(17.5px,1.45vw,21px);line-height:1.55;color:var(--psd-on-img);max-width:min(520px,50vw)}
+.psd .psd-hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+@media (min-width:861px) and (max-width:1100px){.psd .psd-hero__shade{background:linear-gradient(90deg,rgba(22,20,18,.94) 0%,rgba(22,20,18,.9) 40%,rgba(22,20,18,.74) 56%,rgba(22,20,18,.32) 70%,rgba(22,20,18,0) 84%)}}
+.psd .psd-trust{background:#fff;border-bottom:1px solid var(--psd-linen)}
+.psd .psd-trust ul{list-style:none;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.psd .psd-trust li{display:flex;align-items:baseline;gap:10px;padding:22px 0;font-size:16px;color:var(--psd-text)}
+.psd .psd-trust .psd-trust__sep{width:1px;height:26px;padding:0;background:var(--psd-greige)}
+.psd .psd-trust b{font-size:22px;color:var(--psd-ink);letter-spacing:-.01em;white-space:nowrap}
+@media (max-width:860px){
+  .psd .psd-hero{background:var(--psd-soft);color:var(--psd-ink)}
+  .psd .psd-hero__media{position:relative;aspect-ratio:4/3;z-index:0;overflow:hidden}.psd .psd-hero__bg--a{object-position:60% center}.psd .psd-hero__bg--b{left:0;width:100%;object-position:center}.psd .psd-hero__shade{display:none}
+  .psd .psd-hero__chip{right:auto;left:12px;bottom:12px}
+  .psd .psd-hero__in{min-height:0;padding-block:26px 28px;gap:16px}.psd .psd-hero__in > *,.psd .psd-hero__sub{max-width:none}
+  .psd .psd-hero h1{color:var(--psd-ink)}.psd .psd-hero__sub{color:var(--psd-text)}.psd .psd-hero .psd-eyebrow{color:var(--psd-ink)}.psd .psd-hero .psd-eyebrow::before{background:var(--psd-gold-line)}
+  .psd .psd-hero .psd-btn--gold{background:var(--psd-ink);color:#fff}.psd .psd-hero .psd-btn--on-img{border-color:var(--psd-ink);color:var(--psd-ink);background:transparent}
+  .psd .psd-hero__cta{gap:10px}.psd .psd-hero__cta .psd-btn{flex:1 1 100%;padding-block:14px}
+  .psd .psd-trust ul{display:grid;grid-template-columns:1fr 1fr}.psd .psd-trust .psd-trust__sep{display:none}
+  .psd .psd-trust li{flex-direction:column;align-items:flex-start;gap:0;padding:12px 0;font-size:15px}
+  .psd .psd-trust li:nth-child(4n+3){padding-left:16px;border-left:1px solid var(--psd-linen)}.psd .psd-trust li:nth-child(n+5){border-top:1px solid var(--psd-linen)}
+}
+.psd .psd-prob__top{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(24px,5vw,80px);align-items:center}
+.psd .psd-prob__top .psd-head{margin-bottom:0}
+.psd .psd-note{margin:0;background:var(--psd-soft);border:1px solid var(--psd-greige);border-radius:12px;padding:clamp(22px,2.8vw,38px)}
+.psd .psd-note blockquote{margin:14px 0 0;display:grid;gap:12px}
+.psd .psd-note blockquote p{font-size:17.5px;line-height:1.65;color:var(--psd-text)}
+.psd .psd-note blockquote .psd-note__key{color:var(--psd-ink);font-weight:600}
+.psd .psd-note figcaption{display:flex;flex-direction:column;gap:2px;margin-top:20px;padding-top:16px;border-top:1px solid var(--psd-greige);font-size:15px;color:var(--psd-muted)}
+.psd .psd-note figcaption b{font-size:17px;color:var(--psd-ink)}
+.psd .psd-tens{list-style:none;margin:clamp(30px,4.6vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--psd-greige);border-top:1px solid var(--psd-greige)}
+.psd .psd-tens li{background:#fff;padding:clamp(24px,2.8vw,38px) clamp(0px,2.4vw,34px) 0;display:flex;flex-direction:column;gap:14px}
+.psd .psd-tens li:first-child{padding-left:0}.psd .psd-tens li:last-child{padding-right:0}
+.psd .psd-tens h3{font-size:clamp(20px,1.9vw,26px);line-height:1.22}
+.psd .psd-tens .psd-q{background:var(--psd-linen);border-left:3px solid var(--psd-gold-line);border-radius:0 8px 8px 0;padding:14px 16px;font-size:16.5px;line-height:1.5;color:var(--psd-ink)}
+.psd .psd-tens .psd-a{color:var(--psd-text);font-size:17px}
+.psd .psd-tens a{margin-top:auto;font-size:16px;align-self:flex-start}
+@media (max-width:960px){.psd .psd-prob__top{grid-template-columns:1fr}.psd .psd-tens{grid-template-columns:1fr;background:none;border-top:0;gap:0}.psd .psd-tens li{padding:18px 0 0;border-top:1px solid var(--psd-greige);margin-top:18px;gap:10px}.psd .psd-tens li:first-child{margin-top:0}.psd .psd-tens .psd-q{padding:11px 14px;font-size:16px}}
+.psd .psd-econ{background:var(--psd-linen)}
+.psd .psd-cmp{background:#fff;border:1px solid var(--psd-greige);border-radius:12px;overflow:hidden}
+.psd .psd-cmp__head,.psd .psd-cmp__row{display:grid;grid-template-columns:250px minmax(0,1fr);column-gap:clamp(18px,3vw,44px);padding-inline:clamp(18px,2.2vw,30px)}
+.psd .psd-cmp__head{padding-block:14px;background:var(--psd-soft);font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--psd-muted)}
+.psd .psd-cmp__row{align-items:center;padding-block:clamp(18px,2vw,26px);border-top:1px solid var(--psd-linen);border-left:4px solid transparent}
+.psd .psd-cmp__row--us{background:var(--psd-gold-tint);border-left-color:var(--psd-gold-line)}
+.psd .psd-cmp__who h3{font-size:clamp(19px,1.7vw,23px);line-height:1.2}
+.psd .psd-cmp__who p{font-size:15.5px;line-height:1.45;color:var(--psd-text);margin-top:5px}
+.psd .psd-bar{display:flex;height:18px;border-radius:9px;overflow:hidden;background:repeating-linear-gradient(135deg,#d9d4cb 0 5px,#ece8e1 5px 10px)}
+.psd .psd-bar i{display:block;height:100%}.psd .psd-bar .psd-s{background:var(--psd-ink)}.psd .psd-bar .psd-w{background:var(--psd-gold-line)}
+.psd .psd-key{list-style:none;margin:11px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15.5px;line-height:1.45;color:var(--psd-text)}
+.psd .psd-key li{display:flex;gap:8px;align-items:baseline}
+.psd .psd-key li::before{content:"";width:11px;height:11px;border-radius:2px;flex:none;transform:translateY(1px)}
+.psd .psd-key .psd-k-s::before{background:var(--psd-ink)}.psd .psd-key .psd-k-w::before{background:var(--psd-gold-line)}.psd .psd-key .psd-k-e::before{background:repeating-linear-gradient(135deg,#c9c3b8 0 3px,#ece8e1 3px 6px)}
+.psd .psd-inclrow{margin-top:clamp(14px,1.8vw,22px)}
+.psd .psd-inclrow__head{display:flex;justify-content:space-between;align-items:baseline;gap:10px 24px;flex-wrap:wrap}
+.psd .psd-ticks{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px 24px;font-size:16.5px;line-height:1.4}
+.psd .psd-ticks li{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start}
+.psd .psd-ticks li::before{content:"";width:22px;height:22px;margin-top:1px;background:no-repeat center/20px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4 8-9' fill='none' stroke='%23ac894c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.psd .psd-pay{margin-top:18px;padding-top:16px;border-top:1px solid var(--psd-linen);font-size:16.5px;color:var(--psd-text)}.psd .psd-pay b{color:var(--psd-ink)}
+.psd .psd-econ .psd-cap{margin-top:16px;max-width:60em}
+@media (max-width:960px){
+  .psd .psd-cmp__head{display:none}.psd .psd-cmp__row{grid-template-columns:1fr;row-gap:10px}.psd .psd-cmp__row:first-of-type{border-top:0}.psd .psd-cmp__who p{display:none}
+  .psd .psd-ticks{grid-template-columns:1fr;gap:9px}
+}
+.psd .psd-dsg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4.6vw,72px);align-items:start}
+.psd .psd-dsg figure{margin:0}.psd .psd-dsg figure img{border-radius:12px;width:100%}
+.psd .psd-dsg__big img{aspect-ratio:1/1;object-fit:cover;object-position:center 42%}
+.psd .psd-dsg__small{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.psd .psd-dsg__small img{aspect-ratio:3/2;object-fit:cover}
+.psd .psd-feats{list-style:none;margin:0;padding:0}
+.psd .psd-feats li{display:grid;grid-template-columns:30px 1fr;gap:18px;padding:19px 0;border-top:1px solid var(--psd-greige)}
+.psd .psd-feats li:last-child{border-bottom:1px solid var(--psd-greige)}
+.psd .psd-feats svg{width:30px;height:30px;stroke:var(--psd-gold-line);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+.psd .psd-feats h3{font-size:clamp(19px,1.7vw,23px);line-height:1.25;margin-bottom:6px}
+.psd .psd-feats p{color:var(--psd-ink);font-size:17px}
+.psd .psd-feats p.psd-usual{background:var(--psd-linen);border-radius:8px;padding:10px 13px;color:var(--psd-text);font-size:16px;line-height:1.5;margin:3px 0 11px}
+.psd .psd-feats p.psd-usual b{margin-right:9px;font-size:12px;line-height:1.5;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--psd-ink)}
+.psd .psd-feat__box,.psd .psd-feats .psd-pm,.psd .psd-ours__tag{display:none}
+.psd .psd-feat__label{cursor:auto}
+.psd .psd-dsg .psd-voice{margin-top:28px;padding-top:24px;border-top:1px solid var(--psd-greige)}
+.psd .psd-dsg__cta{margin-top:24px}
+.psd .psd-custom{margin-top:clamp(32px,4.6vw,68px);display:grid;grid-template-columns:1.12fr .88fr;border:1px solid var(--psd-gold-edge);border-radius:12px;overflow:hidden;background:var(--psd-gold-tint)}
+.psd .psd-custom__txt{padding:clamp(22px,3.2vw,46px);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.psd .psd-custom__txt h3{font-size:clamp(24px,2.5vw,34px);line-height:1.14}
+.psd .psd-custom__txt > p:not(.psd-tag){color:var(--psd-text)}
+.psd .psd-custom__facts{list-style:none;margin:4px 0 6px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--psd-gold-edge);border:1px solid var(--psd-gold-edge);border-radius:10px;overflow:hidden;width:100%}
+.psd .psd-custom__facts li{background:#fffdf6;padding:14px 16px}
+.psd .psd-custom__facts b{display:block;font-size:19px;line-height:1.2}.psd .psd-custom__facts span{display:block;font-size:15px;color:var(--psd-text);line-height:1.4;margin-top:4px}
+.psd .psd-custom__draw{background:#fff;border-left:1px solid var(--psd-gold-edge);display:flex;flex-direction:column;justify-content:center;padding:clamp(18px,2.6vw,36px)}
+.psd .psd-custom__draw svg{width:100%;max-width:470px;height:auto;display:block;margin-inline:auto}
+.psd .psd-custom__draw .psd-cap{text-align:center}
+.psd .psd-custom__note{font-size:15.5px;color:var(--psd-muted)}
+@media (max-width:960px){
+  .psd .psd-dsg{grid-template-columns:1fr;gap:0}.psd .psd-dsg > div{display:contents}.psd .psd-dsg__media{order:1}.psd .psd-feats{order:2;margin-top:20px}.psd .psd-dsg .psd-voice{order:3;margin-top:20px;padding-top:0;border-top:0}.psd .psd-dsg__cta{order:4;margin-top:20px}
+  .psd .psd-dsg__big img{aspect-ratio:16/10}.psd .psd-feats li{padding:15px 0;gap:14px}.psd .psd-dsg__cta .psd-btn{width:100%}
+  .psd .psd-custom{grid-template-columns:1fr}.psd .psd-custom__draw{border-left:0;border-top:1px solid var(--psd-gold-edge)}.psd .psd-custom__facts{grid-template-columns:1fr}.psd .psd-custom__txt .psd-btn{width:100%}
+}
+@media (max-width:860px){
+  .psd .psd-feats li{padding:6px 0}.psd .psd-feats svg{margin-top:7px}.psd .psd-feats h3{margin-bottom:0}
+  .psd .psd-feat__label{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer}
+  .psd .psd-feats .psd-pm{display:block;flex:none;width:24px;height:24px;border:1px solid var(--psd-ink);border-radius:50%;position:relative}
+  .psd .psd-feats .psd-pm::before,.psd .psd-feats .psd-pm::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:var(--psd-ink);transform:translate(-50%,-50%)}
+  .psd .psd-feats .psd-pm::after{transform:translate(-50%,-50%) rotate(90deg)}
+  .psd .psd-feat__box{display:block;position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;opacity:0;overflow:hidden;clip-path:inset(50%)}
+  .psd .psd-feat__box:not(:checked) ~ .psd-feat__body{display:none}
+  .psd .psd-feat__box:checked ~ h3 .psd-pm::after{display:none}
+  .psd .psd-feat__box:focus-visible ~ h3 .psd-feat__label{outline:2px solid var(--psd-ink);outline-offset:3px;border-radius:4px}
+  .psd .psd-feat__body{padding:0 0 12px}
+  .psd .psd-feats p.psd-usual{background:none;border-radius:0;padding:0;color:var(--psd-muted);font-size:17px;line-height:1.6;margin:0 0 10px}
+  .psd .psd-feats p.psd-usual b{display:table;margin:0 0 5px;color:var(--psd-muted);border:1px solid var(--psd-greige);border-radius:4px;padding:1px 7px}
+  .psd .psd-ours__tag{display:table;margin-bottom:5px;font-size:12px;line-height:1.5;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#fff;background:var(--psd-ink);border:1px solid var(--psd-ink);border-radius:4px;padding:1px 7px}
+}
+.psd .psd-home{background:var(--psd-soft)}
+.psd .psd-home__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4.4vw,68px);align-items:center}
+.psd .psd-home__img{margin:0}.psd .psd-home__img img{border-radius:12px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.psd .psd-steps{list-style:none;margin:0;padding:0}
+.psd .psd-steps li{display:grid;grid-template-columns:auto 1fr;column-gap:clamp(14px,1.6vw,20px);padding:clamp(16px,1.8vw,22px) 0;border-top:1px solid var(--psd-greige)}
+.psd .psd-steps li:last-child{border-bottom:1px solid var(--psd-greige)}
+.psd .psd-steps i{font-style:normal;font-size:34px;font-weight:600;color:var(--psd-gold-line);line-height:1;letter-spacing:-.02em}
+.psd .psd-steps h3{font-size:clamp(20px,1.8vw,25px);line-height:1.22;margin-bottom:8px}.psd .psd-steps p{color:var(--psd-text)}
+.psd .psd-incl{margin-top:clamp(26px,3.8vw,52px);background:var(--psd-gold-tint);border:1px solid var(--psd-gold-edge);border-radius:12px;padding:clamp(20px,3.2vw,44px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,64px);align-items:center}
+.psd .psd-incl h3{font-size:clamp(24px,2.5vw,36px);line-height:1.12;margin-bottom:12px}.psd .psd-incl p{color:var(--psd-text)}.psd .psd-incl .psd-small{font-size:15.5px;color:var(--psd-muted);margin-top:12px}
+.psd .psd-strike{list-style:none;margin:0;padding:0;display:grid;gap:clamp(12px,1.4vw,18px)}
+.psd .psd-strike s{display:block;color:var(--psd-muted);font-size:16px;text-decoration-thickness:1px}.psd .psd-strike strong{display:block;font-size:clamp(17.5px,1.6vw,21px);line-height:1.3}
+.psd .psd-after{margin-top:clamp(24px,3.8vw,52px);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(16px,4vw,64px);align-items:center}
+.psd .psd-after h3{font-size:clamp(24px,2.5vw,36px);line-height:1.12;margin:8px 0 12px}.psd .psd-after p{color:var(--psd-text)}
+.psd .psd-after ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--psd-greige);border:1px solid var(--psd-greige);border-radius:12px;overflow:hidden}
+.psd .psd-after li{background:#fff;padding:clamp(14px,1.8vw,22px)}
+.psd .psd-after li b{display:block;font-size:clamp(23px,2.8vw,40px);letter-spacing:-.03em;line-height:1}.psd .psd-after li span{display:block;margin-top:8px;color:var(--psd-text);font-size:clamp(14.5px,1.2vw,16px);line-height:1.4}
+@media (max-width:960px){.psd .psd-incl,.psd .psd-after{grid-template-columns:1fr}.psd .psd-after ul{grid-template-columns:1fr}.psd .psd-after li{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:baseline;padding:12px 16px}.psd .psd-after li span{margin-top:0;font-size:15.5px}}
+.psd .psd-home__grid--single{grid-template-columns:1fr}
+@media (max-width:960px){.psd .psd-home__grid{grid-template-columns:1fr}}
+.psd .psd-stations{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--psd-greige);border:1px solid var(--psd-greige);border-radius:12px;overflow:hidden}
+.psd .psd-stations li{background:var(--psd-soft);padding:18px 20px;font-weight:600;font-size:17.5px;line-height:1.3;display:flex;flex-direction:column;gap:6px}
+.psd .psd-stations i{font-style:normal;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--psd-muted)}
+.psd .psd-wait__total{margin-top:12px;font-size:16px;color:var(--psd-muted)}
+.psd .psd-wait__foot{display:grid;grid-template-columns:1fr auto;gap:clamp(20px,4vw,64px);align-items:center;margin-top:clamp(22px,3.2vw,40px);padding-top:clamp(20px,2.6vw,32px);border-top:1px solid var(--psd-greige)}
+.psd .psd-wait__cta{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+@media (max-width:960px){.psd .psd-stations{grid-template-columns:1fr}.psd .psd-stations li{flex-direction:row;align-items:baseline;gap:14px;padding:11px 16px;font-size:16.5px}.psd .psd-stations i{flex:none;width:52px}.psd .psd-wait__foot{grid-template-columns:1fr}.psd .psd-wait__cta .psd-btn{width:100%}}
+.psd .psd-proof{background:var(--psd-soft)}
+.psd .psd-sbs.psd-sbs{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--psd-greige);border-radius:12px;overflow:hidden;font-size:17px;background:#fff}
+.psd .psd-sbs.psd-sbs th,.psd .psd-sbs.psd-sbs td{text-align:left;vertical-align:top;padding:16px 22px;border-top:1px solid var(--psd-greige)}
+.psd .psd-sbs.psd-sbs thead th{border-top:0;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:var(--psd-linen)}
+.psd .psd-sbs.psd-sbs thead th.psd-us{background:var(--psd-ink);color:var(--psd-gold)}
+.psd .psd-sbs.psd-sbs tbody th{font-weight:600;width:22%}
+.psd .psd-sbs.psd-sbs td.psd-us{background:var(--psd-gold-tint);font-weight:600;width:30%}
+.psd .psd-sbs.psd-sbs td:not(.psd-us){color:var(--psd-text)}
+.psd .psd-rows__box,.psd .psd-sbs__more{display:none}
+.psd .psd-sub{display:flex;justify-content:space-between;align-items:end;gap:12px 30px;flex-wrap:wrap;margin-top:clamp(30px,4.6vw,64px)}
+.psd .psd-sub h3{font-size:clamp(23px,2.4vw,34px);line-height:1.14;margin-top:10px;max-width:18em}
+.psd .psd-homes{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.8vw,24px)}
+.psd .psd-homes figure{margin:0}.psd .psd-homes img{border-radius:12px;width:100%;aspect-ratio:6/5;object-fit:cover}
+.psd .psd-homes figcaption b{color:var(--psd-ink)}
+.psd .psd-voices{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.8vw,24px)}
+.psd .psd-voices li{background:#fff;border:1px solid var(--psd-greige);border-radius:12px;padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;gap:12px}
+.psd .psd-voices .psd-stars{color:var(--psd-gold-line);letter-spacing:3px;font-size:15px}
+.psd .psd-voices blockquote{margin:0;font-size:clamp(17px,1.4vw,18px);line-height:1.55}
+.psd .psd-voices footer{margin-top:auto;padding-top:14px;border-top:1px solid var(--psd-linen);font-size:15px;color:var(--psd-muted)}.psd .psd-voices footer b{color:var(--psd-ink);display:block;font-size:17px}
+@media (max-width:960px){
+  .psd .psd-homes,.psd .psd-voices{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--psd-gut));padding-inline:var(--psd-gut);scroll-padding-inline:var(--psd-gut);padding-bottom:6px;scrollbar-width:none}
+  .psd .psd-homes li,.psd .psd-voices li{flex:0 0 82%;min-width:0;scroll-snap-align:start}
+  .psd .psd-sbs,.psd .psd-sbs.psd-sbs tbody,.psd .psd-sbs.psd-sbs tr,.psd .psd-sbs.psd-sbs th,.psd .psd-sbs.psd-sbs td{display:block;width:auto}.psd .psd-sbs.psd-sbs thead{display:none}
+  .psd .psd-sbs.psd-sbs{border:0;border-radius:0;background:none;font-size:15.5px}
+  .psd .psd-sbs.psd-sbs tr{border:1px solid var(--psd-greige);border-radius:12px;overflow:hidden;margin-bottom:10px;background:#fff;padding-bottom:9px}
+  .psd .psd-sbs.psd-sbs tbody th{background:var(--psd-linen);border-top:0;padding:9px 16px;width:auto;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+  .psd .psd-sbs.psd-sbs td{padding:5px 16px 0;border-top:0;line-height:1.4}.psd .psd-sbs.psd-sbs td.psd-us{width:auto;padding:10px 16px;font-size:17px;margin-bottom:5px}
+  .psd .psd-sbs.psd-sbs td:not(.psd-us)::before{content:attr(data-col) ": ";font-weight:600;color:var(--psd-ink)}
+  .psd .psd-rows__box{display:block;position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;opacity:0;overflow:hidden;clip-path:inset(50%)}
+  .psd .psd-sbs__more{display:block;margin:2px 0 0}
+  .psd .psd-rows__box:not(:checked) ~ .psd-sbs.psd-sbs .psd-t-more{display:none}
+  .psd .psd-rows__btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:600 16px/1.3 var(--psd-font);color:var(--psd-ink);cursor:pointer}
+  .psd .psd-rows__btn .psd-pm{width:24px;height:24px;border:1px solid var(--psd-ink);border-radius:50%;position:relative;flex:none}
+  .psd .psd-rows__btn .psd-pm::before,.psd .psd-rows__btn .psd-pm::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:var(--psd-ink);transform:translate(-50%,-50%)}
+  .psd .psd-rows__btn .psd-pm::after{transform:translate(-50%,-50%) rotate(90deg)}
+  .psd .psd-rows__less{display:none}
+  .psd .psd-rows__box:checked ~ .psd-sbs__more .psd-pm::after,.psd .psd-rows__box:checked ~ .psd-sbs__more .psd-rows__more{display:none}
+  .psd .psd-rows__box:checked ~ .psd-sbs__more .psd-rows__less{display:inline}
+  .psd .psd-rows__box:focus-visible ~ .psd-sbs__more .psd-rows__btn{outline:2px solid var(--psd-ink);outline-offset:4px;border-radius:4px}
+  .psd .psd-sub h3{display:none}.psd .psd-sub{margin-top:28px}
+}
+.psd .psd-final{position:relative;isolation:isolate;overflow:hidden;background:#1d1c1a;color:var(--psd-on-img)}
+.psd .psd-final__bg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:70% 60%;z-index:-2}
+.psd .psd-final__shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(22,20,18,.94) 0%,rgba(22,20,18,.88) 38%,rgba(22,20,18,.66) 56%,rgba(22,20,18,.26) 72%,rgba(22,20,18,0) 88%)}
+.psd .psd-final__in{padding-block:clamp(56px,7vw,104px);display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.psd .psd-final .psd-eyebrow{color:var(--psd-gold)}.psd .psd-final .psd-eyebrow::before{background:var(--psd-gold)}
+.psd .psd-final h2{color:#fff;margin-top:0;max-width:15em}
+.psd .psd-final__p{max-width:33em;font-size:clamp(17.5px,1.4vw,20px);line-height:1.6;color:var(--psd-on-img)}
+.psd .psd-final__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.psd .psd-final__tel{font-size:16px;color:rgba(246,243,236,.88)}.psd .psd-final__tel a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+@media (max-width:860px){.psd .psd-final__shade{background:rgba(22,20,18,.82)}.psd .psd-final__cta{width:100%}.psd .psd-final__cta .psd-btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:no-preference){html:has(.psd){scroll-behavior:smooth}}
+</style>
+<div class="psd">
+<section class="psd-hero" aria-label="The Premium Sofas Difference">
+  <div class="psd-hero__media{% if hero_b == blank %} psd-hero__media--single{% endif %}">
+    {%- if hero_a != blank -%}
+      {{ hero_a | image_url: width: 2400 | image_tag: class: 'psd-hero__bg psd-hero__bg--a', alt: hero_a_alt, loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '750, 1100, 1500, 1800, 2400' }}
+    {%- endif -%}
+    {%- if hero_b != blank -%}
+      {{ hero_b | image_url: width: 2400 | image_tag: class: 'psd-hero__bg psd-hero__bg--b', alt: hero_b_alt, loading: 'lazy', sizes: '100vw', widths: '750, 1100, 1500, 1800, 2400' }}
+    {%- endif -%}
+    {%- if section.settings.hero_chip != blank -%}
+      <span class="psd-hero__chip psd-hero__chip--a">{{ section.settings.hero_chip | escape }}</span>
+    {%- endif -%}
+    {%- if hero_b != blank and section.settings.hero_chip_2 != blank -%}
+      <span class="psd-hero__chip psd-hero__chip--b" aria-hidden="true">{{ section.settings.hero_chip_2 | escape }}</span>
+    {%- endif -%}
+  </div>
+  <div class="psd-hero__shade"></div>
+  <div class="psd-wrap psd-hero__in">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="psd-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    <h1>{{ section.settings.heading | escape }}</h1>
+    {%- if section.settings.subheading != blank -%}
+      <p class="psd-hero__sub">{{ section.settings.subheading | escape }}</p>
+    {%- endif -%}
+    <div class="psd-hero__cta">
+      <a class="psd-btn psd-btn--gold" href="{{ url_swatches }}">Order free swatches</a>
+      <a class="psd-btn psd-btn--on-img" href="#psd-problem">See why people choose us</a>
+    </div>
+  </div>
+</section>
+<div class="psd-trust"><ul class="psd-wrap" aria-label="Premium Sofas at a glance">
+  <li><b>{{ section.settings.customers | escape }}</b><span>customers</span></li>
+  <li class="psd-trust__sep" aria-hidden="true"></li>
+  <li><b>{{ section.settings.rating | escape }}</b><span>from {{ section.settings.review_count | escape }} reviews</span></li>
+  <li class="psd-trust__sep" aria-hidden="true"></li>
+  <li><b>100 days</b><span>home trial</span></li>
+  <li class="psd-trust__sep" aria-hidden="true"></li>
+  <li><b>Free</b><span>White Glove delivery</span></li>
+</ul></div>
+
+<section class="psd-band" id="psd-problem"><div class="psd-wrap">
+  <div class="psd-prob__top">
+    <header class="psd-head">
+      <p class="psd-eyebrow psd-eyebrow--ch"><b>1</b><i></i>The real problem</p>
+      <h2 class="psd-h2">If sofa shopping has left you frustrated, it’s not you.</h2>
+      <p class="psd-lead">You have probably done the loop already. First a design showroom, where the one sectional you loved cost as much as a car. Then page after page of online sofas that all look alike and only come in the sizes a warehouse happens to stock. BULLHOFF is a German design brand, sold in the U.S. only through Premium Sofas, and it was built to end that choice.</p>
+    </header>
+    {%- if section.settings.note_1 != blank -%}
+    <figure class="psd-note">
+      <p class="psd-tag">A note from our co-founder</p>
+      <blockquote>
+        <p>“{{ section.settings.note_1 | escape }}{% if section.settings.note_2 == blank %}”{% endif %}</p>
+        {%- if section.settings.note_2 != blank -%}
+          <p class="psd-note__key">{{ section.settings.note_2 | escape }}”</p>
+        {%- endif -%}
+      </blockquote>
+      <figcaption><b>{{ section.settings.note_name | escape }}</b><span>{{ section.settings.note_role | escape }}</span></figcaption>
+    </figure>
+    {%- endif -%}
+  </div>
+  <ol class="psd-tens">
+    <li>
+      <p class="psd-tag">01 · The markup trap</p>
+      <h3>Why should your budget pay someone else’s rent?</h3>
+      <p class="psd-q">“It looks like the European sectional we saw at the design center, for a lot less. So what’s the catch?”</p>
+      <p class="psd-a">There isn’t one. We have no flagship showrooms and no sales floor to pay for, so more of your money goes into the sofa itself.</p>
+      <a class="psd-link" href="#psd-economics">See where the money goes</a>
+    </li>
+    <li>
+      <p class="psd-tag">02 · The false compromise</p>
+      <h3>Why pick between a design piece and Friday-night comfort?</h3>
+      <p class="psd-q">“Every sleek designer sofa feels stiff and shallow. Every comfortable recliner looks bulky and drags cords across the floor.”</p>
+      <p class="psd-a">A BULLHOFF hides its power recliners inside the design and runs them on a rechargeable battery. You choose the seat depth, and the headrests lift off when you want the low line back.</p>
+      <a class="psd-link" href="#psd-design">See how it works</a>
+    </li>
+    <li>
+      <p class="psd-tag">03 · The online hesitation</p>
+      <h3>How do you spend this much on a sofa you’ve never sat on?</h3>
+      <p class="psd-q">“We love the photos. But ordering a custom sofa online feels like a leap of faith. What if the leather clashes with our floor, or it just doesn’t feel right?”</p>
+      <p class="psd-a">You see the leather in your own light before you order, and you live with the sofa for 100 days before you decide to keep it.</p>
+      <a class="psd-link" href="#psd-online">See how buying works</a>
+    </li>
+  </ol>
+</div></section>
+
+<section class="psd-band psd-econ" id="psd-economics"><div class="psd-wrap">
+  <header class="psd-head">
+    <p class="psd-eyebrow psd-eyebrow--ch"><b>2</b><i></i>Where the money goes</p>
+    <h2 class="psd-h2">What are you paying for when you buy a sofa?</h2>
+    <p class="psd-lead">That depends on where you buy it. A showroom charges more for a comparable sofa, and an online chain charges less for a lesser one. Here is roughly where the money goes in each case.</p>
+  </header>
+  <div class="psd-cmp">
+    <div class="psd-cmp__head" aria-hidden="true"><span>Where you buy</span><span>Where the price goes</span></div>
+    <article class="psd-cmp__row psd-cmp__row--us">
+      <div class="psd-cmp__who"><h3>Premium Sofas</h3><p>Direct and built to order</p></div>
+      <div>
+        <div class="psd-bar" role="img" aria-label="Most of the price goes into the sofa and into getting it to you"><i class="psd-s" style="width:58%"></i><i class="psd-w" style="width:20%"></i></div>
+        <ul class="psd-key"><li class="psd-k-s">The sofa: hardwood frame, Italian leather, Italian recliner mechanics</li><li class="psd-k-w">Getting it to you</li><li class="psd-k-e">A lean online business</li></ul>
+      </div>
+    </article>
+    <article class="psd-cmp__row">
+      <div class="psd-cmp__who"><h3>Luxury showrooms</h3><p>Design galleries and brand stores</p></div>
+      <div>
+        <div class="psd-bar" role="img" aria-label="A smaller share of the price goes into the sofa"><i class="psd-s" style="width:26%"></i><i class="psd-w" style="width:7%"></i></div>
+        <ul class="psd-key"><li class="psd-k-s">The sofa</li><li class="psd-k-w">Delivery</li><li class="psd-k-e">Showroom rent, sales commissions, the brand name and a retail markup that is often double the wholesale price</li></ul>
+      </div>
+    </article>
+    <article class="psd-cmp__row">
+      <div class="psd-cmp__who"><h3>Mass-market online chains</h3><p>Warehouse stock, sold online</p></div>
+      <div>
+        <div class="psd-bar" role="img" aria-label="A smaller share of the price goes into the sofa"><i class="psd-s" style="width:34%"></i><i class="psd-w" style="width:8%"></i></div>
+        <ul class="psd-key"><li class="psd-k-s">A cheaper frame, foam and leather</li><li class="psd-k-w">Delivery</li><li class="psd-k-e">Advertising, warehouses and returns</li></ul>
+      </div>
+    </article>
+  </div>
+  <div class="psd-card psd-inclrow">
+    <div class="psd-inclrow__head"><p class="psd-tag">Included in the price</p><a class="psd-link" href="{{ url_quality }}">See how it is built</a></div>
+    <ul class="psd-ticks">
+      <li>White Glove delivery and assembly in your room, duties paid</li>
+      <li>A 100-day home trial, with free pickup if you return it</li>
+      <li>A 10-year frame warranty, with repairs at your home</li>
+      <li>Free leather and fabric swatches before you order</li>
+      <li>A design consultation with a Sofa Specialist</li>
+    </ul>
+    <p class="psd-pay"><b>Put 50% down.</b> Pay half at checkout and the second half about 60 days after you order, or pay monthly with Affirm. <a class="psd-link" href="{{ url_payment }}">Payment and financing</a></p>
+  </div>
+  <p class="psd-cap">The bars are an illustration, not exact figures. The comparison describes typical ways to buy a sofa, not a specific company.</p>
+</div></section>
+
+<section class="psd-band" id="psd-design"><div class="psd-wrap">
+  <header class="psd-head">
+    <p class="psd-eyebrow psd-eyebrow--ch"><b>3</b><i></i>Design that reclines</p>
+    <h2 class="psd-h2">Clean lines by day, feet up by nine.</h2>
+    <p class="psd-lead psd-m-hide">Most sofas make you pick a side: one that looks like a gallery piece, or one you can sink into. A BULLHOFF keeps the comfort inside the design.</p>
+  </header>
+  <div class="psd-dsg">
+    <div class="psd-dsg__media">
+      {%- if design_image != blank -%}
+      <figure class="psd-dsg__big">{{ design_image | image_url: width: 1400 | image_tag: alt: design_alt, loading: 'lazy', sizes: '(min-width: 961px) 600px, 92vw', widths: '450, 700, 900, 1400' }}{% if section.settings.design_caption != blank %}<figcaption class="psd-cap">{{ section.settings.design_caption | escape }}</figcaption>{% endif %}</figure>
+      {%- endif -%}
+      {%- if detail_1 != blank or detail_2 != blank -%}
+      <div class="psd-dsg__small psd-m-hide">
+        {%- if detail_1 != blank -%}
+        <figure>{{ detail_1 | image_url: width: 900 | image_tag: alt: detail_1_alt, loading: 'lazy', sizes: '(min-width: 961px) 300px, 46vw', widths: '300, 450, 600, 900' }}{% if section.settings.detail_caption_1 != blank %}<figcaption class="psd-cap">{{ section.settings.detail_caption_1 | escape }}</figcaption>{% endif %}</figure>
+        {%- endif -%}
+        {%- if detail_2 != blank -%}
+        <figure>{{ detail_2 | image_url: width: 900 | image_tag: alt: detail_2_alt, loading: 'lazy', sizes: '(min-width: 961px) 300px, 46vw', widths: '300, 450, 600, 900' }}{% if section.settings.detail_caption_2 != blank %}<figcaption class="psd-cap">{{ section.settings.detail_caption_2 | escape }}</figcaption>{% endif %}</figure>
+        {%- endif -%}
+      </div>
+      {%- endif -%}
+      {%- if section.settings.design_quote != blank -%}
+      <figure class="psd-voice"><span class="psd-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“{{ section.settings.design_quote | escape }}”</blockquote><figcaption><b>{{ section.settings.design_quote_name | escape }}</b>{% if section.settings.design_quote_detail != blank %} · {{ section.settings.design_quote_detail | escape }}{% endif %}</figcaption></figure>
+      {%- endif -%}
+    </div>
+    <div>
+      <ul class="psd-feats">
+        <li><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M7 6l2.5 10.5H19l6-2.5M9.5 16.5V22H19v-5.5M8 25h12.5"/></svg><div class="psd-feat"><input class="psd-feat__box" type="checkbox" id="psd-feat-1-{{ section.id }}" checked><h3><label class="psd-feat__label" for="psd-feat-1-{{ section.id }}">Power recliners you don’t see<span class="psd-pm" aria-hidden="true"></span></label></h3><div class="psd-feat__body"><p class="psd-usual"><b>Usually</b><span>A recliner that looks like a recliner and has to stand near an outlet.</span></p><p class="psd-ours"><b class="psd-ours__tag">BULLHOFF</b>The recliners sit inside a tailored seat and run on a rechargeable battery, so there is no cord across the floor and the sofa can stand in the middle of the room. The Italian-made {% if section.settings.mechanism_brand != blank %}{{ section.settings.mechanism_brand | escape }} {% endif %}mechanisms need only 4″ of space behind the sofa and are rated to 350 lbs.</p></div></div></li>
+        <li><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="8.5" y="4" width="13" height="8" rx="3"/><path d="M12.5 12v5M17.5 12v5M5 17h20v8H5z"/></svg><div class="psd-feat"><input class="psd-feat__box" type="checkbox" id="psd-feat-2-{{ section.id }}"><h3><label class="psd-feat__label" for="psd-feat-2-{{ section.id }}">Headrests that lift off<span class="psd-pm" aria-hidden="true"></span></label></h3><div class="psd-feat__body"><p class="psd-usual"><b>Usually</b><span>A high back that blocks the room, or a low one with no support for your neck.</span></p><p class="psd-ours"><b class="psd-ours__tag">BULLHOFF</b>The headrests lift off. Leave them on for movie night, and take them off when you want the long, low back of a design sofa.</p></div></div></li>
+        <li><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 7v16M26 7v16M8 15h14M8 15l3.5-3.5M8 15l3.5 3.5M22 15l-3.5-3.5M22 15l-3.5 3.5"/></svg><div class="psd-feat"><input class="psd-feat__box" type="checkbox" id="psd-feat-3-{{ section.id }}"><h3><label class="psd-feat__label" for="psd-feat-3-{{ section.id }}">Three seat depths<span class="psd-pm" aria-hidden="true"></span></label></h3><div class="psd-feat__body"><p class="psd-usual"><b>Usually</b><span>One seat depth for everyone.</span></p><p class="psd-ours"><b class="psd-ours__tag">BULLHOFF</b>On the Los Angeles you choose 25″, 29″ or 30.5″, depending on whether you like to sit upright or curl up.</p></div></div></li>
+        <li><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 8v15M4 19h22M26 23v-6.5a3 3 0 0 0-3-3h-9.5V19"/><circle cx="8.8" cy="14.6" r="2.3"/></svg><div class="psd-feat"><input class="psd-feat__box" type="checkbox" id="psd-feat-4-{{ section.id }}"><h3><label class="psd-feat__label" for="psd-feat-4-{{ section.id }}">A guest bed inside<span class="psd-pm" aria-hidden="true"></span></label></h3><div class="psd-feat__body"><p class="psd-usual"><b>Usually</b><span>A bulky sofa bed, or an air mattress on the living room floor.</span></p><p class="psd-ours"><b class="psd-ours__tag">BULLHOFF</b>Add the optional pull-out sleeper and the same sofa takes overnight guests.</p></div></div></li>
+        <li><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 20h22M6 20v3.5h18V20M10 20v-6.5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2V20M13 8.5c0-1.2 1.5-1.2 1.5-2.5M17 8.5c0-1.2 1.5-1.2 1.5-2.5"/></svg><div class="psd-feat"><input class="psd-feat__box" type="checkbox" id="psd-feat-5-{{ section.id }}"><h3><label class="psd-feat__label" for="psd-feat-5-{{ section.id }}">Smart add-ons<span class="psd-pm" aria-hidden="true"></span></label></h3><div class="psd-feat__body"><p class="psd-usual"><b>Usually</b><span>Your drink on the floor and your phone charging across the room.</span></p><p class="psd-ours"><b class="psd-ours__tag">BULLHOFF</b>Finish it with a wooden tray for the arm, a leather arm pad with cupholders, or a sofa arm with cupholders and wireless charging. <a class="psd-link" href="{{ url_addons }}">See all add-ons</a></p></div></div></li>
+      </ul>
+      <p class="psd-dsg__cta"><a class="psd-btn psd-btn--dark" href="{{ url_recliners }}">Explore reclining sectionals</a></p>
+    </div>
+  </div>
+  <div class="psd-custom" id="psd-fit">
+    <div class="psd-custom__txt">
+      <p class="psd-tag">Made for your room</p>
+      <h3>Need it six inches shorter? We build it that way.</h3>
+      <p>Every BULLHOFF is built after you order it, and the configurator alone allows thousands of combinations. If your room needs more, our Custom-Made service changes the sofa itself: a shorter width, a deeper chaise, a wider arm.</p>
+      <ul class="psd-custom__facts psd-m-hide">
+        <li><b>Thousands</b><span>of combinations in the configurator</span></li>
+        <li><b>Your drawing</b><span>approved by you before we build</span></li>
+        <li><b>{{ section.settings.custom_time | escape }}</b><span>added for Custom-Made changes</span></li>
+      </ul>
+      <p class="psd-custom__note psd-d-hide">You approve a drawing first. Custom-Made adds {{ section.settings.custom_time | escape }}.</p>
+      <a class="psd-btn psd-btn--line" href="{{ url_custom }}">See the Custom-Made service</a>
+    </div>
+    <div class="psd-custom__draw">
+      <svg viewBox="0 0 400 236" role="img" aria-label="Example approval drawing of an L-shaped sectional with its width reduced from 118 to 112 inches">
+        <path d="M50 66H350V144H160V216H50Z" fill="#fff" stroke="#272727" stroke-width="1.6"/>
+        <path d="M50 92H350M160 92V144M255 92V144M50 144H160" fill="none" stroke="#272727" stroke-width="1" opacity=".45"/>
+        <g stroke="#272727" stroke-width="1"><path d="M50 40H350M50 34V46M350 34V46"/><path d="M28 66V216M22 66H34M22 216H34"/><path d="M372 66V144M366 66H378M366 144H378"/></g>
+        <rect x="138" y="22" width="124" height="36" rx="6" fill="#f7f2df" stroke="#ac894c"/>
+        <text x="152" y="46" font-family="Nunito,Arial,sans-serif" font-size="17" fill="#6a6864" text-decoration="line-through">118″</text>
+        <text x="204" y="46.5" font-family="Nunito,Arial,sans-serif" font-size="19" font-weight="600" fill="#272727">112″</text>
+        <text x="14" y="141" font-family="Nunito,Arial,sans-serif" font-size="16" fill="#272727" transform="rotate(-90 14 141)" text-anchor="middle">67″</text>
+        <text x="388" y="105" font-family="Nunito,Arial,sans-serif" font-size="16" fill="#272727" transform="rotate(90 388 105)" text-anchor="middle">39″</text>
+        <g transform="translate(178 168)"><rect width="184" height="38" rx="19" fill="#272727"/><path d="M17 19l5.5 5.5 10-11" fill="none" stroke="#f1e4af" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="44" y="24.5" font-family="Nunito,Arial,sans-serif" font-size="16" font-weight="600" fill="#fff">Approved by you</text></g>
+      </svg>
+      <p class="psd-cap">Example drawing of a Los Angeles L-shape. Yours shows your sofa and your measurements.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="psd-band psd-home" id="psd-online"><div class="psd-wrap">
+  <header class="psd-head">
+    <p class="psd-eyebrow psd-eyebrow--ch"><b>4</b><i></i>100 days at home</p>
+    <h2 class="psd-h2">Why settle for ten minutes in a showroom when you can have 100 days at home?</h2>
+    <p class="psd-lead">Ten minutes under store lighting tells you very little about a sofa. So we take the guesswork out before you order, and give you 100 days in your own living room once it arrives.</p>
+  </header>
+  <div class="psd-home__grid{% if swatch_image == blank %} psd-home__grid--single{% endif %}">
+    {%- if swatch_image != blank -%}
+    <figure class="psd-home__img psd-m-hide">{{ swatch_image | image_url: width: 1400 | image_tag: alt: swatch_alt, loading: 'lazy', sizes: '(min-width: 961px) 600px, 92vw', widths: '450, 700, 900, 1400' }}{% if section.settings.swatch_caption != blank %}<figcaption class="psd-cap">{{ section.settings.swatch_caption | escape }}</figcaption>{% endif %}</figure>
+    {%- endif -%}
+    <ol class="psd-steps">
+      <li><i>1</i><div><h3>See the leather in your own light</h3><p>Order up to three free swatch kits and hold them next to your floor and your walls. Shipping is $3, and we credit it to your order. <a class="psd-link" href="{{ url_swatches }}">Order free swatches</a></p></div></li>
+      <li><i>2</i><div><h3>Plan it with a specialist</h3><p>A Sofa Specialist goes through the layout, the chaise side and your measurements with you, by phone or email. <a class="psd-link" href="{{ url_consultation }}">Book a free consultation</a></p></div></li>
+      <li><i>3</i><div><h3>Live with it for 100 days</h3><p>Watch movies on it, have friends over, fall asleep on it on a Sunday afternoon. If it isn’t right, we arrange the pickup and refund you. There is no restocking fee.</p></div></li>
+    </ol>
+  </div>
+  <div class="psd-incl">
+    <div>
+      <h3>Yes, that includes made to order.</h3>
+      <p>Every sofa ordered through our online configurator comes with the full 100-day home trial, even though it was built just for you.</p>
+      <p class="psd-small">Custom-Made changes outside the configurator are built for one room only and are final sale.</p>
+    </div>
+    <ul class="psd-strike">
+      <li><s>Showroom: ten minutes under store spotlights</s><strong>Your leather in your own light, then 100 days at home</strong></li>
+      <li><s>Showroom: delivery often costs extra</s><strong>White Glove and import duties included</strong></li>
+      <li><s>Showroom: made to order is often final sale</s><strong>100-day home trial, pickup arranged</strong></li>
+    </ul>
+  </div>
+  <div class="psd-after">
+    <div>
+      <p class="psd-tag">After the 100 days</p>
+      <h3>If anything goes wrong, we come to you.</h3>
+      <p><span class="psd-m-hide">You will never be asked to box up a sectional. For a covered repair, a technician comes to your home, anywhere we deliver. </span>{% if url_warranty != blank %}<a class="psd-link" href="{{ url_warranty }}">Read the warranty</a>{% endif %}</p>
+    </div>
+    <ul>
+      <li><b>10 years</b><span>on the frame and springs</span></li>
+      <li><b>2 years</b><span>on upholstery, foam, mechanisms and electrical parts</span></li>
+      <li><b>$0</b><span>for parts, labor and shipping on covered repairs</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="psd-band" id="psd-wait"><div class="psd-wrap">
+  <header class="psd-head">
+    <p class="psd-eyebrow psd-eyebrow--ch"><b>5</b><i></i>Worth the wait</p>
+    <h2 class="psd-h2">From your order to your living room in {{ section.settings.lead_time | escape }}.</h2>
+    <p class="psd-lead">A BULLHOFF isn’t pulled from a warehouse shelf. It is built after you order it, in the layout, leather and seat depth you chose.<span class="psd-m-hide"> Here is what happens in those weeks.</span></p>
+  </header>
+  <ol class="psd-stations">
+    <li><i>Step 1</i>Your order is confirmed in writing</li>
+    <li><i>Step 2</i>Your sofa is built in Europe</li>
+    <li><i>Step 3</i>It ships, and we handle customs and duties</li>
+    <li><i>Step 4</i>It is test-assembled in the U.S.</li>
+    <li><i>Step 5</i>A White Glove team sets it up in your room</li>
+  </ol>
+  <p class="psd-wait__total">Custom-Made orders take {{ section.settings.custom_time | escape }} longer.</p>
+  <div class="psd-wait__foot">
+    {%- if section.settings.wait_quote != blank -%}
+    <figure class="psd-voice"><span class="psd-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“{{ section.settings.wait_quote | escape }}”</blockquote><figcaption><b>{{ section.settings.wait_quote_name | escape }}</b>{% if section.settings.wait_quote_detail != blank %} · {{ section.settings.wait_quote_detail | escape }}{% endif %}</figcaption></figure>
+    {%- else -%}
+    <div></div>
+    {%- endif -%}
+    <div class="psd-wait__cta">
+      <a class="psd-btn psd-btn--line" href="{{ url_in_stock }}">Need it sooner? See what’s in stock</a>
+      <a class="psd-link" href="{{ url_delivery }}">See the full timeline</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="psd-band psd-proof" id="psd-proof"><div class="psd-wrap">
+  <header class="psd-head">
+    <p class="psd-eyebrow psd-eyebrow--ch"><b>6</b><i></i>Proof</p>
+    <h2 class="psd-h2">How Premium Sofas compares</h2>
+    <p class="psd-lead psd-m-hide">Put us next to the design showrooms and the online chains you have already looked at.</p>
+  </header>
+  <div class="psd-rows">
+  <input class="psd-rows__box" type="checkbox" id="psd-more-{{ section.id }}">
+  <table class="psd-sbs">
+    <thead><tr><th scope="col">What matters</th><th scope="col" class="psd-us">Premium Sofas · BULLHOFF</th><th scope="col">Luxury showrooms</th><th scope="col">Mass-market online</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Design and recline</th><td class="psd-us" data-col="Premium Sofas">Sculptural European lines with hidden, cordless power recliners</td><td data-col="Showrooms">Static silhouettes, or corded mechanisms</td><td data-col="Online chains">Generic boxes or bulky recliners</td></tr>
+      <tr><th scope="row">Materials</th><td class="psd-us" data-col="Premium Sofas">FSC-certified hardwood frame, Italian top-grain leather, 2.5–3.5 lb/ft³ foam</td><td data-col="Showrooms">Comparable build at a much higher price</td><td data-col="Online chains">Cheaper frames, lighter foam, split or coated leather</td></tr>
+      <tr><th scope="row">Made for your room</th><td class="psd-us" data-col="Premium Sofas">Built to order, custom dimensions on every collection</td><td data-col="Showrooms">Fixed catalog sizes</td><td data-col="Online chains">Whatever is in the warehouse</td></tr>
+      <tr class="psd-t-more"><th scope="row">Before delivery</th><td class="psd-us" data-col="Premium Sofas">Test-assembled and checked in the U.S.</td><td data-col="Showrooms">Usually not test-assembled first</td><td data-col="Online chains">Shipped in sealed cartons</td></tr>
+      <tr class="psd-t-more"><th scope="row">Delivery and duties</th><td class="psd-us" data-col="Premium Sofas">$0 White Glove, customs and duties included</td><td data-col="Showrooms">Often $300 to $650 extra</td><td data-col="Online chains">Curbside, or a paid upgrade</td></tr>
+      <tr><th scope="row">Trial and payment</th><td class="psd-us" data-col="Premium Sofas">100 days at home, pickup arranged, 50% down option</td><td data-col="Showrooms">Made to order is often final sale</td><td data-col="Online chains">Shorter window, return freight often on you</td></tr>
+      <tr class="psd-t-more"><th scope="row">Warranty and service</th><td class="psd-us" data-col="Premium Sofas">10 years on the frame, a technician at your door</td><td data-col="Showrooms">Varies by brand and store</td><td data-col="Online chains">Often shorter</td></tr>
+    </tbody>
+  </table>
+  <p class="psd-sbs__more"><label class="psd-rows__btn" for="psd-more-{{ section.id }}"><span class="psd-pm" aria-hidden="true"></span><span class="psd-rows__more">Show the full comparison</span><span class="psd-rows__less">Show fewer rows</span></label></p>
+  </div>
+  <p class="psd-cap">“Luxury showrooms” and “mass-market online” describe typical ways to buy a sofa, not a specific company.</p>
+
+  {%- if home_blocks.size > 0 -%}
+  <div class="psd-sub"><div><p class="psd-eyebrow">In real homes</p><h3>BULLHOFF sofas in our customers’ living rooms</h3></div><a class="psd-link" href="{{ url_homes }}">See all customer homes</a></div>
+  <ul class="psd-homes">
+    {%- for block in home_blocks -%}
+      {%- liquid
+        assign home_alt = block.settings.alt | default: block.settings.image.alt
+        if home_alt == blank
+          assign home_alt = block.settings.sofa | append: ' in a customer’s home'
+        endif
+      -%}
+      <li {{ block.shopify_attributes }}><figure>
+        {%- if block.settings.image != blank -%}
+          {{ block.settings.image | image_url: width: 900 | image_tag: alt: home_alt, loading: 'lazy', sizes: '(min-width: 961px) 400px, 82vw', widths: '300, 450, 600, 900' }}
+        {%- endif -%}
+        <figcaption class="psd-cap"><b>{{ block.settings.name | escape }}</b>{% if block.settings.place != blank %} · {{ block.settings.place | escape }}{% endif %}{% if block.settings.sofa != blank %} · {{ block.settings.sofa | escape }}{% endif %}</figcaption>
+      </figure></li>
+    {%- endfor -%}
+  </ul>
+  {%- endif -%}
+
+  {%- if voice_blocks.size > 0 -%}
+  <div class="psd-sub"><div><p class="psd-eyebrow">Verified buyers · {{ section.settings.rating | escape }} from {{ section.settings.review_count | escape }} reviews</p><h3>What customers say once the sofa is home</h3></div><a class="psd-link" href="{{ url_reviews }}">Read all reviews</a></div>
+  <ul class="psd-voices">
+    {%- for block in voice_blocks -%}
+      <li {{ block.shopify_attributes }}>{% if block.settings.topic != blank %}<p class="psd-tag">{{ block.settings.topic | escape }}</p>{% endif %}<span class="psd-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“{{ block.settings.quote | escape }}”</blockquote><footer><b>{{ block.settings.name | escape }}</b>{{ block.settings.detail | escape }}</footer></li>
+    {%- endfor -%}
+  </ul>
+  {%- endif -%}
+</div></section>
+
+<section class="psd-final" id="psd-next">
+  {%- if closing_image != blank -%}
+    {{ closing_image | image_url: width: 2400 | image_tag: class: 'psd-final__bg', alt: closing_alt, loading: 'lazy', sizes: '100vw', widths: '750, 1100, 1500, 1800, 2400' }}
+  {%- endif -%}
+  <div class="psd-final__shade"></div>
+  <div class="psd-wrap psd-final__in">
+    <p class="psd-eyebrow">Your next step</p>
+    <h2 class="psd-h2">Start with the leather in your hands.</h2>
+    <p class="psd-final__p">Order free swatches and see them in your own light, talk your room through with a Sofa Specialist, or go straight to the sectionals.</p>
+    <div class="psd-final__cta">
+      <a class="psd-btn psd-btn--gold" href="{{ url_swatches }}">Order free swatches</a>
+      <a class="psd-btn psd-btn--on-img" href="{{ url_consultation }}">Book a free consultation</a>
+      <a class="psd-btn psd-btn--on-img" href="{{ url_sectionals }}">Explore all sectionals</a>
+    </div>
+    {%- if section.settings.phone != blank -%}
+      <p class="psd-final__tel">Or call <a class="psd-final__num" href="tel:{{ section.settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | remove: '.' }}">{{ section.settings.phone | escape }}</a>{% if section.settings.hours != blank %} · {{ section.settings.hours | escape }}{% endif %}</p>
+    {%- endif -%}
+  </div>
+</section>
+</div>
+
+{% schema %}
+{
+  "name": "Premium Sofas Difference",
+  "tag": "div",
+  "class": "shopify-section--ps-difference",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Kopf der Seite"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Bild 1",
+      "info": "Querformat, mindestens 2000 px breit. Das Sofa sollte in der rechten Bildhälfte stehen, links liegt der Text."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image_2",
+      "label": "Bild 2",
+      "info": "Wechselt sich alle sechs Sekunden mit Bild 1 ab. Leer lassen, wenn nur ein Bild gezeigt werden soll."
+    },
+    {
+      "type": "text",
+      "id": "hero_chip",
+      "label": "Bildzeile zu Bild 1",
+      "default": "Los Angeles Statement in leather"
+    },
+    {
+      "type": "text",
+      "id": "hero_chip_2",
+      "label": "Bildzeile zu Bild 2",
+      "default": "Los Angeles with power recliners open"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Kleine Zeile über der Überschrift",
+      "default": "The Premium Sofas Difference"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Überschrift",
+      "default": "Stop choosing between a beautiful sofa and a comfortable one."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Text unter der Überschrift",
+      "default": "BULLHOFF sectionals hide power recliners inside clean European lines. Each one is built to order for your room, and you get 100 days at home to decide if it stays."
+    },
+    {
+      "type": "header",
+      "content": "Zahlen und Angaben",
+      "info": "Jede Angabe steht an mehreren Stellen der Seite und wird hier einmal geändert."
+    },
+    {
+      "type": "text",
+      "id": "customers",
+      "label": "Kundenzahl",
+      "default": "30,000+"
+    },
+    {
+      "type": "text",
+      "id": "rating",
+      "label": "Bewertung",
+      "default": "4.8 / 5"
+    },
+    {
+      "type": "text",
+      "id": "review_count",
+      "label": "Zahl der Bewertungen",
+      "default": "1,700+"
+    },
+    {
+      "type": "text",
+      "id": "lead_time",
+      "label": "Lieferzeit",
+      "default": "10 to 14 weeks"
+    },
+    {
+      "type": "text",
+      "id": "custom_time",
+      "label": "Mehrzeit bei Custom-Made",
+      "default": "2 to 4 weeks"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Telefon",
+      "default": "+1 (302) 956-1191"
+    },
+    {
+      "type": "text",
+      "id": "hours",
+      "label": "Servicezeiten",
+      "default": "Mon–Fri 9am–8pm ET · Sat 10am–5pm ET"
+    },
+    {
+      "type": "text",
+      "id": "mechanism_brand",
+      "label": "Hersteller der Recliner-Mechanik",
+      "info": "Leer lassen, solange der Name nicht bestätigt ist. Ausgefüllt steht er im Punkt „Power recliners you don’t see“."
+    },
+    {
+      "type": "header",
+      "content": "Zitat der Mitgründerin"
+    },
+    {
+      "type": "textarea",
+      "id": "note_1",
+      "label": "Erster Absatz",
+      "default": "A sofa shouldn’t feel like a fragile museum piece you’re afraid to sit on—and it shouldn’t cost $15,000 just because a retailer leases a glass corner in Manhattan.",
+      "info": "Ohne Anführungszeichen. Leer = der Kasten entfällt."
+    },
+    {
+      "type": "textarea",
+      "id": "note_2",
+      "label": "Zweiter Absatz (hervorgehoben)",
+      "default": "It should look sculptural in morning light, hold your whole family at night, fit your walls to the inch, and still feel extraordinary in year ten."
+    },
+    {
+      "type": "text",
+      "id": "note_name",
+      "label": "Name",
+      "default": "Alessia Klein"
+    },
+    {
+      "type": "text",
+      "id": "note_role",
+      "label": "Funktion",
+      "default": "Co-Founder & Managing Director, BULLHOFF"
+    },
+    {
+      "type": "header",
+      "content": "Bilder im Text",
+      "info": "Wer ein Bild tauscht, trägt bitte in „Dateien“ auch eine Bildbeschreibung (Alt-Text) für das neue Bild ein."
+    },
+    {
+      "type": "image_picker",
+      "id": "design_image",
+      "label": "Kapitel 3: großes Bild"
+    },
+    {
+      "type": "text",
+      "id": "design_caption",
+      "label": "Bildunterschrift dazu",
+      "default": "A power recliner, extended. Closed, it is a clean, tailored seat."
+    },
+    {
+      "type": "image_picker",
+      "id": "detail_image_1",
+      "label": "Kapitel 3: kleines Bild links"
+    },
+    {
+      "type": "text",
+      "id": "detail_caption_1",
+      "label": "Bildunterschrift dazu",
+      "default": "Statement arm with glass shelf and light"
+    },
+    {
+      "type": "image_picker",
+      "id": "detail_image_2",
+      "label": "Kapitel 3: kleines Bild rechts"
+    },
+    {
+      "type": "text",
+      "id": "detail_caption_2",
+      "label": "Bildunterschrift dazu",
+      "default": "The headrests lift off"
+    },
+    {
+      "type": "image_picker",
+      "id": "swatch_image",
+      "label": "Kapitel 4: Bild"
+    },
+    {
+      "type": "text",
+      "id": "swatch_caption",
+      "label": "Bildunterschrift dazu",
+      "default": "Real leather and fabric samples, to hold next to your own floor"
+    },
+    {
+      "type": "image_picker",
+      "id": "closing_image",
+      "label": "Schlussbild",
+      "info": "Querformat, mindestens 2000 px breit. Links liegt der Text."
+    },
+    {
+      "type": "header",
+      "content": "Kundenstimmen im Text",
+      "info": "Wortlaut der echten Bewertung, ohne Anführungszeichen. Leer = die Stimme entfällt."
+    },
+    {
+      "type": "textarea",
+      "id": "design_quote",
+      "label": "Kapitel 3: Kundenstimme",
+      "default": "I searched everywhere in the U.S. for a high-end sofa that offered both reclining seats and a proper chaise longue, and I couldn’t find anything comparable."
+    },
+    {
+      "type": "text",
+      "id": "design_quote_name",
+      "label": "Name",
+      "default": "Patrick M."
+    },
+    {
+      "type": "text",
+      "id": "design_quote_detail",
+      "label": "Zusatz",
+      "default": "Verified buyer · Los Angeles III"
+    },
+    {
+      "type": "textarea",
+      "id": "wait_quote",
+      "label": "Kapitel 5: Kundenstimme",
+      "default": "The delivery time is a little long, 13 weeks is a long wait, but I got exactly the sofa I wanted."
+    },
+    {
+      "type": "text",
+      "id": "wait_quote_name",
+      "label": "Name",
+      "default": "Lina V."
+    },
+    {
+      "type": "text",
+      "id": "wait_quote_detail",
+      "label": "Zusatz",
+      "default": "Verified buyer"
+    },
+    {
+      "type": "header",
+      "content": "Linkziele",
+      "info": "Alle anderen Linkziele der Seite stehen oben in der Datei ps-difference.liquid."
+    },
+    {
+      "type": "url",
+      "id": "url_homes",
+      "label": "Galerie der Kundenwohnzimmer",
+      "info": "Leer = /pages/customer-reviews"
+    },
+    {
+      "type": "url",
+      "id": "url_warranty",
+      "label": "Warranty-Seite",
+      "info": "Leer = /pages/warranty, sobald es diese Seite gibt. Solange es sie nicht gibt, zeigt die Seite keinen Link „Read the warranty“."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "home",
+      "name": "Kundenwohnzimmer",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Foto"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Bildbeschreibung (Alt-Text)"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Parker J."
+        },
+        {
+          "type": "text",
+          "id": "place",
+          "label": "Bundesstaat",
+          "default": "Nevada"
+        },
+        {
+          "type": "text",
+          "id": "sofa",
+          "label": "Sofa",
+          "default": "Los Angeles Statement in leather"
+        }
+      ]
+    },
+    {
+      "type": "voice",
+      "name": "Kundenstimme",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "topic",
+          "label": "Thema (kleine Zeile)",
+          "default": "Buying online"
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Wortlaut der Bewertung",
+          "info": "Ohne Anführungszeichen.",
+          "default": "The style matches the website photographs and their custom work matched my specifications."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Antonio Villa de Rey"
+        },
+        {
+          "type": "text",
+          "id": "detail",
+          "label": "Zusatz",
+          "default": "Verified buyer"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

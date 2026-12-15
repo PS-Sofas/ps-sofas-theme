@@ -1,0 +1,112 @@
+{
+  "sections": {
+    "main": {
+      "type": "ps-difference",
+      "blocks": {
+        "home_1": {
+          "type": "home",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-38.jpg",
+            "alt": "Light leather Los Angeles Statement sectional with lit glass shelf in a customer’s living room",
+            "name": "Parker J.",
+            "place": "Nevada",
+            "sofa": "Los Angeles Statement in leather"
+          }
+        },
+        "home_2": {
+          "type": "home",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LV-1.jpg",
+            "alt": "Dark leather Las Vegas sectional with a curved back in a customer’s home",
+            "name": "RJ",
+            "place": "Texas",
+            "sofa": "Las Vegas Statement in leather"
+          }
+        },
+        "home_3": {
+          "type": "home",
+          "settings": {
+            "image": "shopify://shop_images/Custom-LA-8.jpg",
+            "alt": "Large light leather Los Angeles LG sectional in a customer’s open living room",
+            "name": "James L.",
+            "place": "Utah",
+            "sofa": "Los Angeles LG Statement in leather"
+          }
+        },
+        "voice_1": {
+          "type": "voice",
+          "settings": {
+            "topic": "Buying online",
+            "quote": "The style matches the website photographs and their custom work matched my specifications. I’m overjoyed with my couch and would recommend Bullhoff to anyone now.",
+            "name": "Antonio Villa de Rey",
+            "detail": "Verified buyer"
+          }
+        },
+        "voice_2": {
+          "type": "voice",
+          "settings": {
+            "topic": "Leather, a cat and a sleeper",
+            "quote": "Leather is very thick and durable – I have a cat so it was important element when I ordered. … It is amazing how easy is to make and how comfortable is the mattress.",
+            "name": "Michal C.",
+            "detail": "Verified buyer · Chicago in Buffalo leather with sleeper"
+          }
+        },
+        "voice_3": {
+          "type": "voice",
+          "settings": {
+            "topic": "Custom size and delivery",
+            "quote": "Excellent quality, crafted to our custom specifications. Delivery and installation perfectly smooth. Customer service helpful from start to finish.",
+            "name": "Lisa Rubiner",
+            "detail": "Verified buyer"
+          }
+        }
+      },
+      "block_order": [
+        "home_1",
+        "home_2",
+        "home_3",
+        "voice_1",
+        "voice_2",
+        "voice_3"
+      ],
+      "settings": {
+        "hero_chip": "Los Angeles Statement in leather",
+        "hero_chip_2": "Los Angeles with power recliners open",
+        "eyebrow": "The Premium Sofas Difference",
+        "heading": "Stop choosing between a beautiful sofa and a comfortable one.",
+        "subheading": "BULLHOFF sectionals hide power recliners inside clean European lines. Each one is built to order for your room, and you get 100 days at home to decide if it stays.",
+        "customers": "30,000+",
+        "rating": "4.8 / 5",
+        "review_count": "1,700+",
+        "lead_time": "10 to 14 weeks",
+        "custom_time": "2 to 4 weeks",
+        "phone": "+1 (302) 956-1191",
+        "hours": "Mon–Fri 9am–8pm ET · Sat 10am–5pm ET",
+        "note_1": "A sofa shouldn’t feel like a fragile museum piece you’re afraid to sit on—and it shouldn’t cost $15,000 just because a retailer leases a glass corner in Manhattan.",
+        "note_2": "It should look sculptural in morning light, hold your whole family at night, fit your walls to the inch, and still feel extraordinary in year ten.",
+        "note_name": "Alessia Klein",
+        "note_role": "Co-Founder & Managing Director, BULLHOFF",
+        "design_caption": "A power recliner, extended. Closed, it is a clean, tailored seat.",
+        "detail_caption_1": "Statement arm with glass shelf and light",
+        "detail_caption_2": "The headrests lift off",
+        "swatch_caption": "Real leather and fabric samples, to hold next to your own floor",
+        "design_quote": "I searched everywhere in the U.S. for a high-end sofa that offered both reclining seats and a proper chaise longue, and I couldn’t find anything comparable.",
+        "design_quote_name": "Patrick M.",
+        "design_quote_detail": "Verified buyer · Los Angeles III",
+        "wait_quote": "The delivery time is a little long, 13 weeks is a long wait, but I got exactly the sofa I wanted.",
+        "wait_quote_name": "Lina V.",
+        "wait_quote_detail": "Verified buyer",
+        "hero_image": "shopify://shop_images/ps-difference-hero.jpg",
+        "hero_image_2": "shopify://shop_images/ps-difference-hero-recliners.jpg",
+        "design_image": "shopify://shop_images/ps-difference-recliner.jpg",
+        "detail_image_1": "shopify://shop_images/ps-difference-statement-arm.jpg",
+        "detail_image_2": "shopify://shop_images/ps-difference-headrest.jpg",
+        "swatch_image": "shopify://shop_images/ps-difference-swatches.jpg",
+        "closing_image": "shopify://shop_images/ps-difference-closing.jpg"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
