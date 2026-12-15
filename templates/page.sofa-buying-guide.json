@@ -126,7 +126,7 @@
           "type": "card",
           "settings": {
             "label": "Protection",
-            "title": "Warranty & protection plan",
+            "title": "Warranty",
             "text": "10-year frame warranty, 2-year cover & foam, optional extended protection.",
             "link_label": "Read the guide",
             "link": "/pages/warranty-protection-plan",
