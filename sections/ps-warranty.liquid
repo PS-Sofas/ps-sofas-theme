@@ -1,0 +1,986 @@
+{%- comment -%}
+  Premium Sofas · Warranty page (BULLHOFF Limited Warranty)
+  V5 (December 2026) · built for Impact 6.4.1
+
+  One section holds the whole page. Styles and script are inside this file.
+  Hero: "dark" (leather in the background, default) or "light" (picture on the right),
+  see the setting "Art des Kopfes".
+  Pictures: a picture chosen in the theme editor wins. Without one, the section takes these
+  files from Content > Files: ps-warranty-hero.jpg, ps-warranty-sofa.jpg,
+  ps-warranty-service.jpg, ps-warranty-home.jpg.
+{%- endcomment -%}
+
+{%- liquid
+  assign hero_light = false
+  if section.settings.hero_style == 'light'
+    assign hero_light = true
+  endif
+
+  assign hero_image = section.settings.hero_image
+  if hero_image == blank
+    assign hero_image = images['ps-warranty-hero.jpg']
+  endif
+  assign parts_image = section.settings.parts_image
+  if parts_image == blank
+    assign parts_image = images['ps-warranty-sofa.jpg']
+  endif
+  assign service_image = section.settings.service_image
+  if service_image == blank
+    assign service_image = images['ps-warranty-service.jpg']
+  endif
+  assign life_image = section.settings.life_image
+  if life_image == blank
+    assign life_image = images['ps-warranty-home.jpg']
+  endif
+
+  assign parts = section.blocks | where: 'type', 'part'
+  assign benefits = section.blocks | where: 'type', 'benefit'
+  assign routes = section.blocks | where: 'type', 'route'
+  assign steps = section.blocks | where: 'type', 'step'
+-%}
+
+{%- capture icon_down -%}
+  <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v11"></path><path d="M3.5 9l4.5 4.5L12.5 9"></path></svg>
+{%- endcapture -%}
+{%- capture icon_right -%}
+  <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h11"></path><path d="M9 3.5L13.5 8 9 12.5"></path></svg>
+{%- endcapture -%}
+
+{%- comment -%} The theme loads its text font only in 300 and 600; the page also uses 700. {%- endcomment -%}
+{%- assign psw_bold = settings.text_font | font_modify: 'weight', '700' -%}
+<style>
+{%- if psw_bold -%}
+  {{ psw_bold | font_face: font_display: 'swap' }}
+{%- endif %}
+.psw{--psw-gutter:clamp(20px,5vw,72px);background:#fffefa;color:#272727;font-family:var(--text-font-family,Nunito,"Helvetica Neue",Arial,sans-serif);font-size:16px;font-style:normal;font-weight:300;line-height:1.55;letter-spacing:0;text-align:start;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+.psw *,.psw *::before,.psw *::after{box-sizing:border-box}
+.psw a:not([class]){color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.psw a:focus-visible,.psw summary:focus-visible{outline:2px solid #272727;outline-offset:3px}
+.psw-hero--dark a:focus-visible,.psw-service a:focus-visible{outline-color:#ffffff}
+.psw [tabindex="-1"]:focus{outline:none}
+.shopify-section--ps-warranty:last-child{padding-bottom:var(--section-outer-spacing-block,96px)}
+.psw-kicker{margin:0;font-family:var(--text-font-family,Nunito,"Helvetica Neue",Arial,sans-serif);font-size:11px;font-weight:700;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;color:#815b39}
+.psw-kicker--light{color:#e9c796}
+.psw-kicker--rule{display:flex;align-items:center;gap:12px}
+.psw-kicker--rule::before{content:"";flex:none;width:28px;height:1px;background:#aa8251}
+.psw-kicker--light.psw-kicker--rule::before{background:#d3ad79}
+.psw-h1,.psw-h2,.psw-h3{margin:0;font-family:var(--heading-font-family,Nunito,"Helvetica Neue",Arial,sans-serif);font-style:normal;text-transform:none}
+.psw-h1{font-size:clamp(38px,4.8vw,72px);font-weight:300;line-height:1.03;letter-spacing:-.05em;color:#ffffff}
+.psw-h1__main{display:block;margin-top:clamp(14px,1.5vw,22px)}
+.psw-h1__accent{color:#f1d8b8}
+.psw-h2{font-size:clamp(32px,4.1vw,62px);font-weight:300;line-height:1.06;letter-spacing:-.045em}
+.psw-h2--kicked{margin-top:13px}
+.psw-h3{font-size:clamp(23px,2.1vw,31px);font-weight:600;line-height:1.15;letter-spacing:-.03em}
+.psw-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:12px 22px;border:0;border-radius:6px;font-size:15px;font-weight:700;line-height:1.3;letter-spacing:0;text-decoration:none;text-transform:none;transition:background-color .18s ease,border-color .18s ease,color .18s ease}
+.psw-btn svg,.psw-link svg{flex:none}
+.psw-btn--cream{background:#f5ecdc;color:#30251d}
+.psw-btn--cream:hover{background:#ffffff;color:#30251d}
+.psw-btn--ink{background:#272727;color:#ffffff}
+.psw-btn--ink:hover{background:#4a3d33;color:#ffffff}
+.psw-btn--outline{padding:12px 21px;border:1px solid #9c8b72;background:transparent;color:#272727;font-weight:600}
+.psw-btn--outline:hover{border-color:#272727;background:#272727;color:#ffffff}
+.psw-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:700;color:#272727;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.psw-link:hover{color:#815b39}
+.psw-link--light{color:#ffffff}
+.psw-link--light:hover{color:#f1d8b8}
+.psw-hero{position:relative;overflow:hidden}
+.psw-hero--dark{background:#2f2520;color:#fff9ef}
+.psw-hero--light{background:#f6f3eb;color:#272727}
+.psw-hero__img{position:absolute;top:0;height:100%;max-width:none;object-fit:cover}
+.psw-hero--dark .psw-hero__img{left:32%;width:68%;object-position:50% 42%}
+.psw-hero--light .psw-hero__img{left:0;width:100%;object-position:50% 45%}
+.psw-hero__shade{position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(90deg,#2f2520 0%,#2f2520 32%,rgba(47,37,32,.93) 41%,rgba(47,37,32,.6) 56%,rgba(47,37,32,.16) 78%,rgba(47,37,32,0) 100%)}
+.psw-hero__inner{position:relative;max-width:1624px;margin:0 auto;padding:clamp(40px,5.4vw,86px) var(--psw-gutter)}
+.psw-hero__copy{max-width:640px}
+.psw-hero__grid{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);min-height:clamp(360px,34vw,520px)}
+.psw-hero--light .psw-hero__copy{align-self:center;min-width:0;max-width:none;padding:clamp(36px,4.6vw,76px) clamp(20px,4vw,64px) clamp(36px,4.6vw,76px) max(var(--psw-gutter),calc((100vw - 1624px) / 2 + 72px))}
+.psw-hero__photo{position:relative;min-width:0;overflow:hidden;background:#8a5a3c}
+.psw-hero--light .psw-h1{font-size:clamp(38px,4.6vw,68px);color:#272727}
+.psw-hero--light .psw-h1__accent{color:#815b39}
+.psw-hero__text{margin:clamp(14px,1.4vw,20px) 0 0;max-width:31em;font-size:clamp(16px,1.25vw,18px);line-height:1.52;color:#f6efe5}
+.psw-hero--light .psw-hero__text{color:#4f4a42}
+.psw-hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;margin-top:clamp(20px,2vw,30px)}
+.psw-band{background:#f3eee4;border-top:1px solid #dcd3c4;border-bottom:1px solid #dcd3c4}
+.psw-band__inner{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,3fr);align-items:center;max-width:1624px;margin:0 auto;padding:clamp(16px,1.8vw,26px) var(--psw-gutter)}
+.psw-band__label{padding-right:24px}
+.psw-band__title{margin:0;font-size:16px;font-weight:600;line-height:1.3}
+.psw-band__note{margin:2px 0 0;font-size:14px;line-height:1.4;color:#5f594f}
+.psw-terms{display:grid;grid-template-columns:repeat(var(--psw-terms,3),minmax(0,1fr));align-items:center;margin:0;padding:0;list-style:none}
+.psw-term{padding:2px clamp(10px,2.4vw,38px);border-left:1px solid #d0c6b6}
+.psw-term:last-child{padding-right:0}
+.psw-term__value{display:flex;align-items:baseline;gap:7px;line-height:1}
+.psw-term__num{font-size:clamp(30px,3.2vw,48px);font-weight:600;letter-spacing:-.06em}
+.psw-term__unit{font-size:clamp(13px,1.15vw,17px);font-weight:600;letter-spacing:-.02em}
+.psw-term__label{display:block;margin-top:6px;font-size:clamp(13px,1.05vw,15px);font-weight:600;line-height:1.3}
+.psw-parts{background:#fffefa}
+.psw-parts__inner{max-width:1624px;margin:0 auto;padding:clamp(46px,6vw,96px) var(--psw-gutter) clamp(52px,6.6vw,104px)}
+.psw-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 40px}
+.psw-head__text{margin:0 0 4px;max-width:37ch;font-size:clamp(16px,1.2vw,18px);line-height:1.5;color:#5f594f}
+.psw-parts__grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:clamp(22px,4.4vw,68px);margin-top:clamp(22px,2.8vw,42px)}
+.psw-parts__grid--plain{grid-template-columns:minmax(0,1fr)}
+.psw-parts__figure{position:relative;min-width:0}
+.psw-parts__img{display:block;width:100%;height:auto;aspect-ratio:3 / 2;object-fit:cover;border-radius:12px}
+.psw-pin{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;width:clamp(30px,2.6vw,40px);height:clamp(30px,2.6vw,40px);border-radius:50%;background:#fffefa;color:#362d26;box-shadow:0 1px 6px rgba(39,28,19,.5);font-size:clamp(13px,1.05vw,16px);font-weight:700;line-height:1}
+.psw-parts__list{min-width:0;margin:0;padding:0;list-style:none;border-top:1px solid #d8d1c6}
+.psw-part{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:clamp(12px,1.2vw,18px);padding:clamp(16px,1.7vw,24px) 0;border-bottom:1px solid #d8d1c6}
+.psw-part__num{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid #b8afa3;border-radius:50%;color:#815b39;font-size:15px;font-weight:700;line-height:1}
+.psw-part__body{min-width:0}
+.psw-part__row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-height:34px}
+.psw-part__title{min-width:0;font-size:clamp(18px,1.6vw,24px);font-weight:600;line-height:1.3;letter-spacing:-.025em}
+.psw-part__term{flex:none;max-width:60%;font-size:clamp(16px,1.25vw,19px);font-weight:600;color:#815b39;text-align:right}
+.psw-part__text{margin:4px 0 0;max-width:40ch;font-size:clamp(15px,1.15vw,17px);line-height:1.55;color:#5f594f}
+.psw-service{background:#322b25;color:#fff9f0}
+.psw-service__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.psw-service__photo{position:relative;min-width:0;min-height:clamp(260px,37vw,600px);background:#4a3f36}
+.psw-service__img{position:absolute;top:0;left:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 62%}
+.psw-service__body{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:clamp(40px,6vw,96px) clamp(20px,6.4vw,104px)}
+.psw-h2--service{font-size:clamp(34px,4.3vw,66px);line-height:1.05;color:#ffffff}
+.psw-service__text{margin:16px 0 0;max-width:31em;font-size:clamp(17px,1.3vw,20px);line-height:1.5;color:#f4ede2}
+.psw-onus{display:grid;grid-template-columns:repeat(var(--psw-onus,3),minmax(0,1fr));max-width:560px;margin:clamp(24px,2.6vw,38px) 0 0;padding:clamp(14px,1.4vw,20px) 0;list-style:none;border-top:1px solid #6b6053;border-bottom:1px solid #6b6053}
+.psw-onus__item{padding:0 12px 0 clamp(14px,2vw,30px);border-left:1px solid #6b6053}
+.psw-onus__item:first-child{padding-left:0;border-left:0}
+.psw-onus__item:last-child{padding-right:0}
+.psw-onus__label{display:block;min-width:0;font-size:clamp(19px,1.75vw,26px);font-weight:600;line-height:1.12;letter-spacing:-.04em;color:#ffffff}
+.psw-onus__value{display:block;margin-top:7px;font-size:15px;font-weight:600;color:#f1d8b8}
+.psw-service__note{display:flex;align-items:center;gap:8px;margin:16px 0 0;font-size:14.5px;color:#f1e6d3}
+.psw-service__note svg{flex:none}
+.psw-life{background:#fffefa}
+.psw-life__grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);align-items:center;gap:clamp(26px,6vw,100px);max-width:1624px;margin:0 auto;padding:clamp(46px,6.6vw,104px) var(--psw-gutter)}
+.psw-life__grid--plain{grid-template-columns:minmax(0,1fr)}
+.psw-life__body{min-width:0}
+.psw-life__text{margin:14px 0 0;max-width:50ch;font-size:clamp(16px,1.2vw,18px);line-height:1.5;color:#5f594f}
+.psw-routes{margin-top:clamp(18px,1.8vw,26px);border-top:1px solid #d8d1c6}
+.psw-route{border-bottom:1px solid #d8d1c6}
+.psw-route__sum{display:flex;align-items:center;gap:14px;min-height:84px;padding:9px 0;list-style:none;cursor:pointer}
+.psw-route__sum::-webkit-details-marker{display:none}
+.psw-route__sum--static{cursor:auto}
+.psw-route__icon{flex:none;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#f2ede4;color:#775b40}
+.psw-route__head{flex:1;min-width:0}
+.psw-route__title{display:block;font-size:17px;font-weight:600;line-height:1.32}
+.psw-route__sub{display:block;margin-top:2px;font-size:14px;line-height:1.35;color:#5f594f}
+.psw-route__plus{flex:none;margin-right:2px;color:#272727}
+.psw-route[open] .psw-route__plus-v{display:none}
+.psw-route__body{margin:0;max-width:calc(62ch + 64px);padding:0 16px 16px 48px;font-size:15px;color:#5f594f}
+.psw-life__photo{min-width:0}
+.psw-life__img{display:block;width:100%;height:auto;aspect-ratio:1.02;object-fit:cover;object-position:50% 46%;border-radius:12px}
+.psw-report{background:#f7f5f0}
+.psw-report__grid{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1fr);align-items:center;gap:clamp(28px,7vw,108px);max-width:1624px;margin:0 auto;padding:clamp(46px,6.2vw,98px) var(--psw-gutter)}
+.psw-report__body{min-width:0}
+.psw-report__title{max-width:11em}
+.psw-report__text{margin:16px 0 0;max-width:40ch;font-size:clamp(17px,1.3vw,20px);line-height:1.5}
+.psw-report__btn{margin-top:clamp(20px,2vw,28px)}
+.psw-report__phone{max-width:420px;margin-top:clamp(22px,2.2vw,30px);padding-top:18px;border-top:1px solid #d5ccc0}
+.psw-report__tel{display:inline-block;font-size:20px;font-weight:600;line-height:1.3;color:#272727;text-decoration:none}
+.psw-report__tel:hover{color:#815b39}
+.psw-report__hours{margin:2px 0 0;font-size:14px;color:#5f594f}
+.psw-card{min-width:0;padding:clamp(22px,2.6vw,40px);border:1px solid #e0d9ce;border-radius:12px;background:#ffffff}
+.psw-steps{margin:clamp(16px,1.6vw,22px) 0 0;padding:0;list-style:none}
+.psw-step{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:16px}
+.psw-step__rail{display:flex;flex-direction:column;align-items:center}
+.psw-step__num{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid #c3b292;border-radius:50%;background:#faf8f3;color:#59412c;font-size:14px;font-weight:700;line-height:1}
+.psw-step__line{flex:1;width:1px;background:#c8bba6}
+.psw-step__body{min-width:0;padding-bottom:20px}
+.psw-step:last-child .psw-step__body{padding-bottom:0}
+.psw-step:last-child .psw-step__line{display:none}
+.psw-step__title{margin:0;padding-top:3px;font-size:18px;font-weight:600;line-height:1.36;letter-spacing:-.015em}
+.psw-step__text{margin:3px 0 0;max-width:50ch;font-size:15.5px;color:#5f594f}
+.psw-card__note{margin:clamp(18px,1.8vw,24px) 0 0;padding-top:14px;border-top:1px solid #e0d9ce;font-size:14px;color:#5f594f}
+.psw-written{background:#e8e1d5;color:#312e28}
+.psw-written__inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 40px;max-width:1624px;margin:0 auto;padding:clamp(24px,2.4vw,34px) var(--psw-gutter)}
+.psw-written__lead{display:flex;align-items:center;gap:18px;min-width:0}
+.psw-written__copy{min-width:0}
+.psw-written__icon{flex:none;color:#6b533b}
+.psw-written__title{margin:0;font-family:var(--heading-font-family,Nunito,"Helvetica Neue",Arial,sans-serif);font-size:clamp(21px,1.9vw,28px);font-style:normal;font-weight:600;line-height:1.2;letter-spacing:-.035em;text-transform:none}
+.psw-written__text{margin:3px 0 0;font-size:14px;color:#5a534a}
+@media (prefers-reduced-motion:reduce){.psw-btn{transition:none}}
+@media (max-width:1020px){.psw-onus{grid-template-columns:minmax(0,1fr);padding:0}
+.psw-onus__item{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:13px 0;border-left:0}
+.psw-onus__item + .psw-onus__item{border-top:1px solid #6b6053}
+.psw-onus__br{display:none}
+.psw-onus__label{font-size:19px}
+.psw-onus__value{margin-top:0}}
+@media (max-width:760px){.psw-hero__grid,.psw-parts__grid,.psw-service__grid,.psw-life__grid,.psw-report__grid{grid-template-columns:minmax(0,1fr)}
+.psw-hero__grid{min-height:0}
+.psw-hero__photo{height:clamp(150px,42vw,230px)}
+.psw-hero--dark .psw-hero__img{left:0;width:100%}
+.psw-hero__shade{background:linear-gradient(90deg,rgba(47,37,32,.95) 0%,rgba(47,37,32,.84) 55%,rgba(47,37,32,.58) 100%)}
+.psw-band__inner{grid-template-columns:minmax(0,1fr)}
+.psw-band__label{padding:0 0 12px}
+.psw-terms{align-items:stretch}
+.psw-terms--4{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}
+.psw-term:first-child,.psw-terms--4 .psw-term:nth-child(odd){padding-left:0;border-left:0}
+.psw-head{display:block}
+.psw-head__text{margin-top:12px}
+.psw-service__photo{min-height:52.632vw}
+.psw-life__img{aspect-ratio:1.9}}
+</style>
+
+<div class="psw" id="psw-{{ section.id }}">
+
+  {%- comment -%} Hero {%- endcomment -%}
+  {%- capture hero_copy -%}
+    <h1 class="psw-h1">
+      {%- if section.settings.hero_kicker != blank -%}
+        <span class="psw-kicker psw-kicker--rule{% unless hero_light %} psw-kicker--light{% endunless %}">{{ section.settings.hero_kicker | escape }}</span>
+      {%- endif %}
+      <span class="psw-h1__main">
+        {{- section.settings.hero_title | escape -}}
+        {%- if section.settings.hero_title_2 != blank %} <br><span class="psw-h1__accent">{{ section.settings.hero_title_2 | escape }}</span>{% endif -%}
+      </span>
+    </h1>
+    {%- if section.settings.hero_text != blank -%}
+      <p class="psw-hero__text">{{ section.settings.hero_text }}</p>
+    {%- endif -%}
+    {%- if section.settings.hero_button != blank or section.settings.hero_link != blank -%}
+      <div class="psw-hero__actions">
+        {%- if section.settings.hero_button != blank -%}
+          <a class="psw-btn {% if hero_light %}psw-btn--ink{% else %}psw-btn--cream{% endif %}" href="#coverage">{{ section.settings.hero_button | escape }}{{ icon_down }}</a>
+        {%- endif -%}
+        {%- if section.settings.hero_link != blank -%}
+          <a class="psw-link{% unless hero_light %} psw-link--light{% endunless %}" href="#report">{{ section.settings.hero_link | escape }}{{ icon_right }}</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  {%- endcapture -%}
+
+  {%- if hero_light -%}
+    <section class="psw-hero psw-hero--light">
+      <div class="psw-hero__grid">
+        <div class="psw-hero__copy">{{ hero_copy }}</div>
+        <div class="psw-hero__photo">
+          {%- if hero_image != blank -%}
+            {%- assign hero_alt = hero_image.alt | default: 'Close-up of BULLHOFF leather' -%}
+            {{ hero_image | image_url: width: 2000 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480, 750, 1100, 1500, 2000', sizes: '(max-width: 760px) 100vw, 52vw', class: 'psw-hero__img', alt: hero_alt }}
+          {%- endif -%}
+        </div>
+      </div>
+    </section>
+  {%- else -%}
+    <section class="psw-hero psw-hero--dark">
+      {%- if hero_image != blank -%}
+        {{ hero_image | image_url: width: 2000 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480, 750, 1100, 1500, 2000', sizes: '(max-width: 760px) 100vw, 68vw', class: 'psw-hero__img', alt: '' }}
+      {%- endif -%}
+      <div class="psw-hero__shade"></div>
+      <div class="psw-hero__inner">
+        <div class="psw-hero__copy">{{ hero_copy }}</div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- comment -%} Band with the terms {%- endcomment -%}
+  {%- if parts.size > 0 -%}
+    <div class="psw-band">
+      <div class="psw-band__inner">
+        <div class="psw-band__label">
+          {%- if section.settings.band_title != blank -%}
+            <p class="psw-band__title">{{ section.settings.band_title | escape }}</p>
+          {%- endif -%}
+          {%- if section.settings.band_note != blank -%}
+            <p class="psw-band__note">{{ section.settings.band_note | escape }}</p>
+          {%- endif -%}
+        </div>
+        <ul class="psw-terms psw-terms--{{ parts.size }}" role="list" style="--psw-terms: {{ parts.size }};">
+          {%- for block in parts -%}
+            <li class="psw-term">
+              <span class="psw-term__value"><span class="psw-term__num">{{ block.settings.number | escape }}</span> <span class="psw-term__unit">{{ block.settings.unit | escape }}</span></span>
+              <span class="psw-term__label">{{ block.settings.title | escape }}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} What is covered {%- endcomment -%}
+  {%- if parts.size > 0 -%}
+    <section class="psw-parts" id="coverage">
+      <div class="psw-parts__inner">
+        <div class="psw-head">
+          <h2 class="psw-h2">{{ section.settings.parts_title | escape }}</h2>
+          {%- if section.settings.parts_text != blank -%}
+            <p class="psw-head__text">{{ section.settings.parts_text }}</p>
+          {%- endif -%}
+        </div>
+        <div class="psw-parts__grid{% if parts_image == blank %} psw-parts__grid--plain{% endif %}">
+          {%- if parts_image != blank -%}
+            <div class="psw-parts__figure">
+              {%- assign parts_alt = parts_image.alt | default: 'BULLHOFF Los Angeles Statement leather sectional with its covered parts marked' -%}
+              {{ parts_image | image_url: width: 2000 | image_tag: loading: 'lazy', widths: '480, 750, 1100, 1500, 2000', sizes: '(max-width: 760px) calc(100vw - 40px), (max-width: 1624px) 57vw, 880px', class: 'psw-parts__img', alt: parts_alt }}
+              {%- for block in parts -%}
+                <span class="psw-pin" aria-hidden="true" style="left: {{ block.settings.pin_x }}%; top: {{ block.settings.pin_y }}%;">{{ forloop.index }}</span>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+          <ol class="psw-parts__list" role="list">
+            {%- for block in parts -%}
+              <li class="psw-part" {{ block.shopify_attributes }}>
+                <span class="psw-part__num" aria-hidden="true">{{ forloop.index }}</span>
+                <div class="psw-part__body">
+                  <div class="psw-part__row">
+                    <span class="psw-part__title">{{ block.settings.title | escape }}</span>
+                    <span class="psw-part__term">{{ block.settings.number | escape }} {{ block.settings.unit | escape }}</span>
+                  </div>
+                  {%- if block.settings.text != blank -%}
+                    <p class="psw-part__text">{{ block.settings.text }}</p>
+                  {%- endif -%}
+                </div>
+              </li>
+            {%- endfor -%}
+          </ol>
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- comment -%} In-home service {%- endcomment -%}
+  <section class="psw-service" id="in-home-service">
+    <div class="psw-service__grid">
+      <div class="psw-service__photo">
+        {%- if service_image != blank -%}
+          {%- assign service_alt = service_image.alt | default: 'Two service technicians working on a sofa in a customer’s living room' -%}
+          {{ service_image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '480, 750, 1100, 1600', sizes: '(max-width: 760px) 100vw, 50vw', class: 'psw-service__img', alt: service_alt }}
+        {%- endif -%}
+      </div>
+      <div class="psw-service__body">
+        {%- if section.settings.service_kicker != blank -%}
+          <p class="psw-kicker psw-kicker--light">{{ section.settings.service_kicker | escape }}</p>
+        {%- endif -%}
+        <h2 class="psw-h2 psw-h2--kicked psw-h2--service">{{ section.settings.service_title | escape }}</h2>
+        {%- if section.settings.service_text != blank -%}
+          <p class="psw-service__text">{{ section.settings.service_text }}</p>
+        {%- endif -%}
+        {%- if benefits.size > 0 -%}
+          <ul class="psw-onus" role="list" style="--psw-onus: {{ benefits.size }};">
+            {%- for block in benefits -%}
+              {%- liquid
+                assign label_words = block.settings.label | split: ' '
+                assign label_first = label_words | first
+                assign label_rest = block.settings.label | remove_first: label_first | strip
+              -%}
+              <li class="psw-onus__item" {{ block.shopify_attributes }}>
+                <span class="psw-onus__label">
+                  {{- label_first | escape -}}
+                  {%- if label_rest != blank -%}
+                    <br class="psw-onus__br"> {{ label_rest | escape }}
+                  {%- endif -%}
+                </span>
+                <span class="psw-onus__value">{{ block.settings.value | escape }}</span>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        {%- if section.settings.service_note != blank -%}
+          <p class="psw-service__note">
+            <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14.5s4.5-4 4.5-7.6A4.5 4.5 0 0 0 3.5 6.9c0 3.6 4.5 7.6 4.5 7.6z"></path><circle cx="8" cy="6.8" r="1.6"></circle></svg>
+            {{- section.settings.service_note | escape -}}
+          </p>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Everyday life and delivery {%- endcomment -%}
+  <section class="psw-life">
+    <div class="psw-life__grid{% if life_image == blank %} psw-life__grid--plain{% endif %}">
+      <div class="psw-life__body">
+        {%- if section.settings.life_kicker != blank -%}
+          <p class="psw-kicker">{{ section.settings.life_kicker | escape }}</p>
+        {%- endif -%}
+        <h2 class="psw-h2 psw-h2--kicked">{{ section.settings.life_title | escape }}</h2>
+        {%- if section.settings.life_text != blank -%}
+          <p class="psw-life__text">{{ section.settings.life_text }}</p>
+        {%- endif -%}
+        {%- if routes.size > 0 -%}
+          <div class="psw-routes">
+            {%- for block in routes -%}
+              {%- capture route_head -%}
+                <span class="psw-route__icon" aria-hidden="true">
+                  <svg focusable="false" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                    {%- case block.settings.icon -%}
+                      {%- when 'drop' -%}
+                        <path d="M9 2.5c-2.2 2.9-4 5.2-4 7.5a4 4 0 0 0 8 0c0-2.3-1.8-4.6-4-7.5z"></path>
+                      {%- when 'grain' -%}
+                        <path d="M2.5 6.5c1.6-1.3 3.2-1.3 4.8 0s3.2 1.3 4.8 0 2.3-1 3.4-.3"></path><path d="M2.5 11c1.6-1.3 3.2-1.3 4.8 0s3.2 1.3 4.8 0 2.3-1 3.4-.3"></path>
+                      {%- when 'box' -%}
+                        <path d="M9 2.5l6 3v7l-6 3-6-3v-7z"></path><path d="M3 5.5l6 3 6-3"></path><path d="M9 8.5v7"></path>
+                      {%- when 'return' -%}
+                        <path d="M6.5 4L3 7.5 6.5 11"></path><path d="M3 7.5h7.5a4 4 0 0 1 0 8H8"></path>
+                      {%- else -%}
+                        <circle cx="9" cy="9" r="6.5"></circle><path d="M9 8.3v4.2"></path><path d="M9 5.6v.1"></path>
+                    {%- endcase -%}
+                  </svg>
+                </span>
+                <span class="psw-route__head">
+                  <span class="psw-route__title">{{ block.settings.title | escape }}</span>
+                  {%- if block.settings.subtitle != blank -%}
+                    <span class="psw-route__sub">{{ block.settings.subtitle | escape }}</span>
+                  {%- endif -%}
+                </span>
+              {%- endcapture -%}
+              {%- if block.settings.text != blank -%}
+                <details class="psw-route" {{ block.shopify_attributes }}>
+                  <summary class="psw-route__sum">
+                    {{- route_head -}}
+                    <svg class="psw-route__plus" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2.5 8h11"></path><path class="psw-route__plus-v" d="M8 2.5v11"></path></svg>
+                  </summary>
+                  <p class="psw-route__body">{{ block.settings.text }}</p>
+                </details>
+              {%- else -%}
+                <div class="psw-route" {{ block.shopify_attributes }}>
+                  <div class="psw-route__sum psw-route__sum--static">{{ route_head }}</div>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+      {%- if life_image != blank -%}
+        <div class="psw-life__photo">
+          {%- assign life_alt = life_image.alt | default: 'A family with their daughter and dog relaxing on a sofa at home' -%}
+          {{ life_image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '480, 750, 1100, 1600', sizes: '(max-width: 760px) calc(100vw - 40px), (max-width: 1624px) 38vw, 600px', class: 'psw-life__img', alt: life_alt }}
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+
+  {%- comment -%} Report an issue {%- endcomment -%}
+  <section class="psw-report" id="report">
+    <div class="psw-report__grid">
+      <div class="psw-report__body">
+        {%- if section.settings.report_kicker != blank -%}
+          <p class="psw-kicker">{{ section.settings.report_kicker | escape }}</p>
+        {%- endif -%}
+        <h2 class="psw-h2 psw-h2--kicked psw-report__title">{{ section.settings.report_title | escape }}</h2>
+        {%- if section.settings.report_text != blank -%}
+          <p class="psw-report__text">{{ section.settings.report_text }}</p>
+        {%- endif -%}
+        {%- if section.settings.report_button != blank and section.settings.report_email != blank -%}
+          {%- liquid
+            assign mail_query = ''
+            if section.settings.report_subject != blank
+              assign mail_subject = section.settings.report_subject | url_encode | replace: '+', '%20'
+              assign mail_query = mail_query | append: '&subject=' | append: mail_subject
+            endif
+            if section.settings.report_body != blank
+              assign mail_body = section.settings.report_body | url_encode | replace: '+', '%20' | remove: '%0D' | replace: '%0A', '%0D%0A'
+              assign mail_query = mail_query | append: '&body=' | append: mail_body
+            endif
+            assign mail_query = mail_query | remove_first: '&'
+          -%}
+          <a class="psw-btn psw-btn--ink psw-report__btn" href="mailto:{{ section.settings.report_email | strip | escape }}{% if mail_query != blank %}?{{ mail_query }}{% endif %}" title="{{ section.settings.report_email | strip | escape }}">{{ section.settings.report_button | escape }}{{ icon_right }}</a>
+        {%- endif -%}
+        {%- if section.settings.report_phone != blank -%}
+          {%- assign phone_digits = section.settings.report_phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | remove: '.' -%}
+          <div class="psw-report__phone">
+            <a class="psw-report__tel" href="tel:{{ phone_digits | escape }}">{{ section.settings.report_phone | escape }}</a>
+            {%- if section.settings.report_hours != blank -%}
+              <p class="psw-report__hours">{{ section.settings.report_hours | escape }}</p>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+      {%- if steps.size > 0 -%}
+        <div class="psw-card">
+          {%- if section.settings.steps_title != blank -%}
+            <h3 class="psw-h3">{{ section.settings.steps_title | escape }}</h3>
+          {%- endif -%}
+          <ol class="psw-steps" role="list">
+            {%- for block in steps -%}
+              <li class="psw-step" {{ block.shopify_attributes }}>
+                <div class="psw-step__rail"><span class="psw-step__num" aria-hidden="true">{{ forloop.index }}</span><span class="psw-step__line"></span></div>
+                <div class="psw-step__body">
+                  <p class="psw-step__title">{{ block.settings.title | escape }}</p>
+                  {%- if block.settings.text != blank -%}
+                    <p class="psw-step__text">{{ block.settings.text }}</p>
+                  {%- endif -%}
+                </div>
+              </li>
+            {%- endfor -%}
+          </ol>
+          {%- if section.settings.report_note != blank -%}
+            <p class="psw-card__note">{{ section.settings.report_note | escape }}</p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+
+  {%- comment -%} Link to the full written warranty. Shows only when a link is set. {%- endcomment -%}
+  {%- if section.settings.terms_link != blank and section.settings.terms_button != blank -%}
+    <section class="psw-written">
+      <div class="psw-written__inner">
+        <div class="psw-written__lead">
+          <svg class="psw-written__icon" aria-hidden="true" focusable="false" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5h13l7 7v23H11z"></path><path d="M24 5v7h7"></path><path d="M16 20h10"></path><path d="M16 25h10"></path><path d="M16 30h6"></path></svg>
+          <div class="psw-written__copy">
+            <h2 class="psw-written__title">{{ section.settings.terms_title | escape }}</h2>
+            {%- if section.settings.terms_text != blank -%}
+              <p class="psw-written__text">{{ section.settings.terms_text | escape }}</p>
+            {%- endif -%}
+          </div>
+        </div>
+        <a class="psw-btn psw-btn--outline" href="{{ section.settings.terms_link }}">{{ section.settings.terms_button | escape }}{{ icon_right }}</a>
+      </div>
+    </section>
+  {%- endif -%}
+
+</div>
+
+<script>
+(function () {
+  if (window.pswWarrantyBound) { return; }
+  window.pswWarrantyBound = true;
+
+  /* Links inside the page ("See what's covered", "Report an issue") glide to their part. */
+  document.addEventListener('click', function (event) {
+    var origin = event.target;
+    if (!origin || !origin.closest || event.defaultPrevented) { return; }
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) { return; }
+    var link = origin.closest('.psw a[href^="#"]');
+    if (!link) { return; }
+    var id = link.getAttribute('href').slice(1);
+    var target = id ? document.getElementById(id) : null;
+    if (!target) { return; }
+    event.preventDefault();
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+    if (!target.hasAttribute('tabindex')) { target.setAttribute('tabindex', '-1'); }
+    target.focus({ preventScroll: true });
+    try { history.replaceState(null, '', '#' + id); } catch (error) { /* the address stays as it is */ }
+  });
+
+  /* Theme editor: a selected "everyday case" block opens, so its text can be read while editing. */
+  document.addEventListener('shopify:block:select', function (event) {
+    var block = event.target;
+    if (block && block.matches && block.matches('details.psw-route')) { block.open = true; }
+  });
+  document.addEventListener('shopify:block:deselect', function (event) {
+    var block = event.target;
+    if (block && block.matches && block.matches('details.psw-route')) { block.open = false; }
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Warranty-Seite",
+  "class": "shopify-section--ps-warranty",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Kopf"
+    },
+    {
+      "type": "select",
+      "id": "hero_style",
+      "label": "Art des Kopfes",
+      "default": "dark",
+      "options": [
+        {
+          "value": "dark",
+          "label": "Dunkel mit Leder (Kopf A)"
+        },
+        {
+          "value": "light",
+          "label": "Hell, Bild rechts (Kopf B)"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "hero_kicker",
+      "label": "Kleine Zeile über der Überschrift",
+      "default": "BULLHOFF Limited Warranty"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Überschrift, erste Zeile",
+      "default": "Built to last."
+    },
+    {
+      "type": "text",
+      "id": "hero_title_2",
+      "label": "Überschrift, zweite Zeile (farbig)",
+      "default": "Backed in writing."
+    },
+    {
+      "type": "inline_richtext",
+      "id": "hero_text",
+      "label": "Satz unter der Überschrift",
+      "default": "Every BULLHOFF sofa is covered by our limited warranty from the day it’s delivered, at no extra cost."
+    },
+    {
+      "type": "text",
+      "id": "hero_button",
+      "label": "Button",
+      "default": "See what’s covered",
+      "info": "Springt zum Abschnitt mit den Bauteilen."
+    },
+    {
+      "type": "text",
+      "id": "hero_link",
+      "label": "Textlink daneben",
+      "default": "Report an issue",
+      "info": "Springt zum Abschnitt „Schaden melden“."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Bild im Kopf",
+      "info": "Leer lassen: Die Section nimmt ps-warranty-hero.jpg aus Inhalte → Dateien."
+    },
+    {
+      "type": "header",
+      "content": "Band mit den Laufzeiten"
+    },
+    {
+      "type": "paragraph",
+      "content": "Laufzeiten: Blöcke „Bauteil mit Laufzeit“."
+    },
+    {
+      "type": "text",
+      "id": "band_title",
+      "label": "Zeile links",
+      "default": "Included with every BULLHOFF sofa"
+    },
+    {
+      "type": "text",
+      "id": "band_note",
+      "label": "Kleine Zeile darunter",
+      "default": "From the day of delivery"
+    },
+    {
+      "type": "header",
+      "content": "Was abgedeckt ist"
+    },
+    {
+      "type": "text",
+      "id": "parts_title",
+      "label": "Überschrift",
+      "default": "From the frame to the last stitch."
+    },
+    {
+      "type": "inline_richtext",
+      "id": "parts_text",
+      "label": "Satz neben der Überschrift",
+      "default": "Three parts of your sofa, each with its own term. Every term starts the day your sofa is delivered."
+    },
+    {
+      "type": "image_picker",
+      "id": "parts_image",
+      "label": "Bild mit den Punkten",
+      "info": "Leer lassen: ps-warranty-sofa.jpg. Nach einem Bildwechsel die Punkte in den Blöcken neu setzen."
+    },
+    {
+      "type": "header",
+      "content": "Service zu Hause (dunkler Teil)"
+    },
+    {
+      "type": "text",
+      "id": "service_kicker",
+      "label": "Kleine Zeile über der Überschrift",
+      "default": "In-home warranty service"
+    },
+    {
+      "type": "text",
+      "id": "service_title",
+      "label": "Überschrift",
+      "default": "We come to you."
+    },
+    {
+      "type": "inline_richtext",
+      "id": "service_text",
+      "label": "Text",
+      "default": "If your sofa ever needs a warranty repair, a technician comes to your home and takes care of it there. Nothing to pack, nothing to ship back."
+    },
+    {
+      "type": "text",
+      "id": "service_note",
+      "label": "Zeile unter der Leiste",
+      "default": "In-home service everywhere we deliver."
+    },
+    {
+      "type": "image_picker",
+      "id": "service_image",
+      "label": "Bild",
+      "info": "Leer lassen: ps-warranty-service.jpg."
+    },
+    {
+      "type": "header",
+      "content": "Alltag und Lieferung"
+    },
+    {
+      "type": "text",
+      "id": "life_kicker",
+      "label": "Kleine Zeile über der Überschrift",
+      "default": "Everyday life & delivery"
+    },
+    {
+      "type": "text",
+      "id": "life_title",
+      "label": "Überschrift",
+      "default": "Made for real life."
+    },
+    {
+      "type": "inline_richtext",
+      "id": "life_text",
+      "label": "Text",
+      "default": "Your warranty covers the way your sofa was built. Everyday life is a different matter, and each case has its own next step."
+    },
+    {
+      "type": "image_picker",
+      "id": "life_image",
+      "label": "Bild",
+      "info": "Leer lassen: ps-warranty-home.jpg."
+    },
+    {
+      "type": "header",
+      "content": "Schaden melden"
+    },
+    {
+      "type": "text",
+      "id": "report_kicker",
+      "label": "Kleine Zeile über der Überschrift",
+      "default": "Already have your sofa?"
+    },
+    {
+      "type": "text",
+      "id": "report_title",
+      "label": "Überschrift",
+      "default": "Tell us what you’ve noticed."
+    },
+    {
+      "type": "inline_richtext",
+      "id": "report_text",
+      "label": "Text",
+      "default": "Your order number, two photos and a few words are all our U.S. service team needs."
+    },
+    {
+      "type": "text",
+      "id": "report_button",
+      "label": "Button",
+      "default": "Email your claim"
+    },
+    {
+      "type": "text",
+      "id": "report_email",
+      "label": "E-Mail-Adresse hinter dem Button",
+      "default": "info@premium-sofas.com"
+    },
+    {
+      "type": "text",
+      "id": "report_subject",
+      "label": "Betreff der E-Mail",
+      "default": "Warranty claim"
+    },
+    {
+      "type": "textarea",
+      "id": "report_body",
+      "label": "Vorgeschriebener Text der E-Mail",
+      "default": "Order number: \n\nWhat I’ve noticed: \n\nPhotos to attach: one of the whole sofa and one close-up.",
+      "info": "Öffnet sich im E-Mail-Programm des Kunden. Leer lassen für eine leere E-Mail."
+    },
+    {
+      "type": "text",
+      "id": "report_phone",
+      "label": "Telefonnummer",
+      "default": "+1 (302) 956-1191"
+    },
+    {
+      "type": "text",
+      "id": "report_hours",
+      "label": "Zeiten unter der Nummer",
+      "default": "Mon–Fri 9am–8pm ET, Sat 10am–5pm ET"
+    },
+    {
+      "type": "text",
+      "id": "steps_title",
+      "label": "Überschrift der Karte",
+      "default": "What happens next"
+    },
+    {
+      "type": "text",
+      "id": "report_note",
+      "label": "Hinweis unter den Schritten",
+      "default": "Please wait for our reply before trying a repair or a strong cleaner."
+    },
+    {
+      "type": "header",
+      "content": "Vollständiger Garantietext"
+    },
+    {
+      "type": "paragraph",
+      "content": "Ohne Link erscheint dieses Band nicht."
+    },
+    {
+      "type": "text",
+      "id": "terms_title",
+      "label": "Überschrift",
+      "default": "BULLHOFF Limited Warranty"
+    },
+    {
+      "type": "text",
+      "id": "terms_text",
+      "label": "Zeile darunter",
+      "default": "The complete written terms, issued by Premium Sofas LLC, Newark, Delaware."
+    },
+    {
+      "type": "text",
+      "id": "terms_button",
+      "label": "Button",
+      "default": "Read the full warranty"
+    },
+    {
+      "type": "url",
+      "id": "terms_link",
+      "label": "Link zum vollständigen Garantietext",
+      "info": "Leer lassen blendet das Band am Ende der Seite aus."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "part",
+      "name": "Bauteil mit Laufzeit",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Bauteil",
+          "default": "Frame & suspension"
+        },
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Laufzeit, Zahl",
+          "default": "10"
+        },
+        {
+          "type": "text",
+          "id": "unit",
+          "label": "Laufzeit, Einheit",
+          "default": "years"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Was dazugehört",
+          "default": "The frame and the spring suspension that carry every seat."
+        },
+        {
+          "type": "range",
+          "id": "pin_x",
+          "label": "Punkt im Bild: Abstand von links",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "pin_y",
+          "label": "Punkt im Bild: Abstand von oben",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        }
+      ]
+    },
+    {
+      "type": "benefit",
+      "name": "Geht auf uns",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Was übernommen wird",
+          "default": "Replacement parts",
+          "info": "Am großen Bildschirm bricht die Zeile nach dem ersten Wort um."
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Zeile darunter",
+          "default": "on us"
+        }
+      ]
+    },
+    {
+      "type": "route",
+      "name": "Fall aus dem Alltag",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Symbol",
+          "default": "info",
+          "options": [
+            {
+              "value": "drop",
+              "label": "Tropfen"
+            },
+            {
+              "value": "grain",
+              "label": "Ledernarbung"
+            },
+            {
+              "value": "box",
+              "label": "Paket"
+            },
+            {
+              "value": "return",
+              "label": "Rückgabe"
+            },
+            {
+              "value": "info",
+              "label": "Hinweis"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Fall",
+          "default": "Spills, stains & pet damage"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Kurze Einordnung",
+          "default": "Outside the warranty"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Text beim Aufklappen",
+          "default": "Accidents, scratches and damage from cleaning products fall outside the warranty."
+        }
+      ]
+    },
+    {
+      "type": "step",
+      "name": "Schritt nach der Meldung",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Schritt",
+          "default": "You send us the details"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "Your order number, a photo of the whole sofa and a close-up, plus a few words on what you’ve noticed."
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

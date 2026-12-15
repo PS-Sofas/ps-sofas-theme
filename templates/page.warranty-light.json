@@ -1,0 +1,146 @@
+{
+  "sections": {
+    "main": {
+      "type": "ps-warranty",
+      "blocks": {
+        "part_frame": {
+          "type": "part",
+          "settings": {
+            "title": "Frame & suspension",
+            "number": "10",
+            "unit": "years",
+            "text": "The frame and the spring suspension that carry every seat.",
+            "pin_x": 27,
+            "pin_y": 81
+          }
+        },
+        "part_cover": {
+          "type": "part",
+          "settings": {
+            "title": "Cover & foam",
+            "number": "2",
+            "unit": "years",
+            "text": "Leather or fabric, every seam and the foam inside the cushions.",
+            "pin_x": 43,
+            "pin_y": 60
+          }
+        },
+        "part_mechanisms": {
+          "type": "part",
+          "settings": {
+            "title": "Mechanisms & electrical",
+            "number": "2",
+            "unit": "years",
+            "text": "Recliner and sleeper mechanisms, removable headrests, motors and LED lighting.",
+            "pin_x": 75,
+            "pin_y": 30
+          }
+        },
+        "benefit_parts": {
+          "type": "benefit",
+          "settings": {
+            "label": "Replacement parts",
+            "value": "on us"
+          }
+        },
+        "benefit_labor": {
+          "type": "benefit",
+          "settings": {
+            "label": "Technician labor",
+            "value": "on us"
+          }
+        },
+        "benefit_shipping": {
+          "type": "benefit",
+          "settings": {
+            "label": "Shipping costs",
+            "value": "on us"
+          }
+        },
+        "route_spills": {
+          "type": "route",
+          "settings": {
+            "icon": "drop",
+            "title": "Spills, stains & pet damage",
+            "subtitle": "Outside the warranty",
+            "text": "Accidents, scratches and damage from cleaning products fall outside the warranty. Our care guide shows what to use on your leather or fabric."
+          }
+        },
+        "route_leather": {
+          "type": "route",
+          "settings": {
+            "icon": "grain",
+            "title": "Leather grain, creases & fading",
+            "subtitle": "Natural variation and everyday wear",
+            "text": "Differences in grain, color and creasing are part of real leather. Normal wear and fading from sunlight or heat fall outside the warranty."
+          }
+        },
+        "route_arrival": {
+          "type": "route",
+          "settings": {
+            "icon": "box",
+            "title": "Damaged or missing on arrival",
+            "subtitle": "Tell us within 24 hours of delivery",
+            "text": "Tell the delivery team on the spot if you can, take a photo and contact us with your order number within 24 hours."
+          }
+        },
+        "route_return": {
+          "type": "route",
+          "settings": {
+            "icon": "return",
+            "title": "Changed your mind",
+            "subtitle": "100-Day Home Trial",
+            "text": "Eligible standard orders come with a 100-Day Home Trial and free returns. The return terms list the exceptions."
+          }
+        },
+        "step_send": {
+          "type": "step",
+          "settings": {
+            "title": "You send us the details",
+            "text": "Your order number, a photo of the whole sofa and a close-up, plus a few words on what you’ve noticed."
+          }
+        },
+        "step_review": {
+          "type": "step",
+          "settings": {
+            "title": "We review and confirm",
+            "text": "Our service team looks at your photos, gets back to you and orders any parts."
+          }
+        },
+        "step_visit": {
+          "type": "step",
+          "settings": {
+            "title": "A technician comes to you",
+            "text": "The repair happens in your home. Parts, labor and shipping are on us."
+          }
+        }
+      },
+      "block_order": [
+        "part_frame",
+        "part_cover",
+        "part_mechanisms",
+        "benefit_parts",
+        "benefit_labor",
+        "benefit_shipping",
+        "route_spills",
+        "route_leather",
+        "route_arrival",
+        "route_return",
+        "step_send",
+        "step_review",
+        "step_visit"
+      ],
+      "settings": {
+        "hero_image": "shopify://shop_images/ps-warranty-hero.jpg",
+        "parts_image": "shopify://shop_images/ps-warranty-sofa.jpg",
+        "service_image": "shopify://shop_images/ps-warranty-service.jpg",
+        "life_image": "shopify://shop_images/ps-warranty-home.jpg",
+        "terms_link": "/pages/warranty-terms",
+        "hero_style": "light"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
