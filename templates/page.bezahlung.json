@@ -155,9 +155,9 @@
           "settings": {
             "label": "Protection",
             "title": "Warranty",
-            "text": "10-year frame warranty, 2-year cover & foam, optional extended protection.",
+            "text": "10-year frame warranty, 2 years on cover, foam and mechanisms, in-home service.",
             "link_label": "Read the guide",
-            "link": "/pages/warranty-protection-plan",
+            "link": "/pages/warranty",
             "image": "shopify://shop_images/ps-end-warranty-sofa.jpg",
             "image_file": "ps-end-warranty-sofa.jpg"
           }
