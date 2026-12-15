@@ -1,0 +1,974 @@
+{%- comment -%}
+  Contact page for premium-sofas.com. Section "Kontaktseite", version V2.
+  One file: markup, styles (all scoped to .psct), script and settings.
+
+  Lead tracking: WhatConverts recognizes this form by its id "ps-contact-form" and reads the
+  visible labels, the department buttons and the topic list. Do not rename the id or the
+  field names without updating the tracking setup. See ANLEITUNG.md in the package, chapter 6.
+
+  Links to shop pages that do not exist (yet) are left out, so the page never shows a dead link.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign reply_time = s.reply_time | default: '1 business day'
+  assign tel = s.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | remove: '.'
+  assign help_ok = false
+  if s.help_center_url != blank
+    assign help_ok = true
+    if s.help_center_url contains '/pages/'
+      assign page_handle = s.help_center_url | split: '/pages/' | last | split: '#' | first | split: '?' | first | split: '/' | first
+      if pages[page_handle].id == blank
+        assign help_ok = false
+      endif
+    endif
+  endif
+  assign status_ok = false
+  if s.order_status_url != blank
+    assign status_ok = true
+    if s.order_status_url contains '/pages/'
+      assign page_handle = s.order_status_url | split: '/pages/' | last | split: '#' | first | split: '?' | first | split: '/' | first
+      if pages[page_handle].id == blank
+        assign status_ok = false
+      endif
+    endif
+  endif
+  assign custom_ok = false
+  if s.link_custom != blank
+    assign custom_ok = true
+    if s.link_custom contains '/pages/'
+      assign page_handle = s.link_custom | split: '/pages/' | last | split: '#' | first | split: '?' | first | split: '/' | first
+      if pages[page_handle].id == blank
+        assign custom_ok = false
+      endif
+    endif
+  endif
+  assign swatches_ok = false
+  if s.link_swatches != blank
+    assign swatches_ok = true
+    if s.link_swatches contains '/pages/'
+      assign page_handle = s.link_swatches | split: '/pages/' | last | split: '#' | first | split: '?' | first | split: '/' | first
+      if pages[page_handle].id == blank
+        assign swatches_ok = false
+      endif
+    endif
+  endif
+  assign payment_ok = false
+  if s.link_payment != blank
+    assign payment_ok = true
+    if s.link_payment contains '/pages/'
+      assign page_handle = s.link_payment | split: '/pages/' | last | split: '#' | first | split: '?' | first | split: '/' | first
+      if pages[page_handle].id == blank
+        assign payment_ok = false
+      endif
+    endif
+  endif
+-%}
+<style>
+/* Contact page. Everything is scoped to .psct. Fonts, heading sizes and buttons come from the theme.
+   Widths: phone below 700px, tablet 700-999px, desktop from 1000px.
+   Colors are set in the first rule below and can be changed there. */
+.psct{--ink:#272727;--ink-2:#4a4741;--line:#e4e2de;--line-2:#bdb8af;--field:#c9c2b7;--surface:#f9f9f9;--sand:#f4f0ea;--gold:#ac894c;--gold-ink:#7c5f28;--g:var(--container-gutter,20px);background:#fff;color:var(--ink);font-family:var(--text-font-family,Nunito,sans-serif);font-style:normal;font-weight:var(--text-font-weight,300);font-size:16px;line-height:1.6;letter-spacing:normal;text-align:left;text-transform:none;overflow-x:clip}
+.psct *,.psct *::before,.psct *::after{box-sizing:border-box}
+.psct [hidden]{display:none!important}
+:where(.psct h1,.psct h2,.psct p,.psct fieldset,.psct legend){margin:0;padding:0}
+:where(.psct) a{color:inherit;text-decoration:none}
+.psct :where(strong,b){font-weight:600}
+.psct svg{flex:none;display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.psct :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+.psct-wrap{width:min(100% - 2 * var(--g),1344px);margin-inline:auto}
+.psct h1,.psct h2{font-family:var(--heading-font-family,Nunito,sans-serif);font-style:normal;font-weight:var(--heading-font-weight,600);letter-spacing:var(--heading-letter-spacing,0);text-transform:none;color:inherit;text-wrap:balance}
+.psct h1{font-size:var(--text-h1,2.5rem);line-height:1.08}
+.psct h2{font-size:28px;line-height:1.14}
+.psct-eyebrow{font-size:14px;line-height:1.4;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink)}
+.psct-textlink{font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;cursor:pointer}
+.psct .psct-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* head */
+.psct-hero{display:grid;background:var(--surface)}
+.psct-hero__media{position:relative;height:clamp(140px,38vw,320px);overflow:hidden;background:#e7e2da}
+.psct-hero__media img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:52% 16%}
+.psct-hero__copy{padding:22px var(--g) 28px}
+.psct-hero__inner{max-width:600px}
+.psct-hero .psct-eyebrow{display:flex;align-items:center;gap:12px}
+.psct-hero .psct-eyebrow::before{content:"";flex:none;width:26px;height:1px;background:var(--gold)}
+.psct-hero h1{margin-top:10px}
+.psct-lead{margin-top:12px;font-size:17px;line-height:1.5;max-width:31em}
+.psct-reach{margin-top:16px;display:grid;justify-items:start;gap:2px}
+.psct-phone{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center;min-height:48px}
+.psct-phone__icon{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid var(--line)}
+.psct-phone__icon svg{width:21px;height:21px}
+.psct-phone__num{display:block;font-weight:600;font-size:23px;line-height:1.25}
+.psct-phone__hours{display:block;font-size:15px;line-height:1.45;color:var(--ink-2)}
+.psct-mail{display:inline-flex;align-items:center;gap:9px;margin-left:60px;min-height:40px;font-size:16px;line-height:1.3;font-weight:600;overflow-wrap:anywhere}
+.psct-mail svg{width:18px;height:18px}
+.psct-actions{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px}
+.psct-promise{margin-top:16px;display:flex;align-items:center;gap:9px;font-size:15px;line-height:1.45;color:var(--ink-2)}
+.psct-promise svg{width:18px;height:18px;color:var(--gold-ink)}
+.psct-promise strong{color:var(--ink)}
+
+/* customer care line */
+.psct-care{background:#fff;border-bottom:1px solid var(--line)}
+.psct-care__in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:start;padding-block:18px}
+.psct-care__icon{grid-row:1 / 3;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--line)}
+.psct-care__icon svg{width:22px;height:22px}
+.psct-care__text strong{display:block;font-size:19px;line-height:1.3}
+.psct-care__text span{display:block;font-size:15px;line-height:1.45;color:var(--ink-2)}
+.psct-care__go{grid-column:2;display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-weight:600;font-size:16px;line-height:1.4;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.psct-care__go svg{width:18px;height:18px}
+
+/* form */
+.psct-write{padding-block:32px 52px}
+.psct-write:focus{outline:0}
+.psct .psct-form{margin:0;padding:0}
+.psct-work{display:grid;row-gap:24px}
+.psct .psct-dept{border:0;border-bottom:1px solid var(--line-2);min-width:0;display:grid;grid-template-columns:1fr 1fr}
+.psct-tab{position:relative;display:block;cursor:pointer}
+.psct-tab input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.psct-tab__in{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:6px 8px;font-size:16px;line-height:1.2;text-align:center;color:var(--ink-2)}
+.psct-tab__in svg{width:20px;height:20px}
+.psct-tab input:checked + .psct-tab__in{color:var(--ink);font-weight:600}
+.psct-tab input:checked + .psct-tab__in::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--ink)}
+.psct-tab input:focus-visible + .psct-tab__in{outline:2px solid var(--ink);outline-offset:-4px}
+.psct-topics{display:none}
+.psct-topic{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:10px 14px;border-radius:8px;background:none;font-size:17px;line-height:1.3;text-align:left;color:var(--ink);cursor:pointer}
+.psct-topic::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:1px;background:var(--line)}
+.psct-topic[aria-checked="true"]::after,.psct-topic:has(+ .psct-topic[aria-checked="true"])::after,.psct-topic.is-last::after{display:none}
+.psct-topic svg:first-child{width:22px;height:22px;color:var(--gold-ink)}
+.psct-topic svg:last-child{width:18px;height:18px;margin-left:auto;opacity:0}
+.psct-topic[aria-checked="true"]{background:var(--sand);font-weight:600}
+.psct-topic[aria-checked="true"] svg:last-child{opacity:1}
+.psct-head .psct-eyebrow{margin-bottom:8px}
+.psct-pull{margin-top:18px}
+.psct-label{display:block;margin:0 0 8px;font-size:16px;line-height:1.4;font-weight:600;color:var(--ink)}
+.psct-labelrow{display:flex;align-items:baseline;gap:6px;margin:0 0 8px}
+.psct-labelrow .psct-label{margin:0}
+.psct-opt{font-weight:300;font-size:15px;line-height:1.4;color:var(--ink-2)}
+.psct .psct-input{display:block;width:100%;height:50px;margin:0;border:1px solid var(--field);border-radius:var(--rounded-input,8px);padding:0 16px;font:inherit;font-size:16px;line-height:1.3;color:var(--ink);background:#fff;-webkit-appearance:none;appearance:none;box-shadow:none}
+.psct .psct-input::placeholder{color:#5f5a53;opacity:1}
+.psct .psct-input:focus{outline:2px solid var(--ink);outline-offset:1px;border-color:var(--ink)}
+.psct .psct-input--area{height:auto;min-height:124px;padding:13px 16px;line-height:1.5;resize:vertical}
+.psct-select{position:relative}
+.psct .psct-select .psct-input{padding-right:46px;font-weight:600;cursor:pointer}
+.psct-select svg{position:absolute;right:16px;top:50%;width:18px;height:18px;transform:translateY(-50%);pointer-events:none}
+.psct-hints{margin-top:14px;max-width:62ch}
+.psct-hints a,.psct-note a,.psct-self a,.psct-send__note a{font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.psct-self{margin-top:6px;max-width:62ch}
+.psct-note{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;margin-top:16px;padding:14px 16px;border-radius:8px;background:var(--surface);font-size:15px;line-height:1.5}
+.psct-note svg{width:20px;height:20px;margin-top:2px;color:var(--gold-ink)}
+.psct-fields{display:grid;gap:18px;margin-top:22px}
+.psct-attach{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px;margin-top:14px;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.psct-attach svg{width:17px;height:17px;margin-top:3px}
+.psct-send{display:grid;gap:12px;margin-top:24px}
+.psct-send .button{width:100%}
+.psct-send .button[aria-busy="true"]{opacity:.7;cursor:progress}
+.psct-send__note{font-size:15px;line-height:1.5;color:var(--ink-2)}
+.psct-send__note a{white-space:nowrap;color:var(--ink)}
+.psct-alert{margin:0 0 24px;padding:14px 16px;border-radius:8px;background:#f5e5e5;color:#8a1f1d;font-size:16px;line-height:1.5}
+.psct-alert:focus{outline:0}
+.psct-alert ul{margin:6px 0 0;padding:0 0 0 1.2em;list-style:disc}
+.psct-done{max-width:640px;padding-block:8px 4px}
+.psct-done:focus{outline:0}
+.psct-done__icon{display:grid;place-items:center;width:52px;height:52px;margin-bottom:18px;border-radius:50%;background:var(--sand)}
+.psct-done__icon svg{width:24px;height:24px;stroke-width:1.8}
+.psct-done p{margin-top:10px;font-size:17px}
+.psct-done .psct-textlink{font-size:16px;color:var(--ink)}
+
+/* services and guides */
+.psct-more{border-top:1px solid var(--line);padding-block:48px}
+.psct-more__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+.psct-more__head h2{margin-top:8px;line-height:1.12}
+.psct-more__all{font-size:16px;line-height:1.5}
+.psct-more__all a{display:inline-block;padding-block:10px;margin-block:-10px}
+.psct-more__grid{display:grid;gap:12px;margin-top:24px}
+.psct-card{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:14px;align-items:center;padding:12px;border-radius:var(--rounded,.75rem);background:var(--surface);color:var(--ink)}
+.psct-card img{display:block;width:112px;max-width:none;aspect-ratio:1 / 1;object-fit:cover;border-radius:var(--rounded-sm,.375rem)}
+.psct-card--plain{grid-template-columns:minmax(0,1fr);padding:16px 18px}
+.psct-card__body{display:block;min-width:0}
+.psct-card__label{display:block;font-weight:600;font-size:14px;line-height:1.3;color:var(--gold-ink)}
+.psct-card strong{display:block;margin-top:2px;font-size:18px;line-height:1.25}
+.psct-card__text{display:none}
+.psct-card__go{display:block;margin-top:6px;font-weight:600;font-size:15px;line-height:1.4;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+@media (hover:hover){
+  .psct-textlink:hover,.psct-card:hover .psct-card__go,.psct-care__in:hover .psct-care__go{text-decoration-thickness:2px}
+  .psct-phone:hover .psct-phone__num,.psct-mail:hover span{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+  .psct-topic[aria-checked="false"]:hover{background:var(--surface)}
+  .psct-tab:hover .psct-tab__in{color:var(--ink)}
+}
+@media (max-width:389px){
+  .psct-phone__num{font-size:21px}
+  .psct-tab__in{font-size:15px;gap:7px}
+  .psct-tab__in svg{width:18px;height:18px}
+}
+@media (min-width:560px){
+  .psct-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 22px}
+  .psct-field--wide{grid-column:1 / -1}
+  .psct-send{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+  .psct-send .button{width:auto}
+}
+@media (min-width:700px){
+  .psct{font-size:17px}
+  .psct h2{font-size:32px}
+  .psct-hero__copy{padding:40px var(--g) 44px}
+  .psct-hero__inner{width:min(100%,640px);max-width:none;margin-inline:auto}
+  .psct-hero h1{margin-top:12px}
+  .psct-lead{font-size:19px;margin-top:16px}
+  .psct-reach{margin-top:24px}
+  .psct-phone__num{font-size:25px}
+  .psct-actions{margin-top:26px}
+  .psct-care__in,.psct-work,.psct-done{width:min(100%,640px);margin-inline:auto}
+  .psct-write{padding-block:44px 72px}
+  .psct-tab__in{font-size:17px;min-height:58px}
+  .psct-more{padding-block:72px}
+  .psct-more__head h2{font-size:36px}
+  .psct-more__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+  .psct-more__grid--1,.psct-more__grid--2,.psct-more__grid--4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .psct-card,.psct-card--plain{display:block;padding:0;overflow:hidden}
+  .psct-card img{width:100%;aspect-ratio:3 / 2;border-radius:0}
+  .psct-card__body{padding:18px 18px 20px}
+  .psct-card strong{margin-top:4px;font-size:20px}
+  .psct-card__text{display:block;margin-top:8px;font-size:16px;line-height:1.5}
+  .psct-card__go{margin-top:14px}
+}
+@media (min-width:1000px){
+  .psct-hero{grid-template-columns:minmax(0,48fr) minmax(0,52fr)}
+  .psct-hero__media{order:2;height:auto;min-height:540px}
+  .psct-hero__media img{object-position:56% 30%}
+  .psct-hero__copy{order:1;display:flex;align-items:center;padding:56px 48px 56px max(var(--g),calc((100% / .48 - 1344px) / 2))}
+  .psct-hero__inner{width:auto;max-width:560px;margin:0}
+  .psct-lead{font-size:20px;margin-top:18px}
+  .psct-reach{margin-top:28px;gap:4px}
+  .psct-phone__num{font-size:26px}
+  .psct-phone__hours{font-size:16px}
+  .psct-mail{font-size:17px}
+  .psct-actions{margin-top:28px}
+  .psct-promise{margin-top:18px;font-size:16px}
+  .psct-care__in{display:flex;align-items:center;gap:18px;width:auto;margin:0 auto;padding-block:22px}
+  .psct-care__icon{width:48px;height:48px}
+  .psct-care__text{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 22px}
+  .psct-care__text strong{font-size:22px}
+  .psct-care__text span{font-size:17px}
+  .psct-care__go{flex:none;margin:0 0 0 auto;font-size:17px}
+  .psct-write{padding-block:64px 88px}
+  .psct-work{width:auto;margin:0;grid-template-columns:minmax(0,.56fr) minmax(0,1fr);column-gap:clamp(48px,7.5vw,128px);align-items:start}
+  .psct-done{width:auto;margin:0}
+  .psct.is-ready .psct-topics{display:grid;margin-top:18px}
+  .psct.is-ready .psct-pull{display:none}
+  .psct-hints{margin-top:12px}
+  .psct-fields{margin-top:26px}
+  .psct-more__grid{gap:24px;margin-top:44px}
+  .psct-more__grid--1,.psct-more__grid--2{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .psct-more__grid--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .psct--noimg .psct-hero{grid-template-columns:minmax(0,1fr)}
+  .psct--noimg .psct-hero__copy{padding-left:max(var(--g),calc((100% - 1344px) / 2))}
+  .psct-card__body{padding:22px 24px 24px}
+  .psct-card strong{font-size:22px}
+}
+@media (min-width:1150px){
+  .psct h2{font-size:36px}
+  .psct-more{padding-block:88px}
+  .psct-more__head h2{font-size:44px}
+}
+@media (min-width:1400px){
+  .psct-hero__media{min-height:clamp(560px,36vw,660px)}
+  .psct-hero__copy{padding-block:64px}
+}
+@media (prefers-reduced-motion:reduce){.psct *,.psct *::before,.psct *::after{transition:none!important;animation:none!important}}
+</style>
+
+<div class="psct{% if s.image == blank %} psct--noimg{% endif %}" data-psct data-reply-time="{{ reply_time | escape }}"{% if s.event_name != blank %} data-psct-event="{{ s.event_name | escape }}"{% endif %}>
+
+  <section class="psct-hero" aria-labelledby="psct-h">
+    {%- if s.image != blank -%}
+      <div class="psct-hero__media">
+        {{- s.image | image_url: width: 1800 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1200, 1500, 1800', sizes: '(min-width: 1000px) 52vw, 100vw' -}}
+      </div>
+    {%- endif -%}
+    <div class="psct-hero__copy"><div class="psct-hero__inner">
+      {%- if s.eyebrow != blank -%}<p class="psct-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <h1 id="psct-h">{{ s.heading | escape }}</h1>
+      {%- if s.lead != blank -%}<p class="psct-lead">{{ s.lead | escape }}</p>{%- endif -%}
+      <div class="psct-reach">
+        {%- if s.phone != blank -%}
+          <a class="psct-phone" href="tel:{{ tel | escape }}" data-psct-track="call">
+            <span class="psct-phone__icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg></span>
+            <span><span class="psct-phone__num">{{ s.phone | escape }}</span>{% if s.hours != blank %}<span class="psct-phone__hours">{{ s.hours | escape }}</span>{% endif %}</span>
+          </a>
+        {%- endif -%}
+        {%- if s.email != blank -%}
+          <a class="psct-mail" href="mailto:{{ s.email | escape }}" data-psct-track="email"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><span>{{ s.email | escape }}</span></a>
+        {%- endif -%}
+      </div>
+      <div class="psct-actions">
+        {%- if s.button_label != blank -%}<a class="button button--xl" href="#message" data-psct-start="sales" data-psct-track="advice">{{ s.button_label | escape }}</a>{%- endif -%}
+        {%- if s.callback_label != blank -%}<a class="psct-textlink" href="#callback" data-psct-start="callback" data-psct-track="callback">{{ s.callback_label | escape }}</a>{%- endif -%}
+      </div>
+      <p class="psct-promise"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>We reply within <strong>{{ reply_time | escape }}</strong>.</span></p>
+    </div></div>
+  </section>
+
+  {%- if s.care_heading != blank -%}
+  <div class="psct-care">
+    <div class="psct-wrap">
+      <a class="psct-care__in" href="#message" data-psct-start="care" data-psct-track="care">
+        <span class="psct-care__icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 14v-2a9 9 0 0 1 18 0v5a4 4 0 0 1-4 4h-3"/><rect x="3" y="11" width="4.5" height="7" rx="1.8"/><rect x="16.5" y="11" width="4.5" height="7" rx="1.8"/><path d="M12 21h2"/></svg></span>
+        <span class="psct-care__text"><strong>{{ s.care_heading | escape }}</strong>{% if s.care_text != blank %}<span>{{ s.care_text | escape }}</span>{% endif %}</span>
+        <span class="psct-care__go">{{ s.care_link_label | escape }} <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>
+    </div>
+  </div>
+  {%- endif -%}
+
+  <section class="psct-write" id="message" tabindex="-1" aria-labelledby="psct-form-h">
+    <div class="psct-wrap">
+      {%- form 'contact', id: 'ps-contact-form', class: 'psct-form' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="psct-done" data-psct-done tabindex="-1">
+            <span class="psct-done__icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+            <h2 id="psct-form-h" data-psct-done-h>Thank you. Your message is with our team.</h2>
+            <p data-psct-done-text>You’ll hear from us within {{ reply_time | escape }}.</p>
+            <p><a class="psct-textlink" href="{{ request.path }}#message" data-psct-again>Send another message</a></p>
+          </div>
+        {%- else -%}
+          {%- if form.errors -%}
+            <div class="psct-alert" role="alert" tabindex="-1" data-psct-alert>
+              <p><strong>Your message was not sent.</strong> Please check the fields below and send it again.</p>
+              {{ form.errors | default_errors }}
+            </div>
+          {%- endif -%}
+          <div class="psct-work">
+
+            <div class="psct-pick">
+              <fieldset class="psct-dept">
+                <legend class="psct-sr">Who would you like to contact?</legend>
+                <label class="psct-tab"><input type="radio" id="psct-dept-sales" name="contact[Department]" value="Sofa advice" data-psct-dept="sales" checked><span class="psct-tab__in"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M4 18v2"/><path d="M20 18v2"/><path d="M12 4v9"/></svg>Sofa advice</span></label>
+                <label class="psct-tab"><input type="radio" id="psct-dept-care" name="contact[Department]" value="Customer Care" data-psct-dept="care"><span class="psct-tab__in"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 14v-2a9 9 0 0 1 18 0v5a4 4 0 0 1-4 4h-3"/><rect x="3" y="11" width="4.5" height="7" rx="1.8"/><rect x="16.5" y="11" width="4.5" height="7" rx="1.8"/><path d="M12 21h2"/></svg>Customer Care</span></label>
+              </fieldset>
+              <div class="psct-topics" role="radiogroup" aria-label="Choose a topic">
+                <button type="button" class="psct-topic" role="radio" data-key="sofa" data-group="sales" aria-checked="true" tabindex="0"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M4 18v2"/><path d="M20 18v2"/><path d="M12 4v9"/></svg><span>Choosing a sofa</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                <button type="button" class="psct-topic" role="radio" data-key="custom" data-group="sales" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M13 7 8.7 2.7a2.41 2.41 0 0 0-3.4 0L2.7 5.3a2.41 2.41 0 0 0 0 3.4L7 13"/><path d="m8 6 2-2"/><path d="m18 16 2-2"/><path d="m17 11 4.3 4.3c.94.94.94 2.46 0 3.4l-2.6 2.6c-.94.94-2.46.94-3.4 0L11 17"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg><span>Custom sizes &amp; layouts</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                <button type="button" class="psct-topic" role="radio" data-key="swatches" data-group="sales" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M11 17a4 4 0 0 1-8 0V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2Z"/><path d="M16.7 13H19a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7"/><path d="M7 17h.01"/><path d="m11 8 2.3-2.3a2.4 2.4 0 0 1 3.404.004L18.6 7.6a2.4 2.4 0 0 1 .026 3.434L9.9 19.8"/></svg><span>Materials &amp; swatches</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                <button type="button" class="psct-topic" role="radio" data-key="quote" data-group="sales" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 4a1 1 0 0 1 1-1h7l10 10-8 8L3 11z"/><circle cx="7.5" cy="7.5" r="1"/></svg><span>Pricing &amp; placing an order</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                <button type="button" class="psct-topic" role="radio" data-key="payment" data-group="sales" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg><span>Payment &amp; financing</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                <button type="button" class="psct-topic" role="radio" data-key="trade" data-group="sales" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg><span>Trade projects</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                <button type="button" class="psct-topic" role="radio" data-key="callback" data-group="sales" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg><span>Request a callback</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                <button type="button" class="psct-topic" role="radio" data-key="order" data-group="care" aria-checked="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Order status &amp; delivery</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                <button type="button" class="psct-topic" role="radio" data-key="change" data-group="care" aria-checked="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M13 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 5 3 3m-9 9-4 1 1-4L18 3a2 2 0 0 1 3 3z"/></svg><span>Change or cancel an order</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                <button type="button" class="psct-topic" role="radio" data-key="returns" data-group="care" aria-checked="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 10h11a5 5 0 1 1 0 10h-4M9 5l-5 5 5 5"/></svg><span>Returns &amp; exchanges</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                <button type="button" class="psct-topic" role="radio" data-key="service" data-group="care" aria-checked="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>Warranty &amp; repairs</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                <button type="button" class="psct-topic" role="radio" data-key="other" data-group="care" aria-checked="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></svg><span>Something else</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+              </div>
+            </div>
+
+            <div class="psct-compose">
+              <div class="psct-head" aria-live="polite" aria-atomic="true">
+                <p class="psct-eyebrow" data-psct-kicker>Free consultation</p>
+                <h2 id="psct-form-h" data-psct-title>Ask a sofa specialist</h2>
+              </div>
+              <div class="psct-pull">
+                <label class="psct-label" for="psct-topic">What can we help you with?</label>
+                <div class="psct-select">
+                  <select class="psct-input" id="psct-topic" name="contact[Topic]">
+                    <optgroup label="Sofa advice" data-group="sales">
+                      <option data-key="sofa" data-context="product" value="Choosing a sofa">Choosing a sofa</option>
+                      <option data-key="custom" data-context="product" value="Custom sizes &amp; layouts">Custom sizes &amp; layouts</option>
+                      <option data-key="swatches" data-context="swatches" value="Materials &amp; swatches">Materials &amp; swatches</option>
+                      <option data-key="quote" data-context="product" value="Pricing &amp; placing an order">Pricing &amp; placing an order</option>
+                      <option data-key="payment" data-context="product" value="Payment &amp; financing">Payment &amp; financing</option>
+                      <option data-key="trade" data-context="trade" value="Trade projects">Trade projects</option>
+                      <option data-key="callback" data-context="product" value="Request a callback">Request a callback</option>
+                    </optgroup>
+                    <optgroup label="Customer Care" data-group="care">
+                      <option data-key="order" data-context="order" value="Order status &amp; delivery">Order status &amp; delivery</option>
+                      <option data-key="change" data-context="order" value="Change or cancel an order">Change or cancel an order</option>
+                      <option data-key="returns" data-context="order" value="Returns &amp; exchanges">Returns &amp; exchanges</option>
+                      <option data-key="service" data-context="order" value="Warranty &amp; repairs">Warranty &amp; repairs</option>
+                      <option data-key="other" data-context="" value="Something else">Something else</option>
+                    </optgroup>
+                  </select>
+                  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+              </div>
+              <div class="psct-hints" aria-live="polite" aria-atomic="true">
+                <p data-psct-hint="sofa">Tell us about your room and how you like to sit. We’ll help you narrow down your options.</p>
+                <p data-psct-hint="custom" hidden>Share your ideal dimensions or the space you have to work with.{% if custom_ok %} <a href="{{ s.link_custom }}" data-psct-track="hint_custom">See our custom-made service</a>{% endif %}</p>
+                <p data-psct-hint="swatches" hidden>Which colors or textures are you considering?{% if swatches_ok %} <a href="{{ s.link_swatches }}" data-psct-track="hint_swatches">Order free swatches</a>{% endif %}</p>
+                <p data-psct-hint="quote" hidden>Tell us which sofa and options you have in mind. You can paste a product link below.</p>
+                <p data-psct-hint="payment" hidden>You can paste a link to your sofa below. Please leave out card and bank details.{% if payment_ok %} <a href="{{ s.link_payment }}" data-psct-track="hint_payment">See payment options</a>{% endif %}</p>
+                <p data-psct-hint="trade" hidden>Tell us about your project, the pieces you need and your timeline.</p>
+                <p data-psct-hint="callback" hidden>Tell us when you’re usually available and include your time zone. A sofa specialist will call you.</p>
+                <p data-psct-hint="order" hidden>For an update on your order or delivery, use the email address you ordered with if possible.</p>
+                <p data-psct-hint="change" hidden>Send us your order number and the change you need as soon as possible.</p>
+                <p data-psct-hint="returns" hidden>Tell us what you’d like to return or exchange, and include your order number and the reason.</p>
+                <p data-psct-hint="service" hidden>Tell us what happened and when you first noticed the issue. You can send photos when you reply to our email.</p>
+                <p data-psct-hint="other" hidden>Tell us how we can help. If your question is about an order, include the order number if you have it.</p>
+              </div>
+              {%- if help_ok or status_ok -%}
+                <p class="psct-self" data-psct-self hidden>Looking for a quick answer?
+                  {%- if help_ok %} <a href="{{ s.help_center_url }}" data-psct-track="help_center">Visit the Help Center</a>{% endif -%}
+                  {%- if help_ok and status_ok %} or{% endif -%}
+                  {%- if status_ok %} <a href="{{ s.order_status_url }}" data-psct-track="order_status">{% if help_ok %}check your order status{% else %}Check your order status{% endif %}</a>{% endif -%}
+                </p>
+              {%- endif -%}
+              <div class="psct-note" data-psct-damage hidden>
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg>
+                <p><strong>Visible delivery damage?</strong> Report it here within 24 hours of delivery and include your order number.{% if s.email != blank %} To send photos right away, <a href="mailto:{{ s.email | escape }}?subject=Delivery%20damage&amp;body=Order%20number%3A%20%0ADelivery%20date%3A%20%0ADamage%3A%20" data-psct-track="damage_email">email us</a>.{% endif %}{% if shop.refund_policy.url != blank %} <a href="{{ shop.refund_policy.url }}">See policy</a>{% endif %}</p>
+              </div>
+              <div class="psct-fields">
+                <div class="psct-field">
+                  <label class="psct-label" for="psct-name">Name</label>
+                  <input class="psct-input" id="psct-name" name="contact[name]" type="text" autocomplete="name" value="{{ form.name | escape }}" required>
+                </div>
+                <div class="psct-field">
+                  <label class="psct-label" for="psct-email">Email address</label>
+                  <input class="psct-input" id="psct-email" name="contact[email]" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="{{ form.email | escape }}" required>
+                </div>
+                <div class="psct-field">
+                  <div class="psct-labelrow"><label class="psct-label" for="psct-phone">Phone</label><span class="psct-opt" id="psct-phone-opt" data-psct-phone-opt>(optional)</span></div>
+                  <input class="psct-input" id="psct-phone" name="contact[Phone]" type="tel" autocomplete="tel" pattern="(?:\D*\d){7,}\D*" title="Please enter a phone number where we can reach you." aria-describedby="psct-phone-opt">
+                </div>
+                <div class="psct-field" data-psct-context="product">
+                  <div class="psct-labelrow"><label class="psct-label" for="psct-product">Sofa model</label><span class="psct-opt" id="psct-product-opt">(optional)</span></div>
+                  <input class="psct-input" id="psct-product" name="contact[Which product are you interested in?]" type="text" aria-describedby="psct-product-opt">
+                </div>
+                <div class="psct-field" data-psct-context="swatches" hidden>
+                  <div class="psct-labelrow"><label class="psct-label" for="psct-material">Material or color</label><span class="psct-opt" id="psct-material-opt">(optional)</span></div>
+                  <input class="psct-input" id="psct-material" name="contact[Material or color]" type="text" aria-describedby="psct-material-opt" data-wc-ignore="true" disabled>
+                </div>
+                <div class="psct-field" data-psct-context="order" hidden>
+                  <div class="psct-labelrow"><label class="psct-label" for="psct-order">Order number</label><span class="psct-opt" id="psct-order-opt">(optional)</span></div>
+                  <input class="psct-input" id="psct-order" name="contact[Order number]" type="text" autocomplete="off" aria-describedby="psct-order-opt" data-wc-ignore="true" disabled>
+                </div>
+                <div class="psct-field" data-psct-context="trade" hidden>
+                  <div class="psct-labelrow"><label class="psct-label" for="psct-company">Company</label><span class="psct-opt" id="psct-company-opt">(optional)</span></div>
+                  <input class="psct-input" id="psct-company" name="contact[Company]" type="text" autocomplete="organization" aria-describedby="psct-company-opt" data-wc-ignore="true" disabled>
+                </div>
+                <div class="psct-field psct-field--wide" data-psct-calltime hidden>
+                  <div class="psct-labelrow"><label class="psct-label" for="psct-calltime">Best time to call</label><span class="psct-opt" id="psct-calltime-opt">(optional)</span></div>
+                  <input class="psct-input" id="psct-calltime" name="contact[Best time to call]" type="text" placeholder="Day, time and time zone" aria-describedby="psct-calltime-opt" data-wc-ignore="true" disabled>
+                </div>
+                <div class="psct-field psct-field--wide">
+                  <div class="psct-labelrow"><label class="psct-label" for="psct-body">Message</label><span class="psct-opt" id="psct-body-opt" data-psct-msg-opt hidden>(optional)</span></div>
+                  <textarea class="psct-input psct-input--area" id="psct-body" name="contact[body]" rows="4" placeholder="Which sofas are you considering? What matters most to you?" required>{{ form.body | escape }}</textarea>
+                </div>
+              </div>
+              <p class="psct-attach" data-psct-attach><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"/></svg><span data-psct-attach-text>Have photos or a floor plan? Send your message first, then attach them when you reply to our email.</span></p>
+              <div class="psct-send">
+                <button type="submit" class="button button--xl" data-psct-submit><span data-psct-send>Send my question</span></button>
+                <p class="psct-send__note"><span data-psct-reply>We reply by email within {{ reply_time | escape }}.</span>{% if shop.privacy_policy.url != blank %} <a href="{{ shop.privacy_policy.url }}">Privacy policy</a>{% endif %}</p>
+              </div>
+            </div>
+
+          </div>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </section>
+
+  {%- if section.blocks.size > 0 -%}
+  <section class="psct-more" aria-labelledby="psct-more-h">
+    <div class="psct-wrap">
+      <div class="psct-more__head">
+        <div>{% if s.more_eyebrow != blank %}<p class="psct-eyebrow">{{ s.more_eyebrow | escape }}</p>{% endif %}<h2 id="psct-more-h">{{ s.more_heading | escape }}</h2></div>
+        {%- if help_ok and s.more_link_label != blank -%}
+          <p class="psct-more__all"><a class="psct-textlink" href="{{ s.help_center_url }}" data-psct-track="more_help_center">{{ s.more_link_label | escape }}</a><span aria-hidden="true">&nbsp;→</span></p>
+        {%- endif -%}
+      </div>
+      <div class="psct-more__grid psct-more__grid--{{ section.blocks.size }}">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign b = block.settings
+            assign card_tag = 'div'
+            if b.link != blank
+              assign card_tag = 'a'
+            endif
+          -%}
+          <{{ card_tag }} class="psct-card{% if b.image == blank %} psct-card--plain{% endif %}"{% if b.link != blank %} href="{{ b.link }}" data-psct-track="more_{{ forloop.index }}"{% endif %} {{ block.shopify_attributes }}>
+            {%- if b.image != blank -%}
+              {{- b.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: '', widths: '224, 450, 675, 900', sizes: '(min-width: 700px) 33vw, 112px' -}}
+            {%- endif -%}
+            <span class="psct-card__body">
+              {%- if b.label != blank -%}<span class="psct-card__label">{{ b.label | escape }}</span>{%- endif -%}
+              <strong>{{ b.title | escape }}</strong>
+              {%- if b.text != blank -%}<span class="psct-card__text">{{ b.text | escape }}</span>{%- endif -%}
+              {%- if b.link != blank and b.link_label != blank -%}<span class="psct-card__go">{{ b.link_label | escape }}<span aria-hidden="true">&nbsp;→</span></span>{%- endif -%}
+            </span>
+          </{{ card_tag }}>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+  {%- endif -%}
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+  /* remember between sending and the reload which kind of message was sent, and on which topic */
+  var KEY = 'ps-contact/mode';
+  var KEY_TOPIC = 'ps-contact/topic';
+  var TITLE = { sales: 'Ask a sofa specialist', care: 'Contact Customer Care', callback: 'Request a callback' };
+  var KICKER = { sales: 'Free consultation', care: 'Order support', other: 'General questions' };
+  var SEND = { sales: 'Send my question', care: 'Send to Customer Care', callback: 'Request my callback' };
+  var ATTACH_TEXT = {
+    sales: 'Have photos or a floor plan? Send your message first, then attach them when you reply to our email.',
+    care: 'Have photos to share? Send your message first, then attach them when you reply to our email.'
+  };
+  var PLACEHOLDER = {
+    sofa: 'Which sofas are you considering? What matters most to you?',
+    custom: 'What dimensions or layout would work for your space?',
+    swatches: 'Which materials would you like to compare?',
+    quote: 'Which configuration would you like us to price?',
+    payment: 'How can we help with your purchase?',
+    trade: 'Tell us about your project.',
+    callback: 'What would you like to discuss on the call?',
+    order: 'What would you like to know about your order?',
+    change: 'What would you like to change?',
+    returns: 'What would you like to return or exchange?',
+    service: 'How can we help with your sofa?',
+    other: 'How can we help?'
+  };
+  /* topics that show the photo line, and topics that show the delivery damage note */
+  var ATTACH = { sofa: 1, custom: 1, swatches: 1, quote: 1, trade: 1, service: 1, returns: 1, other: 1 };
+  var DAMAGE = { order: 1, service: 1, returns: 1 };
+  /* other pages can link straight to a topic, for example /pages/contact#callback */
+  var ALIAS = {
+    sales: 'sofa', advice: 'sofa', consultation: 'sofa', sizing: 'custom', pricing: 'quote', buy: 'quote',
+    'custom-design': 'custom', 'seat-depth': 'sofa', features: 'sofa', swatch: 'swatches', samples: 'swatches',
+    materials: 'swatches', financing: 'payment', support: 'order', 'customer-care': 'order', orders: 'order',
+    delivery: 'order', 'order-status': 'order', tracking: 'order', shipping: 'order', damage: 'service',
+    warranty: 'service', repair: 'service', care: 'order', 'return': 'returns', exchange: 'returns', cancel: 'change'
+  };
+
+  /* measuring: only when the section names an event (setting "Name des Ereignisses") */
+  function track(root, label) {
+    var name = root.getAttribute('data-psct-event');
+    if (!name || !label) return;
+    try { (window.dataLayer = window.dataLayer || []).push({ event: name, label: label }); } catch (e) {}
+    try { if (window.Shopify && Shopify.analytics && Shopify.analytics.publish) Shopify.analytics.publish(name, { label: label }); } catch (e) {}
+  }
+
+  function mount(root) {
+    if (root.getAttribute('data-psct-mounted')) return;
+    root.setAttribute('data-psct-mounted', '1');
+    var $ = function (s) { return root.querySelector(s); };
+    var $$ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
+    var set = function (s, text) { var el = $(s); if (el && el.textContent !== text) el.textContent = text; };
+    var show = function (s, on) { var el = $(s); if (el) el.hidden = !on; };
+    var reply = root.getAttribute('data-reply-time') || '1 business day';
+    var section = $('#message');
+    var starts = $$('[data-psct-start]');
+
+    root.addEventListener('click', function (e) {
+      var el = e.target && e.target.closest ? e.target.closest('[data-psct-track]') : null;
+      if (el && root.contains(el)) track(root, el.getAttribute('data-psct-track'));
+    });
+
+    /* confirmation: Shopify has reloaded the page after a message was sent */
+    var done = $('[data-psct-done]');
+    if (done) {
+      var mode = null;
+      try { mode = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); sessionStorage.removeItem(KEY_TOPIC); } catch (e) {}
+      var soon = 'You’ll hear from us within ' + reply + '.';
+      var DONE = {
+        sales: ['Thank you. Your question is with our sofa specialists.', soon],
+        care: ['Thank you. Your message is with Customer Care.', soon],
+        callback: ['Thank you. Your callback request is with our sofa specialists.', 'We’ll call you.']
+      };
+      if (mode && DONE[mode]) { set('[data-psct-done-h]', DONE[mode][0]); set('[data-psct-done-text]', DONE[mode][1]); }
+      /* reported once per message: a reload of the confirmation no longer knows the kind and stays silent */
+      if (mode && DONE[mode]) track(root, 'sent_' + mode);
+      /* the buttons in the head open a fresh form */
+      var HASH = { sales: 'sofa', care: 'order', callback: 'callback' };
+      starts.forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          window.location.href = window.location.pathname + '#' + (HASH[a.getAttribute('data-psct-start')] || 'message');
+        });
+      });
+      root.classList.add('is-ready');
+      try { done.focus({ preventScroll: true }); } catch (e) {}
+      return;
+    }
+
+    var form = $('form.psct-form');
+    var picker = $('#psct-topic');
+    if (!form || !picker || !section) return;
+    var groups = {};
+    var topics = {};
+    $$('#psct-topic optgroup').forEach(function (g) {
+      var name = g.getAttribute('data-group');
+      groups[name] = g;
+      Array.prototype.slice.call(g.children).forEach(function (o) {
+        topics[o.getAttribute('data-key')] = { opt: o, group: name, context: o.getAttribute('data-context') || '' };
+      });
+    });
+    var radios = $$('input[name="contact[Department]"]');
+    var buttons = $$('.psct-topic');
+    var contexts = $$('[data-psct-context]');
+    var hints = $$('[data-psct-hint]');
+    var msg = $('#psct-body');
+    var phone = $('#psct-phone');
+    var nameField = $('#psct-name');
+    var emailField = $('#psct-email');
+    var callWrap = $('[data-psct-calltime]');
+    var button = $('[data-psct-submit]');
+    var alertBox = $('[data-psct-alert]');
+    var memory = { sales: 'sofa', care: 'order' };
+    var drafts = { sales: '', care: '' };
+    var group = '';
+    var key = '';
+
+    /* a field that is not shown is switched off, so the shop and the lead tracking receive the same data */
+    function setField(wrap, on) {
+      var el = wrap.querySelector('input');
+      wrap.hidden = !on;
+      el.disabled = !on;
+      if (on) el.removeAttribute('data-wc-ignore'); else el.setAttribute('data-wc-ignore', 'true');
+    }
+    function resolve(value) {
+      var k = String(value || '').toLowerCase();
+      return topics[k] ? k : (ALIAS[k] || null);
+    }
+    function update(k, byUser) {
+      var t = topics[k];
+      if (!t) return;
+      if (group && group !== t.group) { drafts[group] = msg.value; msg.value = drafts[t.group]; }
+      group = t.group; key = k; memory[group] = k;
+      var call = k === 'callback';
+      var sales = group === 'sales';
+      if (picker.firstElementChild !== groups[group] || picker.children.length > 1) {
+        while (picker.firstChild) picker.removeChild(picker.firstChild);
+        picker.appendChild(groups[group]);
+      }
+      t.opt.selected = true;
+      radios.forEach(function (r) { r.checked = r.getAttribute('data-psct-dept') === group; });
+      var last = null;
+      buttons.forEach(function (b) {
+        var on = b.getAttribute('data-key') === k;
+        b.hidden = b.getAttribute('data-group') !== group;
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+        b.classList.remove('is-last');
+        if (!b.hidden) last = b;
+      });
+      if (last) last.classList.add('is-last');
+      contexts.forEach(function (c) { setField(c, c.getAttribute('data-psct-context') === t.context); });
+      hints.forEach(function (h) { h.hidden = h.getAttribute('data-psct-hint') !== k; });
+      show('[data-psct-damage]', !!DAMAGE[k]);
+      show('[data-psct-self]', !sales);
+      show('[data-psct-attach]', !!ATTACH[k]);
+      set('[data-psct-attach-text]', ATTACH_TEXT[sales ? 'sales' : 'care']);
+      phone.required = call;
+      show('[data-psct-phone-opt]', !call);
+      setField(callWrap, call);
+      msg.required = !call;
+      show('[data-psct-msg-opt]', call);
+      msg.placeholder = PLACEHOLDER[k] || PLACEHOLDER.other;
+      set('[data-psct-title]', call ? TITLE.callback : TITLE[group]);
+      set('[data-psct-kicker]', sales ? KICKER.sales : (k === 'other' ? KICKER.other : KICKER.care));
+      set('[data-psct-send]', call ? SEND.callback : SEND[group]);
+      set('[data-psct-reply]', call ? 'We’ll call you.' : 'We reply by email within ' + reply + '.');
+      if (byUser) track(root, 'topic_' + k);
+    }
+    function jump() {
+      try { section.focus({ preventScroll: true }); } catch (e) {}
+      section.scrollIntoView({ block: 'start' });
+    }
+    function trim(el) { var v = el.value.trim(); if (v !== el.value) el.value = v; }
+
+    picker.addEventListener('change', function () {
+      var o = picker.options[picker.selectedIndex];
+      if (o) update(o.getAttribute('data-key'), true);
+    });
+    radios.forEach(function (r) {
+      r.addEventListener('change', function () { if (r.checked) update(memory[r.getAttribute('data-psct-dept')], true); });
+    });
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { update(b.getAttribute('data-key'), true); });
+      b.addEventListener('keydown', function (e) {
+        var vis = buttons.filter(function (x) { return !x.hidden; });
+        var i = vis.indexOf(b), n = vis.length, to = null;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') to = (i + 1) % n;
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') to = (i + n - 1) % n;
+        else if (e.key === 'Home') to = 0;
+        else if (e.key === 'End') to = n - 1;
+        if (to === null) return;
+        e.preventDefault();
+        update(vis[to].getAttribute('data-key'), true);
+        vis[to].focus();
+      });
+    });
+    starts.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        var to = a.getAttribute('data-psct-start');
+        update(to === 'callback' ? 'callback' : (to === 'sales' && memory.sales === 'callback' ? 'sofa' : memory[to]));
+        jump();
+      });
+    });
+    function onHash() {
+      if (!document.body.contains(root)) return;
+      var h = (window.location.hash || '').slice(1);
+      var k = resolve(h);
+      if (k) { update(k); jump(); }
+      else if (/^(message|contact-form|form)$/i.test(h)) jump();
+    }
+    window.addEventListener('hashchange', onHash);
+    [nameField, emailField, msg].forEach(function (el) { el.addEventListener('blur', function () { trim(el); }); });
+
+    form.addEventListener('submit', function (e) {
+      [nameField, emailField, msg].forEach(trim);
+      if (!form.checkValidity()) { e.preventDefault(); form.reportValidity(); return; }
+      var mode = key === 'callback' ? 'callback' : group;
+      try { sessionStorage.setItem(KEY, mode); sessionStorage.setItem(KEY_TOPIC, key); } catch (err) {}
+      track(root, 'submit_' + mode);
+      /* no second click while the page reloads */
+      if (button) { button.setAttribute('aria-busy', 'true'); window.setTimeout(function () { button.disabled = true; }, 0); }
+    });
+    window.addEventListener('pageshow', function () {
+      if (button) { button.disabled = false; button.removeAttribute('aria-busy'); }
+    });
+
+    /* Shopify sent the form back with an error: reopen the topic the visitor had chosen */
+    var saved = null;
+    try {
+      if (alertBox) saved = resolve(sessionStorage.getItem(KEY_TOPIC));
+      sessionStorage.removeItem(KEY); sessionStorage.removeItem(KEY_TOPIC);
+    } catch (e) {}
+    var linked = resolve((window.location.hash || '').slice(1));
+    if (!linked) { try { linked = resolve(new URLSearchParams(window.location.search).get('topic')); } catch (e) {} }
+    update(saved || linked || 'sofa');
+    root.classList.add('is-ready');
+    if (alertBox) { try { alertBox.focus({ preventScroll: true }); } catch (e) {} alertBox.scrollIntoView({ block: 'center' }); }
+    else if (linked) jump();
+  }
+
+  function boot(scope) { Array.prototype.forEach.call(scope.querySelectorAll('[data-psct]'), mount); }
+  boot(document);
+  if (!window.__psctEditor) {
+    window.__psctEditor = true;
+    document.addEventListener('shopify:section:load', function (e) { boot(e.target); });
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Kontaktseite",
+  "class": "ps-contact",
+  "limit": 1,
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Kopf der Seite"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Foto im Kopf",
+      "info": "Querformat, mindestens 1.500 Pixel breit. Ohne Foto steht der Kopf über die ganze Breite."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Kleine Zeile über der Überschrift",
+      "default": "Contact us"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Überschrift",
+      "default": "Talk to a sofa specialist."
+    },
+    {
+      "type": "textarea",
+      "id": "lead",
+      "label": "Einleitung",
+      "default": "Get one-on-one help with seat depth, materials and custom layouts for your room."
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Telefonnummer",
+      "default": "+1 (302) 956-1191",
+      "info": "So geschrieben, wie sie auf der Seite stehen soll. Der Anruf-Link entsteht daraus von selbst."
+    },
+    {
+      "type": "text",
+      "id": "hours",
+      "label": "Telefonzeiten",
+      "default": "Mon–Fri 9am–8pm ET, Sat 10am–5pm ET"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "E-Mail-Adresse",
+      "default": "info@premium-sofas.com"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Text des Knopfs",
+      "default": "Get sofa advice"
+    },
+    {
+      "type": "text",
+      "id": "callback_label",
+      "label": "Text des Links daneben",
+      "default": "Request a callback"
+    },
+    {
+      "type": "text",
+      "id": "reply_time",
+      "label": "Antwortzeit",
+      "default": "1 business day",
+      "info": "Nur die Frist, zum Beispiel „1 business day“. Sie steht im Kopf, neben dem Sende-Knopf und in der Bestätigung."
+    },
+    {
+      "type": "header",
+      "content": "Zeile für Bestandskunden"
+    },
+    {
+      "type": "text",
+      "id": "care_heading",
+      "label": "Frage",
+      "default": "Already placed an order?",
+      "info": "Ohne Text entfällt die ganze Zeile."
+    },
+    {
+      "type": "text",
+      "id": "care_text",
+      "label": "Satz daneben",
+      "default": "Delivery, returns and warranty support."
+    },
+    {
+      "type": "text",
+      "id": "care_link_label",
+      "label": "Text des Links",
+      "default": "Contact Customer Care"
+    },
+    {
+      "type": "header",
+      "content": "Links im Formular"
+    },
+    {
+      "type": "paragraph",
+      "content": "Ein Link erscheint nur, wenn hier ein Ziel steht und es die Zielseite im Shop gibt."
+    },
+    {
+      "type": "url",
+      "id": "help_center_url",
+      "label": "Help Center"
+    },
+    {
+      "type": "url",
+      "id": "order_status_url",
+      "label": "Seite zum Bestellstatus"
+    },
+    {
+      "type": "url",
+      "id": "link_custom",
+      "label": "Custom-Made-Seite"
+    },
+    {
+      "type": "url",
+      "id": "link_swatches",
+      "label": "Seite für Stoffmuster"
+    },
+    {
+      "type": "url",
+      "id": "link_payment",
+      "label": "Payment-Seite"
+    },
+    {
+      "type": "header",
+      "content": "Karten am Seitenende"
+    },
+    {
+      "type": "text",
+      "id": "more_eyebrow",
+      "label": "Kleine Zeile über der Überschrift",
+      "default": "Services & guides"
+    },
+    {
+      "type": "text",
+      "id": "more_heading",
+      "label": "Überschrift",
+      "default": "More ways we can help."
+    },
+    {
+      "type": "text",
+      "id": "more_link_label",
+      "label": "Text des Links zum Help Center",
+      "default": "Visit the Help Center"
+    },
+    {
+      "type": "header",
+      "content": "Messpunkte (freiwillig)"
+    },
+    {
+      "type": "text",
+      "id": "event_name",
+      "label": "Name des Ereignisses",
+      "info": "Leer lassen, wenn nichts gemessen werden soll. Mit einem Namen meldet die Seite Klicks und abgeschickte Formulare an den Tag Manager."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Karte",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Foto",
+          "info": "Querformat 3:2, mindestens 900 Pixel breit."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Kleine Zeile",
+          "default": "Guide"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titel",
+          "default": "Sofa buying guide"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Ein Satz dazu"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Text des Links",
+          "default": "Read the guide"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Ziel"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kontaktseite"
+    }
+  ]
+}
+{% endschema %}

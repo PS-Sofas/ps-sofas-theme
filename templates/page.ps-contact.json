@@ -1,0 +1,72 @@
+{
+  "sections": {
+    "main": {
+      "type": "ps-contact",
+      "blocks": {
+        "card_custom": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/ps-contact-custom-made.jpg",
+            "label": "Custom made",
+            "title": "Custom-made service",
+            "text": "Special sizes, layouts and individual elements. You get a drawing with every dimension before you order.",
+            "link_label": "Read more",
+            "link": "/pages/custom-made-sofas"
+          }
+        },
+        "card_swatches": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/ps-contact-swatches.jpg",
+            "label": "Swatches",
+            "title": "Free swatches",
+            "text": "See and feel our leathers and fabrics at home before you decide.",
+            "link_label": "Order free swatches",
+            "link": "/pages/free-swatches"
+          }
+        },
+        "card_delivery": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/ps-contact-delivery.jpg",
+            "label": "Delivery",
+            "title": "Delivery, production timeline & returns",
+            "text": "What happens between checkout and delivery day, and how the 100-day trial works.",
+            "link_label": "Read the guide",
+            "link": "/pages/delivery-and-returns"
+          }
+        }
+      },
+      "block_order": [
+        "card_custom",
+        "card_swatches",
+        "card_delivery"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/ps-contact-hero.webp",
+        "eyebrow": "Contact us",
+        "heading": "Talk to a sofa specialist.",
+        "lead": "Get one-on-one help with seat depth, materials and custom layouts for your room.",
+        "phone": "+1 (302) 956-1191",
+        "hours": "Mon–Fri 9am–8pm ET, Sat 10am–5pm ET",
+        "email": "info@premium-sofas.com",
+        "button_label": "Get sofa advice",
+        "callback_label": "Request a callback",
+        "reply_time": "1 business day",
+        "care_heading": "Already placed an order?",
+        "care_text": "Delivery, returns and warranty support.",
+        "care_link_label": "Contact Customer Care",
+        "help_center_url": "/pages/help-center",
+        "link_custom": "/pages/custom-made-sofas",
+        "link_swatches": "/pages/free-swatches",
+        "link_payment": "/pages/payment",
+        "more_eyebrow": "Services & guides",
+        "more_heading": "More ways we can help.",
+        "more_link_label": "Visit the Help Center"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
