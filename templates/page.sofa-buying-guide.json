@@ -118,6 +118,7 @@
             "text": "What happens between checkout and delivery day, and how the 100-day trial works.",
             "link_label": "Read the guide",
             "link": "/pages/delivery-and-returns",
+            "image": "shopify://shop_images/ps-end-delivery.jpg",
             "image_file": "ps-end-delivery.jpg"
           }
         },
@@ -129,6 +130,7 @@
             "text": "10-year frame warranty, 2-year cover & foam, optional extended protection.",
             "link_label": "Read the guide",
             "link": "/pages/warranty-protection-plan",
+            "image": "shopify://shop_images/ps-end-warranty-sofa.jpg",
             "image_file": "ps-end-warranty-sofa.jpg"
           }
         },
@@ -140,6 +142,7 @@
             "text": "Special dimensions, layouts and colors, quoted individually and confirmed in writing.",
             "link_label": "Read more",
             "link": "/pages/custom-made-sofas",
+            "image": "shopify://shop_images/ps-end-custom-made.jpg",
             "image_file": "ps-end-custom-made.jpg"
           }
         }
