@@ -1,0 +1,245 @@
+{%- comment -%}
+  Help Center – ein Thema mit seinen Fragen
+  ------------------------------------------
+  Teil 2 von 3 der Seite „Help Center“. Diese Section steht in der Vorlage einmal je Thema.
+  Gestaltung, Icons und Skript liegen in sections/ps-help-center.liquid.
+  Am Handy ist das Thema ein Aufklapper. Ab 1000 px Breite erscheint es rechts neben der Themenliste.
+  Version V1.1 (12.12.2026)
+{%- endcomment -%}
+
+{%- liquid
+  assign topic_id = section.settings.topic_id | handleize
+  if topic_id == blank
+    assign topic_id = section.settings.title | handleize
+  endif
+-%}
+
+<div class="ps-hc ps-hc-topicsec">
+  <div class="ps-hc-wrap">
+    <details class="ps-hc-topic" id="topic-{{ topic_id }}" data-hc-topic="{{ topic_id }}">
+      <summary class="ps-hc-topic__sum">
+        <svg class="ps-hc-ic ps-hc-topic__ic" aria-hidden="true" focusable="false"><use href="#ps-hc-i-{{ section.settings.icon }}"></use></svg>
+        <h2 class="ps-hc-topic__name">{{ section.settings.title | escape }}</h2>
+        <svg class="ps-hc-ic ps-hc-chev" aria-hidden="true" focusable="false"><use href="#ps-hc-i-chevron-down"></use></svg>
+      </summary>
+      <div class="ps-hc-topic__body">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'question' and block.settings.title != blank -%}
+            <details class="ps-hc-q" id="q-{{ block.id }}" data-hc-q data-popular="{{ block.settings.popular }}" data-keywords="{{ block.settings.keywords | escape }}" {{ block.shopify_attributes }}>
+              <summary class="ps-hc-q__sum">
+                <span class="ps-hc-q__text"><span class="ps-hc-q__title">{{ block.settings.title | escape }}</span></span>
+                <span class="ps-hc-q__ic"><svg class="ps-hc-ic" aria-hidden="true" focusable="false"><use href="#ps-hc-i-chevron-down"></use></svg></span>
+              </summary>
+              <div class="ps-hc-a">
+                <div class="ps-hc-a__text">{{ block.settings.answer }}</div>
+                {%- liquid
+                  assign show_link_1 = false
+                  if block.settings.link_1_label != blank and block.settings.link_1_url != blank
+                    assign show_link_1 = true
+                  endif
+                  assign show_link_2 = false
+                  if block.settings.link_2_label != blank and block.settings.link_2_url != blank
+                    assign show_link_2 = true
+                  endif
+                -%}
+                {%- if show_link_1 or show_link_2 -%}
+                  <div class="ps-hc-links">
+                    {%- if show_link_1 -%}
+                      <a class="ps-hc-link" href="{{ block.settings.link_1_url }}">{{ block.settings.link_1_label | escape }}<svg class="ps-hc-ic ps-hc-ic--sm" aria-hidden="true" focusable="false"><use href="#ps-hc-i-arrow-right"></use></svg></a>
+                    {%- endif -%}
+                    {%- if show_link_2 -%}
+                      <a class="ps-hc-link" href="{{ block.settings.link_2_url }}">{{ block.settings.link_2_label | escape }}<svg class="ps-hc-ic ps-hc-ic--sm" aria-hidden="true" focusable="false"><use href="#ps-hc-i-arrow-right"></use></svg></a>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+              </div>
+            </details>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if section.settings.more_label != blank and section.settings.more_link != blank -%}
+          <a class="ps-hc-topic__more" href="{{ section.settings.more_link }}"><span>{{ section.settings.more_label | escape }}</span><svg class="ps-hc-ic ps-hc-ic--sm" aria-hidden="true" focusable="false"><use href="#ps-hc-i-arrow-right"></use></svg></a>
+        {%- endif -%}
+      </div>
+    </details>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Help Center – Thema",
+  "class": "shopify-section--ps-help-topic",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Name des Themas",
+      "default": "New topic"
+    },
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "Symbol",
+      "options": [
+        {
+          "value": "package",
+          "label": "Paket mit Lupe (Bestellstatus)"
+        },
+        {
+          "value": "undo",
+          "label": "Pfeil zurück (Rückgabe)"
+        },
+        {
+          "value": "alert",
+          "label": "Ausrufezeichen (Problem melden)"
+        },
+        {
+          "value": "headset",
+          "label": "Headset (Kontakt)"
+        },
+        {
+          "value": "ruler",
+          "label": "Lineal (Maße)"
+        },
+        {
+          "value": "swatch",
+          "label": "Musterfächer (Materialien)"
+        },
+        {
+          "value": "sofa",
+          "label": "Sofa"
+        },
+        {
+          "value": "card",
+          "label": "Kreditkarte (Zahlung)"
+        },
+        {
+          "value": "clipboard",
+          "label": "Klemmbrett (Bestellung)"
+        },
+        {
+          "value": "truck",
+          "label": "Lieferwagen (Lieferung)"
+        },
+        {
+          "value": "shield",
+          "label": "Schild mit Haken (Garantie)"
+        },
+        {
+          "value": "phone",
+          "label": "Telefon"
+        },
+        {
+          "value": "message",
+          "label": "Sprechblase (Nachricht)"
+        },
+        {
+          "value": "calendar",
+          "label": "Kalender (Termin)"
+        },
+        {
+          "value": "mail",
+          "label": "Briefumschlag (E-Mail)"
+        },
+        {
+          "value": "star",
+          "label": "Stern"
+        },
+        {
+          "value": "box",
+          "label": "Paket"
+        },
+        {
+          "value": "clock",
+          "label": "Uhr"
+        }
+      ],
+      "default": "box"
+    },
+    {
+      "type": "text",
+      "id": "topic_id",
+      "label": "Kennung für Sprungziele",
+      "info": "Kurzes Wort ohne Leerzeichen, zum Beispiel returns. Ein Link der Form #topic-returns öffnet dann dieses Thema. Nach dem Livegang nicht mehr ändern, sonst führen solche Links ins Leere. Leer = die Kennung wird aus dem Namen gebildet."
+    },
+    {
+      "type": "text",
+      "id": "more_label",
+      "label": "Linktext am Ende des Themas",
+      "info": "Zum Beispiel: Full guide: Delivery & Returns"
+    },
+    {
+      "type": "url",
+      "id": "more_link",
+      "label": "Linkziel am Ende des Themas",
+      "info": "Leer lassen = kein Link am Ende des Themas."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Frage",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Frage",
+          "default": "New question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Antwort",
+          "default": "<p>Short answer in two or three sentences.</p>"
+        },
+        {
+          "type": "text",
+          "id": "link_1_label",
+          "label": "Erster Link: Text"
+        },
+        {
+          "type": "url",
+          "id": "link_1_url",
+          "label": "Erster Link: Ziel",
+          "info": "Text und Ziel müssen beide gefüllt sein, sonst erscheint der Link nicht."
+        },
+        {
+          "type": "text",
+          "id": "link_2_label",
+          "label": "Zweiter Link: Text"
+        },
+        {
+          "type": "url",
+          "id": "link_2_url",
+          "label": "Zweiter Link: Ziel"
+        },
+        {
+          "type": "range",
+          "id": "popular",
+          "label": "Platz unter „Popular questions“",
+          "min": 0,
+          "max": 9,
+          "step": 1,
+          "default": 0,
+          "info": "0 = erscheint dort nicht. 1 = steht ganz oben, 2 darunter und so weiter."
+        },
+        {
+          "type": "text",
+          "id": "keywords",
+          "label": "Stichwörter für die Suche",
+          "info": "Wörter, die Kunden eintippen könnten und die in Frage und Antwort nicht vorkommen. Mit Leerzeichen trennen. Kunden sehen sie nicht."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Help Center – Thema"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,1031 @@
+{
+  "sections": {
+    "main": {
+      "type": "ps-help-center",
+      "blocks": {
+        "quick_status": {
+          "type": "quick",
+          "settings": {
+            "title": "Order status",
+            "icon": "package",
+            "link": "#q-where-is-my-order",
+            "window": "text",
+            "win_title": "Get an order update",
+            "win_text": "<p>Your order confirmation shows your estimated delivery time. For a current update, send us your <strong>order number</strong> and the <strong>email address</strong> you used at checkout.</p>",
+            "btn_1_label": "Ask for an update",
+            "btn_1_link": "/pages/contact",
+            "btn_2_label": "Call +1 (302) 956-1191",
+            "btn_2_label_short": "Call us",
+            "btn_2_link": "tel:+13029561191",
+            "note_title": "Already have a delivery appointment?",
+            "note_text": "To change it, contact our delivery partner directly using the details in your appointment message.",
+            "more_1_label": "When will my sofa arrive?",
+            "more_1_link": "#q-when-will-my-sofa-arrive",
+            "more_2_label": "All order questions",
+            "more_2_link": "#topic-orders"
+          }
+        },
+        "quick_returns": {
+          "type": "quick",
+          "settings": {
+            "title": "Returns",
+            "icon": "undo",
+            "link": "#topic-returns",
+            "window": "text",
+            "win_title": "Start a return or exchange",
+            "win_text": "<p>Contact us <strong>within 100 days of delivery</strong>. We cover the pickup for eligible returns.</p>",
+            "step_1_title": "Send us your order number",
+            "step_1_text": "Add a brief reason. For an exchange, tell us what you’d like instead.",
+            "step_2_title": "Get your sofa ready for pickup",
+            "step_2_text": "Keep it clean and complete. We’ll provide packaging if the delivery team took yours.",
+            "btn_1_label": "Start a return",
+            "btn_1_link": "/pages/contact",
+            "btn_2_label": "Call +1 (302) 956-1191",
+            "btn_2_label_short": "Call us",
+            "btn_2_link": "tel:+13029561191",
+            "note_title": "Custom or Unboxed?",
+            "note_text": "These orders are final sale. We still review transit damage and defects.",
+            "more_1_label": "Return & Refund Policy",
+            "more_1_link": "/policies/refund-policy",
+            "more_2_label": "All return questions",
+            "more_2_link": "#topic-returns"
+          }
+        },
+        "quick_problem": {
+          "type": "quick",
+          "settings": {
+            "title": "Report a problem",
+            "icon": "alert",
+            "link": "#q-report-a-problem",
+            "window": "text",
+            "win_title": "Tell us what happened",
+            "win_text": "<p>The fastest way is a message with photos and your order number.</p>",
+            "step_1_title": "Take photos",
+            "step_1_text": "The whole sofa and close-ups of the affected area. Add a short video for moving parts.",
+            "step_2_title": "Send them with your order number",
+            "step_2_text": "Add a short description of the problem.",
+            "btn_1_label": "Send us a message",
+            "btn_1_link": "/pages/contact",
+            "btn_2_label": "Call +1 (302) 956-1191",
+            "btn_2_label_short": "Call us",
+            "btn_2_link": "tel:+13029561191",
+            "note_title": "Arrived damaged?",
+            "note_text": "Report visible damage within 24 hours of delivery. For a defect that shows up later, your warranty applies.",
+            "more_1_label": "Warranty & care questions",
+            "more_1_link": "#topic-warranty",
+            "more_2_label": "Return & Refund Policy",
+            "more_2_link": "/policies/refund-policy"
+          }
+        },
+        "quick_contact": {
+          "type": "quick",
+          "settings": {
+            "title": "Contact us",
+            "icon": "headset",
+            "link": "#ps-hc-contact",
+            "window": "contact",
+            "win_title": "Contact us"
+          }
+        }
+      },
+      "block_order": [
+        "quick_status",
+        "quick_returns",
+        "quick_problem",
+        "quick_contact"
+      ],
+      "settings": {
+        "close_label": "Close",
+        "eyebrow": "Help Center",
+        "heading": "How can we help?",
+        "hero_photo": "shopify://shop_images/ps-help-center-hero.jpg",
+        "hero_image": "ps-help-center-hero.jpg",
+        "hero_alt": "Leather sectional in a bright living room",
+        "search_placeholder": "Search for answers",
+        "results_one": "1 answer",
+        "results_many": "[count] answers",
+        "results_none": "No matches yet",
+        "results_none_text": "Try a different word, or clear the search to browse all topics.",
+        "clear_label": "Clear search",
+        "help_text": "Not what you were looking for?",
+        "help_label": "Contact us",
+        "help_link": "#ps-hc-contact",
+        "quick_label": "Quick help",
+        "popular_title": "Popular questions",
+        "topics_title": "Browse by topic"
+      }
+    },
+    "topic_sizing": {
+      "type": "ps-help-topic",
+      "blocks": {
+        "will-my-sofa-fit": {
+          "type": "question",
+          "settings": {
+            "title": "Will my sofa fit through the door?",
+            "answer": "<p>Compare the <strong>largest individual section</strong> with the narrowest point on your delivery route. Measure each opening with the door open, then check hallways, turns, stairs and elevators.</p><p>If it’s close, send us your layout and measurements. We’ll check the largest piece and whether a split chaise is available for your model.</p>",
+            "keywords": "will it fit doorway stairs hallway tight corner door width opening measure clearance elevator access stairway staircase entrance narrow",
+            "popular": 4,
+            "link_1_label": "Ask about my layout",
+            "link_1_url": "/pages/contact"
+          }
+        },
+        "exact-dimensions": {
+          "type": "question",
+          "settings": {
+            "title": "Where can I find the exact dimensions?",
+            "answer": "<p>Open Dimensions on the product page after choosing your layout and seat depth. Tape the full footprint on your floor, and leave room for walkways, open doors and any fully extended recliners or sleeper.</p><p>If the measurements are close, ask us for a drawing of your exact setup.</p>",
+            "keywords": "size dimensions measure length width height floor plan drawing room space clearance measurements footprint",
+            "popular": 0,
+            "link_1_label": "Ask about my layout",
+            "link_1_url": "/pages/contact"
+          }
+        },
+        "separate-pieces": {
+          "type": "question",
+          "settings": {
+            "title": "Does a sectional arrive in separate pieces?",
+            "answer": "<p>Yes. The delivery team connects the sections in your room. On some models, a large chaise or three-seater can be split into two smaller pieces that join with metal connectors.</p><p>If access is tight, ask us to check the size of each piece before you order.</p>",
+            "keywords": "separate modules parts split modular comes apart sections connector chaise two pieces disassemble boxes",
+            "popular": 0,
+            "link_1_label": "Ask about my layout",
+            "link_1_url": "/pages/contact"
+          }
+        },
+        "made-to-order-or-custom": {
+          "type": "question",
+          "settings": {
+            "title": "Is a made-to-order sofa a custom order?",
+            "answer": "<p>A sofa you configure from the standard options on a product page is a <strong>standard order</strong>, even though we build it for you.</p><p>A special size, layout or other change agreed by email outside those options makes it a <strong>custom order</strong>. We confirm every detail before production. Custom orders are final sale.</p>",
+            "keywords": "custom made to order difference standard bespoke configurator return eligibility",
+            "popular": 0,
+            "link_1_label": "Custom-Made Service",
+            "link_1_url": "/pages/custom-made-sofas",
+            "link_2_label": "Return & Refund Policy",
+            "link_2_url": "/policies/refund-policy"
+          }
+        },
+        "change-size-or-layout": {
+          "type": "question",
+          "settings": {
+            "title": "Can you change the size or layout of a sofa?",
+            "answer": "<p>Often, yes. It depends on the model. Send us the model name, the dimensions you need, the chaise side and any features you want to keep. A sketch or room photo helps.</p><p>You’ll receive a drawing with all dimensions to approve before anything is ordered. Custom orders take about two to four weeks longer than a standard order and are final sale.</p>",
+            "keywords": "custom size shorten smaller change length wider special dimensions width made service quote request design customize resize shorter layout",
+            "popular": 0,
+            "link_1_label": "Request a custom design",
+            "link_1_url": "/pages/custom-made-sofas"
+          }
+        },
+        "help-choosing": {
+          "type": "question",
+          "settings": {
+            "title": "Can someone help me choose a sofa?",
+            "answer": "<p>Yes. Book a free design consultation and bring your room measurements, a few photos and any models you’re considering. A sofa specialist will compare layouts, seat depths, materials and features with you.</p>",
+            "keywords": "sofa specialist design help advice callback consultation talk room layout planning",
+            "popular": 0,
+            "link_1_label": "Book a free consultation",
+            "link_1_url": "/pages/free-sofa-design-consultation",
+            "link_2_label": "Call +1 (302) 956-1191",
+            "link_2_url": "tel:+13029561191"
+          }
+        }
+      },
+      "block_order": [
+        "will-my-sofa-fit",
+        "exact-dimensions",
+        "separate-pieces",
+        "made-to-order-or-custom",
+        "change-size-or-layout",
+        "help-choosing"
+      ],
+      "settings": {
+        "title": "Sizing & custom orders",
+        "icon": "ruler",
+        "topic_id": "sizing",
+        "more_label": "See our Custom-Made Service",
+        "more_link": "/pages/custom-made-sofas"
+      }
+    },
+    "topic_materials": {
+      "type": "ps-help-topic",
+      "blocks": {
+        "leather-or-fabric": {
+          "type": "question",
+          "settings": {
+            "title": "Should I choose leather or fabric?",
+            "answer": "<p>Leather has a natural grain that develops character with use. Fabric offers more choice in texture and feel. Durability, stain resistance and care vary by fabric.</p><p>Start with how you use your sofa every day. Then compare swatches in your own light, especially if you’re matching existing furniture.</p>",
+            "keywords": "performance fabric vs leather compare durable pet kids stain resistant textile upholstery options material",
+            "popular": 0,
+            "link_1_label": "Order free swatches",
+            "link_1_url": "/pages/free-swatches"
+          }
+        },
+        "comfort-buffalo-softline": {
+          "type": "question",
+          "settings": {
+            "title": "What are Comfort, Buffalo and Softline?",
+            "answer": "<p>Comfort is genuine Italian leather. Buffalo is top-grain Italian leather.</p><p>With <strong>Leather/Softline</strong>, the seats, backrests and arms are upholstered in your chosen leather, and the outside back, sides and base in color-matched Softline. With <strong>Full Leather</strong>, your chosen leather covers every upholstered surface.</p>",
+            "keywords": "real genuine leather full top grain softline buffalo comfort difference back sides combination",
+            "popular": 0,
+            "link_1_label": "Order free swatches",
+            "link_1_url": "/pages/free-swatches"
+          }
+        },
+        "order-swatches": {
+          "type": "question",
+          "settings": {
+            "title": "How do I order swatches?",
+            "answer": "<p>Choose up to three swatch kits, leather or fabric, on the Free Swatches page. The swatches are free. You’ll see the shipping charge at checkout, and we credit it toward your sofa purchase.</p>",
+            "keywords": "order samples free swatches material kit colors cost shipping price postage credit request swatch sample",
+            "popular": 0,
+            "link_1_label": "Order free swatches",
+            "link_1_url": "/pages/free-swatches"
+          }
+        },
+        "compare-swatches": {
+          "type": "question",
+          "settings": {
+            "title": "How should I compare swatches at home?",
+            "answer": "<p>Keep each label attached. Hold the swatches next to your floor, walls and furniture in daylight, then again in the evening with your lights on.</p><p>Bend them gently to see how the sheen and texture change. Leave your two favorites in the room for a few days.</p>",
+            "keywords": "compare samples light daylight texture sheen color at home swatches",
+            "popular": 0
+          }
+        },
+        "color-on-screen": {
+          "type": "question",
+          "settings": {
+            "title": "Will the color look the same as on my screen?",
+            "answer": "<p>Not exactly. Screens and room lighting change how a color looks. Check a swatch in the room where your sofa will go, by day and at night.</p>",
+            "keywords": "screen color colour photo online lighting true accurate monitor",
+            "popular": 0,
+            "link_1_label": "Order free swatches",
+            "link_1_url": "/pages/free-swatches",
+            "link_2_label": "See real customer homes",
+            "link_2_url": "/pages/customer-reviews"
+          }
+        },
+        "match-my-swatch": {
+          "type": "question",
+          "settings": {
+            "title": "Will my sofa match my swatch exactly?",
+            "answer": "<p>A swatch is the closest reference, but small differences are possible. Grain and tone vary naturally from hide to hide, and the direction of the fibers can make fabric look lighter or darker across a full seat.</p>",
+            "keywords": "exact match swatch sample shade natural variation dye leather grain color",
+            "popular": 0
+          }
+        }
+      },
+      "block_order": [
+        "leather-or-fabric",
+        "comfort-buffalo-softline",
+        "order-swatches",
+        "compare-swatches",
+        "color-on-screen",
+        "match-my-swatch"
+      ],
+      "settings": {
+        "title": "Materials & swatches",
+        "icon": "swatch",
+        "topic_id": "materials",
+        "more_label": "Order free swatches",
+        "more_link": "/pages/free-swatches"
+      }
+    },
+    "topic_comfort": {
+      "type": "ps-help-topic",
+      "blocks": {
+        "seat-depths": {
+          "type": "question",
+          "settings": {
+            "title": "What seat depths can I choose?",
+            "answer": "<p>Each model has a standard seat depth. Where available, Premium adds 4 inches and Luxe adds 5½ inches.</p><p>Seat depth is the part you sit on. The sofa’s overall depth also includes the back, so check both measurements.</p>",
+            "keywords": "standard classic seat depth premium luxe extra deep 4 5.5 inches upgrade",
+            "popular": 0,
+            "link_1_label": "Shop sectionals",
+            "link_1_url": "/collections/sectionals"
+          }
+        },
+        "right-seat-depth": {
+          "type": "question",
+          "settings": {
+            "title": "Which seat depth is right for me?",
+            "answer": "<p>Measure a seat you already like, from the front edge to the back cushion. A shallower seat makes it easier to sit upright with your feet on the floor. A deeper seat gives you room to stretch out or curl up.</p>",
+            "keywords": "choose seat depth right tall short height support feet lounge upright deep comfort",
+            "popular": 0,
+            "link_1_label": "Book a free consultation",
+            "link_1_url": "/pages/free-sofa-design-consultation"
+          }
+        },
+        "deeper-seat-size": {
+          "type": "question",
+          "settings": {
+            "title": "Does a deeper seat make the whole sofa bigger?",
+            "answer": "<p>It can. Check the overall dimensions with your final seat depth selected, and leave space to walk past the sofa and to open any recliners or sleeper.</p><p>A deeper seat can also change which features are available.</p>",
+            "keywords": "extra seat depth dimensions overall size footprint room clearance total space",
+            "popular": 0,
+            "link_1_label": "Ask about my layout",
+            "link_1_url": "/pages/contact"
+          }
+        },
+        "recliners-plugged-in": {
+          "type": "question",
+          "settings": {
+            "title": "Do power recliners need to stay plugged in?",
+            "answer": "<p>No. Our power recliners come with a rechargeable battery pack, so you can use them away from a wall outlet between charges.</p><p>The product page shows which seats can recline and how much clearance they need behind the sofa.</p>",
+            "keywords": "power electric recliner controls function battery charging cord outlet plug wall clearance work recline motor",
+            "popular": 0,
+            "link_1_label": "Explore recliners",
+            "link_1_url": "/collections/recliners"
+          }
+        },
+        "recliners-and-deeper-seats": {
+          "type": "question",
+          "settings": {
+            "title": "Can I combine recliners with deeper seats?",
+            "answer": "<p>Some layouts support both. Select your seat depth, then check the recliner options for that model. If the combination you want isn’t offered, ask us to check it before you order.</p>",
+            "keywords": "combine recliner seat depth deep compatibility upgrade power compatible combination options",
+            "popular": 0,
+            "link_1_label": "Book a free consultation",
+            "link_1_url": "/pages/free-sofa-design-consultation"
+          }
+        },
+        "recliners-next-to-a-corner": {
+          "type": "question",
+          "settings": {
+            "title": "Can two recliners next to a corner open at the same time?",
+            "answer": "<p>That depends on the seats and the corner. Send us your layout and ask for a seat-placement drawing. We’ll confirm which seats can extend together.</p>",
+            "keywords": "adjacent corner recliners together same time placement seats sectional middle end position",
+            "popular": 0,
+            "link_1_label": "Ask about my layout",
+            "link_1_url": "/pages/contact"
+          }
+        },
+        "sleeper-every-night": {
+          "type": "question",
+          "settings": {
+            "title": "Can I sleep on the sleeper every night?",
+            "answer": "<p>The sleeper is made for guests and occasional nights. For everyday sleeping, we recommend a regular bed. Mattress dimensions and height are listed on the product page.</p>",
+            "keywords": "sofa bed sleeper guests mattress sleep everyday pull out overnight guest pullout",
+            "popular": 0,
+            "link_1_label": "Shop sectionals",
+            "link_1_url": "/collections/sectionals"
+          }
+        },
+        "sleeper-combinations": {
+          "type": "question",
+          "settings": {
+            "title": "Which features can I combine with a sleeper?",
+            "answer": "<p>The sleeper mechanism needs room under the seats, which can rule out some seat depths or recliner positions. Choose the sleeper first on the product page to see the compatible options for your model.</p>",
+            "keywords": "combine sleeper function sofa bed compatibility depth recliner compatible options",
+            "popular": 0,
+            "link_1_label": "Book a free consultation",
+            "link_1_url": "/pages/free-sofa-design-consultation"
+          }
+        }
+      },
+      "block_order": [
+        "seat-depths",
+        "right-seat-depth",
+        "deeper-seat-size",
+        "recliners-plugged-in",
+        "recliners-and-deeper-seats",
+        "recliners-next-to-a-corner",
+        "sleeper-every-night",
+        "sleeper-combinations"
+      ],
+      "settings": {
+        "title": "Comfort & features",
+        "icon": "sofa",
+        "topic_id": "comfort",
+        "more_label": "Open the Sofa Buying Guide",
+        "more_link": "/pages/sofa-buying-guide"
+      }
+    },
+    "topic_payment": {
+      "type": "ps-help-topic",
+      "blocks": {
+        "payment-methods": {
+          "type": "question",
+          "settings": {
+            "title": "Which payment methods do you accept?",
+            "answer": "<p>We accept major credit cards, PayPal, Shop Pay, Apple Pay and Google Pay. The options you see depend on your order and device.</p><p>You can also pay monthly with Affirm or Shop Pay Installments, or split a made-to-order sofa into two payments (50/50).</p>",
+            "keywords": "pay methods credit debit card visa mastercard amex paypal apple google wallet accepted checkout payment",
+            "popular": 0,
+            "link_1_label": "Payment & Financing",
+            "link_1_url": "/pages/payment"
+          }
+        },
+        "split-50-50": {
+          "type": "question",
+          "settings": {
+            "title": "Can I pay 50% now and the rest later?",
+            "answer": "<p>Yes. For made-to-order sofas, you pay half when you order and the other half about 60 days after your order date.</p><p>To use it, select the 50% option in your cart, below the checkout button. It’s a two-payment schedule, not a loan, and can’t be combined with Affirm or Shop Pay Installments.</p>",
+            "keywords": "split payment 50 50/50 deposit down half now balance due pay later two payments",
+            "popular": 5,
+            "link_1_label": "Payment & Financing",
+            "link_1_url": "/pages/payment"
+          }
+        },
+        "financing-apr": {
+          "type": "question",
+          "settings": {
+            "title": "Do you offer financing or 0% APR?",
+            "answer": "<p>Yes. You can check your options with Affirm or Shop Pay Installments at checkout. Approval and rates vary. A 0% APR offer depends on eligibility, and some plans require a down payment.</p><p>Review the APR, payment schedule and total cost before you accept an offer.</p>",
+            "keywords": "finance financing monthly payments installments loan rates interest free 0% apr affirm shop pay eligibility credit zeropercent klarna",
+            "popular": 0,
+            "link_1_label": "Payment & Financing",
+            "link_1_url": "/pages/payment"
+          }
+        }
+      },
+      "block_order": [
+        "payment-methods",
+        "split-50-50",
+        "financing-apr"
+      ],
+      "settings": {
+        "title": "Payment & financing",
+        "icon": "card",
+        "topic_id": "payment",
+        "more_label": "Full guide: Payment & Financing",
+        "more_link": "/pages/payment"
+      }
+    },
+    "topic_orders": {
+      "type": "ps-help-topic",
+      "blocks": {
+        "where-is-my-order": {
+          "type": "question",
+          "settings": {
+            "title": "Where is my order?",
+            "answer": "<p>Your order confirmation shows the estimated delivery time. For a current update, send us your order number and the email address you used at checkout. We’ll tell you whether your sofa is in production, in transit or ready to schedule.</p>",
+            "keywords": "track my order shipping tracking number check status production update late delayed confirmation locate follow progress eta whereabouts",
+            "popular": 0,
+            "link_1_label": "Ask for an order update",
+            "link_1_url": "/pages/contact",
+            "link_2_label": "Call +1 (302) 956-1191",
+            "link_2_url": "tel:+13029561191"
+          }
+        },
+        "after-i-order": {
+          "type": "question",
+          "settings": {
+            "title": "What happens after I place my order?",
+            "answer": "<p>You’ll receive an order confirmation. Review the model, layout, upholstery and options, and tell us right away if anything looks wrong.</p><p>We then build your sofa, inspect it and ship it. Our delivery partner will contact you to schedule your delivery appointment.</p>",
+            "keywords": "confirmation received production process order timeline next steps receipt after happens",
+            "popular": 0,
+            "link_1_label": "Delivery & Returns",
+            "link_1_url": "/pages/delivery-and-returns"
+          }
+        },
+        "change-my-order": {
+          "type": "question",
+          "settings": {
+            "title": "Can I change my order after checkout?",
+            "answer": "<p>Contact us right away with your order number and the change you need, including any correction to your delivery address. Once production starts, changes may be limited.</p><p>We’ll confirm every accepted change in writing, including any effect on price or timing.</p>",
+            "keywords": "change order address wrong color edit update modify configuration switch side orientation phone number correction mistake",
+            "popular": 0,
+            "link_1_label": "Request a change",
+            "link_1_url": "/pages/contact",
+            "link_2_label": "Call +1 (302) 956-1191",
+            "link_2_url": "tel:+13029561191"
+          }
+        },
+        "cancel-standard-order": {
+          "type": "question",
+          "settings": {
+            "title": "What does it cost to cancel a standard order?",
+            "answer": "<p>Contact us with your order number as soon as possible. The fee depends on how far along your order is.</p><p><strong>Before your order reaches our shipping hub:</strong> 3% of the purchase price if you paid by credit card, PayPal, Apple Pay or Google Pay, and 8% if you chose installments.</p><p><strong>At the hub or in final delivery preparation:</strong> 10% of the order total. After delivery, the Return &amp; Refund Policy applies instead.</p>",
+            "keywords": "cancel standard order cancellation fee cost stop payment charges",
+            "popular": 0,
+            "link_1_label": "Request a cancellation",
+            "link_1_url": "/pages/contact",
+            "link_2_label": "Cancellation Policy",
+            "link_2_url": "/policies/subscription-policy"
+          }
+        },
+        "cancel-custom-order": {
+          "type": "question",
+          "settings": {
+            "title": "Can I cancel a custom order?",
+            "answer": "<p>You can request a cancellation within 14 days of your order date. If we accept it, the fee is 10% of the order total.</p><p>After 14 days, a cancellation needs our approval, and a fee of 50% of the order total may apply. This covers special sizes, layouts and other changes confirmed outside the standard online options.</p>",
+            "keywords": "custom made bespoke cancel order cancellation fee special",
+            "popular": 0,
+            "link_1_label": "Request a cancellation",
+            "link_1_url": "/pages/contact",
+            "link_2_label": "Cancellation Policy",
+            "link_2_url": "/policies/subscription-policy"
+          }
+        },
+        "cancel-in-stock-order": {
+          "type": "question",
+          "settings": {
+            "title": "Can I cancel an in-stock order?",
+            "answer": "<p>Contact us right away with your order number. In-stock orders canceled within two days of payment carry a $399 logistics fee. After that, we’ll check what’s still possible at your order’s delivery stage.</p>",
+            "keywords": "in stock ready to ship cancellation fees cancel",
+            "popular": 0,
+            "link_1_label": "Request a cancellation",
+            "link_1_url": "/pages/contact",
+            "link_2_label": "Cancellation Policy",
+            "link_2_url": "/policies/subscription-policy"
+          }
+        },
+        "how-to-order": {
+          "type": "question",
+          "settings": {
+            "title": "How do I order a sofa?",
+            "answer": "<p>Choose a model, then select the layout, orientation, upholstery and features on its product page. Check the dimensions for your exact setup before you add it to your cart.</p><p>Need a size or layout you can’t select online? Ask us for a custom quote before you check out.</p>",
+            "keywords": "placing purchase buy new sofa checkout configure cart ordering place",
+            "popular": 0,
+            "link_1_label": "Shop sectionals",
+            "link_1_url": "/collections/sectionals",
+            "link_2_label": "Custom-Made Service",
+            "link_2_url": "/pages/custom-made-sofas"
+          }
+        },
+        "ready-to-ship": {
+          "type": "question",
+          "settings": {
+            "title": "Which sofas are ready to ship?",
+            "answer": "<p>You’ll find them in our In-Stock collection. Each listing shows the exact sofa and its delivery estimate. If you’d rather configure your own, that sofa is made to order and follows the made-to-order timeline.</p>",
+            "keywords": "in stock now available fast ready to ship quick immediately availability sooner inventory",
+            "popular": 0,
+            "link_1_label": "Shop in-stock sofas",
+            "link_1_url": "/collections/in-stock-sectional-sofas"
+          }
+        },
+        "reach-customer-service": {
+          "type": "question",
+          "settings": {
+            "title": "How can I reach customer service?",
+            "answer": "<p>Call +1 (302) 956-1191, Monday–Friday 9am–8pm ET or Saturday 10am–5pm ET. You can also send us a message or email info@premium-sofas.com.</p><p>For an existing order, include your order number so we can find it quickly.</p>",
+            "keywords": "contact phone call telephone talk person human customer support email hours callback address help service team number speak reach",
+            "popular": 0,
+            "link_1_label": "Call +1 (302) 956-1191",
+            "link_1_url": "tel:+13029561191",
+            "link_2_label": "Send us a message",
+            "link_2_url": "/pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "where-is-my-order",
+        "after-i-order",
+        "change-my-order",
+        "cancel-standard-order",
+        "cancel-custom-order",
+        "cancel-in-stock-order",
+        "how-to-order",
+        "ready-to-ship",
+        "reach-customer-service"
+      ],
+      "settings": {
+        "title": "Orders & cancellations",
+        "icon": "clipboard",
+        "topic_id": "orders",
+        "more_label": "Read the Cancellation Policy",
+        "more_link": "/policies/subscription-policy"
+      }
+    },
+    "topic_delivery": {
+      "type": "ps-help-topic",
+      "blocks": {
+        "when-will-my-sofa-arrive": {
+          "type": "question",
+          "settings": {
+            "title": "When will my sofa arrive?",
+            "answer": "<p>Made-to-order sofas arrive in <strong>10–14 weeks</strong> from your order date. That includes production, shipping and White Glove delivery to the room of your choice.</p><p>In-stock sofas arrive sooner. Each listing shows its own estimate.</p>",
+            "keywords": "how long shipping delivery time when arrive lead times timeline weeks waiting estimate date arrival wait timeframe receive",
+            "popular": 1,
+            "link_1_label": "Delivery & Returns",
+            "link_1_url": "/pages/delivery-and-returns",
+            "link_2_label": "Shop in-stock sofas",
+            "link_2_url": "/collections/in-stock-sectional-sofas"
+          }
+        },
+        "white-glove-delivery": {
+          "type": "question",
+          "settings": {
+            "title": "What is White Glove delivery?",
+            "answer": "<p>It’s our free delivery service in the contiguous United States. A two-person team carries your sofa into the room of your choice, unpacks and assembles it, and takes the packaging away.</p><p>The team needs safe access. Hoisting, crane service, structural or electrical work and removal of old furniture aren’t included unless we’ve confirmed them in writing.</p>",
+            "keywords": "free shipping cost delivery fee installation setup assembly upstairs removal old couch takeaway price packaging white glove unpacking remove included what is",
+            "popular": 2,
+            "link_1_label": "Delivery & Returns",
+            "link_1_url": "/pages/delivery-and-returns"
+          }
+        },
+        "delivery-area": {
+          "type": "question",
+          "settings": {
+            "title": "Do you deliver to my ZIP code?",
+            "answer": "<p>We deliver throughout the contiguous United States, wherever our delivery partners operate. We don’t currently deliver to Alaska, Hawaii, U.S. territories or other countries.</p><p>If your address is remote or access is unusual, send us your ZIP code before you order.</p>",
+            "keywords": "where service area location usa international canada state remote address deliver zip code delivery states ship hawaii alaska",
+            "popular": 0,
+            "link_1_label": "Check my ZIP code",
+            "link_1_url": "/pages/contact",
+            "link_2_label": "Shipping Policy",
+            "link_2_url": "/policies/shipping-policy"
+          }
+        },
+        "schedule-delivery": {
+          "type": "question",
+          "settings": {
+            "title": "How do I schedule or reschedule my delivery?",
+            "answer": "<p>Our delivery partner will contact you a few days before delivery to set the time. To change it, contact the partner directly using the details in that message.</p><p>Please give at least 48 hours’ notice. Missed appointments and late changes may incur a fee.</p>",
+            "keywords": "appointment reschedule change delivery date missed postpone call notification time slot scheduling window delay",
+            "popular": 0,
+            "link_1_label": "Shipping Policy",
+            "link_1_url": "/policies/shipping-policy"
+          }
+        },
+        "before-delivery-day": {
+          "type": "question",
+          "settings": {
+            "title": "What should I do before delivery day?",
+            "answer": "<p>Make sure someone 18 or older will be home. Clear the route and the spot for your sofa. If your building requires it, reserve the elevator or loading dock and arrange a certificate of insurance.</p><p>Before the team leaves, look over the upholstery, count the pieces and try any moving parts.</p>",
+            "keywords": "apartment elevator stairs building insurance coi prepare delivery day checklist adult access reservation",
+            "popular": 0,
+            "link_1_label": "Delivery & Returns",
+            "link_1_url": "/pages/delivery-and-returns"
+          }
+        },
+        "arrives-damaged": {
+          "type": "question",
+          "settings": {
+            "title": "What if my sofa arrives damaged?",
+            "answer": "<p>Tell us about <strong>visible damage within 24 hours of delivery</strong>. Include your order number, a photo of the whole sofa and close-ups of the damage.</p><p>If you find hidden damage later, tell us as soon as possible. We review every report and resolve verified damage, even on final-sale sofas.</p>",
+            "keywords": "damaged broken on arrival shipping damage delivery transit scratch torn missing piece ripped report issue scratched",
+            "popular": 0,
+            "link_1_label": "Report damage",
+            "link_1_url": "/pages/contact",
+            "link_2_label": "Return & Refund Policy",
+            "link_2_url": "/policies/refund-policy"
+          }
+        }
+      },
+      "block_order": [
+        "when-will-my-sofa-arrive",
+        "white-glove-delivery",
+        "delivery-area",
+        "schedule-delivery",
+        "before-delivery-day",
+        "arrives-damaged"
+      ],
+      "settings": {
+        "title": "Shipping & delivery",
+        "icon": "truck",
+        "topic_id": "delivery",
+        "more_label": "Full guide: Delivery & Returns",
+        "more_link": "/pages/delivery-and-returns"
+      }
+    },
+    "topic_returns": {
+      "type": "ps-help-topic",
+      "blocks": {
+        "trial-start": {
+          "type": "question",
+          "settings": {
+            "title": "When does the 100-day trial start?",
+            "answer": "<p>It starts <strong>on delivery day</strong>. If an eligible sofa isn’t right for you, contact us within 100 days of delivery and we’ll arrange and pay for the pickup.</p><p>Custom orders and items marked Unboxed are final sale.</p>",
+            "keywords": "when trial period days home test start date window how long 100 try",
+            "popular": 0,
+            "link_1_label": "Start a return",
+            "link_1_url": "/pages/contact",
+            "link_2_label": "Return & Refund Policy",
+            "link_2_url": "/policies/refund-policy"
+          }
+        },
+        "return-made-to-order": {
+          "type": "question",
+          "settings": {
+            "title": "Can I return a made-to-order sofa?",
+            "answer": "<p><strong>Yes, if you chose from the standard options on its product page.</strong> You have 100 days from delivery to request a return, and we cover the pickup.</p><p>Special changes agreed outside the online options and items marked Unboxed are final sale. Please keep your sofa clean, complete and free of damage or excessive wear.</p>",
+            "keywords": "made to order standard online sofa returns eligibility qualifies trial 100 day free return policy eligible",
+            "popular": 3,
+            "link_1_label": "Start a return",
+            "link_1_url": "/pages/contact",
+            "link_2_label": "Return & Refund Policy",
+            "link_2_url": "/policies/refund-policy"
+          }
+        },
+        "return-custom-order": {
+          "type": "question",
+          "settings": {
+            "title": "Can I return a custom order?",
+            "answer": "<p>No. Special sizes, layouts and other changes confirmed outside the online options are final sale and don’t qualify for the 100-day trial.</p><p>Please still report transit damage or a possible manufacturing defect. We review those separately, even on final-sale items.</p>",
+            "keywords": "custom bespoke special modified final sale return trial exclusions",
+            "popular": 0,
+            "link_1_label": "Return & Refund Policy",
+            "link_1_url": "/policies/refund-policy",
+            "link_2_label": "Contact us",
+            "link_2_url": "/pages/contact"
+          }
+        },
+        "in-stock-final-sale": {
+          "type": "question",
+          "settings": {
+            "title": "Are all in-stock sofas final sale?",
+            "answer": "<p>No. Only discounted in-stock pieces marked <strong>Unboxed</strong> in the listing are final sale. All other in-stock sofas follow the standard return conditions.</p>",
+            "keywords": "ready to ship in stock sofa sale unboxed returns eligibility return final",
+            "popular": 0,
+            "link_1_label": "Return & Refund Policy",
+            "link_1_url": "/policies/refund-policy"
+          }
+        },
+        "start-a-return": {
+          "type": "question",
+          "settings": {
+            "title": "How do I start a return or exchange?",
+            "answer": "<p>Contact us within 100 days of delivery with your order number and a brief reason. For an exchange, tell us which size, material or model you’d like instead.</p><p>We’ll confirm eligibility and arrange the pickup or replacement with you.</p>",
+            "keywords": "start a return exchange send back swap refund request pickup",
+            "popular": 0,
+            "link_1_label": "Start a return",
+            "link_1_url": "/pages/contact",
+            "link_2_label": "Call +1 (302) 956-1191",
+            "link_2_url": "tel:+13029561191"
+          }
+        },
+        "original-packaging": {
+          "type": "question",
+          "settings": {
+            "title": "Do I need the original packaging for a return?",
+            "answer": "<p>Keep any packaging you still have. If the delivery team took it with them, let us know and we’ll provide packaging for the pickup.</p><p>Return all parts and accessories. The sofa should be clean and usable, without stains, odors, damage or excessive wear.</p>",
+            "keywords": "condition original box packaging wear stains odors missing parts return",
+            "popular": 0,
+            "link_1_label": "Return & Refund Policy",
+            "link_1_url": "/policies/refund-policy"
+          }
+        },
+        "refund-timing": {
+          "type": "question",
+          "settings": {
+            "title": "When will I get my refund?",
+            "answer": "<p>After pickup, we inspect the sofa and refund the purchase price to your original payment method <strong>within 10 business days of pickup</strong>.</p><p>Original shipping, delivery and handling charges aren’t refundable, except for verified defective merchandise.</p>",
+            "keywords": "money back refund time how long status pickup fees shipping reimbursement",
+            "popular": 0,
+            "link_1_label": "Return & Refund Policy",
+            "link_1_url": "/policies/refund-policy"
+          }
+        }
+      },
+      "block_order": [
+        "trial-start",
+        "return-made-to-order",
+        "return-custom-order",
+        "in-stock-final-sale",
+        "start-a-return",
+        "original-packaging",
+        "refund-timing"
+      ],
+      "settings": {
+        "title": "Returns & 100-day trial",
+        "icon": "undo",
+        "topic_id": "returns",
+        "more_label": "Full guide: Delivery & Returns",
+        "more_link": "/pages/delivery-and-returns"
+      }
+    },
+    "topic_warranty": {
+      "type": "ps-help-topic",
+      "blocks": {
+        "report-a-problem": {
+          "type": "question",
+          "settings": {
+            "title": "How do I report a problem with my sofa?",
+            "answer": "<p>Send us your order number, a short description and photos: one of the whole sofa and close-ups of the affected area. For a moving part, a short video helps.</p><p>If your sofa arrived damaged, tell us within 24 hours of delivery. For a defect that shows up later, your warranty applies. Please contact us before attempting a repair.</p>",
+            "keywords": "problem issue broken damaged damage defect defective repair claim complaint not working wrong missing part stopped faulty",
+            "popular": 0,
+            "link_1_label": "Send us a message",
+            "link_1_url": "/pages/contact",
+            "link_2_label": "Call +1 (302) 956-1191",
+            "link_2_url": "tel:+13029561191"
+          }
+        },
+        "warranty-length": {
+          "type": "question",
+          "settings": {
+            "title": "How long is the warranty?",
+            "answer": "<p>Every BULLHOFF sofa comes with a limited warranty:</p><p><strong>10 years</strong> on the structural frame and spring suspension.</p><p><strong>2 years</strong> on upholstery, foam, mechanisms and electrical components, including motors and LED lighting.</p>",
+            "keywords": "warranty guarantee how long frame springs suspension cover foam years motor mechanism led electrical protection length",
+            "popular": 6
+          }
+        },
+        "warranty-coverage": {
+          "type": "question",
+          "settings": {
+            "title": "What does the warranty cover?",
+            "answer": "<p>It covers defects in materials and workmanship under normal residential use. For covered repairs, a technician comes to your home anywhere in our delivery area, and we pay for parts, labor and shipping.</p><p>Normal wear, natural variation in grain and color, accidental or pet damage, stains, heat, sunlight, improper care and unauthorized repairs aren’t covered.</p>",
+            "keywords": "warranty coverage exclusions in home service parts labor repair technician accident pet stain wear",
+            "popular": 0
+          }
+        },
+        "warranty-claim": {
+          "type": "question",
+          "settings": {
+            "title": "How do I make a warranty claim?",
+            "answer": "<p>Send us your order number, a short description and photos of the whole sofa and the affected part. For a moving part, a short video helps.</p><p>Please contact us before attempting a repair or using a strong cleaner.</p>",
+            "keywords": "claim broken sofa stopped working repair recliner problem issue fault damaged defect support after sales replacement service",
+            "popular": 0,
+            "link_1_label": "Send us a message",
+            "link_1_url": "/pages/contact",
+            "link_2_label": "Call +1 (302) 956-1191",
+            "link_2_url": "tel:+13029561191"
+          }
+        },
+        "spill": {
+          "type": "question",
+          "settings": {
+            "title": "How do I treat a spill or stain?",
+            "answer": "<p>Lift off any solids. Blot the liquid with a clean, absorbent white cloth, working from the edge toward the center. Don’t rub or soak the upholstery.</p><p>Check the care instructions for your exact leather or fabric before you use any product.</p>",
+            "keywords": "spill stain liquid wine water accident spot clean blot",
+            "popular": 0,
+            "link_1_label": "Ask about upholstery care",
+            "link_1_url": "/pages/contact"
+          }
+        },
+        "household-cleaners": {
+          "type": "question",
+          "settings": {
+            "title": "Can I use wipes, steam or household cleaners?",
+            "answer": "<p>Only if they’re approved for your specific upholstery. Wipes, solvents, strong detergents, steam and excess water can change the color or damage the finish or backing.</p><p>If you’re unsure, send us the material name and a photo before you treat the spot.</p>",
+            "keywords": "clean couch leather fabric cleaning wipes steam products care detergent cleaner soap",
+            "popular": 0,
+            "link_1_label": "Ask about upholstery care",
+            "link_1_url": "/pages/contact"
+          }
+        },
+        "everyday-wear": {
+          "type": "question",
+          "settings": {
+            "title": "How can I reduce everyday wear?",
+            "answer": "<p>Dust gently, and keep your sofa out of strong direct sunlight and away from heat. Protect it from pet claws and sharp objects. Rotate loose cushions if your model allows, and blot spills promptly.</p>",
+            "keywords": "maintenance routine care clean protect pet scratches sun leather fabric wear upkeep",
+            "popular": 0
+          }
+        }
+      },
+      "block_order": [
+        "report-a-problem",
+        "warranty-length",
+        "warranty-coverage",
+        "warranty-claim",
+        "spill",
+        "household-cleaners",
+        "everyday-wear"
+      ],
+      "settings": {
+        "title": "Warranty & care",
+        "icon": "shield",
+        "topic_id": "warranty",
+        "more_label": "Full guide: Warranty",
+        "more_link": "/pages/warranty"
+      }
+    },
+    "more": {
+      "type": "ps-help-more",
+      "blocks": {
+        "guide_delivery": {
+          "type": "guide",
+          "settings": {
+            "title": "Delivery & Returns",
+            "text": "From order to delivery day.",
+            "photo": "shopify://shop_images/ps-help-center-guide-delivery.jpg",
+            "image": "ps-help-center-guide-delivery.jpg",
+            "link": "/pages/delivery-and-returns"
+          }
+        },
+        "guide_warranty": {
+          "type": "guide",
+          "settings": {
+            "title": "Warranty",
+            "text": "Coverage, terms and claims.",
+            "photo": "shopify://shop_images/ps-help-center-guide-warranty.jpg",
+            "image": "ps-help-center-guide-warranty.jpg",
+            "link": "/pages/warranty"
+          }
+        },
+        "guide_custom": {
+          "type": "guide",
+          "settings": {
+            "title": "Custom-Made Service",
+            "text": "Built to your measurements.",
+            "photo": "shopify://shop_images/ps-help-center-guide-custom-made.jpg",
+            "image": "ps-help-center-guide-custom-made.jpg",
+            "link": "/pages/custom-made-sofas"
+          }
+        },
+        "guide_buying": {
+          "type": "guide",
+          "settings": {
+            "title": "Sofa Buying Guide",
+            "text": "Find your shape and size.",
+            "photo": "shopify://shop_images/ps-help-center-guide-sofa-guide.jpg",
+            "image": "ps-help-center-guide-sofa-guide.jpg",
+            "link": "/pages/sofa-buying-guide"
+          }
+        },
+        "guide_swatches": {
+          "type": "guide",
+          "settings": {
+            "title": "Free Swatches",
+            "text": "See and feel the materials.",
+            "photo": "shopify://shop_images/ps-help-center-guide-swatches.jpg",
+            "image": "ps-help-center-guide-swatches.jpg",
+            "link": "/pages/free-swatches"
+          }
+        },
+        "guide_homes": {
+          "type": "guide",
+          "settings": {
+            "title": "Real Customer Homes",
+            "text": "Our sofas in real homes.",
+            "photo": "shopify://shop_images/ps-help-center-guide-customer-homes.jpg",
+            "image": "ps-help-center-guide-customer-homes.jpg",
+            "link": "/pages/customer-reviews"
+          }
+        },
+        "guide_fit": {
+          "type": "guide",
+          "settings": {
+            "title": "Will It Fit?",
+            "text": "Measure room and doorways."
+          }
+        },
+        "guide_materials": {
+          "type": "guide",
+          "settings": {
+            "title": "Leather & Fabric Guide",
+            "text": "Choose the right material."
+          }
+        },
+        "guide_care": {
+          "type": "guide",
+          "settings": {
+            "title": "Care & Cleaning",
+            "text": "Keep your sofa at its best.",
+            "photo": "shopify://shop_images/ps-help-center-guide-care.jpg",
+            "image": "ps-help-center-guide-care.jpg"
+          }
+        },
+        "contact_phone": {
+          "type": "contact",
+          "settings": {
+            "icon": "phone",
+            "title": "+1 (302) 956-1191",
+            "text": "Mon–Fri 9am–8pm ET · Sat 10am–5pm ET",
+            "link": "tel:+13029561191"
+          }
+        },
+        "contact_message": {
+          "type": "contact",
+          "settings": {
+            "icon": "message",
+            "title": "Send us a message",
+            "text": "Include your order number if you have one.",
+            "link": "/pages/contact"
+          }
+        },
+        "contact_consult": {
+          "type": "contact",
+          "settings": {
+            "icon": "calendar",
+            "title": "Book a free design consultation",
+            "text": "Plan your sofa with a specialist.",
+            "link": "/pages/free-sofa-design-consultation"
+          }
+        }
+      },
+      "block_order": [
+        "guide_delivery",
+        "guide_warranty",
+        "guide_custom",
+        "guide_buying",
+        "guide_swatches",
+        "guide_homes",
+        "guide_fit",
+        "guide_materials",
+        "guide_care",
+        "contact_phone",
+        "contact_message",
+        "contact_consult"
+      ],
+      "settings": {
+        "guides_title": "Guides & services",
+        "guides_text": "More help for the bigger decisions.",
+        "contact_eyebrow": "Customer Care",
+        "contact_heading": "Still have a question?",
+        "contact_text": "Talk to a sofa specialist about a sofa you’re considering or an order you’ve placed."
+      }
+    }
+  },
+  "order": [
+    "main",
+    "topic_sizing",
+    "topic_materials",
+    "topic_comfort",
+    "topic_payment",
+    "topic_orders",
+    "topic_delivery",
+    "topic_returns",
+    "topic_warranty",
+    "more"
+  ]
+}

@@ -1,0 +1,1428 @@
+{%- comment -%}
+  Help Center – Kopf, Suche, Schnellzugriffe, beliebte Fragen
+  ------------------------------------------------------------
+  Teil 1 von 3 der Seite „Help Center“ (Vorlage templates/page.help-center.json):
+    1. sections/ps-help-center.liquid  (diese Datei: Kopf, Suche, Schnellzugriffe, „Popular questions“,
+                                        dazu die Gestaltung, die Icons und das Skript der ganzen Seite)
+    2. sections/ps-help-topic.liquid   (ein Thema mit seinen Fragen; steht mehrfach in der Vorlage)
+    3. sections/ps-help-more.liquid    (Guides & services, Kontakt)
+  Diese Section muss auf der Seite bleiben. Ohne sie haben die beiden anderen keine Gestaltung.
+  Version V1.1 (12.12.2026)
+  Das Foto im Kopf wird mit dem Image-Picker gewählt; ist dort keines gewählt,
+  gilt der Dateiname unter Inhalte > Dateien.
+{%- endcomment -%}
+
+{%- liquid
+  if section.settings.hero_photo != blank
+    assign hero_img = section.settings.hero_photo
+  else
+    assign hero_image = section.settings.hero_image | strip
+    if hero_image != blank
+      assign hero_img = images[hero_image]
+    endif
+  endif
+-%}
+
+<style>
+/* ==========================================================================
+   Help Center – Gestaltung
+   Alle Regeln beginnen mit .ps-hc, damit sie nichts anderes im Shop berühren.
+   Schrift und Textfarbe kommen aus dem Theme (Variablen mit Ersatzwerten).
+   ========================================================================== */
+.ps-hc{
+  --hc-ink:rgb(var(--text-primary,39 39 39));
+  --hc-ink-2:#55514b;
+  --hc-ink-3:#6b665f;
+  --hc-line:#e3ded6;
+  --hc-line-2:#d8d1c7;
+  --hc-surface:#f9f8f5;
+  --hc-surface-2:#f1eee8;
+  --hc-pad:20px;
+  --hc-offset:calc(var(--sticky-area-height,0px) + 16px);
+  background:#fff;color:var(--hc-ink);
+  font-family:var(--text-font-family,Nunito,sans-serif);font-weight:300;font-size:16px;line-height:1.55;
+  text-align:left;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%
+}
+.ps-hc *,.ps-hc *::before,.ps-hc *::after{box-sizing:border-box}
+.ps-hc [hidden]{display:none !important}
+.ps-hc h1,.ps-hc h2,.ps-hc h3,.ps-hc p{margin:0;padding:0}
+.ps-hc h1,.ps-hc h2,.ps-hc h3{font-family:var(--heading-font-family,Nunito,sans-serif);font-weight:600;color:inherit;text-transform:none}
+.ps-hc a{color:inherit;text-decoration:none}
+.ps-hc button{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;margin:0;cursor:pointer;text-align:left;-webkit-appearance:none;appearance:none}
+.ps-hc summary{list-style:none;cursor:pointer}
+.ps-hc summary::-webkit-details-marker{display:none}
+.ps-hc summary::marker{content:""}
+.ps-hc strong,.ps-hc b{font-weight:600}
+.ps-hc a:focus-visible,.ps-hc summary:focus-visible,.ps-hc button:focus-visible{outline:2px solid var(--hc-ink);outline-offset:3px;border-radius:4px}
+.ps-hc .ps-hc-wrap{width:100%;max-width:calc(1350px + 2 * var(--hc-pad));margin:0 auto;padding:0 var(--hc-pad)}
+.ps-hc .ps-hc-ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block;overflow:visible}
+.ps-hc .ps-hc-ic--sm{width:17px;height:17px;stroke-width:1.75}
+.ps-hc-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.ps-hc .ps-hc-probe{position:absolute;visibility:hidden;pointer-events:none;width:0;height:var(--hc-offset)}
+.ps-hc .ps-hc-eyebrow{font-size:12px;line-height:1.3;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--hc-ink-3)}
+.ps-hc .ps-hc-h2{font-size:24px;line-height:1.2;letter-spacing:-.005em}
+.ps-hc .ps-hc-link{display:inline-flex;align-items:center;gap:6px;min-height:28px;font-weight:600;font-size:15px;line-height:1.3;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:#a59e93}
+
+/* ---------- Kopf der Seite ---------- */
+.ps-hc .ps-hc-hero{background:var(--hc-surface)}
+.ps-hc .ps-hc-hero__in{padding:28px var(--hc-pad) 26px}
+.ps-hc .ps-hc-hero__title{font-size:34px;line-height:1.1;letter-spacing:-.01em;margin:10px 0 20px}
+.ps-hc .ps-hc-search{display:flex;align-items:center;gap:12px;height:56px;margin:0;padding:0 8px 0 16px;background:#fff;border:1px solid #c9c1b5;border-radius:8px}
+.ps-hc .ps-hc-search:focus-within{border-color:var(--hc-ink);box-shadow:0 0 0 1px var(--hc-ink)}
+.ps-hc .ps-hc-search > .ps-hc-ic{color:var(--hc-ink-2)}
+.ps-hc .ps-hc-search__input{flex:1;min-width:0;width:auto;height:100%;margin:0;padding:0;border:0;border-radius:0;outline:0;background:transparent;box-shadow:none;font-family:inherit;font-weight:300;font-size:17px;line-height:1.2;color:var(--hc-ink);-webkit-appearance:none;appearance:none}
+.ps-hc .ps-hc-search__input::placeholder{color:var(--hc-ink-3);opacity:1}
+.ps-hc .ps-hc-search__input::-webkit-search-cancel-button,.ps-hc .ps-hc-search__input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.ps-hc .ps-hc-search__clear{display:grid;place-items:center;width:40px;height:40px;color:var(--hc-ink-2);border-radius:6px}
+.ps-hc .ps-hc-search__clear .ps-hc-ic{width:20px;height:20px}
+.ps-hc .ps-hc-hero__img{display:none}
+
+/* ---------- Schnellzugriffe ---------- */
+.ps-hc .ps-hc-quick{background:#fff;border-bottom:1px solid var(--hc-line)}
+.ps-hc .ps-hc-quick__grid{display:grid;grid-template-columns:1fr 1fr}
+.ps-hc .ps-hc-quick__item{display:flex;align-items:center;gap:10px;min-height:60px;padding:0 12px 0 var(--hc-pad);font-size:clamp(13.5px,3.85vw,15px);font-weight:600;line-height:1.2;white-space:nowrap}
+.ps-hc .ps-hc-quick__item:nth-child(odd){border-right:1px solid var(--hc-line)}
+.ps-hc .ps-hc-quick__item:nth-child(n+3){border-top:1px solid var(--hc-line)}
+.ps-hc .ps-hc-quick__chev{display:none}
+
+/* ---------- Fragen (Aufklapper mit rundem Pfeil) ---------- */
+.ps-hc .ps-hc-list{border-top:1px solid var(--hc-line);margin-top:14px}
+.ps-hc .ps-hc-q{border-bottom:1px solid var(--hc-line)}
+.ps-hc .ps-hc-q__sum{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px;padding:14px 0}
+.ps-hc .ps-hc-q__text{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ps-hc .ps-hc-q__title{font-size:16.5px;font-weight:600;line-height:1.35}
+.ps-hc .ps-hc-q__topic{font-size:12.5px;font-weight:600;line-height:1.3;letter-spacing:.04em;color:var(--hc-ink-3)}
+.ps-hc .ps-hc-q__ic{flex:none;width:28px;height:28px;border-radius:50%;background:var(--hc-surface-2);display:grid;place-items:center}
+.ps-hc .ps-hc-q__ic .ps-hc-ic{width:14px;height:14px;stroke-width:2.25}
+.ps-hc .ps-hc-q[open] > .ps-hc-q__sum .ps-hc-q__ic{background:var(--hc-ink);color:#fff;transform:rotate(180deg)}
+.ps-hc .ps-hc-a{padding:0 40px 18px 0;color:#3b3833;font-size:16px;line-height:1.6}
+.ps-hc .ps-hc-a p + p{margin-top:10px}
+.ps-hc .ps-hc-a__text a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.ps-hc .ps-hc-links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px;color:var(--hc-ink)}
+
+/* ---------- Beliebte Fragen ---------- */
+.ps-hc .ps-hc-popular{padding:34px 0 0;background:#fff}
+
+/* ---------- Themen: am Handy Aufklapper untereinander ---------- */
+.ps-hc .ps-hc-browsehead{padding:38px 0 0;background:#fff}
+.ps-hc .ps-hc-browsehead__rule{height:1px;background:var(--hc-line);margin-top:14px}
+.ps-hc.ps-hc-topicsec{background:#fff}
+.ps-hc .ps-hc-topic{border-bottom:1px solid var(--hc-line)}
+.ps-hc .ps-hc-topic__sum{display:flex;align-items:center;gap:14px;min-height:66px;padding:10px 0}
+.ps-hc .ps-hc-topic__name{font-size:18px;line-height:1.25;letter-spacing:0;margin:0}
+.ps-hc .ps-hc-topic__sum .ps-hc-chev{margin-left:auto;width:20px;height:20px;color:var(--hc-ink-2);stroke-width:1.75}
+.ps-hc .ps-hc-topic[open]{background:var(--hc-surface);border-bottom-color:transparent;border-radius:12px;margin:10px -12px;padding:0 12px 6px}
+.ps-hc .ps-hc-topic[open] > .ps-hc-topic__sum .ps-hc-chev{transform:rotate(180deg)}
+.ps-hc .ps-hc-topic__body{border-top:1px solid var(--hc-line-2)}
+.ps-hc .ps-hc-topic__body .ps-hc-q{border-bottom-color:var(--hc-line-2)}
+.ps-hc .ps-hc-topic__body .ps-hc-q__ic{background:#e9e5dd}
+.ps-hc .ps-hc-topic__body .ps-hc-q[open] > .ps-hc-q__sum .ps-hc-q__ic{background:var(--hc-ink)}
+.ps-hc .ps-hc-topic__body > .ps-hc-q:last-child{border-bottom:0}
+.ps-hc .ps-hc-topic__more{display:flex;align-items:center;gap:8px;min-height:56px;font-size:15px;font-weight:600}
+.ps-hc .ps-hc-topic__more span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:#a59e93}
+.ps-hc .ps-hc-side{display:none}
+
+/* ---------- Suche aktiv ---------- */
+.ps-hc .ps-hc-results{padding:26px 0 40px;background:#fff}
+.ps-hc .ps-hc-results__top{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.ps-hc .ps-hc-results__none{margin-top:10px;font-size:16px;color:#3b3833}
+.ps-hc .ps-hc-results__end{margin-top:22px;font-size:15.5px;color:var(--hc-ink-2)}
+.ps-hc .ps-hc-results__end .ps-hc-link{font-size:15.5px;color:var(--hc-ink)}
+.ps-hc-searching .ps-hc .ps-hc-quick,
+.ps-hc-searching .ps-hc .ps-hc-popular,
+.ps-hc-searching .ps-hc .ps-hc-browsehead,
+.ps-hc-searching .ps-hc .ps-hc-side,
+.ps-hc-searching > .shopify-section--ps-help-topic{display:none !important}
+
+/* ---------- Guides & services ---------- */
+.ps-hc .ps-hc-guides{background:var(--hc-surface);margin-top:44px;padding:36px 0 26px}
+.ps-hc .ps-hc-guides__top p{margin-top:6px;font-size:16px;color:var(--hc-ink-2)}
+.ps-hc .ps-hc-guides__grid{margin-top:16px;border-top:1px solid var(--hc-line-2)}
+.ps-hc .ps-hc-guide{display:grid;grid-template-columns:88px minmax(0,1fr) 18px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--hc-line-2)}
+.ps-hc .ps-hc-guide--noimg{grid-template-columns:minmax(0,1fr) 18px;min-height:66px}
+.ps-hc .ps-hc-guide img{display:block;width:88px;height:66px;max-width:none;object-fit:cover;border-radius:6px;background:var(--hc-surface-2)}
+.ps-hc .ps-hc-guide__t b{display:block;font-size:16.5px;line-height:1.25}
+.ps-hc .ps-hc-guide__t span{display:block;margin-top:3px;font-size:14.5px;line-height:1.35;color:var(--hc-ink-2)}
+.ps-hc .ps-hc-guide:last-child{border-bottom:0}
+
+/* ---------- Kontakt ---------- */
+.ps-hc .ps-hc-contact{padding:44px 0 48px;background:#fff}
+.ps-hc .ps-hc-contact--only{margin-top:44px;border-top:1px solid var(--hc-line)}
+.ps-hc .ps-hc-contact__title{font-size:28px;line-height:1.15;letter-spacing:-.01em;margin:10px 0}
+.ps-hc .ps-hc-contact__text{font-size:16.5px;color:#3b3833}
+.ps-hc .ps-hc-contact__list{margin-top:22px;border-top:1px solid var(--hc-line)}
+.ps-hc .ps-hc-contact__row{display:grid;grid-template-columns:24px minmax(0,1fr) 18px;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--hc-line)}
+.ps-hc .ps-hc-contact__row b{display:block;font-size:17px;line-height:1.3}
+.ps-hc .ps-hc-contact__row small{display:block;margin-top:2px;font-size:14.5px;line-height:1.4;color:var(--hc-ink-2)}
+
+@media (hover:hover) and (pointer:fine){
+  .ps-hc .ps-hc-link:hover,.ps-hc .ps-hc-topic__more:hover span{text-decoration-color:var(--hc-ink)}
+  .ps-hc .ps-hc-quick__item:hover,.ps-hc .ps-hc-side__item:hover{background:var(--hc-surface)}
+  .ps-hc .ps-hc-q__sum:hover .ps-hc-q__ic{background:#e3ded6}
+  .ps-hc .ps-hc-q[open] > .ps-hc-q__sum:hover .ps-hc-q__ic{background:var(--hc-ink)}
+  .ps-hc .ps-hc-guide:hover b,.ps-hc .ps-hc-contact__row:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+}
+
+/* ==========================================================================
+   Tablets: 700 bis 999 px Breite
+   ========================================================================== */
+@media (min-width:700px) and (max-width:999.98px){
+  .ps-hc{--hc-pad:var(--container-gutter,32px)}
+  .ps-hc .ps-hc-hero__in{padding:36px var(--hc-pad) 34px}
+  .ps-hc .ps-hc-search{max-width:540px}
+  .ps-hc .ps-hc-quick__grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ps-hc .ps-hc-quick__item{justify-content:center;padding:0 12px;font-size:15px;border-top:0 !important;border-right:1px solid var(--hc-line)}
+  .ps-hc .ps-hc-quick__item:last-child{border-right:0}
+}
+
+/* ==========================================================================
+   Ab 1000 px Breite
+   ========================================================================== */
+@media (min-width:1000px){
+  .ps-hc{--hc-pad:var(--container-gutter,48px);font-size:17px}
+  .ps-hc .ps-hc-eyebrow{font-size:13px}
+  .ps-hc .ps-hc-h2{font-size:32px}
+  .ps-hc .ps-hc-link{font-size:16px}
+
+  .ps-hc .ps-hc-hero{display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);min-height:344px}
+  .ps-hc .ps-hc-hero:not(.ps-hc-hero--image){grid-template-columns:minmax(0,1fr);min-height:0}
+  .ps-hc .ps-hc-hero__in{display:flex;flex-direction:column;justify-content:center;padding:52px 56px 56px max(var(--hc-pad),calc((100vw - var(--scrollbar-width,0px) - 1350px) / 2))}
+  .ps-hc .ps-hc-hero__title{font-size:56px;line-height:1.05;letter-spacing:-.02em;margin:14px 0 30px}
+  .ps-hc .ps-hc-search{height:62px;max-width:540px;padding-left:20px;gap:14px}
+  .ps-hc .ps-hc-search__input{font-size:18px}
+  .ps-hc .ps-hc-hero__img{display:block;position:relative;min-height:344px;background:var(--hc-surface-2)}
+  .ps-hc .ps-hc-hero__img img{position:absolute;top:0;left:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 32%;display:block}
+
+  .ps-hc .ps-hc-quick__grid{grid-template-columns:repeat(4,minmax(0,1fr));max-width:calc(1350px + 2 * var(--hc-pad));margin:0 auto;padding:0 var(--hc-pad)}
+  .ps-hc .ps-hc-quick__item{min-height:76px;padding:0 16px;font-size:17px;gap:14px;justify-content:center;border-top:0 !important;border-right:1px solid var(--hc-line)}
+  .ps-hc .ps-hc-quick__item:last-child{border-right:0}
+  .ps-hc .ps-hc-quick__chev{display:block;margin-left:2px;width:16px;height:16px;color:var(--hc-ink-3);stroke-width:2}
+
+  .ps-hc .ps-hc-list{margin-top:22px}
+  .ps-hc .ps-hc-q__sum{min-height:72px;padding:18px 0}
+  .ps-hc .ps-hc-q__title{font-size:19px}
+  .ps-hc .ps-hc-q__topic{font-size:13px}
+  .ps-hc .ps-hc-q__ic{width:32px;height:32px}
+  .ps-hc .ps-hc-q__ic .ps-hc-ic{width:15px;height:15px}
+  .ps-hc .ps-hc-a{padding:0 80px 24px 0;font-size:17px;max-width:74ch}
+  .ps-hc .ps-hc-topic__more{min-height:64px;font-size:16px}
+  .ps-hc .ps-hc-popular{padding-top:56px}
+  .ps-hc .ps-hc-browsehead{padding-top:48px}
+  .ps-hc .ps-hc-results{padding:48px 0 72px}
+  .ps-hc .ps-hc-results .ps-hc-wrap > *{max-width:954px}
+
+  /* Themenliste links, Fragen rechts. Aktiv, sobald das Skript die Klasse ps-hc-tabs setzt. */
+  .ps-hc-main.ps-hc-tabs{display:grid;grid-template-columns:minmax(var(--container-gutter,48px),1fr) 300px 96px minmax(0,954px) minmax(var(--container-gutter,48px),1fr);align-items:start}
+  .ps-hc-main.ps-hc-tabs > *{grid-column:1 / -1;min-width:0}
+  .ps-hc-main.ps-hc-tabs > .shopify-section--ps-help-center,
+  .ps-hc-main.ps-hc-tabs > .shopify-section--ps-help-center > .ps-hc-top{display:contents}
+  .ps-hc-tabs .ps-hc .ps-hc-hero,.ps-hc-tabs .ps-hc .ps-hc-quick,.ps-hc-tabs .ps-hc .ps-hc-results{grid-column:1 / -1;min-width:0}
+  .ps-hc-tabs .ps-hc .ps-hc-browsehead{display:none}
+  /* Die Spalte der Themenliste ist so hoch wie die Fragenspalte daneben. Die Liste selbst läuft darin mit
+     und endet deshalb auf Höhe der letzten Zeile rechts, statt über die Bereiche darunter zu wandern. */
+  .ps-hc-tabs .ps-hc .ps-hc-side{display:block;grid-column:2;min-width:0;align-self:stretch;padding:64px 0 76px;background:#fff}
+  .ps-hc-tabs .ps-hc .ps-hc-popular{grid-column:4;min-width:0;padding:64px 0 76px}
+  .ps-hc-tabs .ps-hc .ps-hc-popular .ps-hc-wrap,.ps-hc-tabs .ps-hc.ps-hc-topicsec .ps-hc-wrap{max-width:none;padding:0}
+  .ps-hc-main.ps-hc-tabs > .shopify-section--ps-help-topic{grid-column:4;display:none}
+  .ps-hc-main.ps-hc-tabs > .shopify-section--ps-help-topic.is-current{display:block}
+  .ps-hc-tabs .ps-hc.ps-hc-topicsec{padding:64px 0 76px}
+  .ps-hc-tabs .ps-hc .ps-hc-topic,.ps-hc-tabs .ps-hc .ps-hc-topic[open]{background:none;border:0;border-radius:0;margin:0;padding:0}
+  .ps-hc-tabs .ps-hc .ps-hc-topic__sum{min-height:0;padding:0;cursor:default;pointer-events:none}
+  .ps-hc-tabs .ps-hc .ps-hc-topic__sum .ps-hc-ic{display:none}
+  .ps-hc-tabs .ps-hc .ps-hc-topic__name{font-size:32px;line-height:1.2;letter-spacing:-.005em}
+  .ps-hc-tabs .ps-hc .ps-hc-topic__body{border-top:1px solid var(--hc-line);margin-top:22px}
+  .ps-hc-tabs .ps-hc .ps-hc-topic__body .ps-hc-q{border-bottom:1px solid var(--hc-line)}
+  .ps-hc-tabs .ps-hc .ps-hc-topic__body .ps-hc-q__ic{background:var(--hc-surface-2)}
+  .ps-hc-tabs .ps-hc .ps-hc-topic__body .ps-hc-q[open] > .ps-hc-q__sum .ps-hc-q__ic{background:var(--hc-ink)}
+  .ps-hc .ps-hc-side__title{display:flex;align-items:center;height:39px;margin:0 0 14px;padding-left:14px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--hc-ink-3)}
+  .ps-hc .ps-hc-side__item{display:flex;align-items:center;gap:14px;width:100%;min-height:52px;padding:10px 14px;border-radius:8px;font-size:17px;font-weight:300;line-height:1.25}
+  .ps-hc .ps-hc-side__item .ps-hc-ic{width:22px;height:22px;color:var(--hc-ink-2)}
+  .ps-hc .ps-hc-side__item[aria-current="true"]{background:var(--hc-surface-2);font-weight:600}
+  .ps-hc .ps-hc-side__item[aria-current="true"] .ps-hc-ic{color:var(--hc-ink)}
+
+  .ps-hc .ps-hc-guides{margin-top:0;padding:64px 0 68px}
+  .ps-hc .ps-hc-guides__top{display:flex;align-items:baseline;gap:24px}
+  .ps-hc .ps-hc-guides__top p{margin:0;font-size:17px}
+  .ps-hc .ps-hc-guides__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 56px;margin-top:28px;border-top:0}
+  .ps-hc .ps-hc-guide{grid-template-columns:124px minmax(0,1fr) 18px;gap:20px;padding:18px 0;border-top:1px solid var(--hc-line-2);border-bottom:0}
+  .ps-hc .ps-hc-guide--noimg{grid-template-columns:minmax(0,1fr) 18px;min-height:129px}
+  .ps-hc .ps-hc-guide img{width:124px;height:92px;border-radius:8px}
+  .ps-hc .ps-hc-guide__t b{font-size:18px}
+  .ps-hc .ps-hc-guide__t span{font-size:15.5px;margin-top:5px}
+
+  .ps-hc .ps-hc-contact{padding:76px 0 88px}
+  .ps-hc .ps-hc-contact--only{margin-top:0}
+  .ps-hc .ps-hc-contact__grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:96px;align-items:center}
+  .ps-hc .ps-hc-contact__title{font-size:44px;line-height:1.1;margin:14px 0 16px;letter-spacing:-.015em}
+  .ps-hc .ps-hc-contact__text{font-size:19px;max-width:420px}
+  .ps-hc .ps-hc-contact__list{margin-top:0}
+  .ps-hc .ps-hc-contact__row{grid-template-columns:26px minmax(0,1fr) 18px;gap:20px;padding:22px 0}
+  .ps-hc .ps-hc-contact__row > .ps-hc-ic:first-child{width:26px;height:26px}
+  .ps-hc .ps-hc-contact__row b{font-size:19px}
+  .ps-hc .ps-hc-contact__row small{font-size:16px;margin-top:3px}
+}
+
+/* Themenliste läuft mit, solange das Fenster hoch genug ist, um sie ganz zu zeigen */
+@media (min-width:1000px) and (min-height:680px){
+  .ps-hc-tabs .ps-hc .ps-hc-side__in{position:sticky;top:calc(var(--sticky-area-height,0px) + 12px)}
+}
+
+/* ---------- Fenster der Schnellzugriffe ----------
+   Am Handy ein Blatt vom unteren Bildschirmrand, ab 700 px ein Fenster in der Mitte. */
+.ps-hc-win{position:fixed;top:auto;right:0;bottom:0;left:0;margin:0;border:0;padding:0;width:100%;max-width:none;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow:auto;overscroll-behavior:contain;border-radius:16px 16px 0 0;background:#fff;color:var(--hc-ink)}
+.ps-hc-win::backdrop{background:rgba(39,39,39,.5)}
+.ps-hc-win[open]{animation:ps-hc-win-in .2s ease-out}
+.ps-hc-win[open]::backdrop{animation:ps-hc-win-fade .2s ease-out}
+@keyframes ps-hc-win-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes ps-hc-win-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ps-hc-win[open],.ps-hc-win[open]::backdrop{animation:none}}
+.ps-hc .ps-hc-win__in{position:relative;padding:22px var(--hc-pad) calc(18px + env(safe-area-inset-bottom,0px))}
+.ps-hc .ps-hc-win__close{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;background:var(--hc-surface-2);display:grid;place-items:center}
+.ps-hc .ps-hc-win__close .ps-hc-ic{width:18px;height:18px}
+.ps-hc .ps-hc-win__title{margin:6px 52px 0 0;font-size:24px;line-height:1.2;letter-spacing:-.005em;outline:0}
+.ps-hc .ps-hc-win__lead{margin-top:10px;font-size:16.5px;line-height:1.55;font-weight:300}
+.ps-hc .ps-hc-win__lead p + p{margin-top:8px}
+.ps-hc .ps-hc-win__lead strong{font-weight:600}
+.ps-hc .ps-hc-win__lead a{text-decoration:underline;text-underline-offset:3px}
+.ps-hc .ps-hc-win__steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.ps-hc .ps-hc-win__steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;align-items:start;margin:0;padding:0}
+.ps-hc .ps-hc-win__n{width:30px;height:30px;border-radius:50%;background:var(--hc-surface-2);display:grid;place-items:center;font-size:14px;font-weight:600;line-height:1}
+.ps-hc .ps-hc-win__steps b{display:block;padding-top:4px;font-size:16.5px;line-height:1.35;font-weight:600}
+.ps-hc .ps-hc-win__steps p{margin-top:3px;font-size:15px;line-height:1.5;font-weight:300;color:var(--hc-ink-2)}
+.ps-hc .ps-hc-win__actions{display:flex;gap:10px;margin-top:18px}
+.ps-hc .ps-hc-win__btn{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 12px;border:1px solid rgb(var(--button-background-primary,39 39 39));border-radius:var(--rounded-button,6px);background:rgb(var(--button-background-primary,39 39 39));color:rgb(var(--button-text-primary,255 255 255));font-size:16px;font-weight:600;line-height:1.2;text-align:center}
+.ps-hc .ps-hc-win__btn--ghost{background:transparent;border-color:var(--hc-ink);color:var(--hc-ink)}
+.ps-hc .ps-hc-win__btn .ps-hc-ic{width:18px;height:18px}
+.ps-hc .ps-hc-win__wide{display:none}
+.ps-hc .ps-hc-win__note{margin-top:16px;padding:12px 14px;border-radius:6px;background:var(--hc-surface)}
+.ps-hc .ps-hc-win__note b{display:block;font-size:15.5px;line-height:1.35;font-weight:600}
+.ps-hc .ps-hc-win__note p{margin-top:3px;font-size:15px;line-height:1.5;font-weight:300;color:var(--hc-ink-2)}
+.ps-hc .ps-hc-win__links{display:flex;flex-wrap:wrap;gap:2px 24px;margin-top:10px}
+.ps-hc .ps-hc-win__links a{display:inline-flex;align-items:center;gap:8px;min-height:38px;font-size:15.5px;font-weight:600;line-height:1.3;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.ps-hc .ps-hc-win__links .ps-hc-ic{width:16px;height:16px}
+.ps-hc .ps-hc-win__contact{margin-top:16px;border-top:1px solid var(--hc-line)}
+@media (min-width:700px){
+  .ps-hc-win{top:0;bottom:0;margin:auto;width:min(560px,calc(100vw - 48px));max-height:calc(100vh - 64px);border-radius:12px}
+  .ps-hc-win[open]{animation-name:ps-hc-win-in-wide}
+  .ps-hc .ps-hc-win__in{padding:40px 40px 32px}
+  .ps-hc .ps-hc-win__close{top:16px;right:16px;width:40px;height:40px}
+  .ps-hc .ps-hc-win__title{margin-top:10px;font-size:30px}
+  .ps-hc .ps-hc-win__lead{margin-top:14px;font-size:17px;line-height:1.6}
+  .ps-hc .ps-hc-win__steps{margin-top:22px;gap:16px}
+  .ps-hc .ps-hc-win__steps p{font-size:15.5px;line-height:1.55}
+  .ps-hc .ps-hc-win__actions{flex-wrap:wrap;gap:12px;margin-top:26px}
+  .ps-hc .ps-hc-win__btn{flex:0 0 auto;min-height:50px;padding:0 24px}
+  .ps-hc .ps-hc-win__wide{display:inline}
+  .ps-hc .ps-hc-win__narrow{display:none}
+  .ps-hc .ps-hc-win__note{margin-top:26px;padding:16px 18px}
+  .ps-hc .ps-hc-win__links{gap:6px 28px;margin-top:18px}
+  .ps-hc .ps-hc-win__contact{margin-top:20px}
+}
+@keyframes ps-hc-win-in-wide{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+
+<svg class="ps-hc-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="ps-hc-i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+  <symbol id="ps-hc-i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="ps-hc-i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="ps-hc-i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="ps-hc-i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="ps-hc-i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></symbol>
+  <symbol id="ps-hc-i-package" viewBox="0 0 24 24"><path d="M12 22V12"/><path d="M20.27 18.27 22 20"/><path d="M21 10.498V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l.98-.559"/><path d="M3.29 7 12 12l8.71-5"/><path d="m7.5 4.27 8.997 5.148"/><circle cx="18.5" cy="16.5" r="2.5"/></symbol>
+  <symbol id="ps-hc-i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/></symbol>
+  <symbol id="ps-hc-i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
+  <symbol id="ps-hc-i-headset" viewBox="0 0 24 24"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></symbol>
+  <symbol id="ps-hc-i-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></symbol>
+  <symbol id="ps-hc-i-swatch" viewBox="0 0 24 24"><path d="M11 17a4 4 0 0 1-8 0V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2Z"/><path d="M16.7 13H19a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7"/><path d="M7 17h.01"/><path d="m11 8 2.3-2.3a2.4 2.4 0 0 1 3.404.004L18.6 7.6a2.4 2.4 0 0 1 .026 3.434L9.9 19.8"/></symbol>
+  <symbol id="ps-hc-i-sofa" viewBox="0 0 24 24"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M4 18v2"/><path d="M20 18v2"/><path d="M12 4v9"/></symbol>
+  <symbol id="ps-hc-i-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/><path d="M6 14h2"/></symbol>
+  <symbol id="ps-hc-i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+  <symbol id="ps-hc-i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+  <symbol id="ps-hc-i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="ps-hc-i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol>
+  <symbol id="ps-hc-i-message" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="ps-hc-i-calendar" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="m9 15 2 2 4-4"/></symbol>
+  <symbol id="ps-hc-i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
+  <symbol id="ps-hc-i-box" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></symbol>
+  <symbol id="ps-hc-i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+</svg>
+
+<div class="ps-hc ps-hc-top" data-ps-hc
+  data-label-one="{{ section.settings.results_one | escape }}"
+  data-label-many="{{ section.settings.results_many | escape }}"
+  data-label-none="{{ section.settings.results_none | escape }}"
+  data-popular-title="{{ section.settings.popular_title | escape }}">
+
+  <div class="ps-hc-hero{% if hero_img.width %} ps-hc-hero--image{% endif %}">
+    <div class="ps-hc-hero__in">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="ps-hc-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h1 class="ps-hc-hero__title">{{ section.settings.heading | escape }}</h1>
+      <form class="ps-hc-search" role="search" action="#" data-hc-search hidden>
+        <svg class="ps-hc-ic" aria-hidden="true" focusable="false"><use href="#ps-hc-i-search"></use></svg>
+        <input class="ps-hc-search__input" type="search" name="hc-q" id="ps-hc-search-input" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="120"
+          placeholder="{{ section.settings.search_placeholder | escape }}" aria-label="{{ section.settings.search_placeholder | escape }}" data-hc-input>
+        <button class="ps-hc-search__clear" type="button" aria-label="{{ section.settings.clear_label | escape }}" data-hc-clear hidden>
+          <svg class="ps-hc-ic" aria-hidden="true" focusable="false"><use href="#ps-hc-i-close"></use></svg>
+        </button>
+      </form>
+    </div>
+    {%- if hero_img.width -%}
+      <div class="ps-hc-hero__img">
+        {{ hero_img | image_url: width: 1800 | image_tag: widths: '600, 900, 1200, 1500, 1800', sizes: '(min-width: 1000px) 46vw, 1px', alt: section.settings.hero_alt, loading: 'lazy', decoding: 'async' }}
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if section.blocks.size > 0 -%}
+    <nav class="ps-hc-quick" aria-label="{{ section.settings.quick_label | escape }}">
+      <div class="ps-hc-quick__grid">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.title != blank and block.settings.link != blank -%}
+            <a class="ps-hc-quick__item" href="{{ block.settings.link }}"{% if block.settings.window != 'none' %} data-hc-win="ps-hc-win-{{ block.id }}" aria-haspopup="dialog"{% endif %} {{ block.shopify_attributes }}>
+              <svg class="ps-hc-ic" aria-hidden="true" focusable="false"><use href="#ps-hc-i-{{ block.settings.icon }}"></use></svg>
+              <span>{{ block.settings.title | escape }}</span>
+              <svg class="ps-hc-ic ps-hc-quick__chev" aria-hidden="true" focusable="false"><use href="#ps-hc-i-chevron-right"></use></svg>
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </nav>
+
+    {%- comment -%} Fenster der Schnellzugriffe. Ohne JavaScript bleiben sie zu, die Felder springen dann zu ihrem Ziel. {%- endcomment -%}
+    {%- for block in section.blocks -%}
+      {%- if block.settings.title != blank and block.settings.link != blank and block.settings.window != 'none' -%}
+        {%- liquid
+          assign win_id = 'ps-hc-win-' | append: block.id
+          assign has_step_1 = false
+          if block.settings.step_1_title != blank or block.settings.step_1_text != blank
+            assign has_step_1 = true
+          endif
+          assign has_step_2 = false
+          if block.settings.step_2_title != blank or block.settings.step_2_text != blank
+            assign has_step_2 = true
+          endif
+          assign has_btn_1 = false
+          if block.settings.btn_1_label != blank and block.settings.btn_1_link != blank
+            assign has_btn_1 = true
+          endif
+          assign has_btn_2 = false
+          if block.settings.btn_2_label != blank and block.settings.btn_2_link != blank
+            assign has_btn_2 = true
+          endif
+          assign has_more_1 = false
+          if block.settings.more_1_label != blank and block.settings.more_1_link != blank
+            assign has_more_1 = true
+          endif
+          assign has_more_2 = false
+          if block.settings.more_2_label != blank and block.settings.more_2_link != blank
+            assign has_more_2 = true
+          endif
+          assign btn_2_scheme = block.settings.btn_2_link | slice: 0, 4
+        -%}
+        <dialog class="ps-hc-win" id="{{ win_id }}" aria-labelledby="{{ win_id }}-title" data-hc-win-kind="{{ block.settings.window }}">
+          <div class="ps-hc-win__in">
+            <button class="ps-hc-win__close" type="button" aria-label="{{ section.settings.close_label | escape }}" data-hc-win-close>
+              <svg class="ps-hc-ic" aria-hidden="true" focusable="false"><use href="#ps-hc-i-close"></use></svg>
+            </button>
+            {%- if block.settings.window == 'contact' -%}
+              <p class="ps-hc-eyebrow" data-hc-win-eyebrow hidden></p>
+              <h2 class="ps-hc-win__title" id="{{ win_id }}-title" tabindex="-1">{% if block.settings.win_title != blank %}{{ block.settings.win_title | escape }}{% else %}{{ block.settings.title | escape }}{% endif %}</h2>
+              <p class="ps-hc-win__lead" data-hc-win-lead hidden></p>
+              <div class="ps-hc-win__contact" data-hc-win-contact></div>
+            {%- else -%}
+              {%- if block.settings.win_title != blank -%}
+                <p class="ps-hc-eyebrow">{{ block.settings.title | escape }}</p>
+                <h2 class="ps-hc-win__title" id="{{ win_id }}-title" tabindex="-1">{{ block.settings.win_title | escape }}</h2>
+              {%- else -%}
+                <h2 class="ps-hc-win__title" id="{{ win_id }}-title" tabindex="-1">{{ block.settings.title | escape }}</h2>
+              {%- endif -%}
+              {%- if block.settings.win_text != blank -%}
+                <div class="ps-hc-win__lead">{{ block.settings.win_text }}</div>
+              {%- endif -%}
+              {%- if has_step_1 or has_step_2 -%}
+                <ol class="ps-hc-win__steps">
+                  {%- if has_step_1 -%}
+                    <li><span class="ps-hc-win__n" aria-hidden="true">1</span><div>{% if block.settings.step_1_title != blank %}<b>{{ block.settings.step_1_title | escape }}</b>{% endif %}{% if block.settings.step_1_text != blank %}<p>{{ block.settings.step_1_text | escape }}</p>{% endif %}</div></li>
+                  {%- endif -%}
+                  {%- if has_step_2 -%}
+                    <li><span class="ps-hc-win__n" aria-hidden="true">{% if has_step_1 %}2{% else %}1{% endif %}</span><div>{% if block.settings.step_2_title != blank %}<b>{{ block.settings.step_2_title | escape }}</b>{% endif %}{% if block.settings.step_2_text != blank %}<p>{{ block.settings.step_2_text | escape }}</p>{% endif %}</div></li>
+                  {%- endif -%}
+                </ol>
+              {%- endif -%}
+              {%- if has_btn_1 or has_btn_2 -%}
+                <div class="ps-hc-win__actions">
+                  {%- if has_btn_1 -%}
+                    <a class="ps-hc-win__btn" href="{{ block.settings.btn_1_link }}">{{ block.settings.btn_1_label | escape }}</a>
+                  {%- endif -%}
+                  {%- if has_btn_2 -%}
+                    <a class="ps-hc-win__btn ps-hc-win__btn--ghost" href="{{ block.settings.btn_2_link }}">
+                      {%- if btn_2_scheme == 'tel:' -%}
+                        <svg class="ps-hc-ic" aria-hidden="true" focusable="false"><use href="#ps-hc-i-phone"></use></svg>
+                      {%- endif -%}
+                      {%- if block.settings.btn_2_label_short != blank -%}
+                        <span class="ps-hc-win__wide">{{ block.settings.btn_2_label | escape }}</span><span class="ps-hc-win__narrow">{{ block.settings.btn_2_label_short | escape }}</span>
+                      {%- else -%}
+                        <span>{{ block.settings.btn_2_label | escape }}</span>
+                      {%- endif -%}
+                    </a>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+              {%- if block.settings.note_title != blank or block.settings.note_text != blank -%}
+                <div class="ps-hc-win__note">{% if block.settings.note_title != blank %}<b>{{ block.settings.note_title | escape }}</b>{% endif %}{% if block.settings.note_text != blank %}<p>{{ block.settings.note_text | escape }}</p>{% endif %}</div>
+              {%- endif -%}
+              {%- if has_more_1 or has_more_2 -%}
+                <div class="ps-hc-win__links">
+                  {%- if has_more_1 -%}
+                    <a href="{{ block.settings.more_1_link }}">{{ block.settings.more_1_label | escape }}<svg class="ps-hc-ic" aria-hidden="true" focusable="false"><use href="#ps-hc-i-arrow-right"></use></svg></a>
+                  {%- endif -%}
+                  {%- if has_more_2 -%}
+                    <a href="{{ block.settings.more_2_link }}">{{ block.settings.more_2_label | escape }}<svg class="ps-hc-ic" aria-hidden="true" focusable="false"><use href="#ps-hc-i-arrow-right"></use></svg></a>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            {%- endif -%}
+          </div>
+        </dialog>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+
+  <div class="ps-hc-results" data-hc-results hidden>
+    <div class="ps-hc-wrap">
+      <div class="ps-hc-results__top">
+        <h2 class="ps-hc-h2" data-hc-results-title aria-live="polite"></h2>
+        <button class="ps-hc-link" type="button" data-hc-results-clear>{{ section.settings.clear_label | escape }}</button>
+      </div>
+      <div class="ps-hc-list" data-hc-results-list></div>
+      <p class="ps-hc-results__none" data-hc-results-none hidden>{{ section.settings.results_none_text | escape }}</p>
+      {%- if section.settings.help_label != blank and section.settings.help_link != blank -%}
+        <p class="ps-hc-results__end">{{ section.settings.help_text | escape }} <a class="ps-hc-link" href="{{ section.settings.help_link }}">{{ section.settings.help_label | escape }}</a></p>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="ps-hc-side" data-hc-side hidden>
+    <div class="ps-hc-side__in">
+      <p class="ps-hc-side__title">{{ section.settings.topics_title | escape }}</p>
+      <div data-hc-side-list></div>
+    </div>
+  </div>
+
+  <div class="ps-hc-popular" id="ps-hc-popular" data-hc-popular hidden>
+    <div class="ps-hc-wrap">
+      <h2 class="ps-hc-h2">{{ section.settings.popular_title | escape }}</h2>
+      <svg class="ps-hc-ic" data-hc-popular-icon aria-hidden="true" focusable="false" hidden><use href="#ps-hc-i-star"></use></svg>
+      <div class="ps-hc-list" data-hc-popular-list></div>
+    </div>
+  </div>
+
+  <div class="ps-hc-browsehead" data-hc-browsehead>
+    <div class="ps-hc-wrap">
+      <h2 class="ps-hc-h2">{{ section.settings.topics_title | escape }}</h2>
+      <div class="ps-hc-browsehead__rule"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Help Center – Funktion
+   1. Ab 1000 px Breite: Themenliste links, Fragen rechts. Darunter: Themen als Aufklapper.
+   2. „Popular questions“ entsteht aus den Fragen, bei denen ein Platz (1–9) eingetragen ist.
+   3. Suche über Frage, Stichwörter, Thema und Antwort.
+   4. Sprungziele: #topic-<Kennung> öffnet ein Thema, #q-<Block-ID> öffnet eine Frage.
+   Ohne JavaScript bleibt die Seite benutzbar: Alle Themen sind dann Aufklapper. */
+(function () {
+  'use strict';
+  if (window.PSHelpCenter) { window.PSHelpCenter.init(); return; }
+
+  var mq = window.matchMedia('(min-width: 1000px)');
+  var el = {};
+  var state = { current: null, bound: false, searching: false, index: [], trackTimer: null };
+
+  function all(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+  function one(sel, ctx) { return (ctx || document).querySelector(sel); }
+  function sectionOf(node) { return node.closest('.shopify-section') || node.parentElement; }
+  function isTabs() { return mq.matches && el.topics.length > 0; }
+  function topicId(t) { return t.getAttribute('data-hc-topic'); }
+  function topicById(id) { for (var i = 0; i < el.topics.length; i++) { if (topicId(el.topics[i]) === id) return el.topics[i]; } return null; }
+  function topicTitle(t) { var n = one('.ps-hc-topic__name', t); return n ? n.textContent.trim() : ''; }
+
+  function track(name, data) {
+    try {
+      data = data || {};
+      window.dataLayer = window.dataLayer || [];
+      var payload = { event: name };
+      Object.keys(data).forEach(function (k) { payload[k] = data[k]; });
+      window.dataLayer.push(payload);
+      if (window.Shopify && window.Shopify.analytics && typeof window.Shopify.analytics.publish === 'function') {
+        window.Shopify.analytics.publish(name, data);
+      }
+    } catch (e) { /* Messung darf die Seite nie stören */ }
+  }
+
+  function collect() {
+    el.top = one('[data-ps-hc]');
+    if (!el.top) return false;
+    el.main = sectionOf(el.top).parentElement;
+    el.search = one('[data-hc-search]', el.top);
+    el.input = one('[data-hc-input]', el.top);
+    el.clear = one('[data-hc-clear]', el.top);
+    el.results = one('[data-hc-results]', el.top);
+    el.resultsTitle = one('[data-hc-results-title]', el.top);
+    el.resultsList = one('[data-hc-results-list]', el.top);
+    el.resultsNone = one('[data-hc-results-none]', el.top);
+    el.side = one('[data-hc-side]', el.top);
+    el.sideList = one('[data-hc-side-list]', el.top);
+    el.popular = one('[data-hc-popular]', el.top);
+    el.popularList = one('[data-hc-popular-list]', el.top);
+    el.browsehead = one('[data-hc-browsehead]', el.top);
+    el.topics = all('[data-hc-topic]');
+    el.probe = one('.ps-hc-probe', el.top);
+    if (!el.probe) {
+      el.probe = document.createElement('div');
+      el.probe.className = 'ps-hc-probe';
+      el.probe.setAttribute('aria-hidden', 'true');
+      el.top.appendChild(el.probe);
+    }
+    return true;
+  }
+
+  /* Kopie einer Frage für „Popular questions“ und für Suchtreffer */
+  function cloneQuestion(q, withTopic) {
+    var c = q.cloneNode(true);
+    c.removeAttribute('id');
+    c.removeAttribute('data-shopify-editor-block');
+    c.removeAttribute('data-hc-q');
+    c.setAttribute('data-hc-copy', q.id);
+    c.open = false;
+    if (withTopic) {
+      var t = q.closest('[data-hc-topic]');
+      var text = one('.ps-hc-q__text', c);
+      if (t && text) {
+        var label = document.createElement('span');
+        label.className = 'ps-hc-q__topic';
+        label.textContent = topicTitle(t);
+        text.insertBefore(label, text.firstChild);
+      }
+    }
+    return c;
+  }
+
+  function buildPopular() {
+    var picks = all('[data-hc-q]').map(function (q, i) { return { q: q, rank: parseInt(q.getAttribute('data-popular'), 10) || 0, pos: i }; })
+      .filter(function (x) { return x.rank > 0; })
+      .sort(function (a, b) { return a.rank - b.rank || a.pos - b.pos; });
+    el.popularList.textContent = '';
+    picks.forEach(function (x) { el.popularList.appendChild(cloneQuestion(x.q, false)); });
+    state.hasPopular = picks.length > 0;
+    el.popular.hidden = !state.hasPopular;
+  }
+
+  function sideButton(id, label, iconNode) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ps-hc-side__item';
+    b.setAttribute('data-hc-go', id);
+    if (iconNode) b.appendChild(iconNode);
+    var s = document.createElement('span');
+    s.textContent = label;
+    b.appendChild(s);
+    return b;
+  }
+
+  function buildSide() {
+    el.sideList.textContent = '';
+    if (state.hasPopular) {
+      var star = one('[data-hc-popular-icon]', el.top);
+      var starCopy = star ? star.cloneNode(true) : null;
+      if (starCopy) { starCopy.removeAttribute('hidden'); starCopy.removeAttribute('data-hc-popular-icon'); }
+      el.sideList.appendChild(sideButton('popular', el.top.getAttribute('data-popular-title') || 'Popular questions', starCopy));
+    }
+    el.topics.forEach(function (t) {
+      var icon = one('.ps-hc-topic__ic', t);
+      var copy = icon ? icon.cloneNode(true) : null;
+      if (copy) copy.setAttribute('class', 'ps-hc-ic');
+      el.sideList.appendChild(sideButton(topicId(t), topicTitle(t), copy));
+    });
+  }
+
+  function buildIndex() {
+    state.index = all('[data-hc-q]').map(function (q) {
+      var t = q.closest('[data-hc-topic]');
+      var title = one('.ps-hc-q__title', q);
+      var body = one('.ps-hc-a__text', q);
+      return {
+        node: q,
+        title: words(title ? title.textContent : ''),
+        keys: words(q.getAttribute('data-keywords') || ''),
+        topic: words(t ? topicTitle(t) : ''),
+        body: words(body ? body.textContent : '')
+      };
+    });
+  }
+
+  /* ---------- Darstellung: Liste (Handy) oder Themenliste links (Desktop) ---------- */
+  function setCurrent(id) {
+    if (id !== 'popular' && !topicById(id)) id = state.hasPopular ? 'popular' : topicId(el.topics[0]);
+    if (id === 'popular' && !state.hasPopular) id = topicId(el.topics[0]);
+    state.current = id;
+    el.popular.hidden = id !== 'popular';
+    el.topics.forEach(function (t) {
+      var on = topicId(t) === id;
+      t.open = on;
+      sectionOf(t).classList.toggle('is-current', on);
+    });
+    all('[data-hc-go]', el.sideList).forEach(function (b) {
+      if (b.getAttribute('data-hc-go') === id) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
+  }
+
+  function apply() {
+    var tabs = isTabs();
+    el.main.classList.add('ps-hc-main');
+    el.main.classList.toggle('ps-hc-tabs', tabs);
+    el.side.hidden = !tabs;
+    el.browsehead.hidden = el.topics.length === 0;
+    all('.ps-hc-topic__sum').forEach(function (s) { if (tabs) s.setAttribute('tabindex', '-1'); else s.removeAttribute('tabindex'); });
+    if (tabs) {
+      setCurrent(state.current || (state.hasPopular ? 'popular' : topicId(el.topics[0])));
+    } else {
+      el.popular.hidden = !state.hasPopular;
+      el.topics.forEach(function (t) {
+        sectionOf(t).classList.remove('is-current');
+        if (state.mode === 'tabs') t.open = false; /* beim Wechsel vom breiten zum schmalen Fenster alles schließen */
+      });
+      if (state.mode === 'tabs') state.current = null;
+    }
+    state.mode = tabs ? 'tabs' : 'list';
+  }
+
+  /* Abstand zum festen Header des Shops: Das Theme gibt ihn als scroll-padding-top vor.
+     Fehlt die Angabe, gilt die Höhe des festen Headers plus 16 px (Messfühler .ps-hc-probe). */
+  function headerOffset() {
+    var pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+    if (pad > 0) return pad;
+    return el.probe ? el.probe.offsetHeight : 16;
+  }
+  function scrollToNode(node) {
+    if (!node) return;
+    var top = node.getBoundingClientRect().top + window.pageYOffset - headerOffset();
+    window.scrollTo({ top: Math.max(0, top), left: 0, behavior: 'instant' });
+  }
+
+  function setHash(hash) {
+    try { history.replaceState(null, '', hash || (location.pathname + location.search)); } catch (e) { /* z. B. in einer Datei-Vorschau */ }
+  }
+
+  /* Ein Thema zeigen. scroll = true: an den Anfang des Themas springen. */
+  function go(id, scroll) {
+    if (isTabs()) {
+      setCurrent(id);
+      var panel = state.current === 'popular' ? el.popular : sectionOf(topicById(state.current));
+      if (scroll || panel.getBoundingClientRect().top < 0) scrollToNode(panel);
+    } else if (id === 'popular') {
+      if (scroll) scrollToNode(el.popular);
+    } else {
+      var t = topicById(id);
+      if (!t) return;
+      state.current = id;
+      openOnly(t);
+      if (scroll) scrollToNode(t);
+    }
+    setHash(state.current && state.current !== 'popular' ? '#topic-' + state.current : '');
+  }
+
+  /* Handy: ein Thema öffnen, die anderen schließen, ohne dass der Bildschirm springt */
+  function openOnly(t) {
+    var before = t.getBoundingClientRect().top;
+    el.topics.forEach(function (o) { if (o !== t && o.open) o.open = false; });
+    t.open = true;
+    var after = t.getBoundingClientRect().top;
+    if (after !== before) window.scrollBy({ top: after - before, left: 0, behavior: 'instant' });
+  }
+
+  function route(hash, fromLoad) {
+    if (!hash || hash.length < 2) return false;
+    var id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch (e) { return false; }
+    if (id.indexOf('topic-') === 0) {
+      var t = topicById(id.slice(6));
+      if (!t) return false;
+      clearSearch(false);
+      go(topicId(t), true);
+      return true;
+    }
+    if (id.indexOf('q-') === 0) {
+      var q = document.getElementById(id);
+      if (!q || !q.hasAttribute('data-hc-q')) return false;
+      var topic = q.closest('[data-hc-topic]');
+      clearSearch(false);
+      go(topicId(topic), false);
+      q.open = true;
+      scrollToNode(q);
+      if (!fromLoad) setHash('#' + id);
+      return true;
+    }
+    return false;
+  }
+
+  /* ---------- Suche ---------- */
+  var STOP = ('a an the i me my mine you your we our us it its is im ive id are am be been do does did can could should would will may ' +
+    'what which why when where how who to on if so by of in or and at into from for up this that these those with like just need want ' +
+    'still not no now really much some more all any get got please tell about there here have has had too very also than then them they their was were being').split(' ');
+  var SYN = { couch: 'sofa', couches: 'sofa', sofas: 'sofa', sectional: 'sofa', sectionals: 'sofa',
+    shipping: 'delivery', ship: 'delivery', shipped: 'delivery', ships: 'delivery', deliver: 'delivery', delivered: 'delivery', arrive: 'delivery', arrival: 'delivery', arrives: 'delivery',
+    returns: 'return', returning: 'return', refunds: 'refund', money: 'refund',
+    cancel: 'cancellation', cancelling: 'cancellation', canceling: 'cancellation', cancellations: 'cancellation',
+    finance: 'financing', financed: 'financing', installment: 'financing', installments: 'financing', monthly: 'financing', affirm: 'financing', apr: 'financing',
+    pay: 'payment', paying: 'payment', payments: 'payment',
+    guarantee: 'warranty', warranties: 'warranty', broken: 'damage', damaged: 'damage', defect: 'damage', defective: 'damage',
+    cleaning: 'clean', cleaner: 'clean', cleaners: 'clean', stains: 'stain', stained: 'stain', spilled: 'spill', spills: 'spill', samples: 'swatches', sample: 'swatches', swatch: 'swatches',
+    track: 'status', tracking: 'status', sizes: 'size', sizing: 'size', dimensions: 'size', dimension: 'size', measurements: 'size', measure: 'size',
+    recliner: 'recliners', recline: 'recliners', reclining: 'recliners' };
+
+  function words(text) {
+    var raw = String(text || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ’']/g, '').match(/[a-z0-9%]+/g) || [];
+    var out = [];
+    raw.forEach(function (w) {
+      if (STOP.indexOf(w) !== -1) return;
+      w = norm(w);
+      if (out.indexOf(w) === -1) out.push(w);
+    });
+    return out;
+  }
+  /* Mehrzahl und Einzahl gleich behandeln: „orders“ findet „order“ */
+  function stem(w) { return w.length > 3 && /[^su]s$/.test(w) ? w.slice(0, -1) : w; }
+  function norm(w) {
+    var has = Object.prototype.hasOwnProperty;
+    if (has.call(SYN, w)) w = SYN[w];
+    else { var st = stem(w); w = has.call(SYN, st) ? SYN[st] : st; }
+    return stem(w);
+  }
+  function hit(list, term) {
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] === term) return 1;
+      if (term.length >= 3 && list[i].indexOf(term) === 0) return 0.8;
+    }
+    return 0;
+  }
+  function find(query) {
+    var terms = words(query);
+    if (!terms.length) return [];
+    var direct = [], byTopic = [];
+    state.index.forEach(function (item, pos) {
+      var score = 0, matched = 0, strong = 0, own = 0;
+      terms.forEach(function (t) {
+        var d = Math.max(hit(item.title, t) * 6, hit(item.keys, t) * 5, hit(item.body, t)); /* Treffer in der Frage selbst */
+        var tp = hit(item.topic, t) * 2;                                                     /* Treffer im Namen ihres Themas */
+        var s = Math.max(d, tp) + (d > 0 && tp > 0 ? 1.5 : 0);
+        if (s > 0) matched++;
+        if (s >= 2) strong++;
+        if (d > 0) own++;
+        score += s;
+      });
+      var needed = terms.length <= 2 ? terms.length : Math.ceil(terms.length / 2);
+      if (matched >= needed && strong > 0) (own > 0 ? direct : byTopic).push({ node: item.node, score: score + matched * 2, pos: pos });
+    });
+    var order = function (a, b) { return b.score - a.score || a.pos - b.pos; };
+    direct.sort(order);
+    /* Fragen, die nur über den Namen ihres Themas passen, kommen erst dazu, wenn weniger als drei Fragen selbst passen.
+       Sonst brächte „cancel“ alle Fragen des Themas „Orders & cancellations“. */
+    var found = direct.length >= 3 ? direct : direct.concat(byTopic.sort(order));
+    return found.slice(0, 8).map(function (x) { return x.node; });
+  }
+
+  function runSearch() {
+    var query = el.input.value.trim();
+    if (!query) { clearSearch(false); return; }
+    var list = find(query);
+    state.searching = true;
+    el.main.classList.add('ps-hc-searching');
+    el.clear.hidden = false;
+    el.results.hidden = false;
+    el.resultsList.textContent = '';
+    list.forEach(function (q) { el.resultsList.appendChild(cloneQuestion(q, true)); });
+    if (list.length === 1) el.resultsList.firstChild.open = true;
+    el.resultsList.hidden = list.length === 0;
+    el.resultsNone.hidden = list.length !== 0;
+    var d = el.top.dataset;
+    el.resultsTitle.textContent = list.length === 0 ? d.labelNone : list.length === 1 ? d.labelOne : d.labelMany.replace('[count]', list.length);
+    clearTimeout(state.trackTimer);
+    state.trackTimer = setTimeout(function () {
+      if (state.searching && el.input.value.trim().length >= 3) track('help_center_search', { search_term: el.input.value.trim().slice(0, 80), results: list.length });
+    }, 1500);
+  }
+
+  function clearSearch(focus) {
+    if (!el.input) return;
+    var was = state.searching;
+    el.input.value = '';
+    state.searching = false;
+    el.main.classList.remove('ps-hc-searching');
+    el.clear.hidden = true;
+    el.results.hidden = true;
+    el.resultsList.textContent = '';
+    clearTimeout(state.trackTimer);
+    if (focus) el.input.focus();
+    return was;
+  }
+
+  /* ---------- Fenster der Schnellzugriffe ---------- */
+  /* Solange ein Fenster offen ist, scrollt die Seite dahinter nicht. Die Breite der Bildlaufleiste wird ausgeglichen, damit nichts springt. */
+  function lockPage(on) {
+    var de = document.documentElement, body = document.body;
+    if (on) {
+      if (state.lock) return;
+      var bar = window.innerWidth - de.clientWidth;
+      state.lock = { overflow: de.style.overflow, pad: body.style.paddingRight };
+      de.style.overflow = 'hidden';
+      if (bar > 0) body.style.paddingRight = bar + 'px';
+    } else if (state.lock) {
+      de.style.overflow = state.lock.overflow;
+      body.style.paddingRight = state.lock.pad;
+      state.lock = null;
+    }
+  }
+  /* Das Fenster „Kontakt“ hat keine eigenen Texte: Es zeigt die Kontaktwege aus dem Kontaktbereich am Seitenende. */
+  function fillContactWindows() {
+    var area = document.getElementById('ps-hc-contact');
+    all('.ps-hc-win[data-hc-win-kind="contact"]', el.top).forEach(function (w) {
+      var box = one('[data-hc-win-contact]', w);
+      if (!box) return;
+      box.textContent = '';
+      var rows = area ? all('.ps-hc-contact__row', area) : [];
+      rows.forEach(function (r) {
+        var c = r.cloneNode(true);
+        c.removeAttribute('id');
+        c.removeAttribute('data-shopify-editor-block');
+        box.appendChild(c);
+      });
+      if (rows.length) w.removeAttribute('data-hc-win-empty'); else w.setAttribute('data-hc-win-empty', '');
+      [['[data-hc-win-eyebrow]', '.ps-hc-eyebrow'], ['[data-hc-win-lead]', '.ps-hc-contact__text']].forEach(function (pair) {
+        var to = one(pair[0], w), from = area ? one(pair[1], area) : null;
+        if (!to) return;
+        to.textContent = from ? from.textContent.trim() : '';
+        to.hidden = !to.textContent;
+      });
+    });
+  }
+  function openWin(w, opener) {
+    if (!w || typeof w.showModal !== 'function' || w.hasAttribute('data-hc-win-empty')) return false;
+    if (w.open) return true;
+    closeWins();
+    lockPage(true);
+    try { w.showModal(); } catch (e) { lockPage(false); return false; }
+    w.scrollTop = 0;
+    var title = one('.ps-hc-win__title', w);
+    if (title) { try { title.focus({ preventScroll: true }); } catch (e) { title.focus(); } }
+    if (opener) track('help_center_window_open', { window: opener.textContent.trim() });
+    return true;
+  }
+  function closeWins() {
+    all('.ps-hc-win[open]').forEach(function (w) { w.close(); });
+  }
+  /* Link zu einer Stelle dieser Seite: Kontaktbereich, Thema oder Frage */
+  function followHash(href) {
+    if (href === '#ps-hc-contact') {
+      var contact = document.getElementById('ps-hc-contact');
+      if (!contact) return false;
+      clearSearch(false);
+      scrollToNode(contact);
+      return true;
+    }
+    return route(href, false);
+  }
+
+  /* ---------- Ereignisse (einmal für die ganze Seite) ---------- */
+  function bind() {
+    if (state.bound) return;
+    state.bound = true;
+
+    document.addEventListener('click', function (e) {
+      var target = e.target;
+      if (!target || !target.closest) return;
+      var sum = target.closest('.ps-hc-topic__sum');
+      if (sum && isTabs()) { e.preventDefault(); return; }
+      var goBtn = target.closest('[data-hc-go]');
+      if (goBtn) { e.preventDefault(); go(goBtn.getAttribute('data-hc-go'), false); return; }
+      if (target.closest('[data-hc-clear]') || target.closest('[data-hc-results-clear]')) { e.preventDefault(); clearSearch(true); return; }
+      /* Schnellzugriff mit Fenster */
+      var opener = target.closest('[data-hc-win]');
+      if (opener && opener.closest('.ps-hc')) {
+        if (openWin(document.getElementById(opener.getAttribute('data-hc-win')), opener)) { e.preventDefault(); return; }
+      }
+      /* im Fenster: Kreuz, Klick daneben, Links zu Stellen dieser Seite */
+      var win = target.closest('.ps-hc-win');
+      if (win) {
+        if (target === win || target.closest('[data-hc-win-close]')) { e.preventDefault(); win.close(); return; }
+        var inner = target.closest('a[href^="#"]');
+        if (inner) { e.preventDefault(); win.close(); followHash(inner.getAttribute('href')); }
+        return;
+      }
+      var link = target.closest('a[href^="#"]');
+      if (link && link.closest('.ps-hc')) {
+        if (followHash(link.getAttribute('href'))) e.preventDefault();
+      }
+    });
+
+    /* close steigt nicht auf, deshalb in der Einfangphase */
+    document.addEventListener('close', function (e) {
+      if (e.target && e.target.classList && e.target.classList.contains('ps-hc-win')) lockPage(false);
+    }, true);
+
+    /* toggle steigt nicht auf, deshalb in der Einfangphase */
+    document.addEventListener('toggle', function (e) {
+      var d = e.target;
+      if (!d || !d.classList) return;
+      if (d.classList.contains('ps-hc-topic')) {
+        if (d.open && !isTabs()) { state.current = topicId(d); openOnly(d); }
+        return;
+      }
+      if (d.classList.contains('ps-hc-q') && d.open) {
+        var title = one('.ps-hc-q__title', d);
+        var source = d.hasAttribute('data-hc-copy') ? document.getElementById(d.getAttribute('data-hc-copy')) : d;
+        var t = source ? source.closest('[data-hc-topic]') : null;
+        track('help_center_question_open', { question: title ? title.textContent.trim() : '', topic: t ? topicTitle(t) : '' });
+      }
+    }, true);
+
+    document.addEventListener('input', function (e) { if (e.target === el.input) runSearch(); });
+    document.addEventListener('submit', function (e) {
+      if (e.target === el.search) { e.preventDefault(); runSearch(); if (el.input) el.input.blur(); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && state.searching) { clearSearch(e.target === el.input); }
+    });
+
+    window.addEventListener('hashchange', function () { route(location.hash, false); });
+    if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply);
+
+    /* Theme-Editor: nach jeder Änderung neu aufbauen, gewählten Block zeigen */
+    var timer;
+    ['shopify:section:load', 'shopify:section:unload', 'shopify:section:reorder'].forEach(function (name) {
+      document.addEventListener(name, function () { clearTimeout(timer); timer = setTimeout(init, 60); });
+    });
+    document.addEventListener('shopify:block:select', function (e) {
+      var t = e.target;
+      if (!t || !t.hasAttribute) return;
+      if (t.id && t.hasAttribute('data-hc-q')) { closeWins(); route('#' + t.id, true); return; }
+      /* gewählter Schnellzugriff: sein Fenster zeigen, damit man sieht, was man bearbeitet */
+      if (t.hasAttribute('data-hc-win')) {
+        state.editorWin = t.getAttribute('data-hc-win');
+        openWin(document.getElementById(state.editorWin), null);
+      }
+    });
+    document.addEventListener('shopify:block:deselect', function (e) {
+      if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-hc-win')) { state.editorWin = null; closeWins(); }
+    });
+    /* Wird im Theme-Editor links ein Thema angeklickt, dieses Thema zeigen (am Desktop wäre es sonst ausgeblendet) */
+    document.addEventListener('shopify:section:select', function (e) {
+      var t = e.target && e.target.querySelector ? e.target.querySelector('[data-hc-topic]') : null;
+      if (!t) return;
+      clearSearch(false);
+      go(topicId(t), true);
+    });
+  }
+
+  function init() {
+    if (!collect()) return;
+    el.search.hidden = false;
+    buildPopular();
+    buildSide();
+    buildIndex();
+    fillContactWindows();
+    if (!one('.ps-hc-win[open]')) lockPage(false);
+    /* Theme-Editor: Nach jeder Änderung baut Shopify die Section neu auf. Das gerade bearbeitete Fenster wieder zeigen. */
+    if (state.editorWin) {
+      var again = document.getElementById(state.editorWin);
+      if (again && !again.open) openWin(again, null);
+    }
+    bind();
+    if (state.current !== 'popular' && state.current !== null && !topicById(state.current)) state.current = null;
+    apply();
+    if (el.input.value.trim()) runSearch();
+  }
+
+  window.PSHelpCenter = { init: init };
+
+  function start() { init(); if (location.hash) route(location.hash, true); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Help Center – Kopf",
+  "class": "shopify-section--ps-help-center",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Kopf der Seite"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Kleine Zeile über der Überschrift",
+      "default": "Help Center"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Überschrift",
+      "default": "How can we help?"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_photo",
+      "label": "Foto im Kopf",
+      "info": "Aus Inhalte > Dateien wählen. Das Foto erscheint nur ab 1000 px Fensterbreite. Ist hier kein Foto gewählt, gilt der Dateiname darunter."
+    },
+    {
+      "type": "text",
+      "id": "hero_image",
+      "label": "Foto (Ersatz): Dateiname",
+      "info": "Nur nötig, wenn oben kein Foto gewählt ist. Name der Datei unter Inhalte > Dateien, zum Beispiel ps-help-center-hero.jpg. Beide leer = Kopf ohne Foto."
+    },
+    {
+      "type": "text",
+      "id": "hero_alt",
+      "label": "Bildbeschreibung für Vorleseprogramme",
+      "default": "Leather sectional in a bright living room"
+    },
+    {
+      "type": "header",
+      "content": "Suche"
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Text im leeren Suchfeld",
+      "default": "Search for answers"
+    },
+    {
+      "type": "text",
+      "id": "results_one",
+      "label": "Überschrift bei genau einem Treffer",
+      "default": "1 answer"
+    },
+    {
+      "type": "text",
+      "id": "results_many",
+      "label": "Überschrift bei mehreren Treffern",
+      "default": "[count] answers",
+      "info": "[count] wird durch die Zahl der Treffer ersetzt."
+    },
+    {
+      "type": "text",
+      "id": "results_none",
+      "label": "Überschrift ohne Treffer",
+      "default": "No matches yet"
+    },
+    {
+      "type": "text",
+      "id": "results_none_text",
+      "label": "Satz ohne Treffer",
+      "default": "Try a different word, or clear the search to browse all topics."
+    },
+    {
+      "type": "text",
+      "id": "clear_label",
+      "label": "Beschriftung zum Leeren der Suche",
+      "default": "Clear search"
+    },
+    {
+      "type": "text",
+      "id": "help_text",
+      "label": "Satz unter den Treffern",
+      "default": "Not what you were looking for?"
+    },
+    {
+      "type": "text",
+      "id": "help_label",
+      "label": "Linktext unter den Treffern",
+      "default": "Contact us"
+    },
+    {
+      "type": "url",
+      "id": "help_link",
+      "label": "Linkziel unter den Treffern",
+      "info": "#ps-hc-contact springt zum Kontaktbereich am Seitenende."
+    },
+    {
+      "type": "header",
+      "content": "Fragenbereich"
+    },
+    {
+      "type": "text",
+      "id": "popular_title",
+      "label": "Überschrift der beliebten Fragen",
+      "default": "Popular questions",
+      "info": "Welche Fragen dort stehen, legt bei jeder Frage das Feld „Platz unter Popular questions“ fest."
+    },
+    {
+      "type": "text",
+      "id": "topics_title",
+      "label": "Überschrift der Themenliste",
+      "default": "Browse by topic"
+    },
+    {
+      "type": "text",
+      "id": "quick_label",
+      "label": "Name der Schnellzugriffe für Vorleseprogramme",
+      "default": "Quick help"
+    },
+    {
+      "type": "text",
+      "id": "close_label",
+      "label": "Schließen-Knopf der Fenster (Vorleseprogramme)",
+      "default": "Close"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "quick",
+      "name": "Schnellzugriff",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Beschriftung",
+          "default": "Contact us"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Symbol",
+          "options": [
+            {
+              "value": "package",
+              "label": "Paket mit Lupe (Bestellstatus)"
+            },
+            {
+              "value": "undo",
+              "label": "Pfeil zurück (Rückgabe)"
+            },
+            {
+              "value": "alert",
+              "label": "Ausrufezeichen (Problem melden)"
+            },
+            {
+              "value": "headset",
+              "label": "Headset (Kontakt)"
+            },
+            {
+              "value": "ruler",
+              "label": "Lineal (Maße)"
+            },
+            {
+              "value": "swatch",
+              "label": "Musterfächer (Materialien)"
+            },
+            {
+              "value": "sofa",
+              "label": "Sofa"
+            },
+            {
+              "value": "card",
+              "label": "Kreditkarte (Zahlung)"
+            },
+            {
+              "value": "clipboard",
+              "label": "Klemmbrett (Bestellung)"
+            },
+            {
+              "value": "truck",
+              "label": "Lieferwagen (Lieferung)"
+            },
+            {
+              "value": "shield",
+              "label": "Schild mit Haken (Garantie)"
+            },
+            {
+              "value": "phone",
+              "label": "Telefon"
+            },
+            {
+              "value": "message",
+              "label": "Sprechblase (Nachricht)"
+            },
+            {
+              "value": "calendar",
+              "label": "Kalender (Termin)"
+            },
+            {
+              "value": "mail",
+              "label": "Briefumschlag (E-Mail)"
+            },
+            {
+              "value": "star",
+              "label": "Stern"
+            },
+            {
+              "value": "box",
+              "label": "Paket"
+            },
+            {
+              "value": "clock",
+              "label": "Uhr"
+            }
+          ],
+          "default": "headset"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Ziel",
+          "info": "Seite im Shop oder Sprungziel auf dieser Seite: #topic-KENNUNG öffnet ein Thema, #q-BLOCK-ID öffnet eine Frage, #ps-hc-contact springt zum Kontaktbereich. Öffnet das Feld ein Fenster, gilt dieses Ziel nur, wenn JavaScript im Browser abgeschaltet ist."
+        },
+        {
+          "type": "select",
+          "id": "window",
+          "label": "Beim Anklicken",
+          "default": "none",
+          "options": [
+            {
+              "value": "text",
+              "label": "Fenster mit eigenem Text öffnen"
+            },
+            {
+              "value": "contact",
+              "label": "Fenster mit den Kontaktwegen öffnen"
+            },
+            {
+              "value": "none",
+              "label": "Kein Fenster, zum Ziel springen"
+            }
+          ],
+          "info": "Das Fenster mit den Kontaktwegen zeigt Telefon, Nachricht und Beratung aus dem Kontaktbereich am Seitenende. Es braucht unten nur die Überschrift."
+        },
+        {
+          "type": "header",
+          "content": "Fenster: Überschrift und Text"
+        },
+        {
+          "type": "text",
+          "id": "win_title",
+          "label": "Überschrift im Fenster",
+          "info": "Über der Überschrift steht klein die Beschriftung des Feldes. Leer = die Beschriftung ist die Überschrift."
+        },
+        {
+          "type": "richtext",
+          "id": "win_text",
+          "label": "Text unter der Überschrift"
+        },
+        {
+          "type": "header",
+          "content": "Fenster: zwei Schritte"
+        },
+        {
+          "type": "text",
+          "id": "step_1_title",
+          "label": "Schritt 1: Titel"
+        },
+        {
+          "type": "text",
+          "id": "step_1_text",
+          "label": "Schritt 1: Text"
+        },
+        {
+          "type": "text",
+          "id": "step_2_title",
+          "label": "Schritt 2: Titel"
+        },
+        {
+          "type": "text",
+          "id": "step_2_text",
+          "label": "Schritt 2: Text"
+        },
+        {
+          "type": "header",
+          "content": "Fenster: Knöpfe"
+        },
+        {
+          "type": "text",
+          "id": "btn_1_label",
+          "label": "Hauptknopf: Text"
+        },
+        {
+          "type": "url",
+          "id": "btn_1_link",
+          "label": "Hauptknopf: Ziel",
+          "info": "Text und Ziel müssen beide gefüllt sein, sonst erscheint der Knopf nicht."
+        },
+        {
+          "type": "text",
+          "id": "btn_2_label",
+          "label": "Zweiter Knopf: Text",
+          "info": "Zum Beispiel: Call +1 (302) 956-1191"
+        },
+        {
+          "type": "text",
+          "id": "btn_2_label_short",
+          "label": "Zweiter Knopf: kurzer Text am Handy",
+          "info": "Zum Beispiel: Call us. Leer = am Handy steht derselbe Text wie am Desktop."
+        },
+        {
+          "type": "url",
+          "id": "btn_2_link",
+          "label": "Zweiter Knopf: Ziel",
+          "info": "Für einen Anruf: tel:+13029561191"
+        },
+        {
+          "type": "header",
+          "content": "Fenster: Hinweisfeld"
+        },
+        {
+          "type": "text",
+          "id": "note_title",
+          "label": "Hinweis: Titel"
+        },
+        {
+          "type": "text",
+          "id": "note_text",
+          "label": "Hinweis: Text"
+        },
+        {
+          "type": "header",
+          "content": "Fenster: Links am Ende"
+        },
+        {
+          "type": "text",
+          "id": "more_1_label",
+          "label": "Erster Link: Text"
+        },
+        {
+          "type": "url",
+          "id": "more_1_link",
+          "label": "Erster Link: Ziel",
+          "info": "Seite im Shop oder Sprungziel: #topic-KENNUNG öffnet ein Thema, #q-BLOCK-ID eine Frage. Das Fenster schließt sich dabei."
+        },
+        {
+          "type": "text",
+          "id": "more_2_label",
+          "label": "Zweiter Link: Text"
+        },
+        {
+          "type": "url",
+          "id": "more_2_link",
+          "label": "Zweiter Link: Ziel"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Help Center – Kopf"
+    }
+  ]
+}
+{% endschema %}

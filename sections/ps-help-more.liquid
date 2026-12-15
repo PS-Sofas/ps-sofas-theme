@@ -1,0 +1,299 @@
+{%- comment -%}
+  Help Center – Guides & services, Kontakt
+  -----------------------------------------
+  Teil 3 von 3 der Seite „Help Center“. Steht in der Vorlage ganz unten.
+  Gestaltung und Icons liegen in sections/ps-help-center.liquid.
+  Eine Karte erscheint nur, wenn bei ihr ein Link eingetragen ist.
+  Das Bild einer Karte wird mit dem Image-Picker gewählt; ist dort keines gewählt,
+  gilt der Dateiname unter Inhalte > Dateien.
+  Version V1.1 (12.12.2026)
+{%- endcomment -%}
+
+{%- liquid
+  assign guide_count = 0
+  assign contact_count = 0
+  for block in section.blocks
+    if block.type == 'guide' and block.settings.title != blank and block.settings.link != blank
+      assign guide_count = guide_count | plus: 1
+    endif
+    if block.type == 'contact' and block.settings.title != blank
+      assign contact_count = contact_count | plus: 1
+    endif
+  endfor
+-%}
+
+<div class="ps-hc ps-hc-more">
+  {%- if guide_count > 0 -%}
+    <div class="ps-hc-guides">
+      <div class="ps-hc-wrap">
+        <div class="ps-hc-guides__top">
+          {%- if section.settings.guides_title != blank -%}
+            <h2 class="ps-hc-h2">{{ section.settings.guides_title | escape }}</h2>
+          {%- endif -%}
+          {%- if section.settings.guides_text != blank -%}
+            <p>{{ section.settings.guides_text | escape }}</p>
+          {%- endif -%}
+        </div>
+        <div class="ps-hc-guides__grid">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'guide' and block.settings.title != blank and block.settings.link != blank -%}
+              {%- liquid
+                assign guide_img = nil
+                if block.settings.photo != blank
+                  assign guide_img = block.settings.photo
+                else
+                  assign guide_image = block.settings.image | strip
+                  if guide_image != blank
+                    assign guide_img = images[guide_image]
+                  endif
+                endif
+              -%}
+              <a class="ps-hc-guide{% unless guide_img.width %} ps-hc-guide--noimg{% endunless %}" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>
+                {%- if guide_img.width -%}
+                  {{ guide_img | image_url: width: 400 | image_tag: widths: '200, 300, 400', sizes: '(min-width: 1000px) 124px, 88px', alt: '', loading: 'lazy', decoding: 'async' }}
+                {%- endif -%}
+                <span class="ps-hc-guide__t"><b>{{ block.settings.title | escape }}</b>{% if block.settings.text != blank %}<span>{{ block.settings.text | escape }}</span>{% endif %}</span>
+                <svg class="ps-hc-ic ps-hc-ic--sm" aria-hidden="true" focusable="false"><use href="#ps-hc-i-arrow-right"></use></svg>
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="ps-hc-contact{% if guide_count == 0 %} ps-hc-contact--only{% endif %}" id="ps-hc-contact">
+    <div class="ps-hc-wrap ps-hc-contact__grid">
+      <div class="ps-hc-contact__intro">
+        {%- if section.settings.contact_eyebrow != blank -%}
+          <p class="ps-hc-eyebrow">{{ section.settings.contact_eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.contact_heading != blank -%}
+          <h2 class="ps-hc-contact__title">{{ section.settings.contact_heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.contact_text != blank -%}
+          <p class="ps-hc-contact__text">{{ section.settings.contact_text | escape }}</p>
+        {%- endif -%}
+      </div>
+      {%- if contact_count > 0 -%}
+        <div class="ps-hc-contact__list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'contact' and block.settings.title != blank -%}
+              {%- if block.settings.link != blank -%}
+                <a class="ps-hc-contact__row" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>
+                  <svg class="ps-hc-ic" aria-hidden="true" focusable="false"><use href="#ps-hc-i-{{ block.settings.icon }}"></use></svg>
+                  <span><b>{{ block.settings.title | escape }}</b>{% if block.settings.text != blank %}<small>{{ block.settings.text | escape }}</small>{% endif %}</span>
+                  <svg class="ps-hc-ic ps-hc-ic--sm" aria-hidden="true" focusable="false"><use href="#ps-hc-i-arrow-right"></use></svg>
+                </a>
+              {%- else -%}
+                <div class="ps-hc-contact__row" {{ block.shopify_attributes }}>
+                  <svg class="ps-hc-ic" aria-hidden="true" focusable="false"><use href="#ps-hc-i-{{ block.settings.icon }}"></use></svg>
+                  <span><b>{{ block.settings.title | escape }}</b>{% if block.settings.text != blank %}<small>{{ block.settings.text | escape }}</small>{% endif %}</span>
+                </div>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Help Center – Abschluss",
+  "class": "shopify-section--ps-help-more",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Guides & services"
+    },
+    {
+      "type": "text",
+      "id": "guides_title",
+      "label": "Überschrift",
+      "default": "Guides & services"
+    },
+    {
+      "type": "text",
+      "id": "guides_text",
+      "label": "Satz neben der Überschrift",
+      "default": "More help for the bigger decisions."
+    },
+    {
+      "type": "header",
+      "content": "Kontaktbereich"
+    },
+    {
+      "type": "text",
+      "id": "contact_eyebrow",
+      "label": "Kleine Zeile über der Überschrift",
+      "default": "Customer Care"
+    },
+    {
+      "type": "text",
+      "id": "contact_heading",
+      "label": "Überschrift",
+      "default": "Still have a question?"
+    },
+    {
+      "type": "textarea",
+      "id": "contact_text",
+      "label": "Text",
+      "default": "Talk to a sofa specialist about a sofa you’re considering or an order you’ve placed."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "guide",
+      "name": "Karte",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titel",
+          "default": "Guide"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Kurzer Satz"
+        },
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Bild",
+          "info": "Aus Inhalte > Dateien wählen. Ist hier kein Bild gewählt, gilt der Dateiname darunter."
+        },
+        {
+          "type": "text",
+          "id": "image",
+          "label": "Bild (Ersatz): Dateiname",
+          "info": "Nur nötig, wenn oben kein Bild gewählt ist. Name der Datei unter Inhalte > Dateien. Beide leer = Karte ohne Bild."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Ziel",
+          "info": "Ohne Ziel bleibt die Karte unsichtbar."
+        }
+      ]
+    },
+    {
+      "type": "contact",
+      "name": "Kontaktweg",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Symbol",
+          "options": [
+            {
+              "value": "package",
+              "label": "Paket mit Lupe (Bestellstatus)"
+            },
+            {
+              "value": "undo",
+              "label": "Pfeil zurück (Rückgabe)"
+            },
+            {
+              "value": "alert",
+              "label": "Ausrufezeichen (Problem melden)"
+            },
+            {
+              "value": "headset",
+              "label": "Headset (Kontakt)"
+            },
+            {
+              "value": "ruler",
+              "label": "Lineal (Maße)"
+            },
+            {
+              "value": "swatch",
+              "label": "Musterfächer (Materialien)"
+            },
+            {
+              "value": "sofa",
+              "label": "Sofa"
+            },
+            {
+              "value": "card",
+              "label": "Kreditkarte (Zahlung)"
+            },
+            {
+              "value": "clipboard",
+              "label": "Klemmbrett (Bestellung)"
+            },
+            {
+              "value": "truck",
+              "label": "Lieferwagen (Lieferung)"
+            },
+            {
+              "value": "shield",
+              "label": "Schild mit Haken (Garantie)"
+            },
+            {
+              "value": "phone",
+              "label": "Telefon"
+            },
+            {
+              "value": "message",
+              "label": "Sprechblase (Nachricht)"
+            },
+            {
+              "value": "calendar",
+              "label": "Kalender (Termin)"
+            },
+            {
+              "value": "mail",
+              "label": "Briefumschlag (E-Mail)"
+            },
+            {
+              "value": "star",
+              "label": "Stern"
+            },
+            {
+              "value": "box",
+              "label": "Paket"
+            },
+            {
+              "value": "clock",
+              "label": "Uhr"
+            }
+          ],
+          "default": "phone"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titel",
+          "default": "+1 (302) 956-1191"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Zweite Zeile"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Ziel",
+          "info": "Für Telefon: tel:+13029561191. Für E-Mail: mailto:info@premium-sofas.com."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Help Center – Abschluss"
+    }
+  ]
+}
+{% endschema %}
