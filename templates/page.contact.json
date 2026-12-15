@@ -218,7 +218,7 @@
         "full_width": true,
         "subheading": "Contact Us",
         "title": "Have a question?",
-        "content": "<p>We´re happy to help.<br/>Feel free to contact us.<br/><br/>TEL: <a href=\"tel:0013029561191\" target=\"_blank\" title=\"tel:0013029561191\"><strong>+1 (302) 956-1191</strong></a><br/>E-Mail: <a href=\"mailto:info@premium-sofas.com\" target=\"_blank\" title=\"mailto:info@premium-sofas.com\">info@premium-sofas.com</a></p>",
+        "content": "<p>We´re happy to help.<br/>Feel free to contact us.<br/><br/>TEL: <a href=\"tel:+13029561191\" target=\"_blank\" title=\"tel:+13029561191\"><strong>+1 (302) 956-1191</strong></a><br/>E-Mail: <a href=\"mailto:info@premium-sofas.com\" target=\"_blank\" title=\"mailto:info@premium-sofas.com\">info@premium-sofas.com</a></p>",
         "text_position": "center",
         "contact_form_size": "large",
         "background": "",

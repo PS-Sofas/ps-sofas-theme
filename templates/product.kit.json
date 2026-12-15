@@ -631,7 +631,7 @@
             "custom_icon": "shopify://shop_images/call_24dp_5F6368_FILL1_wght300_GRAD0_opsz24_1.svg",
             "icon_width": 100,
             "title": "Call us",
-            "content": "<p><a href=\"tel:00013029561191\" target=\"_blank\" title=\"tel:00013029561191\">+1 (302) 956-1191</a></p>",
+            "content": "<p><a href=\"tel:+13029561191\" target=\"_blank\" title=\"tel:+13029561191\">+1 (302) 956-1191</a></p>",
             "background": "#f3f3f3",
             "text_color": "rgba(0,0,0,0)"
           }

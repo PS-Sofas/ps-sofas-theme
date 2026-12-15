@@ -123,7 +123,7 @@
         "full_width": true,
         "subheading": "We're here for you!",
         "title": "Let us help you find the perfect sofa",
-        "content": "<p>Our sofa specialists can help you choose the right model, <br/>leather, size, configuration, and delivery option for your home.<br/><br/>Call us at<br/>TEL: <a href=\"tel:0013029561191\" target=\"_blank\" title=\"tel:0013029561191\"><strong>+1 (302) 956-1191</strong></a><br/><br/>or <br/><strong>REQUEST A CALLBACK</strong></p>",
+        "content": "<p>Our sofa specialists can help you choose the right model, <br/>leather, size, configuration, and delivery option for your home.<br/><br/>Call us at<br/>TEL: <a href=\"tel:+13029561191\" target=\"_blank\" title=\"tel:+13029561191\"><strong>+1 (302) 956-1191</strong></a><br/><br/>or <br/><strong>REQUEST A CALLBACK</strong></p>",
         "text_position": "center",
         "contact_form_size": "large",
         "background": "",

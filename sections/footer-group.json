@@ -128,7 +128,7 @@
           "type": "text",
           "settings": {
             "title": "Contact Us",
-            "content": "<p><strong>Customer Service<br/>Tel: </strong><a href=\"tel:0013029561191\" target=\"_blank\" title=\"tel:0013029561191\"><strong>+1 (302) 956-1191</strong></a></p><p>Mon-Fri. 9am - 8pm (ET)<br/>Sat. 10am - 5pm (ET)<br/><br/><strong>Email: </strong><br/><a href=\"mailto:info@premium-sofas.com\" target=\"_blank\" title=\"mailto:info@premium-sofas.com\">info@premium-sofas.com</a></p>",
+            "content": "<p><strong>Customer Service<br/>Tel: </strong><a href=\"tel:+13029561191\" target=\"_blank\" title=\"tel:+13029561191\"><strong>+1 (302) 956-1191</strong></a></p><p>Mon-Fri. 9am - 8pm (ET)<br/>Sat. 10am - 5pm (ET)<br/><br/><strong>Email: </strong><br/><a href=\"mailto:info@premium-sofas.com\" target=\"_blank\" title=\"mailto:info@premium-sofas.com\">info@premium-sofas.com</a></p>",
             "enable_follow_on_shop": true
           }
         }
