@@ -1,0 +1,89 @@
+{
+  "sections": {
+    "main": {
+      "type": "ps-power-recline",
+      "blocks": {
+        "rear_los_angeles": {
+          "type": "rear_view",
+          "settings": {
+            "title": "Los Angeles",
+            "alt": "A cream Los Angeles sectional with a matching ottoman, seen from the front."
+          }
+        },
+        "rear_phoenix": {
+          "type": "rear_view",
+          "settings": {
+            "title": "Phoenix",
+            "alt": "A tan Phoenix sectional on a polished concrete floor, seen from the front."
+          }
+        },
+        "rear_texas_refined": {
+          "type": "rear_view",
+          "settings": {
+            "title": "Texas Refined",
+            "alt": "A tan Texas Refined sectional in front of garden windows, seen from the front."
+          }
+        },
+        "rear_chicago": {
+          "type": "rear_view",
+          "settings": {
+            "title": "Chicago",
+            "alt": "A cognac Chicago sectional with open shelves at both ends, seen from the front."
+          }
+        },
+        "faq_outlet": {
+          "type": "faq",
+          "settings": {
+            "title": "Can I keep it plugged in instead?",
+            "answer": "<p>Yes. Every power seat also runs on its power cord. Plan an outlet near the sofa, or use the battery pack if the sofa stands in the middle of the room.</p>"
+          }
+        },
+        "faq_fabric": {
+          "type": "faq",
+          "settings": {
+            "title": "Can I get power recline in fabric?",
+            "answer": "<p>Yes. Every collection with power recline comes in leather or fabric.</p>"
+          }
+        },
+        "faq_trial": {
+          "type": "faq",
+          "settings": {
+            "title": "What if I don’t love it once it’s home?",
+            "answer": "<p>Sofas ordered through our online configurator come with a 100-Day Home Trial. It starts the day your sofa is delivered. <a href=\"/pages/delivery-and-returns\">See delivery and returns</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "rear_los_angeles",
+        "rear_phoenix",
+        "rear_texas_refined",
+        "rear_chicago",
+        "faq_outlet",
+        "faq_fabric",
+        "faq_trial"
+      ],
+      "settings": {
+        "hero_style": "dark",
+        "shop_buttons": false,
+        "video_film": "shopify://files/videos/ps-recline-film.mp4",
+        "fit_a_text": "Allow 4″ between the back of the sofa and the wall. If a baseboard or window trim sticks out, measure from there.",
+        "fit_b_text": "About 71″ from the top of the raised headrest to the end of the footrest with the Classic seat, and about 75″ with the Premium seat.",
+        "fit_c_text": "About 65″ from the back of the sofa to the tip of the open footrest with the Classic seat. The Premium seat adds 4″. Add the wall clearance, and leave room to walk past the coffee table.",
+        "faq_battery_answer": "Each power seat comes with its own rechargeable battery pack. A full charge lasts about three weeks of everyday use and takes about six hours to recharge. The charging cable is 6 ft long and plugs into a standard outlet.",
+        "show_warranty": false,
+        "url_shop": "/collections/reclining-sectionals",
+        "url_la_reclining": "/products/los-angeles-leather-reclining-u-chaise-sectional?variant=56233515909492",
+        "url_configure": "/products/leather-sectional-sofa-los-angeles",
+        "url_la_refined": "/products/los-angeles-modern-leather-u-chaise-sectional",
+        "url_features": "/pages/sofa-features#collections",
+        "url_custom": "/pages/custom-made-sofas",
+        "url_swatches": "/pages/free-swatches",
+        "url_contact": "/pages/contact",
+        "url_warranty": "/pages/warranty"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

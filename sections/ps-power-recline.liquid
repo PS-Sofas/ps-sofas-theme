@@ -1,0 +1,1390 @@
+{%- comment -%}
+  PS Power Recline. Page: Power Recline guide (template page.power-recline.json).
+  Everything this page needs is in this one file: markup, styles, script and settings.
+  Styles are scoped to .psr and class names start with psr-, so nothing leaks into the theme.
+  Pictures and the film come from Content > Files (ps-recline-*) unless one is picked in the theme editor.
+{%- endcomment -%}
+<style>
+.psr{--psr-ink:rgb(var(--text-primary,39 39 39));--psr-quiet:#514f49;--psr-muted:#625e56;--psr-sand:#f3f1ec;--psr-line:#d8d5cc;--psr-gold:#886742;--psr-dark:#232320;--psr-goldlight:#eadba5;--psr-photo:#e4dfd6;--psr-frame:calc(100% - 40px);--psr-bleed:-20px;--psr-gap:5vw;--psr-pad:52px;--psr-nav:54px;--psr-sticky:var(--sticky-area-height,0px);background:#fff;color:var(--psr-ink);font-family:var(--text-font-family,Nunito,'Segoe UI',sans-serif);font-style:normal;font-weight:300;font-size:16px;line-height:1.55;letter-spacing:0;text-align:left;text-transform:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-wrap:break-word}
+.psr--dark{--psr-heroBg:var(--psr-dark);--psr-heroInk:#fff;--psr-heroText:#f1efe9;--psr-heroAccent:var(--psr-goldlight);--psr-heroLine:var(--psr-goldlight)}
+.psr--light{--psr-heroBg:var(--psr-sand);--psr-heroInk:var(--psr-ink);--psr-heroText:var(--psr-quiet);--psr-heroAccent:var(--psr-ink);--psr-heroLine:var(--psr-gold)}
+.psr *,.psr *::before,.psr *::after{box-sizing:border-box}
+.psr :where(div,section,nav,header,figure,figcaption,blockquote,details,summary,p,ul,ol,li,span,b,strong,small,cite,label,a:not(.button),h1,h2,h3,h4){font-family:inherit;font-size:inherit;font-style:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit;text-indent:0;text-shadow:none;color:inherit;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;float:none;min-width:0;max-width:none}
+.psr :where(img,video){margin:0;padding:0;border:0;border-radius:0;box-shadow:none;float:none}
+.psr h1,.psr h2,.psr h3,.psr h4,.psr p,.psr figure,.psr blockquote,.psr ol,.psr ul,.psr li{margin:0;padding:0}
+.psr ol,.psr ul{list-style:none}
+.psr h1,.psr h2,.psr h3,.psr h4{font-family:var(--heading-font-family,inherit);font-style:normal;font-weight:600;letter-spacing:-.043em;line-height:1.08;color:var(--psr-ink);text-transform:none}
+.psr p{color:var(--psr-quiet)}
+.psr img,.psr video,.psr svg{display:block;max-width:100%}
+.psr img,.psr video{height:auto;border-radius:0}
+.psr a{color:inherit;text-decoration:none}
+.psr button{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;margin:0;cursor:pointer;text-align:inherit;text-transform:none;letter-spacing:inherit;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
+.psr b,.psr strong{font-weight:600}
+.psr cite{font-style:normal}
+.psr summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.psr summary::-webkit-details-marker{display:none}
+.psr [hidden]{display:none!important}
+.psr :focus-visible{outline:2px solid var(--psr-ink);outline-offset:3px}
+.psr .psr-wrap{width:var(--psr-frame);margin-inline:auto}
+.psr .psr-section{padding-block:var(--psr-pad);scroll-margin-top:calc(var(--psr-nav) - 20px)}
+.psr .psr-sand{background:var(--psr-sand)}
+.psr .psr-icon{width:1.1em;height:1.1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.psr h2{font-size:clamp(33px,8.5vw,44px)}
+.psr h3{font-size:22px;line-height:1.15;letter-spacing:-.03em}
+.psr h4{font-size:18px;line-height:1.2;letter-spacing:-.02em}
+.psr .psr-label{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;line-height:1.25;letter-spacing:.145em;text-transform:uppercase;color:var(--psr-ink);margin-bottom:14px}
+.psr .psr-label::before,.psr .psr-label--center::after{content:"";flex:none;width:30px;height:2px;background:var(--psr-gold)}
+.psr .psr-label--center{justify-content:center}
+.psr .psr-lead{font-size:16px;line-height:1.6;margin-top:14px;max-width:36em}
+.psr .psr-micro{font-size:13px;font-weight:600;line-height:1.3;letter-spacing:.11em;text-transform:uppercase;color:#71583c}
+.psr .psr-inline{color:var(--psr-ink);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.psr .psr-nowrap{white-space:nowrap}
+.psr .psr-link{display:inline-flex;align-items:center;gap:14px;width:fit-content;max-width:100%;font-size:15px;font-weight:600;line-height:1.4;padding-block:6px;border-bottom:1px solid currentColor;color:var(--psr-ink)}
+.psr .psr-link .psr-icon{transition:transform .24s}
+.psr .psr-button{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:12px;background-color:rgb(var(--button-background,39 39 39));color:rgb(var(--button-text-color,255 255 255));border-radius:var(--rounded-button,.375rem)}
+.psr .psr-button--gold{--button-background:234 219 165 / var(--button-background-opacity,1);--button-text-color:39 39 39;--button-outline-color:234 219 165}
+.psr:not(.psr--shopbuttons) .psr-button{min-height:48px;padding:11px 20px;font-size:15px;line-height:1.3;font-weight:600;text-transform:none;letter-spacing:0}
+.psr .psr-hero{display:flex;flex-direction:column;background:var(--psr-heroBg);color:var(--psr-heroInk)}
+.psr .psr-heroPhoto{position:relative;aspect-ratio:3/2;max-height:520px;overflow:hidden;background:var(--psr-photo)}
+.psr .psr-heroPhoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.psr .psr-heroPhoto figcaption{position:absolute;right:12px;bottom:12px;max-width:calc(100% - 24px);background:rgba(255,255,255,.95);color:var(--psr-ink);font-size:13px;font-weight:600;line-height:1.3;padding:6px 10px;border-radius:4px}
+.psr .psr-heroCopy{padding:26px 20px 30px}
+.psr .psr-eyebrow{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;line-height:1.25;letter-spacing:.13em;text-transform:uppercase;color:var(--psr-heroAccent);margin-bottom:12px}
+.psr .psr-eyebrow::before{content:"";flex:none;width:23px;height:2px;background:var(--psr-heroLine)}
+.psr .psr-hero h1{font-size:clamp(41.6px,10.7vw,60px);line-height:1.02;color:var(--psr-heroInk)}
+.psr .psr-lede{color:var(--psr-heroText);font-size:16px;line-height:1.6;margin-top:14px;max-width:25em}
+.psr .psr-heroActions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:22px}
+.psr .psr-watch{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:15px;font-weight:600;color:var(--psr-heroInk)}
+.psr .psr-playRing{display:grid;place-items:center;flex:none;width:30px;height:30px;border:1.5px solid currentColor;border-radius:50%}
+.psr .psr-playRing .psr-icon{width:11px;height:11px;margin-left:2px}
+.psr--dark .psr-hero :focus-visible{outline-color:#fff}
+.psr .psr-bar{position:sticky;top:var(--psr-sticky);z-index:3;background:rgba(255,255,255,.97);border-bottom:1px solid var(--psr-line)}
+.psr .psr-barInner{display:flex;align-items:center;justify-content:space-between;gap:24px;height:var(--psr-nav)}
+.psr .psr-barLinks{display:flex;align-items:center;gap:clamp(14px,4.6vw,30px);height:100%;min-width:0;overflow-x:auto;scrollbar-width:none}
+.psr .psr-barLinks::-webkit-scrollbar{display:none}
+.psr .psr-barLinks a{position:relative;display:flex;align-items:center;height:100%;font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap;color:var(--psr-ink)}
+.psr .psr-barLinks a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--psr-ink)}
+.psr .psr-barLinks .psr-barOptional,.psr .psr-barShop{display:none}
+.psr .psr-intro--center{text-align:center;max-width:46em;margin-inline:auto}
+.psr .psr-intro--center .psr-lead{margin-inline:auto}
+.psr .psr-lab{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "seg" "regulate";margin-top:26px}
+.psr .psr-mockStage{grid-area:stage;background:var(--psr-sand);margin-inline:var(--psr-bleed);padding:8px 20px 4px;overflow:hidden}
+.psr .psr-mockHead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-block:4px 2px;font-size:14px;line-height:1.3;color:var(--psr-muted)}
+.psr .psr-mockHead span+span{font-weight:600;color:var(--psr-ink)}
+.psr .psr-diagram{width:100%;height:auto;max-height:205px;margin-inline:auto}
+.psr .psr-seg{grid-area:seg;display:flex;justify-content:center;background:var(--psr-sand);margin-inline:var(--psr-bleed);padding:8px 20px 20px}
+.psr .psr-segInner{display:inline-flex;max-width:100%;background:#fff;border:1px solid #cfcabf;border-radius:999px;padding:4px}
+.psr .psr-seg button{min-height:44px;padding:0 15px;border-radius:999px;font-size:15px;font-weight:600;line-height:1.2;white-space:nowrap;color:var(--psr-ink);transition:background-color .2s,color .2s}
+.psr .psr-seg button[aria-pressed=true]{background:var(--psr-ink);color:#fff}
+.psr .psr-regulate{grid-area:regulate;padding-top:26px}
+.psr .psr-unit{margin-top:18px;padding-top:18px;border-top:1px solid var(--psr-line)}
+.psr .psr-unitHead{display:flex;align-items:baseline;gap:10px}
+.psr .psr-num{flex:none;font-size:15px;font-weight:600;color:var(--psr-gold)}
+.psr .psr-unit label{font-size:18px;font-weight:600;line-height:1.25;letter-spacing:-.02em;color:var(--psr-ink);cursor:default}
+.psr .psr-state{margin-left:auto;font-size:13px;font-weight:600;line-height:1.3;color:var(--psr-muted);white-space:nowrap}
+.psr .psr-unit p{font-size:15px;line-height:1.55;margin-top:6px}
+.psr .psr-range{position:relative;margin-top:6px}
+.psr .psr-range input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;padding:0;border:0;background:transparent;cursor:pointer;touch-action:pan-y;--psr-level:0%}
+.psr .psr-range input::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(to right,var(--psr-ink) 0 var(--psr-level),var(--psr-line) var(--psr-level) 100%)}
+.psr .psr-range input::-moz-range-track{height:3px;border-radius:2px;background:var(--psr-line)}
+.psr .psr-range input::-moz-range-progress{height:3px;border-radius:2px;background:var(--psr-ink)}
+.psr .psr-range input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin-top:-10.5px;border-radius:50%;background:#fff;border:6px solid var(--psr-ink);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.psr .psr-range input::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:6px solid var(--psr-ink);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.psr .psr-range input:focus-visible{outline:none}
+.psr .psr-range input:focus-visible::-webkit-slider-thumb{outline:2px solid var(--psr-ink);outline-offset:3px}
+.psr .psr-range input:focus-visible::-moz-range-thumb{outline:2px solid var(--psr-ink);outline-offset:3px}
+.psr .psr-range--tick::after{content:"";position:absolute;left:calc(12px + (100% - 24px) * .84);top:50%;width:1px;height:13px;transform:translate(-.5px,-50%);background:var(--psr-gold);pointer-events:none}
+.psr .psr-scale{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;line-height:1.3;color:var(--psr-muted)}
+.psr .psr-note{font-size:14px;line-height:1.5;color:var(--psr-muted);margin-top:18px}
+.psr .psr-models{display:grid;margin-top:34px;border-top:1px solid var(--psr-line)}
+.psr .psr-model{padding:20px 0;border-bottom:1px solid var(--psr-line)}
+.psr .psr-model h3{margin-top:6px}
+.psr .psr-model p:not(.psr-micro){margin-top:8px}
+.psr .psr-models .psr-link{margin-top:22px}
+.psr .psr-cinema{display:grid;gap:6px;margin-top:24px}
+.psr .psr-stage{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--psr-photo);margin-inline:var(--psr-bleed)}
+.psr .psr-stage video,.psr .psr-stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.psr .psr-playFilm{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;padding:16px;width:100%}
+.psr .psr-playFilm span{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px 0 16px;border-radius:999px;background:rgba(35,35,32,.94);color:#fff;font-size:15px;font-weight:600;line-height:1.2}
+.psr .psr-playFilm .psr-icon{width:13px;height:13px}
+.psr .psr-steps li{border-bottom:1px solid var(--psr-line)}
+.psr .psr-steps button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;min-height:64px;padding:14px 0}
+.psr .psr-cinema--still .psr-steps button{cursor:default}
+.psr .psr-cinema--still .psr-steps .psr-playRing,.psr .psr-cinema--still .psr-time{display:none}
+.psr .psr-cinema--still .psr-steps button{grid-template-columns:minmax(0,1fr)}
+.psr .psr-time{font-size:13px;font-weight:600;line-height:1.3;color:var(--psr-gold);font-variant-numeric:tabular-nums}
+.psr .psr-stepText b{display:block;font-size:17px;font-weight:600;line-height:1.25;letter-spacing:-.02em;color:var(--psr-ink)}
+.psr .psr-stepText span{display:block;font-size:15px;line-height:1.5;color:var(--psr-quiet);margin-top:2px}
+.psr .psr-steps .psr-playRing{width:32px;height:32px;color:var(--psr-ink);transition:background-color .2s,color .2s}
+.psr .psr-steps button[aria-pressed=true] .psr-playRing{background:var(--psr-ink);border-color:var(--psr-ink);color:#fff}
+.psr .psr-hands{margin-top:38px;padding-top:32px;border-top:1px solid var(--psr-line)}
+.psr .psr-handsCopy p{margin-top:8px}
+.psr .psr-handPair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:22px}
+.psr .psr-handPhoto{aspect-ratio:1.6;overflow:hidden;background:var(--psr-photo)}
+.psr .psr-handPhoto img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.psr .psr-handPhoto--switches img{object-position:75% 50%}
+.psr .psr-handPair figcaption{margin-top:12px}
+.psr .psr-handPair h4{font-size:17px}
+.psr .psr-handPair figcaption p{font-size:14px;line-height:1.5;margin-top:6px}
+.psr details{border-bottom:1px solid var(--psr-line)}
+.psr details>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px;padding:14px 0;font-size:17px;font-weight:600;line-height:1.3;letter-spacing:-.015em;color:var(--psr-ink)}
+.psr .psr-plus{width:18px;height:18px;transition:transform .25s}
+.psr details[open]>summary .psr-plus{transform:rotate(45deg)}
+.psr .psr-answer{padding:0 0 20px;max-width:46em}
+.psr .psr-answer p{font-size:15px;line-height:1.6}
+.psr .psr-answer p+p{margin-top:10px}
+.psr .psr-answer a{color:var(--psr-ink);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.psr .psr-where{margin-top:26px;border-top:1px solid var(--psr-line)}
+.psr .psr-whereBody{padding:4px 0 24px}
+.psr .psr-wherePhoto{position:relative;width:66%;max-width:235px;margin:0 auto 18px;mix-blend-mode:multiply}
+.psr .psr-wherePhoto img{width:100%}
+.psr .psr-wherePhoto span{position:absolute;left:76.7%;top:66.35%;width:18%;height:8.8%;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:100px;box-shadow:0 0 0 1.5px var(--psr-ink)}
+.psr .psr-whereBody p{font-size:15px;line-height:1.6;margin-top:8px}
+.psr .psr-builtin{display:grid;margin-top:34px;border-top:1px solid var(--psr-line)}
+.psr .psr-builtin li{padding:18px 0;border-bottom:1px solid var(--psr-line)}
+.psr .psr-builtin h3{font-size:19px}
+.psr .psr-builtin p{font-size:15px;line-height:1.55;margin-top:6px}
+.psr .psr-seatGrid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "options";row-gap:22px}
+.psr .psr-seatIntro{grid-area:intro}
+.psr .psr-seatPhotos{display:none;grid-area:photos;position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--psr-photo)}
+.psr .psr-seatPhotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+.psr .psr-seatPhotos img.psr-on{opacity:1}
+.psr .psr-seatOptions{grid-area:options;border-top:1px solid var(--psr-line)}
+.psr .psr-seatOptions .psr-inItem{width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--psr-photo);margin-bottom:22px}
+.psr .psr-seatOptions .psr-link{margin-top:24px}
+.psr .psr-behindGrid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "rear" "more";row-gap:22px}
+.psr .psr-behind--text .psr-behindGrid{grid-template-areas:"copy" "more"}
+.psr .psr-behindCopy{grid-area:copy}
+.psr .psr-behindMore{grid-area:more}
+.psr .psr-behindFacts{border-top:1px solid var(--psr-line)}
+.psr .psr-behindMore .psr-link{margin-top:24px}
+.psr .psr-rear{grid-area:rear;position:relative;background:#fff;margin-inline:var(--psr-bleed);touch-action:pan-y pinch-zoom;outline-offset:-4px}
+.psr .psr-rearPhoto{aspect-ratio:3/2;overflow:hidden;background:var(--psr-photo)}
+.psr .psr-rearPhoto img{width:100%;height:100%;object-fit:cover;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.psr .psr-rearSlide figcaption{display:flex;align-items:center;gap:14px;min-height:70px;padding:12px 124px 12px 20px;font-size:20px;font-weight:600;line-height:1.2;letter-spacing:-.02em;color:var(--psr-ink)}
+.psr .psr-rearCount{flex:none;padding-right:14px;border-right:1px solid var(--psr-line);font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--psr-gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.psr .psr-rearNav{position:absolute;right:16px;bottom:13px;display:flex;gap:8px}
+.psr .psr-rearNav button{display:grid;place-items:center;width:44px;height:44px;border:1px solid #bdb8ad;border-radius:50%;background:#fff;color:var(--psr-ink);transition:background-color .2s,border-color .2s}
+.psr .psr-rearNav .psr-icon{width:19px;height:19px}
+.psr .psr-rearNav button:first-child .psr-icon{transform:rotate(180deg)}
+.psr .psr-designGrid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "photo" "compare" "close";row-gap:24px}
+.psr .psr-designCopy{grid-area:copy}
+.psr .psr-designPhoto{grid-area:photo;position:relative;margin-inline:var(--psr-bleed)}
+.psr .psr-designPhoto img{width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--psr-photo)}
+.psr .psr-designPhoto figcaption{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);background:rgba(255,255,255,.95);color:var(--psr-ink);font-size:13px;font-weight:600;line-height:1.3;padding:6px 10px;border-radius:4px}
+.psr .psr-compare{grid-area:compare}
+.psr .psr-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.psr .psr-compareHead{display:none}
+.psr .psr-compareRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:18px 0 4px;border-top:1px solid var(--psr-line)}
+.psr .psr-compareTopic{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:14px;font-size:13px;font-weight:600;line-height:1.3;letter-spacing:.11em;text-transform:uppercase;color:#71583c}
+.psr .psr-compareTopic::before,.psr .psr-compareTopic::after{content:"";flex:none;width:22px;height:1px;background:var(--psr-gold)}
+.psr .psr-compareCell{font-size:15px;line-height:1.5;padding:0 14px 14px 0;color:var(--psr-quiet)}
+.psr .psr-compareCell--own{padding:0 0 14px 14px;border-left:1px solid var(--psr-line);font-weight:600;color:var(--psr-ink)}
+.psr .psr-compareTag{display:block;font-size:13px;font-weight:600;line-height:1.3;color:var(--psr-muted);margin-bottom:4px}
+.psr .psr-compareCell--own .psr-compareTag{color:var(--psr-gold)}
+.psr .psr-designClose{grid-area:close;display:grid;gap:22px;background:var(--psr-sand);padding:24px}
+.psr .psr-quote p{font-size:21px;font-weight:300;line-height:1.36;letter-spacing:-.026em;color:var(--psr-ink)}
+.psr .psr-quote cite{display:block;margin-top:12px;font-size:14px;font-weight:600;line-height:1.4;color:var(--psr-muted)}
+.psr .psr-fitGrid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "plan" "key";row-gap:22px}
+.psr .psr-fitCopy{grid-area:copy}
+.psr .psr-plan{grid-area:plan;background:#fff;padding:10px 4px 14px;text-align:center}
+.psr .psr-plan svg{width:100%;height:auto;max-height:480px;margin-inline:auto}
+.psr .psr-plan figcaption{font-size:13px;line-height:1.4;color:var(--psr-muted)}
+.psr .psr-key{grid-area:key}
+.psr .psr-keyRow{display:flex;gap:14px}
+.psr .psr-keyRow+.psr-keyRow{margin-top:20px}
+.psr .psr-keyLetter{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--psr-ink);color:#fff;font-size:15px;font-weight:600;line-height:1}
+.psr .psr-keyRow h3{font-size:19px;margin-top:6px}
+.psr .psr-keyRow p{font-size:15px;line-height:1.55;margin-top:6px}
+.psr .psr-key .psr-link{margin:24px 0 0 48px}
+.psr .psr-specs{display:grid;grid-template-columns:1fr 1fr 1.3fr;margin-top:40px;padding-block:22px;border-block:1px solid var(--psr-line);text-align:center}
+.psr .psr-specs li{padding:2px 6px}
+.psr .psr-specs li+li{border-left:1px solid var(--psr-line)}
+.psr .psr-specs b{display:block;font-size:clamp(20px,5.9vw,28px);font-weight:600;line-height:1.2;letter-spacing:-.025em;color:var(--psr-ink)}
+.psr .psr-specs span{display:block;font-size:13px;font-weight:600;line-height:1.35;color:var(--psr-quiet);margin-top:6px}
+.psr .psr-faqGrid{display:grid;grid-template-columns:minmax(0,1fr);row-gap:24px}
+.psr .psr-faqIntro .psr-button{margin-top:20px}
+.psr .psr-faqList{border-top:1px solid var(--psr-line)}
+.psr .psr-outro{display:flex;flex-direction:column;background:var(--psr-dark);color:#fff}
+.psr .psr-outroPhoto{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--psr-photo)}
+.psr .psr-outroPhoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.psr .psr-outroCopy{padding:34px 20px 44px}
+.psr .psr-outro .psr-label{color:var(--psr-goldlight)}
+.psr .psr-outro .psr-label::before{background:var(--psr-goldlight)}
+.psr .psr-outro h2{color:#fff}
+.psr .psr-outro .psr-lead{color:#f1efe9}
+.psr .psr-outroActions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:24px}
+.psr .psr-outro .psr-link{color:#fff}
+.psr .psr-outro .psr-button{--button-background:234 219 165 / var(--button-background-opacity,1);--button-text-color:39 39 39;--button-outline-color:234 219 165}
+.psr .psr-outro :focus-visible{outline-color:#fff}
+.psr:not([data-psr-ready]) .psr-playFilm,.psr:not([data-psr-ready]) .psr-rearNav{display:none}
+.psr:not([data-psr-ready]) .psr-seg,.psr:not([data-psr-ready]) .psr-range,.psr:not([data-psr-ready]) .psr-scale{visibility:hidden}
+@media(hover:hover){
+.psr .psr-link:hover,.psr details>summary:hover,.psr .psr-barLinks a:hover,.psr .psr-barShop:hover{color:var(--psr-gold)}
+.psr .psr-link:hover .psr-icon,.psr .psr-barShop:hover .psr-icon{transform:translateX(4px)}
+.psr .psr-outro .psr-link:hover{color:var(--psr-goldlight)}
+.psr .psr-rearNav button:hover{background:var(--psr-sand);border-color:var(--psr-ink)}
+.psr .psr-steps button:hover .psr-stepText b{color:var(--psr-gold)}
+.psr .psr-cinema--still .psr-steps button:hover .psr-stepText b{color:var(--psr-ink)}
+.psr .psr-seg button:not([aria-pressed=true]):hover{background:var(--psr-sand)}
+}
+@media(max-width:699px) and (min-height:600px){
+.psr .psr-mockStage{position:sticky;top:calc(var(--psr-sticky) + var(--psr-nav));z-index:2}
+}
+@media(max-width:359px){
+.psr .psr-seg button{padding:0 11px;font-size:14px}
+.psr .psr-handPair{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:700px){
+.psr{--psr-frame:min(87.5%,1296px);--psr-edge:6.25%;--psr-bleed:0px;--psr-pad:72px;--psr-nav:62px;font-size:clamp(16px,1.18vw,19px)}
+.psr h2{font-size:clamp(36px,3.8vw,64px)}
+.psr h3{font-size:clamp(22px,1.86vw,32px)}
+.psr h4{font-size:clamp(18px,1.4vw,23px)}
+.psr .psr-label{font-size:14px;gap:14px;margin-bottom:20px}
+.psr .psr-label::before,.psr .psr-label--center::after{width:40px}
+.psr .psr-lead{font-size:clamp(16px,1.3vw,20px);margin-top:20px}
+.psr .psr-link{font-size:16px}
+.psr:not(.psr--shopbuttons) .psr-button{min-height:50px;padding:12px 26px;font-size:16px}
+.psr .psr-heroPhoto figcaption{right:18px;bottom:16px;font-size:14px;padding:8px 13px}
+.psr .psr-heroCopy{padding:38px var(--psr-edge) 44px}
+.psr .psr-eyebrow{gap:14px;margin-bottom:17px}
+.psr .psr-eyebrow::before{width:31px}
+.psr .psr-lede{font-size:clamp(16px,1.3vw,20px);margin-top:20px}
+.psr .psr-heroActions{margin-top:28px}
+.psr .psr-watch{font-size:16px}
+.psr .psr-barLinks{gap:clamp(20px,3.4vw,54px)}
+.psr .psr-barLinks .psr-barOptional{display:flex}
+.psr .psr-barLinks a,.psr .psr-barShop{font-size:clamp(14px,1.02vw,16px)}
+.psr .psr-diagram{max-height:340px}
+.psr .psr-mockStage{padding:20px 28px 6px}
+.psr .psr-seg{padding:10px 28px 26px}
+.psr .psr-seg button{padding:0 22px;font-size:16px}
+.psr .psr-unit label{font-size:clamp(18px,1.4vw,22px)}
+.psr .psr-unit p,.psr .psr-answer p,.psr .psr-whereBody p,.psr .psr-builtin p,.psr .psr-keyRow p{font-size:1em}
+.psr .psr-note{font-size:15px}
+.psr .psr-scale,.psr .psr-state{font-size:14px}
+.psr .psr-models{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--psr-gap);margin-top:48px;border-top:1px solid var(--psr-line)}
+.psr .psr-model{padding:28px 0 0;border-bottom:0}
+.psr .psr-models .psr-link{grid-column:1/-1;margin-top:28px}
+.psr .psr-cinema{margin-top:34px}
+.psr .psr-steps button{padding:18px 0}
+.psr .psr-stepText b{font-size:clamp(17px,1.4vw,22px)}
+.psr .psr-stepText span{font-size:1em}
+.psr .psr-time{font-size:14px}
+.psr .psr-handPair figcaption p{font-size:.94em}
+.psr .psr-handPair h4{font-size:clamp(18px,1.4vw,23px)}
+.psr details>summary{font-size:clamp(17px,1.3vw,20px);min-height:64px}
+.psr .psr-whereBody{display:grid;grid-template-columns:27% minmax(0,34em);gap:5%;align-items:center;justify-content:center;padding:14px 0 34px}
+.psr .psr-wherePhoto{width:100%;max-width:none;margin:0}
+.psr .psr-rearSlide figcaption{min-height:84px;padding-left:28px;font-size:clamp(21px,1.7vw,30px)}
+.psr .psr-rearCount{font-size:14px;padding-right:20px}
+.psr .psr-rearNav{right:24px;bottom:20px}
+.psr .psr-compareCell{font-size:1em;padding:0 5% 18px 0}
+.psr .psr-compareCell--own{padding:0 0 18px 5%}
+.psr .psr-designClose{padding:clamp(26px,2.8vw,48px) clamp(27px,3.2vw,60px)}
+.psr .psr-quote p{font-size:clamp(21px,1.87vw,32px)}
+.psr .psr-plan{padding:22px 12px 22px}
+.psr .psr-plan figcaption{font-size:14px}
+.psr .psr-keyRow h3{font-size:clamp(19px,1.5vw,25px);margin-top:4px}
+.psr .psr-specs{grid-template-columns:repeat(3,1fr);margin-top:56px;padding-block:34px}
+.psr .psr-specs b{font-size:clamp(32px,3vw,54px)}
+.psr .psr-specs span{font-size:1em;margin-top:10px}
+.psr .psr-builtin h3{font-size:clamp(19px,1.5vw,25px)}
+.psr .psr-outro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) var(--psr-edge)}
+.psr .psr-outroPhoto{aspect-ratio:auto;min-height:340px;height:100%}
+.psr .psr-outroCopy{display:flex;flex-direction:column;justify-content:center;padding:48px 0 52px clamp(28px,4.6vw,80px)}
+}
+@media(min-width:900px){
+.psr{--psr-gap:clamp(42px,6.6vw,114px);--psr-pad:clamp(72px,6.25vw,110px)}
+.psr .psr-hero{display:grid;grid-template-columns:var(--psr-edge) minmax(0,1fr) minmax(0,1.15fr)}
+.psr .psr-heroPhoto{grid-column:3;grid-row:1;aspect-ratio:auto;max-height:none;min-height:380px;height:100%}
+.psr .psr-heroCopy{grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:center;padding:44px 16px 48px 0}
+.psr .psr-hero h1{font-size:53.6px;white-space:nowrap}
+.psr .psr-barShop{display:inline-flex;align-items:center;gap:10px;flex:none;font-weight:600;line-height:1.2;white-space:nowrap;color:var(--psr-ink)}
+.psr .psr-barShop .psr-icon{transition:transform .24s}
+.psr .psr-lab{grid-template-columns:57% minmax(0,1fr);grid-template-areas:"stage regulate" "seg regulate";column-gap:clamp(34px,5vw,84px);margin-top:44px}
+.psr .psr-mockStage{display:flex;flex-direction:column;padding:26px 34px 0}
+.psr .psr-diagram{max-height:none;margin-block:auto}
+.psr .psr-seg{padding:12px 34px 32px}
+.psr .psr-regulate{align-self:center;padding-top:0}
+.psr .psr-cinema{grid-template-columns:61% minmax(0,1fr);gap:clamp(30px,4.4vw,76px);align-items:center}
+.psr .psr-steps{border-top:1px solid var(--psr-line)}
+.psr .psr-cinema--bare{grid-template-columns:minmax(0,1fr)}
+.psr .psr-hands{margin-top:56px;padding-top:44px}
+.psr .psr-handsCopy{display:flex;align-items:baseline;gap:12px 34px;flex-wrap:wrap}
+.psr .psr-handsCopy p{margin-top:0}
+.psr .psr-handPair{gap:clamp(30px,4vw,64px);margin-top:30px}
+.psr .psr-handPair figure{display:grid;grid-template-columns:46% minmax(0,1fr);gap:clamp(18px,1.8vw,32px);align-items:center}
+.psr .psr-handPair figcaption{margin-top:0}
+.psr .psr-handPair figcaption p{font-size:1em}
+.psr .psr-where{margin-top:36px}
+.psr .psr-builtin{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0;padding-top:34px;border-top:0}
+.psr .psr-builtin--four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.psr .psr-builtin li{padding:0 clamp(18px,2.4vw,40px);border-bottom:0}
+.psr .psr-builtin li:first-child{padding-left:0}
+.psr .psr-builtin li:last-child{padding-right:0}
+.psr .psr-builtin li+li{border-left:1px solid var(--psr-line)}
+.psr .psr-seatGrid{grid-template-columns:54% minmax(0,1fr);grid-template-areas:"intro intro" "photos options";column-gap:var(--psr-gap);row-gap:clamp(34px,3.4vw,56px);align-items:start}
+.psr .psr-seatIntro{max-width:46em;margin-inline:auto;text-align:center}
+.psr .psr-seatIntro .psr-label{justify-content:center}
+.psr .psr-seatIntro .psr-label::after{content:"";flex:none;width:40px;height:2px;background:var(--psr-gold)}
+.psr .psr-seatIntro .psr-lead{margin-inline:auto}
+.psr .psr-seatPhotos{display:block}
+.psr .psr-seatOptions .psr-inItem{display:none}
+.psr .psr-behindGrid{grid-template-columns:minmax(0,1fr) 54%;grid-template-areas:"copy rear" "more rear";column-gap:var(--psr-gap);row-gap:28px;align-items:start}
+.psr .psr-behind--text .psr-behindGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"copy more"}
+.psr .psr-designGrid{grid-template-columns:minmax(0,1fr) 54%;grid-template-areas:"copy photo" "compare compare" "close close";column-gap:var(--psr-gap);row-gap:44px;align-items:center}
+.psr .psr-designPhoto figcaption{left:18px;bottom:16px;font-size:14px;padding:8px 13px}
+.psr .psr-compareHead,.psr .psr-compareRow{display:grid;grid-template-columns:minmax(128px,17%) minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,3.6vw,60px);align-items:baseline}
+.psr .psr-compareHead{padding-bottom:16px}
+.psr .psr-compareHead>span{font-size:clamp(18px,1.4vw,23px);font-weight:600;line-height:1.25;letter-spacing:-.015em;color:var(--psr-quiet)}
+.psr .psr-compareHead>span:last-child{color:var(--psr-ink)}
+.psr .psr-compareHead small{font-size:inherit;color:var(--psr-gold)}
+.psr .psr-compareRow{padding:22px 0}
+.psr .psr-compareTopic{grid-column:auto;display:block;margin-bottom:0;font-size:14px}
+.psr .psr-compareTopic::before,.psr .psr-compareTopic::after{content:none}
+.psr .psr-compareCell,.psr .psr-compareCell--own{padding:0;border-left:0}
+.psr .psr-compareTag{display:none}
+.psr .psr-designClose{display:flex;align-items:center;justify-content:space-between;gap:24px var(--psr-gap)}
+.psr .psr-designClose .psr-link{flex:none}
+.psr .psr-fitGrid{grid-template-columns:minmax(0,1fr) 52%;grid-template-areas:"copy plan" "key plan";column-gap:var(--psr-gap);row-gap:34px;align-items:start}
+.psr .psr-plan{align-self:center}
+.psr .psr-faqGrid{grid-template-columns:36% minmax(0,1fr);column-gap:var(--psr-gap);align-items:start}
+.psr .psr-faqIntro{position:sticky;top:calc(var(--psr-sticky) + var(--psr-nav) + 28px)}
+.psr .psr-outroPhoto{min-height:420px}
+.psr .psr-outroCopy{padding-block:64px 68px}
+}
+@media(min-width:1100px){
+.psr{--psr-edge:max(calc((100% - 1296px) / 2),6.25%);--psr-nav:72px}
+.psr .psr-hero{grid-template-columns:var(--psr-edge) minmax(0,.9fr) minmax(0,1.42fr)}
+.psr .psr-heroPhoto{aspect-ratio:3/2;min-height:0;height:auto;max-height:760px}
+.psr .psr-heroCopy{padding:56px clamp(24px,2.6vw,44px) 60px 0}
+.psr .psr-hero h1{font-size:clamp(53.6px,4.7vw,84px)}
+.psr .psr-outro{grid-template-columns:minmax(0,1.42fr) minmax(0,.9fr) var(--psr-edge)}
+.psr .psr-outroPhoto{min-height:470px}
+}
+@media(prefers-reduced-motion:reduce){
+.psr *,.psr *::before,.psr *::after{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+{%- liquid
+  assign st = section.settings
+  assign psr_hero = st.hero_style | default: 'dark'
+  assign psr_rear_total = 0
+  assign psr_faq_total = 0
+  if st.faq_battery_answer != blank
+    assign psr_faq_total = 1
+  endif
+  for block in section.blocks
+    if block.type == 'faq' and block.settings.title != blank
+      assign psr_faq_total = psr_faq_total | plus: 1
+    endif
+    if block.type == 'rear_view'
+      assign psr_rear_file = block.settings.title | handleize | prepend: 'ps-recline-rear-' | append: '.webp'
+      assign psr_img = block.settings.image | default: images[psr_rear_file]
+      if psr_img != blank
+        assign psr_rear_total = psr_rear_total | plus: 1
+      endif
+    endif
+  endfor
+-%}
+<div class="psr psr--{{ psr_hero }}{% if st.shop_buttons %} psr--shopbuttons{% endif %}" data-psr>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden"><defs>
+<symbol id="psr-g-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="psr-g-down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+<symbol id="psr-g-plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+<symbol id="psr-g-play" viewBox="0 0 24 24"><path d="M6 4.5q0-2 2-1l13 7.6q1.5.9 0 1.8L8 20.5q-2 1-2-1z" fill="currentColor" stroke="none"/></symbol>
+</defs></svg>
+
+<header class="psr-hero" aria-labelledby="psr-title">
+  <figure class="psr-heroPhoto">{%- assign psr_img = st.img_hero | default: images['ps-recline-hero.jpg'] -%}{%- if psr_img != blank -%}<img src="{{ psr_img | image_url: width: 1400 }}" srcset="{% if psr_img.width >= 700 %}{{ psr_img | image_url: width: 700 }} 700w, {% endif %}{% if psr_img.width >= 1000 %}{{ psr_img | image_url: width: 1000 }} 1000w, {% endif %}{% if psr_img.width >= 1400 %}{{ psr_img | image_url: width: 1400 }} 1400w, {% endif %}{{ psr_img | image_url: width: 2000 }} {% if psr_img.width < 2000 %}{{ psr_img.width }}{% else %}2000{% endif %}w" sizes="(min-width: 1100px) 58vw, (min-width: 900px) 56vw, (min-width: 700px) 52vw, 100vw" width="{{ psr_img.width }}" height="{{ psr_img.height }}" alt="{{ psr_img.alt | default: 'A gray leather Los Angeles Statement sectional with two power seats reclined beside a wide chaise.' | escape }}" loading="eager" fetchpriority="high" decoding="async">{%- endif -%}<figcaption>Los Angeles Statement <span aria-hidden="true">·</span> Two power seats shown</figcaption></figure>
+  <div class="psr-heroCopy">
+    <p class="psr-eyebrow">BULLHOFF <span aria-hidden="true">/</span> Power recline</p>
+    <h1 id="psr-title">Full recline.<br>A lower profile.</h1>
+    <p class="psr-lede">Put your feet up for the movie. When the credits roll, the footrest tucks back under the seat cushion.</p>
+    <div class="psr-heroActions">
+      <a class="button psr-button{% if psr_hero == 'dark' %} psr-button--gold{% endif %}" href="#controls">Try the controls <svg class="psr-icon" aria-hidden="true" focusable="false"><use href="#psr-g-down"></use></svg></a>
+      <a class="psr-watch" href="#film" data-psr-start="0"><span class="psr-playRing"><svg class="psr-icon" aria-hidden="true" focusable="false"><use href="#psr-g-play"></use></svg></span>Watch it move</a>
+    </div>
+  </div>
+</header>
+
+<nav class="psr-bar" aria-label="On this page">
+  <div class="psr-wrap psr-barInner">
+    <div class="psr-barLinks">
+      <a href="#controls">Controls</a>
+      <a href="#film" class="psr-barOptional">Film</a>
+      <a href="#seating">Seating</a>
+      <a href="#design">Design</a>
+      <a href="#room-fit">Room fit</a>
+      {%- if psr_faq_total > 0 -%}<a href="#questions">FAQ</a>{%- endif -%}
+    </div>
+    {%- if st.url_shop != blank -%}
+    <a class="psr-barShop" href="{{ st.url_shop }}">Shop reclining sectionals <svg class="psr-icon" aria-hidden="true" focusable="false"><use href="#psr-g-arrow"></use></svg></a>
+    {%- endif -%}
+  </div>
+</nav>
+
+<section class="psr-section psr-controls" id="controls" aria-labelledby="psr-h-controls">
+  <div class="psr-wrap">
+    <div class="psr-intro psr-intro--center">
+      <p class="psr-label psr-label--center">Seat &amp; headrest</p>
+      <h2 id="psr-h-controls">Feet up. Eyes on the screen.</h2>
+      <p class="psr-lead">Recline the seat, then bring the headrest forward until you’re looking straight at the screen. Try it yourself.</p>
+    </div>
+    <div class="psr-lab">
+      <div class="psr-mockStage">
+        <div class="psr-mockHead"><span>Side view</span><span id="psr-pose" role="status">Upright</span></div>
+<svg class="psr-diagram" viewBox="1 -14 550 350" role="img" aria-labelledby="psr-diagramTitle" xmlns="http://www.w3.org/2000/svg">
+<title id="psr-diagramTitle">Side view of the power seat. The back tilts, the seat glides forward and the footrest swings out from under the cushion. A padded headrest pivots forward from its folded position on top of the back cushion.</title>
+<defs>
+ <linearGradient id="psr-tanned" x1="0" x2="0.08" y2="1"><stop stop-color="#f2ccaa"/><stop offset=".18" stop-color="#dfa577"/><stop offset=".82" stop-color="#bf8052"/><stop offset="1" stop-color="#a25733"/></linearGradient>
+ <linearGradient id="psr-spine" x1="1" x2="0" y2="0"><stop stop-color="#edc4a4"/><stop offset=".3" stop-color="#da9c6a"/><stop offset=".83" stop-color="#b87549"/><stop offset="1" stop-color="#a9603b"/></linearGradient>
+ <linearGradient id="psr-base" x1="0" x2=".12" y2="1"><stop stop-color="#865437"/><stop offset=".35" stop-color="#ac6940"/><stop offset=".96" stop-color="#b57c53"/><stop offset="1" stop-color="#925632"/></linearGradient>
+ <linearGradient id="psr-steel" x1="0" x2="1" y2="0"><stop stop-color="#524337"/><stop offset=".45" stop-color="#ac9d89"/><stop offset="1" stop-color="#685b4f"/></linearGradient>
+ <linearGradient id="psr-foldLeather" x1=".42" y1="0" x2=".28" y2=".84"><stop stop-color="#e0a77c"/><stop offset=".18" stop-color="#c88a5c"/><stop offset=".74" stop-color="#ac6940"/><stop offset="1" stop-color="#794527"/></linearGradient>
+ <filter id="psr-shade" x="-35%" width="170%" y="-300%" height="700%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<path d="M26 301H526" fill="none" stroke="#b9b3a6"/>
+<ellipse cx="243" cy="301" rx="131" ry="5" filter="url(#psr-shade)" fill="#3d3a33" opacity=".22"/>
+<g fill="url(#psr-steel)" stroke="#665142"><path d="M159 274h24v26h-22zM306 274h24v26h-20z"/></g>
+<path id="psr-seatTrack" d="M155 227L155 209L328 200V227Z" fill="#604531"/>
+<rect x="143" y="221" width="196" height="66" rx="7" stroke="#6b4530" fill="url(#psr-base)"/>
+<path d="M149 279h184M150 274V232Q150 226 157 226H321" fill="none" stroke="#714b33" stroke-width="1.2" opacity=".74"/>
+<g id="psr-carriage" transform="translate(177 199) rotate(0)" stroke="#75472c" stroke-width="1.6" stroke-linejoin="round">
+ <g id="psr-reclinerBack" transform="rotate(-11)">
+  <path d="M-25 -108Q-25 -119 -13 -119H14Q24 -119 25 -109L33 -24Q33 -3 23 1L-14 3Q-24 3 -24 -8Z" fill="url(#psr-spine)"/>
+  <path d="M-19 -104Q-19 -113 -10 -113H10Q19 -113 19 -103L26 -30Q27 -17 21 -10M-19 -104V-9" fill="none" stroke="#965935" stroke-width="1"/>
+  <path d="M18 -103L25 -30" stroke="#f4d0aa" opacity=".8" stroke-width="1.4"/>
+  <path d="M-1 -120 Q-3 -131 7 -136L14 -137Q24 -137 25 -124L24 -108 17 -115Q11 -118 3 -118Z" fill="url(#psr-spine)" stroke="none"/>
+  <g transform="translate(12 -129)">
+   <g id="psr-adjustHead" transform="rotate(-90)">
+    <path d="M-14 1Q-17 -20 -15 -41Q-14 -51 -3 -52L5 -52Q14 -51 14 -41Q16 -18 13 3Q12 13 1 13H-3Q-13 13 -14 1Z" fill="url(#psr-spine)"/>
+    <path d="M-9 3Q-12 -17 -10 -40Q-10 -47 -3 -47H4Q9 -47 9 -41Q11 -18 8 3Q7 7 3 8" stroke="#985e3d" stroke-width="1" fill="none"/>
+    <path d="M10 -40Q12 -19 9 2" stroke="#f7cfac" opacity=".8" stroke-width="1.4" fill="none"/>
+   </g>
+  </g>
+ </g>
+ <path id="psr-underFront" d="M148 12L193 10Q197 12 197 29L168 29L148 18Z" stroke="#794527" stroke-width="1" fill="url(#psr-foldLeather)"/>
+ <g id="psr-legRest" transform="translate(183 22) rotate(90)">
+  <rect x="0" y="-18" width="66" height="36" rx="8" fill="url(#psr-tanned)"/>
+  <path d="M6 9Q32 13 55 12Q60 12 60 7V-6Q60 -12 54 -12H9" stroke-width="1" fill="none" stroke="#935b39"/>
+  <path d="M9 -11H53" stroke="#f6d2aa" stroke-width="1.45" fill="none"/>
+ </g>
+ <path d="M-6 -21Q-6 -28 6 -29Q68 -23 184 -32Q200 -33 201 -20L201 6Q201 17 190 17H7Q-8 17 -8 6Z" fill="url(#psr-tanned)"/>
+ <path d="M2 5Q2 10 11 10H187Q194 10 194 5V-17Q194 -26 185 -26Q81 -19 6 -23" stroke-width="1" fill="none"/>
+ <path d="M10 -21Q81 -17 185 -24" stroke-width="1.4" stroke="#f6d2aa" fill="none"/>
+</g>
+</svg>
+      </div>
+      <div class="psr-seg">
+        <div class="psr-segInner" role="group" aria-label="Preset positions">
+          <button type="button" data-psr-pose="0" aria-pressed="true">Upright</button>
+          <button type="button" data-psr-pose="1" aria-pressed="false">TV position</button>
+          <button type="button" data-psr-pose="2" aria-pressed="false">Reclined</button>
+        </div>
+      </div>
+      <div class="psr-regulate">
+        <h3>Try the two adjustments</h3>
+        <div class="psr-unit">
+          <div class="psr-unitHead"><span class="psr-num" aria-hidden="true">1</span><label for="psr-drive">Power seat</label></div>
+          <p>As the seat glides forward, the back reclines and the footrest rises. Stop at any point.</p>
+          <div class="psr-range"><input type="range" id="psr-drive" min="0" max="100" step="1" value="0"></div>
+          <div class="psr-scale" aria-hidden="true"><span>Upright</span><span>Full recline</span></div>
+        </div>
+        <div class="psr-unit">
+          <div class="psr-unitHead"><span class="psr-num" aria-hidden="true">2</span><label for="psr-tilt">Power headrest</label><span class="psr-state" id="psr-tiltState" aria-hidden="true">Folded back</span></div>
+          <p>The padded headrest folds flat on top of the back cushion. Raise it in line with the backrest, then tilt it a little farther forward for TV or reading.</p>
+          <div class="psr-range psr-range--tick"><input type="range" id="psr-tilt" min="0" max="100" step="1" value="0"></div>
+          <div class="psr-scale" aria-hidden="true"><span>Folded back</span><span>Tilted forward</span></div>
+        </div>
+        <p class="psr-note">Shown: the Los Angeles power seat.</p>
+      </div>
+    </div>
+    <div class="psr-models">
+      <div class="psr-model">
+        <p class="psr-micro">Los Angeles <span aria-hidden="true">·</span> Phoenix</p>
+        <h3>Seat &amp; Headrest</h3>
+        <p>The headrest moves on its own, so you can raise your head to watch TV while your feet stay up.</p>
+      </div>
+      <div class="psr-model">
+        <p class="psr-micro">Chicago <span aria-hidden="true">·</span> Texas Refined</p>
+        <h3>Seat Only</h3>
+        <p>One powered movement reclines the back and raises the footrest.</p>
+      </div>
+      {%- if st.url_features != blank -%}
+      <a class="psr-link" href="{{ st.url_features }}">Compare features by collection <svg class="psr-icon" aria-hidden="true" focusable="false"><use href="#psr-g-arrow"></use></svg></a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<section class="psr-section psr-sand psr-film" id="film" aria-labelledby="psr-h-film">
+  <div class="psr-wrap">
+    <div class="psr-intro">
+      <p class="psr-label">In motion</p>
+      <h2 id="psr-h-film">See it on the sofa.</h2>
+    </div>
+    {%- liquid
+      assign psr_video = st.video_film
+      assign psr_poster = st.img_film_poster | default: images['ps-recline-film-poster.webp']
+      assign psr_src = ''
+      assign psr_height = 0
+      if psr_video != blank
+        for psr_source in psr_video.sources
+          if psr_source.format == 'mp4' and psr_source.height > psr_height and psr_source.height <= 1080
+            assign psr_src = psr_source.url
+            assign psr_height = psr_source.height
+          endif
+        endfor
+        if psr_src == blank
+          assign psr_src = psr_video.sources.first.url
+        endif
+        if psr_poster == blank
+          assign psr_poster = psr_video.preview_image
+        endif
+      endif
+    -%}
+    <div class="psr-cinema{% if psr_src == blank %} psr-cinema--still{% endif %}{% if psr_src == blank and psr_poster == blank %} psr-cinema--bare{% endif %}">
+      {%- if psr_src != blank or psr_poster != blank -%}
+      <div class="psr-stage">
+        {%- if psr_src != blank -%}
+        <video class="psr-video" width="900" height="600" controls playsinline muted preload="none"{% if psr_poster != blank %} poster="{{ psr_poster | image_url: width: 1400 }}"{% endif %} aria-label="A close-up of the remote, two power seats opening, and the fully reclined position."><source src="{{ psr_src }}"{% if psr_height > 0 %} type="video/mp4"{% endif %}></video>
+        <button type="button" class="psr-playFilm" data-psr-start="0" aria-label="Play the reclining film"><span><svg class="psr-icon" aria-hidden="true" focusable="false"><use href="#psr-g-play"></use></svg>Play film</span></button>
+        {%- elsif psr_poster != blank -%}
+        <img src="{{ psr_poster | image_url: width: 1400 }}" width="{{ psr_poster.width }}" height="{{ psr_poster.height }}" alt="A person reclining on an ivory sectional with the footrest raised." loading="lazy" decoding="async">
+        {%- endif -%}
+      </div>
+      {%- endif -%}
+      <ol class="psr-steps">
+        <li><button type="button" data-psr-start="1.5" data-psr-chapter aria-pressed="false"><span class="psr-time">0:01</span><span class="psr-stepText"><b>Use the remote</b><span>Adjust your seat without reaching down to the switches.</span></span><span class="psr-playRing" aria-hidden="true"><svg class="psr-icon" focusable="false"><use href="#psr-g-play"></use></svg></span></button></li>
+        <li><button type="button" data-psr-start="5.05" data-psr-chapter aria-pressed="false"><span class="psr-time">0:05</span><span class="psr-stepText"><b>Recline side by side</b><span>Both footrests open together.</span></span><span class="psr-playRing" aria-hidden="true"><svg class="psr-icon" focusable="false"><use href="#psr-g-play"></use></svg></span></button></li>
+        <li><button type="button" data-psr-start="10.6" data-psr-chapter aria-pressed="false"><span class="psr-time">0:10</span><span class="psr-stepText"><b>Stretch out</b><span>Supported from the headrest to the footrest.</span></span><span class="psr-playRing" aria-hidden="true"><svg class="psr-icon" focusable="false"><use href="#psr-g-play"></use></svg></span></button></li>
+      </ol>
+    </div>
+
+    <div class="psr-hands">
+      <div class="psr-handsCopy">
+        <h3>Two ways to control it.</h3>
+        <p>Press and hold to move. Release when you’re comfortable.</p>
+      </div>
+      <div class="psr-handPair">
+        <figure>
+          <div class="psr-handPhoto">{%- assign psr_img = st.img_remote | default: images['ps-recline-remote.jpg'] -%}{%- if psr_img != blank -%}<img src="{{ psr_img | image_url: width: 900 }}" srcset="{% if psr_img.width >= 450 %}{{ psr_img | image_url: width: 450 }} 450w, {% endif %}{{ psr_img | image_url: width: 900 }} {% if psr_img.width < 900 %}{{ psr_img.width }}{% else %}900{% endif %}w" sizes="(min-width: 900px) 20vw, 45vw" width="{{ psr_img.width }}" height="{{ psr_img.height }}" alt="{{ psr_img.alt | default: 'A hand holding the four-button wireless remote for the power seat.' | escape }}" loading="lazy" decoding="async">{%- endif -%}</div>
+          <figcaption><h4>Wireless remote</h4><p>One pair of buttons reclines the seat and raises the footrest. The other pair adjusts the power headrest.</p></figcaption>
+        </figure>
+        <figure>
+          <div class="psr-handPhoto psr-handPhoto--switches">{%- assign psr_img = st.img_switches | default: images['ps-recline-switches.png'] -%}{%- if psr_img != blank -%}<img src="{{ psr_img | image_url: width: 880 }}" srcset="{% if psr_img.width >= 440 %}{{ psr_img | image_url: width: 440 }} 440w, {% endif %}{{ psr_img | image_url: width: 880 }} {% if psr_img.width < 880 %}{{ psr_img.width }}{% else %}880{% endif %}w" sizes="(min-width: 900px) 20vw, 45vw" width="{{ psr_img.width }}" height="{{ psr_img.height }}" alt="{{ psr_img.alt | default: 'Close-up of the two brushed-metal rocker switches built into the side of the seat.' | escape }}" loading="lazy" decoding="async">{%- endif -%}</div>
+          <figcaption><h4>Built-in switches</h4><p>One switch reclines the seat and raises the footrest. The other adjusts the power headrest.</p></figcaption>
+        </figure>
+      </div>
+      <details class="psr-where">
+        <summary><span>Where are the switches?</span><svg class="psr-icon psr-plus" aria-hidden="true" focusable="false"><use href="#psr-g-plus"></use></svg></summary>
+        <div class="psr-whereBody">
+          <figure class="psr-wherePhoto">{%- assign psr_img = st.img_switch_location | default: images['ps-recline-switch-location.jpg'] -%}{%- if psr_img != blank -%}<img src="{{ psr_img | image_url: width: 652 }}" srcset="{% if psr_img.width >= 330 %}{{ psr_img | image_url: width: 330 }} 330w, {% endif %}{% if psr_img.width >= 652 %}{{ psr_img | image_url: width: 652 }} 652w, {% endif %}{{ psr_img | image_url: width: 1000 }} {% if psr_img.width < 1000 %}{{ psr_img.width }}{% else %}1000{% endif %}w" sizes="(min-width: 700px) 24vw, 235px" width="{{ psr_img.width }}" height="{{ psr_img.height }}" alt="{{ psr_img.alt | default: 'A single power seat seen from the side, with the switch panel set into the seat cushion near the front.' | escape }}" loading="lazy" decoding="async">{%- endif -%}<span aria-hidden="true"></span></figure>
+          <div>
+            <h4>Just below the seat seam</h4>
+            <p>The switches sit on the side of the seat cushion, near the front edge. The seat is shown on its own so you can see exactly where to reach.</p>
+            <p>Each one is a rocker switch. Press one end to move out, the other to move back.</p>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <ul class="psr-builtin{% if st.show_warranty %} psr-builtin--four{% endif %}">
+      <li><h3>Made in Italy</h3><p>The reclining mechanism is made in Italy. As you sit back up, the footrest folds neatly under the seat cushion.</p></li>
+      <li><h3>USB-C charging</h3><p>A discreet USB-C port in every power seat keeps your phone charged where you sit.</p></li>
+      <li><h3>Battery or outlet</h3><p>The included battery pack runs the seat without a cord. Prefer to plug in? That works, too.</p></li>
+      {%- if st.show_warranty -%}
+      <li><h3>Two-year coverage</h3><p>The mechanism and electronics are covered for two years, with service at your home.{% if st.url_warranty != blank %} <a class="psr-inline" href="{{ st.url_warranty }}">Warranty details</a>{% endif %}</p></li>
+      {%- endif -%}
+    </ul>
+  </div>
+</section>
+
+<section class="psr-section psr-seating" id="seating" aria-labelledby="psr-h-seating">
+  <div class="psr-wrap psr-seatGrid">
+    <div class="psr-intro psr-seatIntro">
+      <p class="psr-label">Plan your seats</p>
+      <h2 id="psr-h-seating">Who sits where?</h2>
+      <p class="psr-lead">Start with the seat you always end up in. Then decide which seats next to it should recline. You can add up to five power seats in the configurator. Need more? Our {% if st.url_custom != blank %}<a class="psr-inline psr-nowrap" href="{{ st.url_custom }}">Custom-Made Service</a>{% else %}<span class="psr-nowrap">Custom-Made Service</span>{% endif %} will build it.</p>
+    </div>
+    <div class="psr-seatPhotos" data-psr-photos>
+      {%- assign psr_img = st.img_seats_together | default: images['ps-recline-seats-together.webp'] -%}{%- if psr_img != blank -%}<img src="{{ psr_img | image_url: width: 1000 }}" srcset="{% if psr_img.width >= 700 %}{{ psr_img | image_url: width: 700 }} 700w, {% endif %}{% if psr_img.width >= 1000 %}{{ psr_img | image_url: width: 1000 }} 1000w, {% endif %}{{ psr_img | image_url: width: 1400 }} {% if psr_img.width < 1400 %}{{ psr_img.width }}{% else %}1400{% endif %}w" sizes="(min-width: 1100px) 47vw, (min-width: 900px) 49vw, 1px" width="{{ psr_img.width }}" height="{{ psr_img.height }}" alt="{{ psr_img.alt | default: 'A white sectional with two power seats reclined beside a wide chaise.' | escape }}" class="psr-on" data-psr-photo="0" loading="lazy" decoding="async">{%- endif -%}
+      {%- assign psr_img = st.img_seats_chaise | default: images['ps-recline-seats-chaise.webp'] -%}{%- if psr_img != blank -%}<img src="{{ psr_img | image_url: width: 1000 }}" srcset="{% if psr_img.width >= 700 %}{{ psr_img | image_url: width: 700 }} 700w, {% endif %}{% if psr_img.width >= 1000 %}{{ psr_img | image_url: width: 1000 }} 1000w, {% endif %}{{ psr_img | image_url: width: 1400 }} {% if psr_img.width < 1400 %}{{ psr_img.width }}{% else %}1400{% endif %}w" sizes="(min-width: 1100px) 47vw, (min-width: 900px) 49vw, 1px" width="{{ psr_img.width }}" height="{{ psr_img.height }}" alt="{{ psr_img.alt | default: 'A woman with a cup of coffee sitting on the chaise of a cognac leather sectional.' | escape }}" data-psr-photo="1" loading="lazy" decoding="async">{%- endif -%}
+      {%- assign psr_img = st.img_seats_cupholders | default: images['ps-recline-seats-cupholders.webp'] -%}{%- if psr_img != blank -%}<img src="{{ psr_img | image_url: width: 1000 }}" srcset="{% if psr_img.width >= 700 %}{{ psr_img | image_url: width: 700 }} 700w, {% endif %}{% if psr_img.width >= 1000 %}{{ psr_img | image_url: width: 1000 }} 1000w, {% endif %}{{ psr_img | image_url: width: 1400 }} {% if psr_img.width < 1400 %}{{ psr_img.width }}{% else %}1400{% endif %}w" sizes="(min-width: 1100px) 47vw, (min-width: 900px) 49vw, 1px" width="{{ psr_img.width }}" height="{{ psr_img.height }}" alt="{{ psr_img.alt | default: 'Two cupholders recessed into a wide upholstered arm between two seats.' | escape }}" data-psr-photo="2" loading="lazy" decoding="async">{%- endif -%}
+      {%- assign psr_img = st.img_seats_depth | default: images['ps-recline-seats-depth.webp'] -%}{%- if psr_img != blank -%}<img src="{{ psr_img | image_url: width: 1000 }}" srcset="{% if psr_img.width >= 700 %}{{ psr_img | image_url: width: 700 }} 700w, {% endif %}{% if psr_img.width >= 1000 %}{{ psr_img | image_url: width: 1000 }} 1000w, {% endif %}{{ psr_img | image_url: width: 1400 }} {% if psr_img.width < 1400 %}{{ psr_img.width }}{% else %}1400{% endif %}w" sizes="(min-width: 1100px) 47vw, (min-width: 900px) 49vw, 1px" width="{{ psr_img.width }}" height="{{ psr_img.height }}" alt="{{ psr_img.alt | default: 'A woman leaning back on a deep-seated ivory leather sectional.' | escape }}" data-psr-photo="3" loading="lazy" decoding="async">{%- endif -%}
+      {%- assign psr_img = st.img_seats_sleeper | default: images['ps-recline-seats-sleeper.webp'] -%}{%- if psr_img != blank -%}<img src="{{ psr_img | image_url: width: 1000 }}" srcset="{% if psr_img.width >= 700 %}{{ psr_img | image_url: width: 700 }} 700w, {% endif %}{% if psr_img.width >= 1000 %}{{ psr_img | image_url: width: 1000 }} 1000w, {% endif %}{{ psr_img | image_url: width: 1400 }} {% if psr_img.width < 1400 %}{{ psr_img.width }}{% else %}1400{% endif %}w" sizes="(min-width: 1100px) 47vw, (min-width: 900px) 49vw, 1px" width="{{ psr_img.width }}" height="{{ psr_img.height }}" alt="{{ psr_img.alt | default: 'A gray Los Angeles Statement sectional with a chaise in an open living room.' | escape }}" data-psr-photo="4" loading="lazy" decoding="async">{%- endif -%}
+    </div>
+    <div class="psr-seatOptions" data-psr-options>
+      <details open>
+        <summary><span>We both want to recline</span><svg class="psr-icon psr-plus" aria-hidden="true" focusable="false"><use href="#psr-g-plus"></use></svg></summary>
+        <div class="psr-answer"><p>Place two power seats side by side. One of you can sit up while the other leans back, or you can both recline together.</p><p>If power seats sit on both sides of the corner seat, they share the same floor space, so only one footrest can open at a time.</p></div>
+        {%- assign psr_img = st.img_seats_together | default: images['ps-recline-seats-together.webp'] -%}{%- if psr_img != blank -%}<img src="{{ psr_img | image_url: width: 800 }}" srcset="{% if psr_img.width >= 500 %}{{ psr_img | image_url: width: 500 }} 500w, {% endif %}{% if psr_img.width >= 800 %}{{ psr_img | image_url: width: 800 }} 800w, {% endif %}{{ psr_img | image_url: width: 1100 }} {% if psr_img.width < 1100 %}{{ psr_img.width }}{% else %}1100{% endif %}w" sizes="(min-width: 700px) 90vw, 100vw" width="{{ psr_img.width }}" height="{{ psr_img.height }}" alt="{{ psr_img.alt | default: 'A white sectional with two power seats reclined beside a wide chaise.' | escape }}" class="psr-inItem" loading="lazy" decoding="async">{%- endif -%}
+      </details>
+      <details>
+        <summary><span>One of us prefers a chaise</span><svg class="psr-icon psr-plus" aria-hidden="true" focusable="false"><use href="#psr-g-plus"></use></svg></summary>
+        <div class="psr-answer"><p>Keep the long cushion ready for a nap and add power to the seat next to it. On the Los Angeles, the chaise stays fixed while the seat beside it reclines.</p></div>
+        {%- assign psr_img = st.img_seats_chaise | default: images['ps-recline-seats-chaise.webp'] -%}{%- if psr_img != blank -%}<img src="{{ psr_img | image_url: width: 800 }}" srcset="{% if psr_img.width >= 500 %}{{ psr_img | image_url: width: 500 }} 500w, {% endif %}{% if psr_img.width >= 800 %}{{ psr_img | image_url: width: 800 }} 800w, {% endif %}{{ psr_img | image_url: width: 1100 }} {% if psr_img.width < 1100 %}{{ psr_img.width }}{% else %}1100{% endif %}w" sizes="(min-width: 700px) 90vw, 100vw" width="{{ psr_img.width }}" height="{{ psr_img.height }}" alt="{{ psr_img.alt | default: 'A woman with a cup of coffee sitting on the chaise of a cognac leather sectional.' | escape }}" class="psr-inItem" loading="lazy" decoding="async">{%- endif -%}
+      </details>
+      <details>
+        <summary><span>We’d like a place for drinks</span><svg class="psr-icon psr-plus" aria-hidden="true" focusable="false"><use href="#psr-g-plus"></use></svg></summary>
+        <div class="psr-answer"><p>Add the 10″ center arm with two cupholders between seats, or the 12″ arm with wireless charging. Include its width when you measure.</p></div>
+        {%- assign psr_img = st.img_seats_cupholders | default: images['ps-recline-seats-cupholders.webp'] -%}{%- if psr_img != blank -%}<img src="{{ psr_img | image_url: width: 800 }}" srcset="{% if psr_img.width >= 500 %}{{ psr_img | image_url: width: 500 }} 500w, {% endif %}{% if psr_img.width >= 800 %}{{ psr_img | image_url: width: 800 }} 800w, {% endif %}{{ psr_img | image_url: width: 1100 }} {% if psr_img.width < 1100 %}{{ psr_img.width }}{% else %}1100{% endif %}w" sizes="(min-width: 700px) 90vw, 100vw" width="{{ psr_img.width }}" height="{{ psr_img.height }}" alt="{{ psr_img.alt | default: 'Two cupholders recessed into a wide upholstered arm between two seats.' | escape }}" class="psr-inItem" loading="lazy" decoding="async">{%- endif -%}
+      </details>
+      <details>
+        <summary><span>I like a deeper seat</span><svg class="psr-icon psr-plus" aria-hidden="true" focusable="false"><use href="#psr-g-plus"></use></svg></summary>
+        <div class="psr-answer"><p>Classic (25″) and Premium (29″) both work with power recline. Luxe (30.5″) comes with fixed seats only.</p></div>
+        {%- assign psr_img = st.img_seats_depth | default: images['ps-recline-seats-depth.webp'] -%}{%- if psr_img != blank -%}<img src="{{ psr_img | image_url: width: 800 }}" srcset="{% if psr_img.width >= 500 %}{{ psr_img | image_url: width: 500 }} 500w, {% endif %}{% if psr_img.width >= 800 %}{{ psr_img | image_url: width: 800 }} 800w, {% endif %}{{ psr_img | image_url: width: 1100 }} {% if psr_img.width < 1100 %}{{ psr_img.width }}{% else %}1100{% endif %}w" sizes="(min-width: 700px) 90vw, 100vw" width="{{ psr_img.width }}" height="{{ psr_img.height }}" alt="{{ psr_img.alt | default: 'A woman leaning back on a deep-seated ivory leather sectional.' | escape }}" class="psr-inItem" loading="lazy" decoding="async">{%- endif -%}
+      </details>
+      <details>
+        <summary><span>We also want a sleeper</span><svg class="psr-icon psr-plus" aria-hidden="true" focusable="false"><use href="#psr-g-plus"></use></svg></summary>
+        <div class="psr-answer"><p>Power recline and a pull-out sleeper can share one sofa, as long as the power seats aren’t placed in the center of the sofa.</p></div>
+        {%- assign psr_img = st.img_seats_sleeper | default: images['ps-recline-seats-sleeper.webp'] -%}{%- if psr_img != blank -%}<img src="{{ psr_img | image_url: width: 800 }}" srcset="{% if psr_img.width >= 500 %}{{ psr_img | image_url: width: 500 }} 500w, {% endif %}{% if psr_img.width >= 800 %}{{ psr_img | image_url: width: 800 }} 800w, {% endif %}{{ psr_img | image_url: width: 1100 }} {% if psr_img.width < 1100 %}{{ psr_img.width }}{% else %}1100{% endif %}w" sizes="(min-width: 700px) 90vw, 100vw" width="{{ psr_img.width }}" height="{{ psr_img.height }}" alt="{{ psr_img.alt | default: 'A gray Los Angeles Statement sectional with a chaise in an open living room.' | escape }}" class="psr-inItem" loading="lazy" decoding="async">{%- endif -%}
+      </details>
+      {%- if st.url_configure != blank -%}
+      <a class="psr-link" href="{{ st.url_configure }}">Customize your Los Angeles <svg class="psr-icon" aria-hidden="true" focusable="false"><use href="#psr-g-arrow"></use></svg></a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<section class="psr-section psr-sand psr-behind{% if psr_rear_total == 0 %} psr-behind--text{% endif %}" id="from-behind" aria-labelledby="psr-h-behind">
+  <div class="psr-wrap psr-behindGrid">
+    <div class="psr-behindCopy">
+      <p class="psr-label">Open floor plans</p>
+      <h2 id="psr-h-behind">What you see from behind.</h2>
+      <p class="psr-lead">The Los Angeles has a finished, upholstered back. With the included battery pack, the sofa can face the view without a power cord crossing your walkway.</p>
+    </div>
+    {%- if psr_rear_total > 0 -%}
+    <div class="psr-rear" data-psr-rear role="region" aria-roledescription="carousel" aria-label="Rear views by collection" tabindex="0">
+      <div class="psr-rearSlides" id="psr-rearSlides" aria-live="polite" aria-atomic="true">
+        {%- assign psr_rear_index = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type != 'rear_view' -%}{%- continue -%}{%- endif -%}
+          {%- assign psr_rear_file = block.settings.title | handleize | prepend: 'ps-recline-rear-' | append: '.webp' -%}
+          {%- assign psr_img = block.settings.image | default: images[psr_rear_file] -%}
+          {%- if psr_img == blank -%}{%- continue -%}{%- endif -%}
+          {%- assign psr_rear_index = psr_rear_index | plus: 1 -%}
+          {%- assign psr_rear_alt = block.settings.title | append: ' sectional' -%}
+          <figure class="psr-rearSlide"{% if psr_rear_index > 1 %} hidden{% endif %} data-psr-slide {{ block.shopify_attributes }}>
+            <div class="psr-rearPhoto">
+              <img src="{{ psr_img | image_url: width: 1300 }}" srcset="{% if psr_img.width >= 700 %}{{ psr_img | image_url: width: 700 }} 700w, {% endif %}{% if psr_img.width >= 1000 %}{{ psr_img | image_url: width: 1000 }} 1000w, {% endif %}{{ psr_img | image_url: width: 1300 }} {% if psr_img.width < 1300 %}{{ psr_img.width }}{% else %}1300{% endif %}w" sizes="(min-width: 900px) 52vw, 100vw" width="{{ psr_img.width }}" height="{{ psr_img.height }}" alt="{{ block.settings.alt | default: psr_img.alt | default: psr_rear_alt | escape }}" loading="lazy" decoding="async" draggable="false">
+            </div>
+            <figcaption><span class="psr-rearCount">{{ psr_rear_index }} / {{ psr_rear_total }}</span><span class="psr-rearName">{{ block.settings.title | escape }}</span></figcaption>
+          </figure>
+        {%- endfor -%}
+      </div>
+      {%- if psr_rear_total > 1 -%}
+      <div class="psr-rearNav">
+        <button type="button" data-psr-rear-prev aria-label="Previous collection" aria-controls="psr-rearSlides"><svg class="psr-icon" aria-hidden="true" focusable="false"><use href="#psr-g-arrow"></use></svg></button>
+        <button type="button" data-psr-rear-next aria-label="Next collection" aria-controls="psr-rearSlides"><svg class="psr-icon" aria-hidden="true" focusable="false"><use href="#psr-g-arrow"></use></svg></button>
+      </div>
+      {%- endif -%}
+    </div>
+    {%- endif -%}
+    <div class="psr-behindMore">
+      <div class="psr-behindFacts">
+        <details>
+          <summary><span>What covers the back and sides?</span><svg class="psr-icon psr-plus" aria-hidden="true" focusable="false"><use href="#psr-g-plus"></use></svg></summary>
+          <div class="psr-answer"><p>Comfort and Buffalo leather combinations use color-matched Softline, a synthetic leather, on the outer back and sides. Choose Full Leather for genuine leather on those panels, too.</p>{% if st.url_swatches != blank %}<p><a class="psr-inline" href="{{ st.url_swatches }}">Order free swatches</a></p>{% endif %}</div>
+        </details>
+        <details>
+          <summary><span>Can it stand in the middle of the room?</span><svg class="psr-icon psr-plus" aria-hidden="true" focusable="false"><use href="#psr-g-plus"></use></svg></summary>
+          <div class="psr-answer"><p>Yes. The back is finished, and with the battery pack no cord has to cross the floor. If you’d rather keep it plugged in, plan an outlet close to the sofa.</p></div>
+        </details>
+      </div>
+      {%- if st.url_contact != blank -%}
+      <a class="psr-link" href="{{ st.url_contact }}">Request rear views of your sofa <svg class="psr-icon" aria-hidden="true" focusable="false"><use href="#psr-g-arrow"></use></svg></a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<section class="psr-section psr-design" id="design" aria-labelledby="psr-h-design">
+  <div class="psr-wrap psr-designGrid">
+    <div class="psr-designCopy">
+      <p class="psr-label">Recliner design</p>
+      <h2 id="psr-h-design">High back or low profile?</h2>
+      <p class="psr-lead">If your sofa sits between the kitchen and the living room, the height of the back matters even when no one’s sitting on it.</p>
+    </div>
+    <figure class="psr-designPhoto">{%- assign psr_img = st.img_design | default: images['ps-recline-design-los-angeles.webp'] -%}{%- if psr_img != blank -%}<img src="{{ psr_img | image_url: width: 1400 }}" srcset="{% if psr_img.width >= 700 %}{{ psr_img | image_url: width: 700 }} 700w, {% endif %}{% if psr_img.width >= 1000 %}{{ psr_img | image_url: width: 1000 }} 1000w, {% endif %}{% if psr_img.width >= 1400 %}{{ psr_img | image_url: width: 1400 }} 1400w, {% endif %}{{ psr_img | image_url: width: 2000 }} {% if psr_img.width < 2000 %}{{ psr_img.width }}{% else %}2000{% endif %}w" sizes="(min-width: 900px) 48vw, 100vw" width="{{ psr_img.width }}" height="{{ psr_img.height }}" alt="{{ psr_img.alt | default: 'A Los Angeles Refined sectional with a low back in front of floor-to-ceiling windows.' | escape }}" loading="lazy" decoding="async">{%- endif -%}<figcaption>Los Angeles Refined <span aria-hidden="true">·</span> 33.5″ high</figcaption></figure>
+    <div class="psr-compare" role="table" aria-labelledby="psr-h-design">
+      <div class="psr-compareHead" role="row">
+        <span role="columnheader"><span class="psr-sr">Feature</span></span>
+        <span role="columnheader">Classic American high-back recliner</span>
+        <span role="columnheader"><small>BULLHOFF</small> Los Angeles</span>
+      </div>
+      <div class="psr-compareRow" role="row">
+        <p class="psr-compareTopic" role="rowheader">Head support</p>
+        <p class="psr-compareCell" role="cell"><span class="psr-compareTag">Classic high-back</span>A tall back gives you a cushioned headrest as soon as you sit down.</p>
+        <p class="psr-compareCell psr-compareCell--own" role="cell"><span class="psr-compareTag">Los Angeles</span>Raise the power headrest when you want support. Fold it back down when you’re done.</p>
+      </div>
+      <div class="psr-compareRow" role="row">
+        <p class="psr-compareTopic" role="rowheader">Armrests</p>
+        <p class="psr-compareCell" role="cell"><span class="psr-compareTag">Classic high-back</span>Rounded pillow arms give you a soft place to lean at either end.</p>
+        <p class="psr-compareCell psr-compareCell--own" role="cell"><span class="psr-compareTag">Los Angeles</span>Broad, flat arms follow the horizontal lines of the seats and chaise.</p>
+      </div>
+      <div class="psr-compareRow" role="row">
+        <p class="psr-compareTopic" role="rowheader">Across the room</p>
+        <p class="psr-compareCell" role="cell"><span class="psr-compareTag">Classic high-back</span>Individual back cushions frame each seat, even with the footrests closed.</p>
+        <p class="psr-compareCell psr-compareCell--own" role="cell"><span class="psr-compareTag">Los Angeles</span>The low, even back leaves more of the view open between your living and dining areas.</p>
+      </div>
+    </div>
+    <div class="psr-designClose">
+      <blockquote class="psr-quote">
+        <p>“What I like most is that it doesn’t look like a typical recliner sofa.”</p>
+        <cite>Rachel K. <span aria-hidden="true">·</span> Customer review</cite>
+      </blockquote>
+      {%- if st.url_la_refined != blank -%}
+      <a class="psr-link" href="{{ st.url_la_refined }}">Explore Los Angeles Refined <svg class="psr-icon" aria-hidden="true" focusable="false"><use href="#psr-g-arrow"></use></svg></a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<section class="psr-section psr-sand psr-fit" id="room-fit" aria-labelledby="psr-h-fit">
+  <div class="psr-wrap psr-fitGrid">
+    <div class="psr-fitCopy">
+      <p class="psr-label">Clearance &amp; comfort</p>
+      <h2 id="psr-h-fit">How far does it extend?</h2>
+      <p class="psr-lead">Three measurements tell you whether it fits: the gap behind the sofa, the length you stretch out on and how far it reaches into the room.</p>
+    </div>
+    <figure class="psr-plan">
+<svg viewBox="0 0 580 384" role="img" aria-labelledby="psr-planTitle" xmlns="http://www.w3.org/2000/svg">
+<title id="psr-planTitle">Side view of a fully reclined power seat. A marks the gap between the wall and the back of the sofa. B follows the body from the top of the headrest to the end of the footrest. C runs along the floor from the back of the sofa to the tip of the footrest.</title>
+<defs>
+ <pattern id="psr-wallhatch" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 9L9 0" fill="none" stroke="#d0ccc2" stroke-width="1"/></pattern>
+ <linearGradient id="psr-lining" x1="0" x2="0.13" y1="0" y2="1"><stop stop-color="#f0ddcd"/><stop offset="1" stop-color="#d4ae90"/></linearGradient>
+</defs>
+<path d="M19 48H42V290H19Z" fill="url(#psr-wallhatch)"/>
+<path d="M42 47V290H555" stroke="#625e56" fill="none" stroke-width="2"/>
+<g stroke="#7f6148" stroke-linejoin="round" stroke-width="2">
+ <path d="M184 201L218 221L340 197V270H181Z" fill="#c99972"/>
+ <path d="M192 270H221V287H192ZM295 270H324V287H295Z" fill="#664b3b"/>
+ <path d="M262 226L357 181L431 201M288 219L350 203L402 177" fill="none" stroke-width="6"/>
+ <path d="M85 113Q81 106 88 96L99 80Q106 72 115 79L226 161Q236 171 228 181L214 200Q208 207 196 199Z" fill="url(#psr-lining)"/>
+ <path d="M220 174L340 150Q353 148 356 159L362 184Q363 193 354 195L222 219Q212 220 210 212L206 196Q206 185 220 174Z" fill="url(#psr-lining)"/>
+ <path d="M372 156L495 193Q506 196 501 207L496 224Q494 231 485 228L367 193Q359 191 361 182L365 163Q366 155 372 156Z" fill="url(#psr-lining)"/>
+</g>
+<g fill="none" stroke="#272727" stroke-width="1.6">
+ <path d="M43 149H84M43 142V156M84 142V156"/>
+ <path d="M125 54L240 137L357 117L505 161M119 62L131 46M502 170L508 152"/>
+ <path d="M85 317H502M85 310V324M502 310V324"/>
+ <path d="M85 120V306M502 233V306" stroke-dasharray="4 5" opacity=".55"/>
+</g>
+<g text-anchor="middle" font-size="17" font-weight="600">
+ <circle cx="64" cy="181" r="15" fill="#272727"/><text x="64" y="187" fill="#fff">A</text>
+ <circle cx="332" cy="86" r="15" fill="#272727"/><text x="332" y="92" fill="#fff">B</text>
+ <circle cx="293" cy="345" r="15" fill="#272727"/><text x="293" y="351" fill="#fff">C</text>
+</g>
+</svg>
+      <figcaption>Side view for planning <span aria-hidden="true">·</span> Not to scale</figcaption>
+    </figure>
+    <div class="psr-key">
+      <div class="psr-keyRow"><span class="psr-keyLetter" aria-hidden="true">A</span><div><h3>Wall clearance</h3><p>{{ st.fit_a_text | escape }}</p></div></div>
+      <div class="psr-keyRow"><span class="psr-keyLetter" aria-hidden="true">B</span><div><h3>Head-to-toe length</h3><p>{{ st.fit_b_text | escape }}</p></div></div>
+      <div class="psr-keyRow"><span class="psr-keyLetter" aria-hidden="true">C</span><div><h3>Fully reclined depth</h3><p>{{ st.fit_c_text | escape }}</p></div></div>
+      {%- if st.url_contact != blank -%}
+      <a class="psr-link" href="{{ st.url_contact }}">Ask about your layout <svg class="psr-icon" aria-hidden="true" focusable="false"><use href="#psr-g-arrow"></use></svg></a>
+      {%- endif -%}
+    </div>
+  </div>
+  <div class="psr-wrap">
+    <ul class="psr-specs">
+      <li><b>350 lbs</b><span>Per power seat</span></li>
+      <li><b>4″</b><span>Wall clearance</span></li>
+      <li><b>25″ or 29″</b><span>Seat depths with power recline</span></li>
+    </ul>
+  </div>
+</section>
+
+{%- if psr_faq_total > 0 -%}
+<section class="psr-section psr-faq" id="questions" aria-labelledby="psr-h-faq">
+  <div class="psr-wrap psr-faqGrid">
+    <div class="psr-faqIntro">
+      <p class="psr-label">Good to know</p>
+      <h2 id="psr-h-faq">Before you decide.</h2>
+      <p class="psr-lead">Battery life, charging and a few things people ask us most.</p>
+      {%- if st.url_contact != blank -%}
+      <a class="button psr-button" href="{{ st.url_contact }}">Ask a sofa specialist</a>
+      {%- endif -%}
+    </div>
+    <div class="psr-faqList">
+      {%- if st.faq_battery_answer != blank -%}
+      <details open>
+        <summary><span>How long does the battery last, and how do I charge it?</span><svg class="psr-icon psr-plus" aria-hidden="true" focusable="false"><use href="#psr-g-plus"></use></svg></summary>
+        <div class="psr-answer"><p>{{ st.faq_battery_answer | escape }}</p></div>
+      </details>
+      {%- endif -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type != 'faq' -%}{%- continue -%}{%- endif -%}
+        {%- if block.settings.title == blank -%}{%- continue -%}{%- endif -%}
+        <details data-psr-faq {{ block.shopify_attributes }}>
+          <summary><span>{{ block.settings.title | escape }}</span><svg class="psr-icon psr-plus" aria-hidden="true" focusable="false"><use href="#psr-g-plus"></use></svg></summary>
+          <div class="psr-answer">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+<section class="psr-outro" aria-labelledby="psr-h-outro">
+  <figure class="psr-outroPhoto">{%- assign psr_img = st.img_outro | default: images['ps-recline-outro.jpg'] -%}{%- if psr_img != blank -%}<img src="{{ psr_img | image_url: width: 1400 }}" srcset="{% if psr_img.width >= 700 %}{{ psr_img | image_url: width: 700 }} 700w, {% endif %}{% if psr_img.width >= 1000 %}{{ psr_img | image_url: width: 1000 }} 1000w, {% endif %}{% if psr_img.width >= 1400 %}{{ psr_img | image_url: width: 1400 }} 1400w, {% endif %}{{ psr_img | image_url: width: 2000 }} {% if psr_img.width < 2000 %}{{ psr_img.width }}{% else %}2000{% endif %}w" sizes="(min-width: 900px) 55vw, (min-width: 700px) 52vw, 100vw" width="{{ psr_img.width }}" height="{{ psr_img.height }}" alt="{{ psr_img.alt | default: 'A woman sitting on a cognac leather Los Angeles Statement sectional with a right-hand chaise.' | escape }}" loading="lazy" decoding="async">{%- endif -%}</figure>
+  <div class="psr-outroCopy">
+    <p class="psr-label">Explore the collection</p>
+    <h2 id="psr-h-outro">Choose your favorite seat.</h2>
+    <p class="psr-lead">The Los Angeles Statement Reclining U-Chaise comes with one power recliner. Add more as you configure it.</p>
+    <div class="psr-outroActions">
+      {%- if st.url_la_reclining != blank -%}
+      <a class="button psr-button" href="{{ st.url_la_reclining }}">Shop this configuration</a>
+      {%- endif -%}
+      {%- if st.url_shop != blank -%}
+      <a class="psr-link" href="{{ st.url_shop }}">All reclining sectionals <svg class="psr-icon" aria-hidden="true" focusable="false"><use href="#psr-g-arrow"></use></svg></a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+</div>
+<script>
+(function () {
+  'use strict';
+
+  function init(root) {
+    if (!root || root.hasAttribute('data-psr-ready')) return;
+    root.setAttribute('data-psr-ready', '');
+
+    var $ = function (selector) { return root.querySelector(selector); };
+    var all = function (selector) { return Array.prototype.slice.call(root.querySelectorAll(selector)); };
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var wide = window.matchMedia('(min-width: 900px)');
+
+    /* ---------- chapter bar ---------- */
+    var bar = $('.psr-bar');
+    var barLinks = all('.psr-barLinks a[href^="#"]');
+    var barTargets = barLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    var lastCurrent = -2;
+    function markBar() {
+      if (!bar) return;
+      var line = bar.getBoundingClientRect().bottom + 24;
+      var current = -1;
+      barTargets.forEach(function (target, i) {
+        if (target && barLinks[i].offsetWidth && target.getBoundingClientRect().top <= line) current = i;
+      });
+      if (current === lastCurrent) return;
+      lastCurrent = current;
+      barLinks.forEach(function (a, i) {
+        if (i === current) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+      });
+      if (current < 0) return;
+      var a = barLinks[current], scroller = a.parentNode;
+      var left = a.offsetLeft - scroller.offsetLeft, right = left + a.offsetWidth;
+      if (left < scroller.scrollLeft) scroller.scrollLeft = left - 16;
+      else if (right > scroller.scrollLeft + scroller.clientWidth) scroller.scrollLeft = right - scroller.clientWidth + 16;
+    }
+    var queued = false;
+    window.addEventListener('scroll', function () {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(function () { queued = false; markBar(); });
+    }, { passive: true });
+    window.addEventListener('resize', function () { lastCurrent = -2; markBar(); });
+    markBar();
+
+    /* ---------- film ---------- */
+    var video = $('.psr-video');
+    var playButton = $('.psr-playFilm');
+    var stage = $('.psr-stage');
+    var chapters = all('[data-psr-chapter]');
+    var pending = 0;
+
+    function markChapters() {
+      var index = (!video || video.ended || playButton && !playButton.hidden) ? -1 : video.currentTime >= 10.45 ? 2 : video.currentTime >= 5 ? 1 : 0;
+      chapters.forEach(function (button, i) { button.setAttribute('aria-pressed', String(i === index)); });
+    }
+    function playAt(seconds) {
+      pending = seconds;
+      video.controls = true;
+      if (playButton) playButton.hidden = true;
+      if (video.readyState >= 1) { try { video.currentTime = seconds; } catch (error) { /* set again once metadata is in */ } }
+      var started = video.play();
+      if (started && started.catch) started.catch(function () { video.controls = true; });
+      var box = stage.getBoundingClientRect();
+      var top = bar ? bar.getBoundingClientRect().bottom + 8 : 8;
+      if (box.top < top || box.bottom > window.innerHeight - 24) {
+        stage.scrollIntoView({ block: 'center', behavior: reduced.matches ? 'auto' : 'smooth' });
+      }
+      markChapters();
+    }
+    if (video) {
+      video.controls = false;
+      video.addEventListener('loadedmetadata', function () { if (pending) video.currentTime = pending; });
+      video.addEventListener('timeupdate', markChapters);
+      video.addEventListener('ended', function () {
+        if (playButton) playButton.hidden = false;
+        video.controls = false;
+        pending = 0;
+        markChapters();
+      });
+      all('[data-psr-start]').forEach(function (trigger) {
+        trigger.addEventListener('click', function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+          playAt(+trigger.getAttribute('data-psr-start'));
+        });
+      });
+    } else {
+      chapters.forEach(function (button) { button.removeAttribute('aria-pressed'); button.setAttribute('tabindex', '-1'); });
+    }
+
+    /* ---------- links inside the page ---------- */
+    root.addEventListener('click', function (event) {
+      var link = event.target && event.target.closest ? event.target.closest('a[href^="#"]') : null;
+      if (!link || !root.contains(link)) return;
+      var id = link.getAttribute('href').slice(1);
+      var target = id ? document.getElementById(id) : null;
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({ block: 'start', behavior: reduced.matches ? 'auto' : 'smooth' });
+      try { window.history.replaceState(null, '', '#' + id); } catch (error) { /* some frames refuse this; the scroll has already happened */ }
+    });
+
+    /* ---------- side view ---------- */
+    var drive = $('#psr-drive'), tilt = $('#psr-tilt');
+    if (drive && tilt && $('#psr-carriage')) {
+      var poses = all('[data-psr-pose]');
+      var presets = [[0, 0], [60, 100], [100, 84]];        /* Upright, TV position, Reclined: the order of the buttons */
+      var START = 1;                                        /* the drawing opens in the TV position */
+      var poseText = $('#psr-pose'), tiltState = $('#psr-tiltState');
+      var END = 18;                       /* footrest angle at full recline, in degrees below level */
+      var endRad = END * Math.PI / 180;
+      var x = 0, y = 0, frame = 0, wait = 0;
+      var goal = -1;                      /* the preset a movement is heading for, -1 when nothing moves */
+      var opened = false;                 /* the opening movement runs once at most */
+      var set = function (id, value) { $(id).setAttribute('transform', value); };
+
+      var render = function (a, b) {
+        x = a; y = b;
+        var q = a / 100, t = .75 * q, h = b / 100;
+        var headAngle = -90 + 103 * h;                       /* 84 % lines the headrest up with the back */
+        var dx = 177 + 45 * t, dy = 199 + 13 * t, lean = -7 * t, legAngle = 90 - (90 - END) * q;
+        /* the footrest eases forward first, then swings up */
+        var u = 183 + (205.5 + 41 * Math.cos(endRad) - 183) * q * (2 - q);
+        var z = 22 + (-13.5 + 41 * Math.sin(endRad) - 22) * q * q;
+        set('#psr-carriage', 'translate(' + dx + ' ' + dy + ') rotate(' + lean + ')');
+        set('#psr-reclinerBack', 'rotate(' + (-11 - 38 * t) + ')');
+        set('#psr-adjustHead', 'rotate(' + headAngle + ')');
+        set('#psr-legRest', 'translate(' + u + ' ' + z + ') rotate(' + legAngle + ')');
+        var cos = Math.cos(legAngle * Math.PI / 180), sin = Math.sin(legAngle * Math.PI / 180);
+        var pad = function (s, n) { return (u + s * cos - n * sin) + ' ' + (z + s * sin + n * cos); };
+        $('#psr-underFront').setAttribute('d', 'M146 12L158 ' + (9 - 30 * q) + 'L195 ' + (12 - 40 * q) + 'Q' + (195 + 19 * q) + ' ' + (13 - 39 * q) + ' ' + pad(9, -14 - 2 * q) + 'L' + pad(12, 13) + 'L' + (u - 15) + ' ' + (z + 9) + 'L' + (152 + 24 * q) + ' ' + (22 - 7 * q) + 'L147 16Z');
+        $('#psr-seatTrack').setAttribute('d', 'M155 227L' + (dx - 18) + ' ' + (dy + 5) + 'L328 ' + (dy + 3 - 17 * t) + 'V227Z');
+
+        var state = b <= .5 ? 'Folded back' : b < 82 ? 'Partway up' : b <= 86 ? 'In line' : 'Tilted forward';
+        if (tiltState && tiltState.textContent !== state) tiltState.textContent = state;
+        tilt.setAttribute('aria-valuetext', state + ', ' + Math.round(b) + '%');
+        drive.setAttribute('aria-valuetext', a < .5 ? 'Upright' : a > 99.5 ? 'Full recline' : Math.round(a) + '% reclined');
+        drive.value = Math.round(x); tilt.value = Math.round(y);
+        drive.style.setProperty('--psr-level', drive.value + '%');
+        tilt.style.setProperty('--psr-level', tilt.value + '%');
+        var index = goal;
+        if (index < 0) presets.forEach(function (preset, i) { if (preset[0] === +drive.value && preset[1] === +tilt.value) index = i; });
+        poses.forEach(function (button, i) { button.setAttribute('aria-pressed', String(i === index)); });
+        var text = index < 0 ? 'Your position' : poses[index].textContent;
+        if (poseText && poseText.textContent !== text) poseText.textContent = text;
+      };
+
+      /* moves the drawing in one or more legs, each [seat, headrest, milliseconds], and marks the preset it is heading for */
+      var travel = function (legs, target) {
+        window.cancelAnimationFrame(frame);
+        var last = legs[legs.length - 1];
+        if (reduced.matches) { goal = -1; render(last[0], last[1]); return; }
+        goal = target;
+        var leg = 0, from = [x, y], start = window.performance.now();
+        var step = function (now) {
+          var to = legs[leg], f = Math.max(0, Math.min(1, (now - start) / to[2])), ease = f * f * (3 - 2 * f);
+          if (f >= 1 && leg === legs.length - 1) goal = -1;
+          render(from[0] + (to[0] - from[0]) * ease, from[1] + (to[1] - from[1]) * ease);
+          if (f < 1) { frame = window.requestAnimationFrame(step); return; }
+          if (leg < legs.length - 1) { leg += 1; from = [x, y]; start = now; frame = window.requestAnimationFrame(step); }
+        };
+        frame = window.requestAnimationFrame(step);
+      };
+      var touched = function () { opened = true; window.clearTimeout(wait); };
+
+      var onInput = function () { touched(); window.cancelAnimationFrame(frame); goal = -1; render(+drive.value, +tilt.value); };
+      drive.addEventListener('input', onInput);
+      tilt.addEventListener('input', onInput);
+      poses.forEach(function (button, i) {
+        button.addEventListener('click', function () { touched(); travel([[presets[i][0], presets[i][1], 820]], i); });
+      });
+
+      /* Opening: when the drawing first comes into view, the seat reclines and then the headrest comes forward, once.
+         It shows what the two sliders do and leaves both in a position that invites trying them. */
+      var lab = $('.psr-mockStage'), home = presets[START];
+      if (reduced.matches || !('IntersectionObserver' in window) || !lab) {
+        opened = true;
+        render(home[0], home[1]);
+      } else {
+        render(0, 0);
+        var watcher = new window.IntersectionObserver(function (entries) {
+          if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+          watcher.disconnect();
+          wait = window.setTimeout(function () {
+            if (opened) return;
+            opened = true;
+            travel([[home[0], 0, 950], [home[0], home[1], 750]], START);
+          }, 300);
+        }, { threshold: .5 });
+        watcher.observe(lab);
+      }
+    }
+
+    /* ---------- who sits where ---------- */
+    var options = all('[data-psr-options] > details');
+    var photos = all('[data-psr-photos] > img');
+    options.forEach(function (item, i) {
+      item.addEventListener('toggle', function () {
+        if (!item.open) return;
+        if (wide.matches) options.forEach(function (other) { if (other !== item) other.open = false; });
+        var match = photos.filter(function (photo) { return photo.getAttribute('data-psr-photo') === String(i); })[0];
+        if (match) photos.forEach(function (photo) { photo.classList.toggle('psr-on', photo === match); });
+      });
+    });
+
+    /* ---------- rear views ---------- */
+    var gallery = $('[data-psr-rear]');
+    var slides = all('[data-psr-slide]');
+    var rear = 0, drag = null;
+    function showRear(next, direction) {
+      if (!slides.length || next === rear) return;
+      slides[rear].hidden = true;
+      rear = (next + slides.length) % slides.length;
+      var slide = slides[rear];
+      slide.hidden = false;
+      if (!reduced.matches && slide.animate) {
+        slide.animate([{ opacity: .42, transform: 'translateX(' + (direction * 9) + 'px)' }, { opacity: 1, transform: 'translateX(0)' }], { duration: 245, easing: 'ease-out' });
+      }
+    }
+    if (gallery && slides.length > 1) {
+      var previous = $('[data-psr-rear-prev]'), following = $('[data-psr-rear-next]');
+      if (previous) previous.addEventListener('click', function () { showRear(rear - 1, -1); });
+      if (following) following.addEventListener('click', function () { showRear(rear + 1, 1); });
+      gallery.addEventListener('keydown', function (event) {
+        if (event.altKey || event.ctrlKey || event.metaKey || (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft')) return;
+        event.preventDefault();
+        if (event.key === 'ArrowRight') showRear(rear + 1, 1); else showRear(rear - 1, -1);
+      });
+      gallery.addEventListener('pointerdown', function (event) {
+        if (!event.isPrimary || event.button !== 0 || (event.target.closest && event.target.closest('button'))) { drag = null; return; }
+        drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      });
+      gallery.addEventListener('pointercancel', function () { drag = null; });
+      gallery.addEventListener('pointerup', function (event) {
+        if (!drag || drag.id !== event.pointerId) return;
+        var dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+        drag = null;
+        if (Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(dy) * 1.3) { if (dx < 0) showRear(rear + 1, 1); else showRear(rear - 1, -1); }
+      });
+    }
+
+    /* ---------- theme editor: show the block that is being edited ---------- */
+    root.addEventListener('shopify:block:select', function (event) {
+      var element = event.target;
+      if (!element || !element.matches) return;
+      if (element.matches('[data-psr-slide]')) { var index = slides.indexOf(element); if (index > -1) showRear(index, 1); }
+      if (element.matches('[data-psr-faq]')) element.open = true;
+    });
+  }
+
+  function boot() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-psr]'), init);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  document.addEventListener('shopify:section:load', function (event) {
+    var root = event.target && event.target.querySelector ? event.target.querySelector('[data-psr]') : null;
+    if (root) init(root);
+  });
+})();
+</script>
+{% schema %}
+{
+  "name": "PS Power Recline",
+  "tag": "div",
+  "class": "ps-power-recline-section",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Kopf der Seite"
+    },
+    {
+      "type": "select",
+      "id": "hero_style",
+      "label": "Farbe des Kopfs",
+      "default": "dark",
+      "options": [
+        {
+          "value": "dark",
+          "label": "Dunkel (Standard)"
+        },
+        {
+          "value": "light",
+          "label": "Hell"
+        }
+      ]
+    },
+    {
+      "type": "image_picker",
+      "id": "img_hero",
+      "label": "Bild im Kopf",
+      "info": "Ohne Auswahl zeigt die Seite die mitgelieferte Datei ps-recline-hero.jpg aus Inhalte > Dateien."
+    },
+    {
+      "type": "checkbox",
+      "id": "shop_buttons",
+      "label": "Buttons in Großbuchstaben wie im übrigen Shop",
+      "default": false,
+      "info": "Aus: Groß- und Kleinschreibung wie auf den anderen neuen Seiten."
+    },
+    {
+      "type": "header",
+      "content": "Film"
+    },
+    {
+      "type": "video",
+      "id": "video_film",
+      "label": "Film",
+      "info": "Mitgeliefert: ps-recline-film.mp4. Ohne Film zeigt der Abschnitt nur das Standbild, die drei Schritte daneben bleiben als Text stehen."
+    },
+    {
+      "type": "image_picker",
+      "id": "img_film_poster",
+      "label": "Standbild vor dem Start",
+      "info": "Ohne Auswahl zeigt die Seite die mitgelieferte Datei ps-recline-film-poster.webp aus Inhalte > Dateien."
+    },
+    {
+      "type": "header",
+      "content": "Bilder: Bedienung"
+    },
+    {
+      "type": "image_picker",
+      "id": "img_remote",
+      "label": "Fernbedienung",
+      "info": "Ohne Auswahl zeigt die Seite die mitgelieferte Datei ps-recline-remote.jpg aus Inhalte > Dateien."
+    },
+    {
+      "type": "image_picker",
+      "id": "img_switches",
+      "label": "Schalter am Sitz (Nahaufnahme)",
+      "info": "Ohne Auswahl zeigt die Seite die mitgelieferte Datei ps-recline-switches.png aus Inhalte > Dateien."
+    },
+    {
+      "type": "image_picker",
+      "id": "img_switch_location",
+      "label": "Wo die Schalter sitzen",
+      "info": "Ohne Auswahl zeigt die Seite die mitgelieferte Datei ps-recline-switch-location.jpg aus Inhalte > Dateien."
+    },
+    {
+      "type": "header",
+      "content": "Bilder: »Who sits where?«"
+    },
+    {
+      "type": "image_picker",
+      "id": "img_seats_together",
+      "label": "1 · We both want to recline",
+      "info": "Ohne Auswahl zeigt die Seite die mitgelieferte Datei ps-recline-seats-together.webp aus Inhalte > Dateien."
+    },
+    {
+      "type": "image_picker",
+      "id": "img_seats_chaise",
+      "label": "2 · One of us prefers a chaise",
+      "info": "Ohne Auswahl zeigt die Seite die mitgelieferte Datei ps-recline-seats-chaise.webp aus Inhalte > Dateien."
+    },
+    {
+      "type": "image_picker",
+      "id": "img_seats_cupholders",
+      "label": "3 · We’d like a place for drinks",
+      "info": "Ohne Auswahl zeigt die Seite die mitgelieferte Datei ps-recline-seats-cupholders.webp aus Inhalte > Dateien."
+    },
+    {
+      "type": "image_picker",
+      "id": "img_seats_depth",
+      "label": "4 · I like a deeper seat",
+      "info": "Ohne Auswahl zeigt die Seite die mitgelieferte Datei ps-recline-seats-depth.webp aus Inhalte > Dateien."
+    },
+    {
+      "type": "image_picker",
+      "id": "img_seats_sleeper",
+      "label": "5 · We also want a sleeper",
+      "info": "Ohne Auswahl zeigt die Seite die mitgelieferte Datei ps-recline-seats-sleeper.webp aus Inhalte > Dateien."
+    },
+    {
+      "type": "header",
+      "content": "Bilder: Design und Abschluss"
+    },
+    {
+      "type": "image_picker",
+      "id": "img_design",
+      "label": "Abschnitt »High back or low profile?«",
+      "info": "Ohne Auswahl zeigt die Seite die mitgelieferte Datei ps-recline-design-los-angeles.webp aus Inhalte > Dateien."
+    },
+    {
+      "type": "image_picker",
+      "id": "img_outro",
+      "label": "Dunkler Abschluss",
+      "info": "Ohne Auswahl zeigt die Seite die mitgelieferte Datei ps-recline-outro.jpg aus Inhalte > Dateien."
+    },
+    {
+      "type": "header",
+      "content": "Maße im Abschnitt »How far does it extend?«"
+    },
+    {
+      "type": "textarea",
+      "id": "fit_a_text",
+      "label": "A · Wall clearance",
+      "default": "Allow 4″ between the back of the sofa and the wall. If a baseboard or window trim sticks out, measure from there."
+    },
+    {
+      "type": "textarea",
+      "id": "fit_b_text",
+      "label": "B · Head-to-toe length",
+      "default": "About 71″ from the top of the raised headrest to the end of the footrest with the Classic seat, and about 75″ with the Premium seat."
+    },
+    {
+      "type": "textarea",
+      "id": "fit_c_text",
+      "label": "C · Fully reclined depth",
+      "default": "About 65″ from the back of the sofa to the tip of the open footrest with the Classic seat. The Premium seat adds 4″. Add the wall clearance, and leave room to walk past the coffee table.",
+      "info": "Im Paket steht hier ein vorläufiger Wert (65″). Vor dem Livegang durch das echte Maß ersetzen, siehe Anleitung, Kapitel 6."
+    },
+    {
+      "type": "header",
+      "content": "Erste Frage: Akku"
+    },
+    {
+      "type": "textarea",
+      "id": "faq_battery_answer",
+      "label": "Antwort auf »How long does the battery last, and how do I charge it?«",
+      "default": "Each power seat comes with its own rechargeable battery pack. A full charge lasts about three weeks of everyday use and takes about six hours to recharge. The charging cable is 6 ft long and plugs into a standard outlet.",
+      "info": "Im Paket stehen hier vorläufige Werte (Laufzeit, Ladezeit, Kabellänge). Vor dem Livegang durch die echten Werte ersetzen, siehe Anleitung, Kapitel 6. Leeres Feld: Die Frage entfällt."
+    },
+    {
+      "type": "header",
+      "content": "Garantie-Hinweis"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_warranty",
+      "label": "Vierten Punkt »Two-year coverage« zeigen",
+      "default": false,
+      "info": "Steht neben »Made in Italy«, »USB-C charging« und »Battery or outlet«. Erst einschalten, wenn die Warranty-Seite dieselben Angaben nennt."
+    },
+    {
+      "type": "header",
+      "content": "Linkziele"
+    },
+    {
+      "type": "paragraph",
+      "content": "Bleibt ein Feld leer, verschwindet der zugehörige Link oder Button von der Seite."
+    },
+    {
+      "type": "url",
+      "id": "url_shop",
+      "label": "Kollektion »Reclining Sectionals«",
+      "info": "Leiste oben (»Shop reclining sectionals«) und Abschluss (»All reclining sectionals«)."
+    },
+    {
+      "type": "url",
+      "id": "url_la_reclining",
+      "label": "Produkt im Abschluss",
+      "info": "Button »Shop this configuration« im dunklen Abschluss."
+    },
+    {
+      "type": "url",
+      "id": "url_configure",
+      "label": "Produkt »Los Angeles« mit Konfigurator",
+      "info": "Link »Customize your Los Angeles« im Abschnitt »Who sits where?«."
+    },
+    {
+      "type": "url",
+      "id": "url_la_refined",
+      "label": "Produkt »Los Angeles Refined«",
+      "info": "Link »Explore Los Angeles Refined« im Abschnitt »High back or low profile?«."
+    },
+    {
+      "type": "url",
+      "id": "url_features",
+      "label": "Seite »Sofa Features«",
+      "info": "Link »Compare features by collection«."
+    },
+    {
+      "type": "url",
+      "id": "url_custom",
+      "label": "Seite »Custom-Made Service«",
+      "info": "Link im Einleitungstext von »Who sits where?«."
+    },
+    {
+      "type": "url",
+      "id": "url_swatches",
+      "label": "Seite »Free Swatches«",
+      "info": "Link »Order free swatches«."
+    },
+    {
+      "type": "url",
+      "id": "url_contact",
+      "label": "Kontaktseite",
+      "info": "Drei Stellen: »Request rear views of your sofa«, »Ask about your layout«, »Ask a sofa specialist«."
+    },
+    {
+      "type": "url",
+      "id": "url_warranty",
+      "label": "Seite »Warranty«",
+      "info": "Nur sichtbar, wenn der Garantie-Hinweis eingeschaltet ist."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "rear_view",
+      "name": "Rückansicht",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Foto",
+          "info": "Ohne Auswahl sucht die Seite in Inhalte > Dateien nach ps-recline-rear-NAME.webp, zum Beispiel ps-recline-rear-los-angeles.webp. Gibt es weder Foto noch Datei, wird der Block nicht gezeigt."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Name der Kollektion",
+          "info": "Steht unter dem Foto, zum Beispiel »Los Angeles«."
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Bildbeschreibung (Alt-Text, englisch)",
+          "info": "Ein Satz, der beschreibt, was auf dem Foto zu sehen ist."
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "Frage",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Frage"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Antwort"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
