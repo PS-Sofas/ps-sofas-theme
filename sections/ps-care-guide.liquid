@@ -1,0 +1,1014 @@
+{% comment %}
+  PS Care guide – Sofa Care & Cleaning page (premium-sofas.com), build V6.
+  Self-contained section: markup, styles and script live in this file.
+  Images are files named ps-care-*.jpg under Content > Files, loaded with file_url.
+  To swap one, replace the file there under the same name. Every CSS rule is scoped to .psca.
+  Texts are edited directly in this file. Contact details and link targets are section settings.
+{% endcomment %}
+{%- comment -%} The theme loads its text font only in 300 and 600; the page also uses 400 and 700. {%- endcomment -%}
+{%- assign psca_regular = settings.text_font | font_modify: 'weight', '400' -%}
+{%- assign psca_bold = settings.text_font | font_modify: 'weight', '700' -%}
+<div class="psca" id="psca-{{ section.id }}">
+<style>
+{%- if psca_regular %}
+{{ psca_regular | font_face: font_display: 'swap' }}
+{%- endif -%}
+{%- if psca_bold %}
+{{ psca_bold | font_face: font_display: 'swap' }}
+{%- endif %}
+.psca{--psca-ink:#262520;--psca-quiet:#514f49;--psca-muted:#625e56;--psca-sand:#f3f1ec;--psca-line:#d8d5cc;--psca-gold:#886742;--psca-frame:1260px;--psca-gut:20px;
+  background:#fff;color:var(--psca-ink);font-family:var(--text-font-family,Nunito,"Segoe UI",sans-serif);font-weight:300;font-size:16px;line-height:1.55;letter-spacing:0;text-align:left;-webkit-font-smoothing:antialiased}
+.psca *,.psca *::before,.psca *::after{box-sizing:border-box}
+.psca h1,.psca h2,.psca h3,.psca h4,.psca p,.psca ul,.psca ol,.psca li,.psca dl,.psca dt,.psca dd,.psca figure{margin:0;padding:0}
+.psca ul,.psca ol{list-style:none}
+.psca img,.psca svg{display:block;max-width:100%}
+.psca a{color:inherit;text-decoration:none}
+.psca h1,.psca h2,.psca h3,.psca h4{font-family:var(--heading-font-family,inherit);font-weight:600;line-height:1.08;letter-spacing:-.043em;color:var(--psca-ink);text-transform:none}
+.psca h2{font-size:clamp(32px,3.75vw,54px)}
+.psca p{color:var(--psca-quiet)}
+.psca b,.psca strong{font-weight:600;color:var(--psca-ink)}
+.psca .psca-wrap{width:min(calc(100% - 2 * var(--psca-gut)),var(--psca-frame));margin-inline:auto}
+.psca .psca-sec{padding-block:48px}
+.psca .psca-sand{background:var(--psca-sand)}
+.psca [id^="psca-"]{scroll-margin-top:calc(var(--psca-top,var(--sticky-area-height,0px)) + 66px)}
+.psca .psca-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.psca .psca-ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.psca .psca-label{display:flex;align-items:center;gap:14px;font-size:12px;line-height:1.38;font-weight:600;letter-spacing:.145em;text-transform:uppercase;color:var(--psca-gold)}
+.psca .psca-label::before{content:"";width:40px;height:1px;background:currentColor;opacity:.76;flex:none}
+.psca .psca-label--plain::before{display:none}
+.psca .psca-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:13px 26px;border-radius:6px;font-size:16px;font-weight:600;line-height:1.3;letter-spacing:0;white-space:nowrap;cursor:pointer}
+.psca .psca-btn .psca-ico{width:19px;height:19px}
+.psca .psca-btn--ink{background:var(--psca-ink);color:#fff}
+.psca .psca-btn--line{border:1px solid #b6b2a1;color:var(--psca-ink)}
+.psca .psca-link{display:inline-flex;align-items:center;gap:14px;min-height:44px;font-size:16px;font-weight:600;line-height:1.4;padding-block:6px;border-bottom:1px solid currentColor;color:var(--psca-ink)}
+.psca .psca-link .psca-ico{width:18px;height:18px}
+.psca a:focus-visible,.psca summary:focus-visible,.psca select:focus-visible{outline:2px solid var(--psca-gold);outline-offset:4px}
+.psca .psca-num{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid #b8afa3;border-radius:50%;color:var(--psca-gold);font-size:15px;font-weight:700;line-height:1;flex:none}
+.psca .psca-pin{position:absolute;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--psca-ink);box-shadow:0 1px 6px rgba(39,28,19,.42);font-size:15px;font-weight:700;line-height:1}
+.psca .psca-head h2{margin-top:18px}
+.psca .psca-head p{font-size:17px;line-height:1.5;max-width:800px;margin-top:14px}
+.psca .psca-hero{padding:34px 0 44px}
+.psca .psca-hero h1{font-size:clamp(44px,6.4vw,92px);line-height:.98;margin-top:20px}
+.psca .psca-hero h1 em{display:block;font-style:normal;font-weight:300;color:var(--psca-gold)}
+.psca .psca-lede{font-size:18px;line-height:1.5;margin-top:20px}
+.psca .psca-hero-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:24px}
+.psca .psca-aid{margin-top:44px}
+.psca .psca-aid-top h2{font-size:clamp(23px,1.9vw,27px);letter-spacing:-.032em;line-height:1.15}
+.psca .psca-aid-top p{font-size:16px;margin-top:6px}
+.psca .psca-aid-grid{display:grid;gap:14px;margin-top:20px}
+.psca .psca-step{display:grid;grid-template-columns:124px 1fr;column-gap:18px;align-items:center}
+.psca .psca-step-ph{position:relative}
+.psca .psca-step-ph img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:10px}
+.psca .psca-step .psca-pin{left:8px;top:8px}
+.psca .psca-step h3{font-size:26px;letter-spacing:-.032em;line-height:1.15}
+.psca .psca-step p{font-size:16px;line-height:1.45;margin-top:4px}
+.psca .psca-step p b{display:block}
+.psca .psca-rail{display:none}
+.psca .psca-keep{margin-top:28px;padding-top:20px;border-top:1px solid var(--psca-line);font-size:16px;line-height:1.5;color:var(--psca-quiet)}
+.psca .psca-nav{position:sticky;top:var(--psca-top,var(--sticky-area-height,0px));z-index:5;background:rgba(255,255,255,.97);border-block:1px solid var(--psca-line)}
+.psca .psca-nav-in{display:flex;align-items:center;height:54px}
+.psca .psca-nav ul{display:flex;gap:26px;height:100%;flex:1;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-right:calc(-1 * var(--psca-gut));padding-right:var(--psca-gut)}
+.psca .psca-nav ul::-webkit-scrollbar{display:none}
+.psca .psca-nav li{flex:none;height:100%}
+.psca .psca-nav li a{display:flex;align-items:center;gap:10px;height:100%;position:relative;font-size:15.5px;font-weight:600;line-height:1.2;white-space:nowrap;color:var(--psca-ink)}
+.psca .psca-nav li a .psca-ico{display:none}
+.psca .psca-nav li a[aria-current="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--psca-ink)}
+.psca .psca-nav-jump{display:none}
+.psca .psca-fx{display:flex;flex-direction:column-reverse;margin-top:28px;background:#fff;border-radius:12px}
+.psca .psca-fx-ph{position:relative;aspect-ratio:16/9;border-radius:12px 12px 0 0;overflow:hidden}
+.psca .psca-fx-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 50%}
+.psca .psca-fx-ph img[hidden]{display:none}
+.psca .psca-fx-b{display:flex;flex-direction:column;padding:24px 22px}
+.psca .psca-fx-hint{font-size:16px;color:var(--psca-muted)}
+.psca .psca-fx-line{display:grid;grid-template-columns:minmax(0,1fr);row-gap:4px;margin-top:12px;font-size:clamp(24px,2.36vw,34px);font-weight:600;letter-spacing:-.035em;line-height:1.2;color:var(--psca-ink)}
+.psca .psca-fx-on{display:flex;align-items:baseline;gap:12px;white-space:nowrap}
+.psca .psca-pick{position:relative;display:block;flex:1;min-width:0}
+.psca .psca-fx-on > span{font-weight:300;color:var(--psca-muted)}
+.psca select.psca-sel{-webkit-appearance:none;appearance:none;width:100%;max-width:100%;height:auto;min-height:0;margin:0;padding:5px 32px 8px 0;border:0;border-bottom:2px solid var(--psca-ink);border-radius:0;box-shadow:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23262520' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 9 6.500 6.500L18.500 9'/%3E%3C/svg%3E") no-repeat right 2px top 50%/20px 20px;color:var(--psca-ink);font:inherit;letter-spacing:inherit;line-height:1.2;text-overflow:ellipsis;cursor:pointer}
+.psca .psca-ans-stack{display:grid;margin-top:24px}
+.psca .psca-ans{grid-area:1 / 1;visibility:hidden}
+.psca .psca-ans.is-on{visibility:visible}
+.psca .psca-fx-steps{border-top:1px solid var(--psca-line)}
+.psca .psca-fx-steps li{display:grid;grid-template-columns:34px 1fr;column-gap:14px;padding:15px 0;border-bottom:1px solid var(--psca-line);font-size:16.5px;line-height:1.5;color:var(--psca-quiet)}
+.psca .psca-fx-steps li > div{align-self:center}
+.psca .psca-fx-steps li > div > span{display:block}
+.psca .psca-fx-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;margin-top:auto;padding-top:20px;font-size:16px;color:var(--psca-quiet)}
+.psca select.psca-sel.is-off{position:absolute;left:0;bottom:0;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}
+.psca .psca-dd-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;width:100%;margin:0;padding:5px 0 8px;border:0;border-bottom:2px solid var(--psca-ink);border-radius:0;box-shadow:none;background:none;color:var(--psca-ink);font:inherit;letter-spacing:inherit;line-height:1.2;text-align:left;text-transform:none;white-space:nowrap;cursor:pointer}
+.psca .psca-dd-btn .psca-ico{width:22px;height:22px;stroke-width:2}
+.psca .psca-dd-btn[aria-expanded="true"] .psca-ico{transform:rotate(180deg)}
+.psca .psca-dd-btn:focus-visible{outline:2px solid var(--psca-gold);outline-offset:4px}
+.psca .psca-dd-list{position:absolute;left:0;top:calc(100% + 8px);z-index:4;min-width:100%;padding:6px;background:#fff;border:1px solid var(--psca-line);border-radius:10px;box-shadow:0 14px 36px rgba(38,37,32,.16);font-size:17px;font-weight:300;letter-spacing:0;line-height:1.3;outline:none}
+.psca .psca-dd-list[hidden]{display:none}
+.psca .psca-dd-list li{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:11px 14px;border-radius:6px;color:var(--psca-ink);white-space:nowrap;cursor:pointer}
+.psca .psca-dd-list li .psca-ico{width:18px;height:18px;stroke-width:2;visibility:hidden}
+.psca .psca-dd-list li[aria-selected="true"]{font-weight:600}
+.psca .psca-dd-list li[aria-selected="true"] .psca-ico{visibility:visible}
+.psca .psca-dd-list li.is-active{background:var(--psca-sand)}
+.psca .psca-sub{margin-top:36px;padding-bottom:16px;border-bottom:1px solid var(--psca-line)}
+.psca .psca-sub h3{font-size:27px;letter-spacing:-.032em;line-height:1.15}
+.psca .psca-sub p{font-size:16px;line-height:1.5;margin-top:6px}
+.psca .psca-lea{display:grid;gap:36px;margin-top:22px}
+.psca .psca-lea-ph{position:relative;height:220px;border-radius:12px;overflow:hidden}
+.psca .psca-lea-ph img{width:100%;height:100%;object-fit:cover}
+.psca .psca-lea-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(24,20,15,.74),rgba(24,20,15,.28) 32%,rgba(24,20,15,0) 58%)}
+.psca .psca-lea-t{position:absolute;left:22px;right:18px;bottom:18px;z-index:1}
+.psca .psca-lea-t span{display:block;font-size:14.5px;font-weight:600;line-height:1.3;color:#fff}
+.psca .psca-lea-t b{display:block;font-size:44px;font-weight:600;line-height:1.02;letter-spacing:-.045em;color:#fff;margin-top:4px}
+.psca .psca-lea-desc{margin-top:18px;font-size:17px;line-height:1.5;font-weight:400;color:var(--psca-ink)}
+.psca .psca-lea dl{margin-top:14px;border-top:1px solid var(--psca-line)}
+.psca .psca-lea dl div{padding:13px 0;border-bottom:1px solid var(--psca-line);font-size:16.5px;line-height:1.5}
+.psca .psca-lea dt{font-weight:600;color:var(--psca-ink)}
+.psca .psca-lea dd{color:var(--psca-quiet);margin-top:2px}
+.psca .psca-soft{margin-top:32px;padding:22px 0;border-block:1px solid var(--psca-line)}
+.psca .psca-soft h4{font-size:25px;letter-spacing:-.032em;line-height:1.15;margin-top:8px}
+.psca .psca-soft-t{margin-top:12px}
+.psca .psca-soft p{font-size:16.5px;line-height:1.5}
+.psca .psca-soft p + p{margin-top:8px}
+.psca .psca-method{margin-top:22px;background:var(--psca-sand);border-radius:12px;overflow:hidden}
+.psca .psca-method-ph{position:relative;aspect-ratio:16/9}
+.psca .psca-method-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.psca .psca-method-b{padding:22px}
+.psca .psca-method h4{font-size:25px;letter-spacing:-.032em;line-height:1.15}
+.psca .psca-m-steps{display:grid;gap:14px;margin-top:16px}
+.psca .psca-m-steps li{display:grid;grid-template-columns:34px 1fr;column-gap:14px;font-size:16px;line-height:1.45;color:var(--psca-quiet)}
+.psca .psca-m-steps .psca-num{background:#fff}
+.psca .psca-m-steps b{display:block;font-size:18px;letter-spacing:-.02em;line-height:1.3}
+.psca .psca-method-k{margin-top:18px;padding-top:16px;border-top:1px solid var(--psca-line);font-size:16px;line-height:1.5}
+.psca .psca-ft-head{display:none}
+.psca .psca-ft{margin-top:8px}
+.psca .psca-ft li{display:grid;grid-template-columns:104px 1fr;column-gap:16px;row-gap:12px;align-items:center;padding:18px 0;border-bottom:1px solid var(--psca-line)}
+.psca .psca-ft img{width:104px;height:78px;object-fit:cover;border-radius:8px}
+.psca .psca-ft h4{font-size:20px;letter-spacing:.01em;line-height:1.2}
+.psca .psca-kind{display:block;font-size:15.5px;line-height:1.35;color:var(--psca-ink);margin-top:3px}
+.psca .psca-comp{display:block;font-size:14px;line-height:1.4;color:var(--psca-muted);margin-top:2px}
+.psca .psca-ft p{grid-column:1 / -1;font-size:16px;line-height:1.5}
+.psca .psca-ft p::before{content:attr(data-l);display:block;margin-bottom:2px;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--psca-muted)}
+.psca .psca-bridge{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:22px;font-size:16.5px;line-height:1.5;color:var(--psca-quiet)}
+.psca .psca-wk{display:grid;gap:26px;margin-top:28px}
+.psca .psca-wk-ph{position:relative}
+.psca .psca-wk-ph img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px}
+.psca .psca-wk-ph .psca-pin{transform:translate(-50%,-50%)}
+.psca .psca-wk h3{font-size:28px;letter-spacing:-.04em;line-height:1.15}
+.psca .psca-wk-l{margin-top:14px;border-top:1px solid var(--psca-line)}
+.psca .psca-wk-l li{display:grid;grid-template-columns:34px 1fr;column-gap:14px;padding:14px 0;border-bottom:1px solid var(--psca-line)}
+.psca .psca-wk-l b{display:block;font-size:18.5px;letter-spacing:-.02em;line-height:1.3}
+.psca .psca-wk-l p{font-size:16px;line-height:1.5;margin-top:3px}
+.psca .psca-around{margin-top:40px}
+.psca .psca-around h3{font-size:26px;letter-spacing:-.035em;line-height:1.15}
+.psca .psca-around ul{display:grid;margin-top:14px}
+.psca .psca-around li{border-top:1px solid #bdb8ab;padding:14px 0 16px;font-size:16px;line-height:1.5;color:var(--psca-quiet)}
+.psca .psca-around b{display:block;font-size:18.5px;letter-spacing:-.02em;line-height:1.3;margin-bottom:4px}
+.psca .psca-moving{margin-top:32px;background:#fff;border-radius:12px;overflow:hidden}
+.psca .psca-moving-ph{position:relative;aspect-ratio:16/10}
+.psca .psca-moving-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.psca .psca-moving-b{padding:24px 22px}
+.psca .psca-moving h3{font-size:27px;letter-spacing:-.032em;line-height:1.15;margin-top:12px}
+.psca .psca-mv{display:grid;gap:18px;margin-top:18px}
+.psca .psca-mv li{display:grid;grid-template-columns:28px 1fr;column-gap:14px;font-size:16px;line-height:1.5;color:var(--psca-quiet)}
+.psca .psca-mv .psca-ico{width:26px;height:26px;color:var(--psca-gold);margin-top:2px}
+.psca .psca-mv b{display:block;font-size:18px;letter-spacing:-.02em;line-height:1.3;margin-bottom:2px}
+.psca .psca-nrm{display:grid;gap:30px;margin-top:26px}
+.psca .psca-nrm h3{font-size:24px;letter-spacing:-.032em;line-height:1.15;padding-bottom:12px;border-bottom:1px solid var(--psca-line)}
+.psca .psca-nrm ul{margin-top:8px}
+.psca .psca-nrm li{font-size:16.5px;line-height:1.5;color:var(--psca-quiet);padding:6px 0}
+.psca .psca-nrm .psca-link{margin-top:12px}
+.psca .psca-faq{display:grid;gap:26px}
+.psca .psca-faq h2{font-size:clamp(30px,3.2vw,46px);margin-top:18px}
+.psca .psca-faq-l p{font-size:17px;line-height:1.5;margin-top:12px}
+.psca .psca-faq-l .psca-btn{margin-top:20px}
+.psca .psca-faq-r{border-bottom:1px solid #cfcbbf}
+.psca .psca-qa{border-top:1px solid #cfcbbf}
+.psca .psca-qa summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 0;font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.3;color:var(--psca-ink);cursor:pointer;list-style:none}
+.psca .psca-qa summary::-webkit-details-marker{display:none}
+.psca .psca-qa summary i{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid #b6b2a1;border-radius:50%;flex:none}
+.psca .psca-qa summary i .psca-ico{width:15px;height:15px;stroke-width:2}
+.psca .psca-qa[open] summary i{background:var(--psca-ink);border-color:var(--psca-ink);color:#fff}
+.psca .psca-qa[open] summary i .psca-ico{transform:rotate(180deg)}
+.psca .psca-qa p{padding:0 50px 20px 0;font-size:16.5px;line-height:1.55}
+.psca .psca-qa p a{border-bottom:1px solid currentColor;font-weight:600;color:var(--psca-ink)}
+.psca .psca-spot-in{display:grid;gap:30px}
+.psca .psca-spot h2{font-size:clamp(36px,4.2vw,60px);margin-top:18px}
+.psca .psca-spot p{font-size:17px;line-height:1.5;margin-top:14px}
+.psca .psca-spot-act{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:24px}
+.psca .psca-spot-tel{display:flex;flex-direction:column;font-size:19px;font-weight:600;line-height:1.3;color:var(--psca-ink)}
+.psca .psca-spot-tel span{font-size:14.5px;font-weight:300;color:var(--psca-muted);margin-top:2px}
+.psca .psca-shots{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.psca .psca-shot{position:relative}
+.psca .psca-shot img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:12px}
+.psca .psca-shot .psca-pin{left:10px;top:10px}
+.psca .psca-shot figcaption{margin-top:12px;font-size:16.5px;font-weight:600;line-height:1.3;color:var(--psca-ink)}
+.psca .psca-shot figcaption span{display:block;font-size:14.5px;font-weight:300;line-height:1.4;color:var(--psca-muted);margin-top:3px}
+@media (min-width:750px){
+.psca .psca-around ul{grid-template-columns:1fr 1fr;column-gap:28px}
+.psca .psca-lea{grid-template-columns:1fr 1fr;gap:24px}
+.psca .psca-nrm{grid-template-columns:1fr 1fr;gap:40px}
+}
+@media (min-width:1000px){
+.psca{--psca-gut:48px;font-size:17px}
+.psca .psca-sec{padding-block:70px}
+.psca [id^="psca-"]{scroll-margin-top:calc(var(--psca-top,var(--sticky-area-height,0px)) + 92px)}
+.psca .psca-pin{width:42px;height:42px;font-size:17px}
+.psca .psca-head h2{margin-top:20px}
+.psca .psca-head p{font-size:18px;margin-top:16px}
+.psca .psca-hero{padding:70px 0 64px}
+.psca .psca-hero-top{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);column-gap:90px;align-items:end}
+.psca .psca-hero h1{margin-top:26px}
+.psca .psca-lede{font-size:20px;max-width:440px;margin-top:0}
+.psca .psca-hero-act{gap:30px;margin-top:30px;margin-bottom:10px}
+.psca .psca-aid{margin-top:66px}
+.psca .psca-aid-top{display:flex;align-items:baseline;justify-content:space-between;gap:40px}
+.psca .psca-aid-top p{margin-top:0}
+.psca .psca-aid-grid{grid-template-columns:repeat(3,1fr);gap:24px;margin-top:22px}
+.psca .psca-step{display:block}
+.psca .psca-step-ph img{aspect-ratio:auto;height:296px;border-radius:12px}
+.psca .psca-step .psca-pin{left:18px;top:18px}
+.psca .psca-rail{display:block;position:relative;height:1px;background:var(--psca-line);margin-top:22px}
+.psca .psca-rail::before{content:"";position:absolute;left:0;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--psca-gold)}
+.psca .psca-step-cap{display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:baseline;margin-top:20px}
+.psca .psca-step h3{font-size:30px}
+.psca .psca-step p{font-size:17px;margin-top:0}
+.psca .psca-keep{margin-top:40px;padding-top:22px;font-size:17px}
+.psca .psca-nav-in{justify-content:space-between;height:79px}
+.psca .psca-nav ul{flex:none;gap:46px;overflow:visible;margin-right:0;padding-right:0}
+.psca .psca-nav li a{font-size:16.5px}
+.psca .psca-nav li a .psca-ico{display:block;width:26px;height:26px}
+.psca .psca-nav li.psca-nav-m{display:none}
+.psca .psca-nav-jump{display:flex;align-items:center;gap:12px;height:30px;padding-left:38px;border-left:1px solid var(--psca-line);font-size:16.5px;font-weight:600;line-height:1.2;white-space:nowrap;color:var(--psca-ink)}
+.psca .psca-nav-jump .psca-ico{width:20px;height:20px}
+.psca .psca-fx{display:grid;grid-template-columns:minmax(0,1fr) 470px;margin-top:44px}
+.psca .psca-fx-ph{aspect-ratio:auto;min-height:100%;border-radius:0 12px 12px 0}
+.psca .psca-fx-b{padding:40px 54px 36px}
+.psca .psca-fx-hint{font-size:17px}
+.psca .psca-fx-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-top:16px}
+.psca .psca-fx-on{gap:16px}
+.psca .psca-pick{display:inline-block;flex:none}
+.psca select.psca-sel{width:auto}
+.psca .psca-dd-btn{width:auto}
+.psca select.psca-sel{padding-right:36px;background-size:22px 22px}
+.psca .psca-ans-stack{margin-top:34px}
+.psca .psca-fx-steps li{column-gap:18px;padding:18px 0;font-size:18px}
+.psca .psca-fx-foot{padding-top:24px;font-size:17px}
+.psca .psca-sub{display:flex;align-items:baseline;justify-content:space-between;gap:40px;margin-top:48px;padding-bottom:20px}
+.psca .psca-sub p{font-size:16.5px;margin-top:0}
+.psca .psca-lea{margin-top:28px}
+.psca .psca-lea-ph{height:304px}
+.psca .psca-lea-t{left:34px;right:24px;bottom:28px}
+.psca .psca-lea-t span{font-size:16px}
+.psca .psca-lea-t b{font-size:60px}
+.psca .psca-lea-desc{margin-top:22px;font-size:18px}
+.psca .psca-lea dl{margin-top:16px}
+.psca .psca-lea dl div{display:grid;grid-template-columns:150px 1fr;column-gap:20px;padding:17px 0;font-size:17px}
+.psca .psca-lea dd{margin-top:0}
+.psca .psca-soft{display:grid;grid-template-columns:300px 1fr;column-gap:40px;margin-top:36px;padding:24px 0}
+.psca .psca-soft h4{font-size:27px}
+.psca .psca-soft-t{margin-top:0}
+.psca .psca-soft p{font-size:17px;max-width:860px}
+.psca .psca-method{display:grid;grid-template-columns:400px 1fr;margin-top:28px}
+.psca .psca-method-ph{aspect-ratio:auto;min-height:100%}
+.psca .psca-method-b{padding:36px 44px 32px}
+.psca .psca-method h4{font-size:27px}
+.psca .psca-m-steps{grid-template-columns:repeat(4,1fr);gap:22px;margin-top:20px}
+.psca .psca-m-steps li{display:block}
+.psca .psca-m-steps .psca-num{margin-bottom:12px}
+.psca .psca-m-steps b{margin-bottom:2px}
+.psca .psca-method-k{margin-top:22px;padding-top:18px}
+.psca .psca-ft-head{display:grid;grid-template-columns:150px 230px 1fr 1fr;column-gap:32px;margin-top:36px;padding-bottom:12px;border-bottom:1px solid var(--psca-line);font-size:12px;font-weight:600;letter-spacing:.12em;line-height:1.4;text-transform:uppercase;color:var(--psca-muted)}
+.psca .psca-ft-head span:first-child{grid-column:1 / span 2}
+.psca .psca-ft{margin-top:0}
+.psca .psca-ft li{grid-template-columns:150px 230px 1fr 1fr;column-gap:32px;row-gap:0;padding:11px 0}
+.psca .psca-ft img{width:150px;height:106px}
+.psca .psca-ft h4{font-size:21px}
+.psca .psca-kind{font-size:16px;margin-top:4px}
+.psca .psca-comp{font-size:14.5px;margin-top:3px}
+.psca .psca-ft p{grid-column:auto;font-size:16.5px}
+.psca .psca-ft p::before{display:none}
+.psca .psca-bridge{flex-direction:row;align-items:center;justify-content:space-between;margin-top:24px;font-size:17px}
+.psca .psca-wk{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);column-gap:64px;align-items:center;margin-top:44px}
+.psca .psca-wk h3{font-size:34px}
+.psca .psca-wk-l{margin-top:16px}
+.psca .psca-wk-l li{column-gap:16px;padding:16px 0}
+.psca .psca-wk-l b{font-size:19px}
+.psca .psca-wk-l p{font-size:16.5px}
+.psca .psca-around{margin-top:48px}
+.psca .psca-around h3{font-size:30px}
+.psca .psca-around ul{grid-template-columns:repeat(4,1fr);column-gap:32px;margin-top:20px}
+.psca .psca-around li{padding:16px 0 0;font-size:16.5px}
+.psca .psca-around b{font-size:19px;margin-bottom:6px}
+.psca .psca-moving{display:grid;grid-template-columns:400px 1fr;margin-top:48px}
+.psca .psca-moving-ph{aspect-ratio:auto;min-height:100%}
+.psca .psca-moving-b{padding:34px 44px}
+.psca .psca-moving h3{font-size:32px;margin-top:14px}
+.psca .psca-mv{grid-template-columns:repeat(3,1fr);gap:28px;margin-top:20px}
+.psca .psca-mv li{display:block}
+.psca .psca-mv .psca-ico{width:28px;height:28px;margin:0 0 8px}
+.psca .psca-mv b{margin-bottom:3px}
+.psca .psca-nrm{column-gap:64px;margin-top:40px}
+.psca .psca-nrm h3{font-size:26px;padding-bottom:14px}
+.psca .psca-nrm ul{margin-top:10px}
+.psca .psca-nrm li{font-size:17.5px;padding:7px 0}
+.psca .psca-nrm .psca-link{margin-top:14px}
+.psca .psca-faq{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:90px;align-items:start}
+.psca .psca-faq-l{position:sticky;top:calc(var(--psca-top,var(--sticky-area-height,0px)) + 112px)}
+.psca .psca-faq h2{margin-top:20px}
+.psca .psca-faq-l p{font-size:18px;max-width:380px;margin-top:16px}
+.psca .psca-faq-l .psca-btn{margin-top:26px}
+.psca .psca-qa summary{gap:20px;padding:21px 0;font-size:20px}
+.psca .psca-qa p{padding:0 90px 24px 0;font-size:17px}
+.psca .psca-spot-in{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);column-gap:90px;align-items:center}
+.psca .psca-spot h2{margin-top:20px}
+.psca .psca-spot p{font-size:18px;max-width:470px;margin-top:18px}
+.psca .psca-spot-act{gap:30px;margin-top:30px}
+.psca .psca-shots{gap:20px}
+.psca .psca-shot .psca-pin{left:16px;top:16px}
+.psca .psca-shot figcaption{margin-top:14px;font-size:17px}
+}
+@media (min-width:1000px) and (max-width:1199px){
+.psca .psca-nav ul{gap:30px}
+.psca .psca-nav li a .psca-ico{display:none}
+.psca .psca-fx{grid-template-columns:minmax(0,1fr) 360px}
+.psca .psca-fx-b{padding:36px 40px 32px}
+.psca .psca-method{grid-template-columns:300px 1fr}
+.psca .psca-method-b{padding:32px 36px 28px}
+.psca .psca-m-steps{grid-template-columns:repeat(2,1fr);gap:20px 28px}
+.psca .psca-moving{grid-template-columns:300px 1fr}
+.psca .psca-moving-b{padding:30px 36px}
+.psca .psca-mv{grid-template-columns:1fr;gap:16px}
+.psca .psca-mv li{display:grid;grid-template-columns:28px 1fr;column-gap:14px}
+.psca .psca-mv .psca-ico{margin:2px 0 0}
+.psca .psca-wk{column-gap:44px}
+.psca .psca-faq{column-gap:60px}
+.psca .psca-spot-in{column-gap:56px}
+.psca .psca-hero-top{column-gap:56px}
+}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="psca-i-right" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="psca-i-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+<symbol id="psca-i-chev" viewBox="0 0 24 24"><path d="m5.5 9 6.5 6.5L18.5 9"/></symbol>
+<symbol id="psca-i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="psca-i-drop" viewBox="0 0 24 24"><path d="M12 3c-2.6 3.7-6.2 7.3-6.2 11A6.2 6.2 0 0 0 18.2 14c0-3.7-3.6-7.3-6.2-11Z"/></symbol>
+<symbol id="psca-i-layers" viewBox="0 0 24 24"><path d="M12 3 2.5 8 12 13l9.5-5L12 3Z"/><path d="M2.5 12 12 17l9.5-5M2.5 16 12 21l9.5-5"/></symbol>
+<symbol id="psca-i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M2.5 12h2M19.5 12h2M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+<symbol id="psca-i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+<symbol id="psca-i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.3a2.7 2.7 0 1 1 3.9 2.4c-.8.5-1.3 1-1.3 2M12 17v.2"/></symbol>
+<symbol id="psca-i-camera" viewBox="0 0 24 24"><path d="M3 8.5a2 2 0 0 1 2-2h2.3l1.6-2.5h6.2l1.6 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8.5Z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+<symbol id="psca-i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.3 6 8.7 7 8.7-7"/></symbol>
+<symbol id="psca-i-plug" viewBox="0 0 24 24"><path d="M9 2.5v5M15 2.5v5"/><path d="M6.5 7.5h11V11a5.5 5.5 0 0 1-11 0V7.5Z"/><path d="M12 16.5v5"/></symbol>
+<symbol id="psca-i-path" viewBox="0 0 24 24"><path d="M3.5 12h13m-4.500-5 5 5-5 5"/><path d="M20.5 5v14"/></symbol>
+</defs></svg>
+
+<!-- Head with first aid -->
+<section class="psca-hero" aria-labelledby="psca-title">
+  <div class="psca-wrap">
+    <div class="psca-hero-top">
+      <div>
+        <p class="psca-label">BULLHOFF &nbsp;/&nbsp; Care guide</p>
+        <h1 id="psca-title">Sofa care,<em>made simple.</em></h1>
+      </div>
+      <div>
+        <p class="psca-lede">What to do the moment something spills, and the few habits that keep leather and fabric looking their best.</p>
+        <div class="psca-hero-act"><a class="psca-btn psca-btn--ink" href="#psca-finder">Find your spill <svg class="psca-ico" aria-hidden="true"><use href="#psca-i-down"/></svg></a><a class="psca-link" href="#psca-material">Care by material <svg class="psca-ico" aria-hidden="true"><use href="#psca-i-right"/></svg></a></div>
+      </div>
+    </div>
+    <div class="psca-aid" id="psca-first-aid">
+      <div class="psca-aid-top"><h2>Something just spilled? Start here.</h2><p>Three steps that are right for every leather and fabric we offer.</p></div>
+      <ol class="psca-aid-grid">
+        <li class="psca-step"><div class="psca-step-ph"><img src="{{ 'ps-care-step-lift-718.jpg' | file_url }}" srcset="{{ 'ps-care-step-lift-480.jpg' | file_url }} 480w, {{ 'ps-care-step-lift-718.jpg' | file_url }} 718w" alt="A spoon lifting crumbs off a fabric seat" sizes="(min-width:1000px) 404px, 124px" style="object-position:50% 78%" width="718" height="724" loading="eager" decoding="async"><span class="psca-pin" aria-hidden="true">1</span></div>
+          <div><div class="psca-rail"></div><div class="psca-step-cap"><h3>Lift</h3><p>Pick up solids with a spoon. <b>Don’t press them in.</b></p></div></div></li>
+        <li class="psca-step"><div class="psca-step-ph"><img src="{{ 'ps-care-step-blot-718.jpg' | file_url }}" srcset="{{ 'ps-care-step-blot-480.jpg' | file_url }} 480w, {{ 'ps-care-step-blot-718.jpg' | file_url }} 718w" alt="A hand pressing a white cloth onto a spot" sizes="(min-width:1000px) 404px, 124px" style="object-position:50% 52%" width="718" height="724" loading="eager" decoding="async"><span class="psca-pin" aria-hidden="true">2</span></div>
+          <div><div class="psca-rail"></div><div class="psca-step-cap"><h3>Blot</h3><p>Press a dry white cloth on it. <b>Don’t rub.</b></p></div></div></li>
+        <li class="psca-step"><div class="psca-step-ph"><img src="{{ 'ps-care-step-dry-718.jpg' | file_url }}" srcset="{{ 'ps-care-step-dry-480.jpg' | file_url }} 480w, {{ 'ps-care-step-dry-718.jpg' | file_url }} 718w" alt="A seat drying near an open window" sizes="(min-width:1000px) 404px, 124px" style="object-position:50% 46%" width="718" height="724" loading="eager" decoding="async"><span class="psca-pin" aria-hidden="true">3</span></div>
+          <div><div class="psca-rail"></div><div class="psca-step-cap"><h3>Let it dry</h3><p>Leave it to air-dry. <b>No hair dryer, no heater.</b></p></div></div></li>
+      </ol>
+      <p class="psca-keep"><b>Keep these off your sofa:</b> bleach, rubbing alcohol, nail polish remover, cleaning wipes, steam and magic erasers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Chapter bar -->
+<nav class="psca-nav" aria-label="Chapters of this guide"><div class="psca-wrap psca-nav-in">
+  <ul>
+    <li><a href="#psca-finder"><svg class="psca-ico" aria-hidden="true"><use href="#psca-i-drop"/></svg>Spills</a></li>
+    <li><a href="#psca-material"><svg class="psca-ico" aria-hidden="true"><use href="#psca-i-layers"/></svg>By material</a></li>
+    <li><a href="#psca-everyday"><svg class="psca-ico" aria-hidden="true"><use href="#psca-i-sun"/></svg>Everyday care</a></li>
+    <li><a href="#psca-normal"><svg class="psca-ico" aria-hidden="true"><use href="#psca-i-eye"/></svg>Is this normal?</a></li>
+    <li><a href="#psca-questions"><svg class="psca-ico" aria-hidden="true"><use href="#psca-i-help"/></svg>Questions</a></li>
+    <li class="psca-nav-m"><a href="#psca-spot">Show us the spot</a></li>
+  </ul>
+  <a class="psca-nav-jump" href="#psca-spot"><svg class="psca-ico" aria-hidden="true"><use href="#psca-i-camera"/></svg>Show us the spot <svg class="psca-ico" aria-hidden="true"><use href="#psca-i-right"/></svg></a>
+</div></nav>
+
+<!-- 1 Spill finder -->
+<section class="psca-sec psca-sand" id="psca-finder" aria-labelledby="psca-finder-h"><div class="psca-wrap">
+  <div class="psca-head"><p class="psca-label">Spill finder</p><h2 id="psca-finder-h">What was it?</h2></div>
+  <div class="psca-fx">
+    <div class="psca-fx-b">
+      <p class="psca-fx-hint" id="psca-fx-hint">Choose what happened and what it landed on.</p>
+      <div class="psca-fx-line">
+        <label class="psca-vh" for="psca-spill">What happened</label>
+        <span class="psca-pick"><select class="psca-sel" id="psca-spill" data-psca-spill aria-describedby="psca-fx-hint">
+          <option value="coffee" selected>Coffee, wine or juice</option>
+          <option value="water">Water</option>
+          <option value="food">Food, sauce or grease</option>
+          <option value="ink">Ink or dye transfer</option>
+          <option value="pet">A pet accident</option>
+          <option value="old">An old or dried stain</option>
+        </select></span>
+        <span class="psca-fx-on"><span>on</span>
+        <label class="psca-vh" for="psca-surface">What it landed on</label>
+        <span class="psca-pick"><select class="psca-sel" id="psca-surface" data-psca-surface>
+          <option value="leather" selected>leather</option>
+          <option value="softline">Softline</option>
+          <option value="fabric">fabric</option>
+        </select></span></span>
+      </div>
+      <div class="psca-ans-stack" aria-live="polite">
+        <div class="psca-ans is-on" data-k="coffee-leather">
+          <ol class="psca-fx-steps">
+            <li><span class="psca-num" aria-hidden="true">1</span><div>Blot with a dry white cloth until it comes up clean.</div></li>
+            <li><span class="psca-num" aria-hidden="true">2</span><div><span><b>Comfort:</b> wipe with lukewarm, lightly soapy water, then with clean water.</span><span><b>Buffalo:</b> wipe the whole cushion, seam to seam, with a barely damp cloth.</span></div></li>
+            <li><span class="psca-num" aria-hidden="true">3</span><div>Let it air-dry. No hair dryer, no heater.</div></li>
+          </ol>
+        </div>
+        <div class="psca-ans" aria-hidden="true" data-k="coffee-softline">
+          <ol class="psca-fx-steps">
+            <li><span class="psca-num" aria-hidden="true">1</span><div>Blot with a dry white cloth.</div></li>
+            <li><span class="psca-num" aria-hidden="true">2</span><div>Wipe with a soft cloth and mild soapy water, then with clean water.</div></li>
+            <li><span class="psca-num" aria-hidden="true">3</span><div>Dry with a soft cloth.</div></li>
+          </ol>
+        </div>
+        <div class="psca-ans" aria-hidden="true" data-k="coffee-fabric">
+          <ol class="psca-fx-steps">
+            <li><span class="psca-num" aria-hidden="true">1</span><div>Blot with a dry white cloth until it comes up clean.</div></li>
+            <li><span class="psca-num" aria-hidden="true">2</span><div>Dab from the outside in with lukewarm water and a few drops of clear dish soap. Then dab with clean water to lift the soap.</div></li>
+            <li><span class="psca-num" aria-hidden="true">3</span><div>Let it air-dry, away from heaters and direct sun.</div></li>
+          </ol>
+        </div>
+        <div class="psca-ans" aria-hidden="true" data-k="water-leather">
+          <ol class="psca-fx-steps">
+            <li><span class="psca-num" aria-hidden="true">1</span><div>Blot right away with a dry white cloth.</div></li>
+            <li><span class="psca-num" aria-hidden="true">2</span><div><span><b>Comfort:</b> that is usually all it takes.</span><span><b>Buffalo:</b> if a ring shows once it’s dry, wipe the whole cushion, seam to seam, with a barely damp cloth.</span></div></li>
+            <li><span class="psca-num" aria-hidden="true">3</span><div>Let it air-dry. No hair dryer, no heater.</div></li>
+          </ol>
+        </div>
+        <div class="psca-ans" aria-hidden="true" data-k="water-softline">
+          <ol class="psca-fx-steps">
+            <li><span class="psca-num" aria-hidden="true">1</span><div>Wipe it up with a soft, dry cloth.</div></li>
+            <li><span class="psca-num" aria-hidden="true">2</span><div>That is all Softline needs.</div></li>
+          </ol>
+        </div>
+        <div class="psca-ans" aria-hidden="true" data-k="water-fabric">
+          <ol class="psca-fx-steps">
+            <li><span class="psca-num" aria-hidden="true">1</span><div>Blot with a dry white cloth. Don’t rub.</div></li>
+            <li><span class="psca-num" aria-hidden="true">2</span><div>Let it air-dry, away from heaters and direct sun.</div></li>
+            <li><span class="psca-num" aria-hidden="true">3</span><div>If a ring shows once it’s dry, dab the area lightly with clean water, from the outside in, and let it dry again.</div></li>
+          </ol>
+        </div>
+        <div class="psca-ans" aria-hidden="true" data-k="food-leather">
+          <ol class="psca-fx-steps">
+            <li><span class="psca-num" aria-hidden="true">1</span><div>Lift solids with a spoon. Don’t press them in.</div></li>
+            <li><span class="psca-num" aria-hidden="true">2</span><div><span><b>Comfort:</b> wipe with lukewarm, lightly soapy water, then with clean water.</span><span><b>Buffalo:</b> blot, then wipe the whole cushion, seam to seam, with a barely damp cloth. No soap.</span></div></li>
+            <li><span class="psca-num" aria-hidden="true">3</span><div>Let it air-dry. No hair dryer, no heater.</div></li>
+          </ol>
+        </div>
+        <div class="psca-ans" aria-hidden="true" data-k="food-softline">
+          <ol class="psca-fx-steps">
+            <li><span class="psca-num" aria-hidden="true">1</span><div>Lift solids with a spoon.</div></li>
+            <li><span class="psca-num" aria-hidden="true">2</span><div>Wipe with a soft cloth and mild soapy water, then with clean water.</div></li>
+            <li><span class="psca-num" aria-hidden="true">3</span><div>Dry with a soft cloth.</div></li>
+          </ol>
+        </div>
+        <div class="psca-ans" aria-hidden="true" data-k="food-fabric">
+          <ol class="psca-fx-steps">
+            <li><span class="psca-num" aria-hidden="true">1</span><div>Lift solids with a spoon. Don’t press them in.</div></li>
+            <li><span class="psca-num" aria-hidden="true">2</span><div>On a greasy mark, sprinkle baking soda, wait 15 minutes and vacuum it up on low suction.</div></li>
+            <li><span class="psca-num" aria-hidden="true">3</span><div>Dab from the outside in with lukewarm water and a few drops of clear dish soap, then with clean water. Let it air-dry.</div></li>
+          </ol>
+        </div>
+        <div class="psca-ans" aria-hidden="true" data-k="ink-leather">
+          <ol class="psca-fx-steps">
+            <li><span class="psca-num" aria-hidden="true">1</span><div>Leave it dry. Don’t rub, and skip rubbing alcohol and stain pens.</div></li>
+            <li><span class="psca-num" aria-hidden="true">2</span><div>Take two photos in daylight: the whole cushion and a close-up.</div></li>
+            <li><span class="psca-num" aria-hidden="true">3</span><div>Send them to us. We’ll reply within one business day with the next step for your material.</div></li>
+          </ol>
+        </div>
+        <div class="psca-ans" aria-hidden="true" data-k="ink-softline">
+          <ol class="psca-fx-steps">
+            <li><span class="psca-num" aria-hidden="true">1</span><div>Leave it dry. Don’t rub, and skip rubbing alcohol and stain pens.</div></li>
+            <li><span class="psca-num" aria-hidden="true">2</span><div>Take two photos in daylight: the whole cushion and a close-up.</div></li>
+            <li><span class="psca-num" aria-hidden="true">3</span><div>Send them to us. We’ll reply within one business day with the next step for your material.</div></li>
+          </ol>
+        </div>
+        <div class="psca-ans" aria-hidden="true" data-k="ink-fabric">
+          <ol class="psca-fx-steps">
+            <li><span class="psca-num" aria-hidden="true">1</span><div>Leave it dry. Don’t rub, and skip rubbing alcohol and stain pens.</div></li>
+            <li><span class="psca-num" aria-hidden="true">2</span><div>Take two photos in daylight: the whole cushion and a close-up.</div></li>
+            <li><span class="psca-num" aria-hidden="true">3</span><div>Send them to us. We’ll reply within one business day with the next step for your material.</div></li>
+          </ol>
+        </div>
+        <div class="psca-ans" aria-hidden="true" data-k="pet-leather">
+          <ol class="psca-fx-steps">
+            <li><span class="psca-num" aria-hidden="true">1</span><div>Lift solids and blot firmly with a thick, dry cloth.</div></li>
+            <li><span class="psca-num" aria-hidden="true">2</span><div><span><b>Comfort:</b> wipe with lukewarm, lightly soapy water, then with clean water.</span><span><b>Buffalo:</b> wipe the whole cushion, seam to seam, with a barely damp cloth.</span></div></li>
+            <li><span class="psca-num" aria-hidden="true">3</span><div>Let it air-dry. If an odor lingers, show us the spot.</div></li>
+          </ol>
+        </div>
+        <div class="psca-ans" aria-hidden="true" data-k="pet-softline">
+          <ol class="psca-fx-steps">
+            <li><span class="psca-num" aria-hidden="true">1</span><div>Lift solids and wipe up the rest with a dry cloth.</div></li>
+            <li><span class="psca-num" aria-hidden="true">2</span><div>Wipe with a soft cloth and mild soapy water, then with clean water.</div></li>
+            <li><span class="psca-num" aria-hidden="true">3</span><div>Dry with a soft cloth.</div></li>
+          </ol>
+        </div>
+        <div class="psca-ans" aria-hidden="true" data-k="pet-fabric">
+          <ol class="psca-fx-steps">
+            <li><span class="psca-num" aria-hidden="true">1</span><div>Lift solids and blot firmly with a thick, dry cloth. Don’t rub.</div></li>
+            <li><span class="psca-num" aria-hidden="true">2</span><div>Dab from the outside in with lukewarm water and a few drops of clear dish soap. Then dab with clean water.</div></li>
+            <li><span class="psca-num" aria-hidden="true">3</span><div>Let it air-dry. If it soaked into the cushion or an odor lingers, show us the spot.</div></li>
+          </ol>
+        </div>
+        <div class="psca-ans" aria-hidden="true" data-k="old-leather">
+          <ol class="psca-fx-steps">
+            <li><span class="psca-num" aria-hidden="true">1</span><div>Leave it dry and don’t scrub. Scrubbing can set an old stain.</div></li>
+            <li><span class="psca-num" aria-hidden="true">2</span><div>Take two photos in daylight: the whole cushion and a close-up.</div></li>
+            <li><span class="psca-num" aria-hidden="true">3</span><div>Send them to us before you try anything. We’ll reply within one business day.</div></li>
+          </ol>
+        </div>
+        <div class="psca-ans" aria-hidden="true" data-k="old-softline">
+          <ol class="psca-fx-steps">
+            <li><span class="psca-num" aria-hidden="true">1</span><div>Wipe once with a soft cloth and mild soapy water, then with clean water.</div></li>
+            <li><span class="psca-num" aria-hidden="true">2</span><div>Dry with a soft cloth.</div></li>
+            <li><span class="psca-num" aria-hidden="true">3</span><div>Still there? Leave it as it is and show us the spot.</div></li>
+          </ol>
+        </div>
+        <div class="psca-ans" aria-hidden="true" data-k="old-fabric">
+          <ol class="psca-fx-steps">
+            <li><span class="psca-num" aria-hidden="true">1</span><div>Leave it dry and don’t scrub. Scrubbing can set an old stain.</div></li>
+            <li><span class="psca-num" aria-hidden="true">2</span><div>Take two photos in daylight: the whole cushion and a close-up.</div></li>
+            <li><span class="psca-num" aria-hidden="true">3</span><div>Send them to us before you try anything. We’ll reply within one business day.</div></li>
+          </ol>
+        </div>
+      </div>
+      <div class="psca-fx-foot"><span>Still there, or not sure what it is?</span><a class="psca-link" href="#psca-spot">Show us the spot <svg class="psca-ico" aria-hidden="true"><use href="#psca-i-right"/></svg></a></div>
+    </div>
+    <div class="psca-fx-ph">
+      <img src="{{ 'ps-care-finder-leather-1000.jpg' | file_url }}" srcset="{{ 'ps-care-finder-leather-600.jpg' | file_url }} 600w, {{ 'ps-care-finder-leather-1000.jpg' | file_url }} 1000w" data-psca-pic="leather" alt="A hand blotting a leather seat with a white cloth" sizes="(min-width:1000px) 470px, 100vw" width="1000" height="667" loading="lazy" decoding="async">
+      <img src="{{ 'ps-care-step-blot-718.jpg' | file_url }}" srcset="{{ 'ps-care-step-blot-480.jpg' | file_url }} 480w, {{ 'ps-care-step-blot-718.jpg' | file_url }} 718w" data-psca-pic="fabric" alt="A hand pressing a white cloth onto a fabric seat" sizes="(min-width:1000px) 470px, 100vw" hidden width="718" height="724" loading="eager" decoding="async">
+    </div>
+  </div>
+</div></section>
+
+<!-- 2 Care by material -->
+<section class="psca-sec" id="psca-material" aria-labelledby="psca-material-h"><div class="psca-wrap">
+  <div class="psca-head"><p class="psca-label">Leather &amp; fabric</p><h2 id="psca-material-h">Care by material.</h2>
+    <p>Your order confirmation names your leather or fabric. New to a method? Test it on a hidden spot of the same panel first and let it dry completely.</p></div>
+
+  <div class="psca-sub"><h3>Leather</h3><p><strong>Every week:</strong> dust with a soft, dry cloth. <strong>Once or twice a year:</strong> use a leather conditioner.</p></div>
+  <div class="psca-lea">
+    <article>
+      <div class="psca-lea-ph"><img src="{{ 'ps-care-leather-comfort-700.jpg' | file_url }}" srcset="{{ 'ps-care-leather-comfort-700.jpg' | file_url }} 700w" alt="Close-up of Comfort leather" sizes="(min-width:1000px) 618px, (min-width:750px) 50vw, 100vw" width="700" height="490" loading="lazy" decoding="async"><div class="psca-lea-t"><span>Italian leather with a protected finish</span><b>Comfort</b></div></div>
+      <p class="psca-lea-desc">A smooth, protected surface slows liquid absorption. That gives you a little extra time to catch a tipped drink.</p>
+      <dl>
+        <div><dt>Day to day</dt><dd>Dust lightly with a soft, dry cloth.</dd></div>
+        <div><dt>Spills &amp; marks</dt><dd>Wipe with lukewarm water and a drop of mild soap, then with clean water. Dry with a soft cloth.</dd></div>
+        <div><dt>Keep away</dt><dd>Oils, saddle soap, alcohol and abrasive pads.</dd></div>
+      </dl>
+    </article>
+    <article>
+      <div class="psca-lea-ph"><img src="{{ 'ps-care-leather-buffalo-900.jpg' | file_url }}" srcset="{{ 'ps-care-leather-buffalo-600.jpg' | file_url }} 600w, {{ 'ps-care-leather-buffalo-900.jpg' | file_url }} 900w" alt="Close-up of Buffalo leather" sizes="(min-width:1000px) 618px, (min-width:750px) 50vw, 100vw" width="900" height="630" loading="lazy" decoding="async"><div class="psca-lea-t"><span>Italian top-grain leather that develops a patina</span><b>Buffalo</b></div></div>
+      <p class="psca-lea-desc">The grain feels supple and pronounced. Over time, the seat you use most develops a soft sheen and a deeper tone.</p>
+      <dl>
+        <div><dt>Day to day</dt><dd>Dust gently along the grain with a soft, dry cloth.</dd></div>
+        <div><dt>Spills &amp; marks</dt><dd>Blot right away. For a mark, wipe the whole cushion, seam to seam, with a barely damp cloth.</dd></div>
+        <div><dt>Keep away</dt><dd>Soap, cleaners and scrubbing a single spot.</dd></div>
+      </dl>
+    </article>
+  </div>
+  <div class="psca-soft">
+    <div><p class="psca-label psca-label--plain">The outside panels</p><h4>Softline or FULL</h4></div>
+    <div class="psca-soft-t">
+      <p>With Softline, the seats and every surface you touch are genuine leather. Matching synthetic panels cover the outer sides, the back and the base. If your order says FULL, the outside is leather too.</p>
+      <p><b>Softline care:</b> wipe with a soft cloth and mild soapy water, then with clean water. Keep leather oils and conditioners off these panels.</p>
+    </div>
+  </div>
+
+  <div class="psca-sub"><h3>Fabric</h3><p><strong>Every week:</strong> vacuum on low suction with a clean upholstery attachment.</p></div>
+  <div class="psca-method">
+    <div class="psca-method-ph"><img src="{{ 'ps-care-fabric-method-800.jpg' | file_url }}" srcset="{{ 'ps-care-fabric-method-480.jpg' | file_url }} 480w, {{ 'ps-care-fabric-method-800.jpg' | file_url }} 800w" alt="Water being poured onto a fabric seat" sizes="(min-width:1000px) 400px, 100vw" width="800" height="616" loading="lazy" decoding="async"></div>
+    <div class="psca-method-b">
+      <h4>One method for all seven.</h4>
+      <ol class="psca-m-steps">
+        <li><span class="psca-num" aria-hidden="true">1</span><div><b>Blot</b> with a dry white cloth until it comes up clean.</div></li>
+        <li><span class="psca-num" aria-hidden="true">2</span><div><b>Dab</b> from the outside in, with lukewarm water and a few drops of clear dish soap.</div></li>
+        <li><span class="psca-num" aria-hidden="true">3</span><div><b>Rinse</b> by dabbing with clean water to lift the soap.</div></li>
+        <li><span class="psca-num" aria-hidden="true">4</span><div><b>Air-dry</b> away from heaters and direct sun.</div></li>
+      </ol>
+      <p class="psca-method-k"><b>Keep away:</b> rubbing, soaking, steam, heat and the washing machine.</p>
+    </div>
+  </div>
+  <div class="psca-ft-head" aria-hidden="true"><span>Fabric &amp; texture</span><span>What you’ll notice</span><span>How to care for it</span></div>
+  <ul class="psca-ft">
+    <li><img src="{{ 'ps-care-fabric-modena-480.jpg' | file_url }}" srcset="{{ 'ps-care-fabric-modena-480.jpg' | file_url }} 480w" alt="MODENA fabric in close-up" sizes="(min-width:1000px) 150px, 104px" width="480" height="336" loading="lazy" decoding="async"><div><h4>MODENA</h4><span class="psca-kind">Matte velvet</span><span class="psca-comp">100% polyester</span></div><p data-l="What you’ll notice">A soft, short pile with a stain-resistant finish. It gives you time to blot everyday spills.</p><p data-l="How to care for it">Vacuum lightly in the direction of the pile. After cleaning, let the fibers dry before you smooth them.</p></li>
+    <li><img src="{{ 'ps-care-fabric-nubuck-480.jpg' | file_url }}" srcset="{{ 'ps-care-fabric-nubuck-480.jpg' | file_url }} 480w" alt="NUBUCK fabric in close-up" sizes="(min-width:1000px) 150px, 104px" width="480" height="336" loading="lazy" decoding="async"><div><h4>NUBUCK</h4><span class="psca-kind">Textured velvet</span><span class="psca-comp">100% polyester surface</span></div><p data-l="What you’ll notice">Embossed microfiber with a suede-like feel and a stain-resistant finish. Shading is the pile, not a stain.</p><p data-l="How to care for it">Blot promptly and leave the damp pile alone until it’s dry. Keep leather conditioners and suede erasers off this fabric.</p></li>
+    <li><img src="{{ 'ps-care-fabric-galliano-480.jpg' | file_url }}" srcset="{{ 'ps-care-fabric-galliano-480.jpg' | file_url }} 480w" alt="GALLIANO fabric in close-up" sizes="(min-width:1000px) 150px, 104px" width="480" height="336" loading="lazy" decoding="async"><div><h4>GALLIANO</h4><span class="psca-kind">Textured weave</span><span class="psca-comp">100% polyester</span></div><p data-l="What you’ll notice">Two yarn colors add depth, and a stain-resistant finish helps with everyday splashes.</p><p data-l="How to care for it">Lift loose food before you blot. Use low suction to clear crumbs caught between the yarns.</p></li>
+    <li><img src="{{ 'ps-care-fabric-milano-480.jpg' | file_url }}" srcset="{{ 'ps-care-fabric-milano-480.jpg' | file_url }} 480w" alt="MILANO fabric in close-up" sizes="(min-width:1000px) 150px, 104px" width="480" height="336" loading="lazy" decoding="async"><div><h4>MILANO</h4><span class="psca-kind">Woven chenille</span><span class="psca-comp">100% polyester</span></div><p data-l="What you’ll notice">Dense woven chenille that feels soft to the touch.</p><p data-l="How to care for it">Use a smooth upholstery nozzle, no stiff brushes. Leave any loose thread in place.</p></li>
+    <li><img src="{{ 'ps-care-fabric-imperial-480.jpg' | file_url }}" srcset="{{ 'ps-care-fabric-imperial-480.jpg' | file_url }} 480w" alt="IMPERIAL fabric in close-up" sizes="(min-width:1000px) 150px, 104px" width="480" height="336" loading="lazy" decoding="async"><div><h4>IMPERIAL</h4><span class="psca-kind">Looped bouclé</span><span class="psca-comp">95% polyester, 5% acrylic</span></div><p data-l="What you’ll notice">Raised loops give even a pale, single-color sofa a plush, sculpted texture.</p><p data-l="How to care for it">Use a smooth nozzle on low suction. Keep buckles and hook-and-loop fasteners off the loops.</p></li>
+    <li><img src="{{ 'ps-care-fabric-venice-480.jpg' | file_url }}" srcset="{{ 'ps-care-fabric-venice-480.jpg' | file_url }} 480w" alt="VENICE fabric in close-up" sizes="(min-width:1000px) 150px, 104px" width="480" height="336" loading="lazy" decoding="async"><div><h4>VENICE</h4><span class="psca-kind">Textured linen blend</span><span class="psca-comp">74% polyester, 21% cotton, 5% linen</span></div><p data-l="What you’ll notice">An airy, cool feel. Slight variations in the yarn give this blend a relaxed linen look.</p><p data-l="How to care for it">Lift dust gently along the weave. Use very little water, and blot a spill early so it doesn’t travel.</p></li>
+    <li><img src="{{ 'ps-care-fabric-florence-480.jpg' | file_url }}" srcset="{{ 'ps-care-fabric-florence-480.jpg' | file_url }} 480w" alt="FLORENCE fabric in close-up" sizes="(min-width:1000px) 150px, 104px" width="480" height="336" loading="lazy" decoding="async"><div><h4>FLORENCE</h4><span class="psca-kind">Fine linen blend</span><span class="psca-comp">67% polyester, 24% cotton, 9% linen</span></div><p data-l="What you’ll notice">A fine, breathable weave with a soft, dry feel. Its subtle texture is easiest to see up close.</p><p data-l="How to care for it">Vacuum with a clean, soft attachment. Use very little water and keep the fabric around a spill dry.</p></li>
+  </ul>
+  <div class="psca-bridge"><span>Still deciding on a material? Compare them at home, in your own light.</span><a class="psca-link" href="{{ section.settings.url_swatches | escape }}">Order free swatches <svg class="psca-ico" aria-hidden="true"><use href="#psca-i-right"/></svg></a></div>
+</div></section>
+
+<!-- 3 Everyday care -->
+<section class="psca-sec psca-sand" id="psca-everyday" aria-labelledby="psca-everyday-h"><div class="psca-wrap">
+  <div class="psca-head"><p class="psca-label">At home</p><h2 id="psca-everyday-h">Everyday care.</h2>
+    <p>Most weeks, a soft cloth or an upholstery attachment is all you need. Give a little extra attention to the places you sit and touch most.</p></div>
+  <div class="psca-wk">
+    <div class="psca-wk-ph"><img src="{{ 'ps-care-room-1300.jpg' | file_url }}" srcset="{{ 'ps-care-room-800.jpg' | file_url }} 800w, {{ 'ps-care-room-1300.jpg' | file_url }} 1300w" alt="A light BULLHOFF sectional in a sunlit living room" sizes="(min-width:1000px) 632px, 100vw" width="1300" height="866" loading="lazy" decoding="async">
+      <span class="psca-pin" aria-hidden="true" style="left:41%;top:65%">1</span><span class="psca-pin" aria-hidden="true" style="left:60%;top:42%">2</span><span class="psca-pin" aria-hidden="true" style="left:89%;top:60%">3</span></div>
+    <div>
+      <h3>Your weekly reset</h3>
+      <ol class="psca-wk-l">
+        <li><span class="psca-num" aria-hidden="true">1</span><div><b>Clear the seams</b><p>Lift crumbs from the gaps you can reach. Keep hard nozzle edges and rotating brushes away from the cover.</p></div></li>
+        <li><span class="psca-num" aria-hidden="true">2</span><div><b>Plump loose back cushions</b><p>Reshape them gently and switch seats when you can. Turn a cushion only if both sides are made for sitting.</p></div></li>
+        <li><span class="psca-num" aria-hidden="true">3</span><div><b>Check armrests and headrests</b><p>Look for new marks where hands and hair touch the surface. Fresh marks are far easier to remove than old ones.</p></div></li>
+      </ol>
+    </div>
+  </div>
+  <div class="psca-around">
+    <h3>Around the room</h3>
+    <ul>
+      <li><b>Afternoon sun</b> Draw a shade if one cushion sits in strong sunlight for hours. Direct sun can fade that spot faster than the rest.</li>
+      <li><b>Pets on the sofa</b> A washable, colorfast throw catches hair in a favorite corner. Lift fur on low suction and keep claws clear of loops.</li>
+      <li><b>Dark denim</b> New jeans and dark throws can transfer dye onto pale seats. Wash them before they touch a light sofa.</li>
+      <li><b>Heat &amp; moisture</b> Let damp blankets dry elsewhere. Leave room for airflow and keep the sofa two feet from radiators and vents.</li>
+    </ul>
+  </div>
+  <div class="psca-moving">
+    <div class="psca-moving-ph"><img src="{{ 'ps-care-recliner-1200.jpg' | file_url }}" srcset="{{ 'ps-care-recliner-800.jpg' | file_url }} 800w, {{ 'ps-care-recliner-1200.jpg' | file_url }} 1200w" alt="A sectional with the reclining seat extended" sizes="(min-width:1000px) 400px, 100vw" width="1200" height="800" loading="lazy" decoding="async"></div>
+    <div class="psca-moving-b">
+      <p class="psca-label">Moving parts</p>
+      <h3>Recliners &amp; sleepers</h3>
+      <ul class="psca-mv">
+        <li><svg class="psca-ico" aria-hidden="true"><use href="#psca-i-plug"/></svg><div><b>Before you clean</b> Unplug the power and disconnect any battery pack. Keep liquids away from switches, charging ports and cables.</div></li>
+        <li><svg class="psca-ico" aria-hidden="true"><use href="#psca-i-path"/></svg><div><b>Before you open or close</b> Clear the path of children, pets and bedding. Make sure a sleeper is empty, and keep hands away from hinges.</div></li>
+        <li><svg class="psca-ico" aria-hidden="true"><use href="#psca-i-help"/></svg><div><b>If the motion changes</b> Stop using a function that jams or moves unevenly. Leave the mechanism in place and tell us what happened.</div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- 4 Is this normal? -->
+<section class="psca-sec" id="psca-normal" aria-labelledby="psca-normal-h"><div class="psca-wrap">
+  <div class="psca-head"><p class="psca-label">As your sofa settles in</p><h2 id="psca-normal-h">Is this normal?</h2>
+    <p>A change in the light can make velvet look marked. A shift in the way your seat moves calls for a closer look.</p></div>
+  <div class="psca-nrm">
+    <div>
+      <h3>Often part of the material</h3>
+      <ul>
+        <li>Soft creases where you sit most on leather.</li>
+        <li>A gradual sheen or deeper tone on Buffalo leather.</li>
+        <li>A velvet patch that changes shade as you move around it.</li>
+        <li>Small variations in the yarns of VENICE or FLORENCE.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Worth showing us</h3>
+      <ul>
+        <li>A seam that has started to open.</li>
+        <li>A loop or thread standing free of the weave.</li>
+        <li>A sudden dark patch that stays visible from every angle.</li>
+        <li>A recliner that catches or moves unevenly. Stop using that function.</li>
+      </ul>
+      <a class="psca-link" href="#psca-spot">How to photograph it <svg class="psca-ico" aria-hidden="true"><use href="#psca-i-down"/></svg></a>
+    </div>
+  </div>
+</div></section>
+
+<!-- Common questions -->
+<section class="psca-sec psca-sand" id="psca-questions" aria-labelledby="psca-questions-h"><div class="psca-wrap psca-faq">
+  <div class="psca-faq-l">
+    <p class="psca-label">Common questions</p>
+    <h2 id="psca-questions-h">Before you reach for a cleaner.</h2>
+    <p>Short answers to the questions we hear most.</p>
+    <a class="psca-btn psca-btn--line" href="{{ section.settings.url_contact | escape }}">Ask a sofa specialist</a>
+  </div>
+  <div class="psca-faq-r">
+    <details class="psca-qa" open><summary>Can I use baby wipes or cleaning wipes?<i aria-hidden="true"><svg class="psca-ico"><use href="#psca-i-chev"/></svg></i></summary><p>No. Baby wipes and disinfecting wipes contain alcohol or fragrance that can dull the finish over time. A damp white cloth does the job.</p></details>
+    <details class="psca-qa"><summary>Can I use a steam cleaner?<i aria-hidden="true"><svg class="psca-ico"><use href="#psca-i-chev"/></svg></i></summary><p>No. Steam pushes heat and moisture into the cover and the cushion underneath. Keep it off leather, Softline and every fabric.</p></details>
+    <details class="psca-qa"><summary>Should I condition my leather?<i aria-hidden="true"><svg class="psca-ico"><use href="#psca-i-chev"/></svg></i></summary><p>Yes, once or twice a year, with a conditioner made for upholstery leather. Test it on a hidden spot first, and never use it on Softline panels.</p></details>
+    <details class="psca-qa"><summary>Can I wash the covers?<i aria-hidden="true"><svg class="psca-ico"><use href="#psca-i-chev"/></svg></i></summary><p>No. The zippers are there for assembly, so leave the covers in place and spot-clean them. A stain-resistant finish or a linen blend doesn’t make a cover machine-washable.</p></details>
+    <details class="psca-qa"><summary>What does stain-resistant mean?<i aria-hidden="true"><svg class="psca-ico"><use href="#psca-i-chev"/></svg></i></summary><p>MODENA, NUBUCK and GALLIANO have a finish that slows absorption, so you have more time to blot. It doesn’t make a fabric stain-proof. Act quickly, especially with a dark drink or anything oily.</p></details>
+    <details class="psca-qa"><summary>How do I remove pet hair?<i aria-hidden="true"><svg class="psca-ico"><use href="#psca-i-chev"/></svg></i></summary><p>Vacuum on low suction with a smooth upholstery attachment, then wipe the surface with a slightly damp rubber glove.</p></details>
+    <details class="psca-qa"><summary>What if I find a scratch or a pulled loop?<i aria-hidden="true"><svg class="psca-ico"><use href="#psca-i-chev"/></svg></i></summary><p>Leave a pulled loop or thread in place and keep the area clear of pets and sharp objects. Don’t use polish or a recoloring kit on a scratch. Send us a photo of the spot and of the whole cushion, and we’ll guide you.</p></details>
+    <details class="psca-qa"><summary>Are stains covered by the warranty?<i aria-hidden="true"><svg class="psca-ico"><use href="#psca-i-chev"/></svg></i></summary><p>The warranty covers how your sofa was made. Accidental spills and damage from cleaning products aren’t covered, but we’re glad to help you treat a mark. <a href="{{ section.settings.url_warranty | escape }}">Read the warranty</a></p></details>
+  </div>
+</div></section>
+
+<!-- Show us the spot -->
+<section class="psca-sec psca-spot" id="psca-spot" aria-labelledby="psca-spot-h"><div class="psca-wrap psca-spot-in">
+  <div>
+    <p class="psca-label">Personal advice</p>
+    <h2 id="psca-spot-h">Show us the spot.</h2>
+    <p>Send two photos taken in daylight and tell us what happened, with your order number if you have it. We’ll reply within one business day with the next step for your material.</p>
+    <div class="psca-spot-act"><a class="psca-btn psca-btn--ink" href="mailto:{{ section.settings.email | escape }}?subject=Sofa%20care%20question"><svg class="psca-ico" aria-hidden="true"><use href="#psca-i-mail"/></svg>Email your photos</a><a class="psca-spot-tel" href="tel:{{ section.settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | escape }}">{{ section.settings.phone | escape }}<span>{{ section.settings.hours | escape }}</span></a></div>
+  </div>
+  <div class="psca-shots">
+    <figure class="psca-shot"><img src="{{ 'ps-care-spot-whole-820.jpg' | file_url }}" srcset="{{ 'ps-care-spot-whole-480.jpg' | file_url }} 480w, {{ 'ps-care-spot-whole-820.jpg' | file_url }} 820w" alt="A whole seat cushion with a small mark" sizes="(min-width:1000px) 300px, 45vw" width="820" height="547" loading="lazy" decoding="async"><span class="psca-pin" aria-hidden="true">1</span><figcaption>The whole cushion<span>So we see where the mark sits.</span></figcaption></figure>
+    <figure class="psca-shot"><img src="{{ 'ps-care-spot-close-352.jpg' | file_url }}" srcset="{{ 'ps-care-spot-close-352.jpg' | file_url }} 352w" alt="Close-up of the same mark" sizes="(min-width:1000px) 300px, 45vw" width="352" height="327" loading="lazy" decoding="async"><span class="psca-pin" aria-hidden="true">2</span><figcaption>A close-up<span>So we see its edges and the texture.</span></figcaption></figure>
+  </div>
+</div></section>
+<script>
+(function () {
+  var here = document.currentScript;
+  var root = (here && here.closest('.psca')) || document.querySelector('.psca');
+  if (!root || root.getAttribute('data-psca-ready')) return;
+  root.setAttribute('data-psca-ready', '1');
+
+  /* ---- Height of the shop's sticky header, so the chapter bar sits right below it ----
+     The theme variable --sticky-area-height does not match the real header height in this shop,
+     so the header is measured. Without a sticky header the theme variable (or 0) is used. */
+  function headerHeight() {
+    var parts = document.querySelectorAll('.shopify-section-group-header-group');
+    var px = null;
+    for (var i = 0; i < parts.length; i++) {
+      var cs = window.getComputedStyle(parts[i]);
+      if (cs.position !== 'sticky' && cs.position !== 'fixed') continue;
+      var h = parts[i].getBoundingClientRect().height;
+      if (h > 0) px = Math.max(px === null ? 0 : px, (parseFloat(cs.top) || 0) + h);
+    }
+    if (px === null) root.style.removeProperty('--psca-top');
+    else root.style.setProperty('--psca-top', Math.round(px) + 'px');
+  }
+  headerHeight();
+  window.addEventListener('resize', headerHeight);
+  window.addEventListener('load', headerHeight);
+  if ('ResizeObserver' in window) {
+    var ro = new ResizeObserver(headerHeight);
+    var hp = document.querySelectorAll('.shopify-section-group-header-group');
+    for (var q = 0; q < hp.length; q++) ro.observe(hp[q]);
+  }
+
+  /* ---- Spill finder: two choices, one answer ----
+     All 18 answers sit on top of each other in one grid cell, so the block always keeps the
+     height of the longest answer and nothing jumps when the choice changes. */
+  var spill = root.querySelector('[data-psca-spill]');
+  var surface = root.querySelector('[data-psca-surface]');
+  var answers = root.querySelectorAll('.psca-ans');
+  var pics = root.querySelectorAll('[data-psca-pic]');
+  function show() {
+    if (!spill || !surface) return;
+    var key = spill.value + '-' + surface.value;
+    var pic = surface.value === 'fabric' ? 'fabric' : 'leather';
+    for (var i = 0; i < answers.length; i++) {
+      var on = answers[i].getAttribute('data-k') === key;
+      if (on) { answers[i].classList.add('is-on'); answers[i].removeAttribute('aria-hidden'); }
+      else { answers[i].classList.remove('is-on'); answers[i].setAttribute('aria-hidden', 'true'); }
+    }
+    for (var j = 0; j < pics.length; j++) pics[j].hidden = pics[j].getAttribute('data-psca-pic') !== pic;
+  }
+  if (spill && surface) {
+    spill.addEventListener('change', show);
+    surface.addEventListener('change', show);
+    show();
+  }
+
+  /* ---- Slim menu for mouse devices ----
+     Phones and tablets keep the picker of the device. With a mouse, the browser's own list would
+     open in the large type of the closed field, so a slim list is shown instead. The real
+     <select> stays in the page and keeps the value. */
+  var menus = [];
+  var NS = 'http://www.w3.org/2000/svg';
+  function icon(name) {
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'psca-ico');
+    svg.setAttribute('aria-hidden', 'true');
+    var use = document.createElementNS(NS, 'use');
+    use.setAttribute('href', '#psca-i-' + name);
+    svg.appendChild(use);
+    return svg;
+  }
+  function closeAll(except) {
+    for (var i = 0; i < menus.length; i++) if (menus[i] !== except) menus[i].close(false);
+  }
+  function makeMenu(sel) {
+    var box = sel.parentNode;
+    var label = root.querySelector('label[for="' + sel.id + '"]');
+    var btn = document.createElement('button');
+    var text = document.createElement('span');
+    var list = document.createElement('ul');
+    var items = [];
+    var active = -1;
+    btn.type = 'button';
+    btn.className = 'psca-dd-btn';
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.appendChild(text);
+    btn.appendChild(icon('chev'));
+    list.className = 'psca-dd-list';
+    list.id = sel.id + '-list';
+    list.setAttribute('role', 'listbox');
+    list.setAttribute('tabindex', '-1');
+    if (label) list.setAttribute('aria-label', label.textContent);
+    list.hidden = true;
+    btn.setAttribute('aria-controls', list.id);
+    for (var i = 0; i < sel.options.length; i++) {
+      var li = document.createElement('li');
+      li.id = sel.id + '-o' + i;
+      li.setAttribute('role', 'option');
+      li.setAttribute('data-i', String(i));
+      li.appendChild(document.createTextNode(sel.options[i].text));
+      li.appendChild(icon('check'));
+      list.appendChild(li);
+      items.push(li);
+    }
+    function paint() {
+      text.textContent = sel.options[sel.selectedIndex].text;
+      btn.setAttribute('aria-label', (label ? label.textContent + ': ' : '') + text.textContent);
+      for (var i = 0; i < items.length; i++) items[i].setAttribute('aria-selected', i === sel.selectedIndex ? 'true' : 'false');
+    }
+    function setActive(i) {
+      active = Math.max(0, Math.min(items.length - 1, i));
+      for (var k = 0; k < items.length; k++) {
+        if (k === active) items[k].classList.add('is-active'); else items[k].classList.remove('is-active');
+      }
+      list.setAttribute('aria-activedescendant', items[active].id);
+    }
+    function open() {
+      closeAll(api);
+      list.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      setActive(sel.selectedIndex);
+      list.focus();
+    }
+    function close(focusBack) {
+      if (list.hidden) return;
+      list.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      if (focusBack) btn.focus();
+    }
+    function choose(i) {
+      if (sel.selectedIndex !== i) {
+        sel.selectedIndex = i;
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      paint();
+      close(true);
+    }
+    function fit() {
+      /* fixed width from the longest entry, so the line never shifts */
+      var probe = document.createElement('span');
+      var cs = window.getComputedStyle(btn);
+      probe.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap';
+      probe.style.fontFamily = cs.fontFamily; probe.style.fontSize = cs.fontSize;
+      probe.style.fontWeight = cs.fontWeight; probe.style.letterSpacing = cs.letterSpacing;
+      root.appendChild(probe);
+      var w = 0;
+      for (var i = 0; i < sel.options.length; i++) { probe.textContent = sel.options[i].text; w = Math.max(w, probe.getBoundingClientRect().width); }
+      root.removeChild(probe);
+      text.style.display = 'inline-block';
+      text.style.minWidth = Math.ceil(w) + 'px';
+    }
+    btn.addEventListener('click', function () { if (list.hidden) open(); else close(true); });
+    btn.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); open(); }
+    });
+    list.addEventListener('keydown', function (ev) {
+      var k = ev.key;
+      if (k === 'ArrowDown') { ev.preventDefault(); setActive(active + 1); }
+      else if (k === 'ArrowUp') { ev.preventDefault(); setActive(active - 1); }
+      else if (k === 'Home') { ev.preventDefault(); setActive(0); }
+      else if (k === 'End') { ev.preventDefault(); setActive(items.length - 1); }
+      else if (k === 'Enter' || k === ' ') { ev.preventDefault(); choose(active); }
+      else if (k === 'Escape') { ev.preventDefault(); close(true); }
+      else if (k === 'Tab') { close(false); }
+    });
+    list.addEventListener('mousemove', function (ev) {
+      var li = ev.target.closest ? ev.target.closest('li') : null;
+      if (li) setActive(parseInt(li.getAttribute('data-i'), 10));
+    });
+    list.addEventListener('click', function (ev) {
+      var li = ev.target.closest ? ev.target.closest('li') : null;
+      if (li) choose(parseInt(li.getAttribute('data-i'), 10));
+    });
+    sel.addEventListener('change', paint);
+    sel.classList.add('is-off');
+    sel.setAttribute('tabindex', '-1');
+    sel.setAttribute('aria-hidden', 'true');
+    box.appendChild(btn);
+    box.appendChild(list);
+    paint();
+    fit();
+    var api = { close: close, fit: fit, box: box };
+    return api;
+  }
+  var mouse = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (mouse && spill && surface) {
+    menus.push(makeMenu(spill));
+    menus.push(makeMenu(surface));
+    document.addEventListener('click', function (ev) {
+      for (var i = 0; i < menus.length; i++) if (!menus[i].box.contains(ev.target)) menus[i].close(false);
+    });
+    var refit = function () { for (var i = 0; i < menus.length; i++) menus[i].fit(); };
+    window.addEventListener('resize', refit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
+  }
+
+  /* ---- Chapter bar: smooth jump and marking of the current chapter ---- */
+  var links = root.querySelectorAll('.psca-nav li a');
+  var bar = root.querySelector('.psca-nav ul');
+  var targets = [];
+  for (var k = 0; k < links.length; k++) {
+    var t = root.querySelector(links[k].getAttribute('href'));
+    if (t) targets.push({ link: links[k], el: t });
+  }
+  function mark(link) {
+    for (var i = 0; i < links.length; i++) {
+      if (links[i] === link) links[i].setAttribute('aria-current', 'true');
+      else links[i].removeAttribute('aria-current');
+    }
+    if (link && bar && bar.scrollWidth > bar.clientWidth) {
+      var left = link.offsetLeft - 20;
+      if (bar.scrollTo) bar.scrollTo({ left: left, behavior: 'smooth' });
+      else bar.scrollLeft = left;
+    }
+  }
+  var jumps = root.querySelectorAll('a[href^="#psca-"]');
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (var m = 0; m < jumps.length; m++) {
+    jumps[m].addEventListener('click', function (ev) {
+      var el = root.querySelector(this.getAttribute('href'));
+      if (!el) return;
+      ev.preventDefault();
+      el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+      try { window.history.replaceState(null, '', this.getAttribute('href')); } catch (e) { /* not allowed in some embedded views */ }
+    });
+  }
+  if ('IntersectionObserver' in window && targets.length) {
+    var seen = {};
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) seen[entries[i].target.id] = entries[i].isIntersecting;
+      var current = null;
+      for (var j = 0; j < targets.length; j++) if (seen[targets[j].el.id]) { current = targets[j].link; break; }
+      mark(current);
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    for (var n = 0; n < targets.length; n++) io.observe(targets[n].el);
+  }
+})();
+</script>
+</div>
+
+{% schema %}
+{
+  "name": "PS Care guide",
+  "tag": "div",
+  "class": "ps-care-guide",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Contact"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email for care questions",
+      "default": "info@premium-sofas.com"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone number",
+      "default": "+1 (302) 956-1191"
+    },
+    {
+      "type": "text",
+      "id": "hours",
+      "label": "Phone hours",
+      "default": "Mon–Fri 9am–8pm ET · Sat 10am–5pm ET"
+    },
+    {
+      "type": "header",
+      "content": "Links"
+    },
+    {
+      "type": "text",
+      "id": "url_contact",
+      "label": "Link: contact page",
+      "default": "/pages/contact"
+    },
+    {
+      "type": "text",
+      "id": "url_swatches",
+      "label": "Link: free swatches page",
+      "default": "/pages/free-swatches"
+    },
+    {
+      "type": "text",
+      "id": "url_warranty",
+      "label": "Link: warranty page",
+      "default": "/pages/warranty"
+    }
+  ]
+}
+{% endschema %}

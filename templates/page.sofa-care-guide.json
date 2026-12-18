@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "ps-care-guide",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
