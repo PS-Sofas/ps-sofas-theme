@@ -1,0 +1,386 @@
+{
+  "sections": {
+    "main": {
+      "type": "ps-trade-program",
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "value": "15%",
+            "text": "off every order, standard or custom-sized"
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "value": "Free",
+            "text": "to join, with no minimums or annual targets"
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "value": "1 business day",
+            "text": "to hear back on an application or a project question"
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "value": "10 years",
+            "text": "frame warranty, with service in your client’s home"
+          }
+        },
+        "card_price_1": {
+          "type": "card_price",
+          "settings": {
+            "label": "Trade pricing",
+            "title": "15% off every sofa.",
+            "text": "Standard models and custom sizes alike. Use your personal trade code at checkout, or ask for a written quote to present to your client.",
+            "note_title": "Price protection.",
+            "note_text": "During a sitewide promotion, you pay whichever price is lower.",
+            "image": "shopify://shop_images/ps-trade-swatches.webp"
+          }
+        },
+        "card_custom_1": {
+          "type": "card_custom",
+          "settings": {
+            "label": "Custom sizing",
+            "title": "Drawn to the inch.",
+            "text": "Tell us the model and the space. We check which widths, chaise layouts and features work together, then send a dimensioned drawing for sign-off.",
+            "note_title": "Nothing is built before sign-off.",
+            "note_text": "You and your client approve the drawing first."
+          }
+        },
+        "benefit_1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "swatches",
+            "title": "Swatches, on us",
+            "text": "A complete BULLHOFF swatch set for your studio library. Client kits ship free, to you or straight to your client."
+          }
+        },
+        "benefit_2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "contact",
+            "title": "One trade contact",
+            "text": "A dedicated specialist who knows your projects. Quotes, drawings, order status and delivery run through one person."
+          }
+        },
+        "benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "files",
+            "title": "Tear sheets & 3D files",
+            "text": "Dimension sheets for every model, high-resolution images for your presentation and 3D files for your renders."
+          }
+        },
+        "benefit_4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "delivery",
+            "title": "Delivery where the project is",
+            "text": "Free White Glove delivery to your client’s home, your studio, a receiver or the job site, with sidemarks and PO numbers."
+          }
+        },
+        "promise_1": {
+          "type": "promise",
+          "settings": {
+            "title": "After delivery, we stay responsible.",
+            "text": "If something needs attention under warranty, a technician comes to your client’s home. Parts, labor and shipping are on us.",
+            "link_label": "See the warranty",
+            "handle": "warranty"
+          }
+        },
+        "audience_1": {
+          "type": "audience",
+          "settings": {
+            "title": "Interior designers & architects",
+            "text": "For client homes, from an early furniture plan to the final upholstery selection."
+          }
+        },
+        "audience_2": {
+          "type": "audience",
+          "settings": {
+            "title": "Home stagers",
+            "text": "For rooms that need a specific footprint or a finish that reads well on camera. Working toward a fixed date? Ask about ready-to-ship pieces first."
+          }
+        },
+        "audience_3": {
+          "type": "audience",
+          "settings": {
+            "title": "Developers, hospitality & multi-unit teams",
+            "text": "For several rooms or locations. Share quantities, intended use and install dates, and we quote pricing, suitability and warranty terms for the project."
+          }
+        },
+        "room_1": {
+          "type": "room",
+          "settings": {
+            "image": "shopify://shop_images/ps-trade-room-los-angeles-pennsylvania.webp",
+            "meta": "Los Angeles · Pennsylvania",
+            "title": "A recliner in a custom footprint.",
+            "text": "Chaise, reclining seats and console in one layout. Plan for the open position, not only the width.",
+            "link_label": "Explore Los Angeles",
+            "link": "/collections/los-angeles-sofa-collection-bullhoff"
+          }
+        },
+        "room_2": {
+          "type": "room",
+          "settings": {
+            "image": "shopify://shop_images/ps-trade-room-california-north-carolina.webp",
+            "meta": "California · North Carolina",
+            "title": "A U-shape for a large room.",
+            "text": "Start with the maximum length on each wall and the walkway your client wants to keep.",
+            "link_label": "Explore California",
+            "link": "/collections/california-sofa-collection-bullhoff"
+          }
+        },
+        "room_3": {
+          "type": "room",
+          "settings": {
+            "image": "shopify://shop_images/ps-trade-room-los-angeles-new-york.webp",
+            "meta": "Los Angeles · New York",
+            "title": "Two materials, one theater sofa.",
+            "text": "Light fabric seats, dark leather accents. Put both swatches side by side before sign-off.",
+            "link_label": "Explore Los Angeles",
+            "link": "/collections/los-angeles-sofa-collection-bullhoff"
+          }
+        },
+        "voice_1": {
+          "type": "voice",
+          "settings": {
+            "quote": "The drawing made sign-off easy. My client saw the exact sofa, with every dimension, before we ordered.",
+            "name": "Marissa Cole",
+            "detail": "Cole Interiors, Austin, TX · Trade partner"
+          }
+        },
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "30,000+",
+            "text": "customers worldwide"
+          }
+        },
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Apply or ask",
+            "text": "Send your studio details or a project question. Your trade contact replies within one business day."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Quote and drawing",
+            "text": "A written quote with model, upholstery, options and price. Custom sizes come with their drawing."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Made to order",
+            "text": "Your sofa is built for the project and delivered in 10–14 weeks. Custom-made pieces add 2–4 weeks."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "White Glove delivery",
+            "text": "Scheduled with your client, your receiver or the site, whichever the project needs."
+          }
+        },
+        "term_1": {
+          "type": "term",
+          "settings": {
+            "title": "Your trade code",
+            "text": "Approved partners receive a personal code. It applies your trade pricing at checkout, on standard and custom orders."
+          }
+        },
+        "term_2": {
+          "type": "term",
+          "settings": {
+            "title": "Promotions",
+            "text": "During a sitewide promotion, you pay whichever price is lower. A sale never undercuts your trade price."
+          }
+        },
+        "term_3": {
+          "type": "term",
+          "settings": {
+            "title": "Payment",
+            "text": "Pay in full, or split 50/50: half with the order, the second half about 60 days later."
+          }
+        },
+        "term_4": {
+          "type": "term",
+          "settings": {
+            "title": "Home trial & returns",
+            "text": "Standard configurations include the 100-Day Home Trial. Custom-made modifications are final sale."
+          }
+        },
+        "term_5": {
+          "type": "term",
+          "settings": {
+            "title": "Warranty",
+            "text": "10 years on the frame; 2 years on cover, foam, mechanisms and electrical. The same for trade and retail orders."
+          }
+        },
+        "term_6": {
+          "type": "term",
+          "settings": {
+            "title": "Commercial projects",
+            "text": "Hospitality and multi-unit orders are quoted per project, including suitability and warranty terms."
+          }
+        },
+        "person_1": {
+          "type": "person",
+          "settings": {
+            "image": "shopify://shop_images/ps-trade-contact.jpg",
+            "name": "Daniel Brooks",
+            "role": "Trade Program Manager"
+          }
+        },
+        "form_texts_1": {
+          "type": "form_texts",
+          "settings": {
+            "form_title": "How can we help?",
+            "mode_apply": "Apply for trade",
+            "mode_question": "Ask about a project",
+            "hint_apply": "Start with your studio details. No active project needed.",
+            "hint_question": "No application needed. Tell us which sofa you have in mind and what you’d like to know.",
+            "send_apply": "Send trade application",
+            "send_question": "Send project question",
+            "body_placeholder": "Which sofa are you considering, and what would you like to know?",
+            "form_fine": "We use these details to reply to your inquiry.",
+            "reply_time": "1 business day",
+            "done_title": "Thank you. Your message is with our trade desk."
+          }
+        },
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I apply before I have a project?",
+            "answer": "<p>Yes. Your studio name and a website or portfolio are all we need. Once you’re approved, your trade code is ready whenever a project comes up.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "How does trade pricing work with sales and promotions?",
+            "answer": "<p>Your trade code takes 15% off our regular prices, on standard and custom orders alike. During a sitewide promotion, you pay whichever price is lower, so a sale never undercuts your trade price.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "What should I send for a custom-size review?",
+            "answer": "<p>A model name or link and the maximum width and depth are enough to start. Tell us which side the chaise goes on and whether a recliner or sleeper is essential. A simple sketch helps, but it isn’t required. You’ll get a dimensioned drawing to approve before anything is built.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "How do swatches work for my studio and my clients?",
+            "answer": "<p>Approved partners receive a complete BULLHOFF swatch set for the studio library. For a project, ask your trade contact for client kits. They ship free, to you or straight to your client.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Can you deliver to a receiver or a job site?",
+            "answer": "<p>Yes. Free White Glove delivery goes to your client’s home, your studio, a receiving warehouse or the job site. Give us the sidemark and PO number with the order, and both appear on the paperwork.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "Do the home trial and warranty apply to trade orders?",
+            "answer": "<p>Yes. Standard configurations include the 100-Day Home Trial. Custom-made modifications are built for one room and are final sale. The warranty is the same as for retail orders: 10 years on the frame and 2 years on cover, foam, mechanisms and electrical. For commercial use, warranty terms are set per project.</p>"
+          }
+        },
+        "faq_7": {
+          "type": "faq",
+          "settings": {
+            "question": "What if my project has a fixed installation date?",
+            "answer": "<p>Tell us the date, the ZIP code and the approximate quantity up front. Made-to-order sofas are delivered in 10–14 weeks, and custom-made pieces add 2–4 weeks. Your trade contact will tell you what is realistic before you commit, including ready-to-ship pieces.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4",
+        "card_price_1",
+        "card_custom_1",
+        "benefit_1",
+        "benefit_2",
+        "benefit_3",
+        "benefit_4",
+        "promise_1",
+        "audience_1",
+        "audience_2",
+        "audience_3",
+        "room_1",
+        "room_2",
+        "room_3",
+        "voice_1",
+        "stat_1",
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "term_1",
+        "term_2",
+        "term_3",
+        "term_4",
+        "term_5",
+        "term_6",
+        "person_1",
+        "form_texts_1",
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_7"
+      ],
+      "settings": {
+        "hero_label": "BULLHOFF · To the trade",
+        "hero_title": "Trade Program",
+        "hero_title_2": "for Interior Designers",
+        "hero_text": "Trade pricing on every BULLHOFF sofa, custom sizes included. A dimensioned drawing for your client’s sign-off. One dedicated contact from the first swatch to White Glove delivery.",
+        "hero_button": "Apply for trade pricing",
+        "hero_link": "Ask about a project",
+        "hero_note": "No active project or finished floor plan needed.",
+        "hero_image": "shopify://shop_images/ps-trade-hero.webp",
+        "get_label": "Working with BULLHOFF",
+        "get_title": "What you get as a trade partner.",
+        "who_label": "Who it’s for",
+        "who_title": "Is trade right for my studio?",
+        "who_text": "To apply, all we need is your studio name and a website or portfolio.",
+        "rooms_label": "From real homes",
+        "rooms_title": "What’s possible in a real room.",
+        "rooms_text": "Three BULLHOFF installations in customer homes. Read each one the way you would for your own client: footprint, function, finish.",
+        "run_label": "From inquiry to install",
+        "run_title": "How a project runs.",
+        "terms_title": "The terms, in plain words.",
+        "terms_foot": "BULLHOFF is sold in the United States by Premium Sofas LLC, Newark, Delaware.",
+        "apply_label": "The trade desk",
+        "apply_title": "Let’s talk about your studio.",
+        "apply_text": "Apply for future projects, or ask about a sofa you’re considering today. Either way, you’ll hear from a person.",
+        "phone": "+1 (302) 956-1191",
+        "email": "trade@premium-sofas.com",
+        "hours": "Mon–Fri 9am–8pm ET · Sat 10am–5pm ET",
+        "faq_label": "Trade FAQ",
+        "faq_title": "Before you specify.",
+        "faq_text": "Something else on your mind?",
+        "faq_link": "Ask your trade contact"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

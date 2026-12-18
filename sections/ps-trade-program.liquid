@@ -1,0 +1,1542 @@
+{%- comment -%}
+  Premium Sofas · Trade Program page · V2 (17.12.2026)
+  This one section carries the whole page. Texts, photos and lists are edited in the theme editor:
+  headings and contact details in the section's own settings, everything that repeats or can be
+  taken off the page (facts, cards, rows, rooms, steps, terms, contact person, form texts, questions) as blocks.
+  The form id "ps-trade-form" is entered in WhatConverts under exactly this name. Do not change it.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign tel = s.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | remove: '.'
+  assign fact_blocks = section.blocks | where: 'type', 'fact'
+  assign faq_blocks = section.blocks | where: 'type', 'faq'
+  assign b_price = section.blocks | where: 'type', 'card_price' | first
+  assign b_custom = section.blocks | where: 'type', 'card_custom' | first
+  assign b_promise = section.blocks | where: 'type', 'promise' | first
+  assign b_voice = section.blocks | where: 'type', 'voice' | first
+  assign b_stat = section.blocks | where: 'type', 'stat' | first
+  assign b_person = section.blocks | where: 'type', 'person' | first
+  assign b_form = section.blocks | where: 'type', 'form_texts' | first
+  assign warranty_page = nil
+  if b_promise and b_promise.settings.handle != blank
+    assign warranty_page = pages[b_promise.settings.handle]
+  endif
+  assign hero_alt = s.hero_image.alt | default: 'Hands measuring a sofa beside a furniture sketch and upholstery swatches'
+  assign price_alt = b_price.settings.image.alt | default: 'Leather and fabric swatches next to a sofa configuration on a tablet'
+  assign custom_alt = b_custom.settings.image.alt | default: 'Dimensioned drawing of a custom-sized sofa'
+  assign has_voice = false
+  if b_voice and b_voice.settings.quote != blank
+    assign has_voice = true
+  endif
+  assign has_stat = false
+  if b_stat and b_stat.settings.value != blank
+    assign has_stat = true
+  endif
+  assign ft_form_title = b_form.settings.form_title | default: 'How can we help?'
+  assign ft_mode_apply = b_form.settings.mode_apply | default: 'Apply for trade'
+  assign ft_mode_question = b_form.settings.mode_question | default: 'Ask about a project'
+  assign ft_hint_apply = b_form.settings.hint_apply | default: 'Start with your studio details. No active project needed.'
+  assign ft_hint_question = b_form.settings.hint_question | default: 'No application needed. Tell us which sofa you have in mind and what you’d like to know.'
+  assign ft_send_apply = b_form.settings.send_apply | default: 'Send trade application'
+  assign ft_send_question = b_form.settings.send_question | default: 'Send project question'
+  assign ft_body_placeholder = b_form.settings.body_placeholder | default: 'Which sofa are you considering, and what would you like to know?'
+  assign ft_form_fine = b_form.settings.form_fine | default: 'We use these details to reply to your inquiry.'
+  assign ft_reply_time = b_form.settings.reply_time | default: '1 business day'
+  assign ft_done_title = b_form.settings.done_title | default: 'Thank you. Your message is with our trade desk.'
+-%}
+{%- comment -%} The theme loads its text font only in 300 and 600; the page also uses 700. {%- endcomment -%}
+{%- assign pstr_bold = settings.text_font | font_modify: 'weight', '700' -%}
+<style>
+{%- if pstr_bold -%}
+  {{ pstr_bold | font_face: font_display: 'swap' }}
+{%- endif %}
+/* Trade Program page · everything is scoped to .pstr · fonts and buttons come from the theme */
+.pstr{
+  --pstr-ink:#272727; --pstr-text:#45433e; --pstr-muted:#625e56;
+  --pstr-rule:#d8d5cc; --pstr-rule-soft:#e6e2da; --pstr-field:#b9b4aa;
+  --pstr-linen:#f3f1ec; --pstr-paper:#f9f8f5; --pstr-gold:#886742; --pstr-gold-tint:#f6efd9;
+  background:#fff; color:var(--pstr-text);
+  font-family:var(--text-font-family, Nunito, Arial, sans-serif); font-weight:300; font-size:17px; line-height:1.55; letter-spacing:0;
+  text-align:left; overflow-wrap:break-word; -webkit-font-smoothing:antialiased;
+}
+.pstr *,.pstr *::before,.pstr *::after{box-sizing:border-box}
+:where(.pstr) :is(h1,h2,h3,h4,p,figure,blockquote,dl,dd,ol,ul,fieldset){margin:0;padding:0}
+:where(.pstr) :is(ol,ul){list-style:none}
+:where(.pstr) :is(h1,h2,h3,h4){font-family:var(--heading-font-family, Nunito, Arial, sans-serif);font-weight:600;color:var(--pstr-ink);letter-spacing:-.043em;line-height:1.06;text-transform:none}
+:where(.pstr) :is(b,strong){font-weight:700;color:var(--pstr-ink)}
+:where(.pstr) a:where(:not(.button)){color:inherit;text-decoration:none}
+:where(.pstr) svg{display:block;flex:none}
+:where(.pstr) img{display:block}
+.pstr :is(a,button,summary,[tabindex]):focus-visible{outline:3px solid #8a6a1f;outline-offset:3px}
+.pstr-wrap{width:min(100% - 40px, 1296px);margin-inline:auto}
+.pstr-ic{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pstr-label{display:flex;align-items:center;gap:12px;font-family:var(--text-font-family, Nunito, Arial, sans-serif);font-weight:600;font-size:13px;line-height:1.3;letter-spacing:.14em;text-transform:uppercase;color:var(--pstr-ink)}
+.pstr-label::before{content:"";width:28px;height:2px;background:var(--pstr-gold);flex:none}
+.pstr-link{font-weight:700;color:var(--pstr-ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.pstr-link:hover{text-decoration-thickness:2px}
+.pstr-sec{padding-block:48px}
+.pstr-sec--paper{background:var(--pstr-paper)}
+.pstr-h2{font-size:clamp(33px,3.75vw,54px);margin-top:14px;text-wrap:balance}
+.pstr-h2--side{font-size:clamp(31px,3.2vw,46px)}
+
+/* 1 hero */
+.pstr-hero{background:var(--pstr-linen)}
+.pstr-hero__grid{display:grid;grid-template-columns:minmax(0,1fr);padding-block:26px 34px}
+.pstr-h1{font-size:clamp(42px,5.55vw,80px);line-height:1;letter-spacing:-.05em;margin-top:14px}
+.pstr-h1 span{display:block;font-weight:300;font-size:.74em;letter-spacing:-.045em;line-height:1.1;margin-top:.1em}
+.pstr-hero__art{margin-top:20px;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#d9d3c8}
+.pstr-hero__art img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 62%}
+.pstr-hero__body{margin-top:20px}
+.pstr-lede{font-size:18px;line-height:1.5}
+.pstr-hero__actions{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-top:22px}
+.pstr-hero__actions .pstr-link{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;font-size:16.5px}
+.pstr-hero__note{margin-top:8px;font-size:15.5px;color:var(--pstr-muted)}
+
+/* 2 band */
+.pstr-band{background:#fff;border-bottom:1px solid var(--pstr-rule-soft)}
+.pstr-band__grid{display:grid}
+.pstr-band__item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;padding-block:16px;border-top:1px solid var(--pstr-rule-soft)}
+.pstr-band__item:first-child{border-top:0}
+.pstr-band__num{font-weight:300;font-size:25px;line-height:1.1;letter-spacing:-.04em;color:var(--pstr-ink)}
+.pstr-band__text{font-size:16px;line-height:1.4}
+
+/* 3 what you get */
+.pstr-feats{display:grid;gap:20px;margin-top:28px}
+.pstr-feat{background:var(--pstr-linen);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.pstr-feat__art{position:relative;background:#fbfaf8;border-bottom:1px solid var(--pstr-rule-soft);container-type:inline-size;min-width:0}
+.pstr-feat__art--photo{aspect-ratio:2.1/1}
+.pstr-feat__art--photo img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.pstr-feat__copy{padding:24px 22px 26px;display:flex;flex-direction:column;flex:1;min-width:0}
+.pstr-feat__copy h3{font-size:clamp(28px,2.6vw,37px);letter-spacing:-.045em;margin:12px 0 10px}
+.pstr-feat__text{margin-bottom:20px}
+.pstr-feat__note{margin-top:auto;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:#fff;border-radius:8px;font-size:16.5px;line-height:1.45}
+.pstr-feat__note svg{width:24px;height:24px;color:var(--pstr-gold);margin-top:1px}
+
+/* the example drawing */
+.pstr-plan{display:grid;grid-template-columns:minmax(0,1fr);height:100%;align-content:center}
+.pstr-plan svg{width:100%;max-width:486px;height:auto;margin-inline:auto}
+.pstr-plan text{font-family:var(--text-font-family, Nunito, Arial, sans-serif);font-weight:600;fill:var(--pstr-ink);font-size:19px;paint-order:stroke;stroke:#fbfaf8;stroke-width:9px;stroke-linejoin:round}
+.pstr-plan__inner{display:none}
+.pstr-sheet{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;padding:10px 14px 12px;border-top:1px solid var(--pstr-rule-soft);font-weight:600;font-size:13.5px;line-height:1.3;color:var(--pstr-ink)}
+.pstr-sheet dl{display:none}
+.pstr-sheet__sign{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--pstr-muted);white-space:nowrap}
+.pstr-sheet__sign i{width:20px;height:20px;border-radius:50%;background:var(--pstr-gold);color:#fff;display:grid;place-items:center}
+.pstr-sheet__sign svg{width:11px;height:11px;stroke-width:3}
+@container (min-width:430px){
+  .pstr-plan text{font-size:16.5px;stroke-width:8px}
+}
+@container (min-width:520px){
+  .pstr-plan{grid-template-columns:minmax(0,1fr) 138px;align-content:stretch}
+  .pstr-plan svg{max-width:none;height:100%}
+  .pstr-plan text{font-size:16px;stroke-width:7px}
+  .pstr-sheet{display:block;align-self:center;border-top:0;border-left:1px solid var(--pstr-rule);margin:0;padding:2px 8px 2px 14px;font-size:15.5px}
+  .pstr-sheet__line{display:none}
+  .pstr-sheet dl{display:block}
+  .pstr-sheet dt{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--pstr-muted)}
+  .pstr-sheet dd{margin-bottom:11px}
+  .pstr-sheet__sign{margin:16px 0 0;padding-top:8px;border-top:1px solid var(--pstr-ink);justify-content:space-between;gap:6px;font-size:12px}
+  .pstr-sheet__sign i{width:18px;height:18px}
+}
+@container (min-width:600px){
+  .pstr-plan{grid-template-columns:minmax(0,1fr) 146px}
+  .pstr-plan text{font-size:14.5px}
+  .pstr-plan__inner{display:inline}
+  .pstr-sheet{font-size:16px}
+}
+
+.pstr-minis{display:grid;gap:26px;margin-top:34px}
+.pstr-mini{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:14px}
+.pstr-mini svg{width:30px;height:30px;color:var(--pstr-gold);grid-row:1 / span 2;margin-top:1px}
+.pstr-mini h3{font-size:21px;letter-spacing:-.03em;line-height:1.15;align-self:center}
+.pstr-mini p{grid-column:2;margin-top:6px;font-size:17px;line-height:1.5}
+.pstr-promise{margin-top:36px;background:var(--pstr-gold-tint);border-radius:12px;padding:22px 20px 16px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px 14px;align-items:center}
+.pstr-promise__ic{width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--pstr-gold)}
+.pstr-promise__ic svg{width:26px;height:26px}
+.pstr-promise__body{display:contents}
+.pstr-promise h3{font-size:22px;letter-spacing:-.035em;line-height:1.12}
+.pstr-promise p{grid-column:1 / -1;font-size:17px}
+.pstr-promise .pstr-link{grid-column:1 / -1;justify-self:start;display:inline-flex;align-items:center;min-height:44px;font-size:16.5px}
+
+/* 4 who */
+.pstr-split{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.pstr-side__text{margin-top:14px;font-size:17px}
+.pstr-rows>div{padding:18px 0;border-top:1px solid var(--pstr-rule)}
+.pstr-rows>div:last-child{border-bottom:1px solid var(--pstr-rule)}
+.pstr-rows h3{font-size:21px;letter-spacing:-.03em;line-height:1.16}
+.pstr-rows p{margin-top:6px;font-size:17px}
+
+/* 5 rooms */
+.pstr-pair{display:grid;gap:14px}
+.pstr-pair>p{font-size:17px}
+.pstr-rooms{display:flex;gap:16px;margin-top:26px;margin-inline:-20px;padding-inline:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.pstr-rooms::-webkit-scrollbar{display:none}
+.pstr-room{flex:0 0 78%;min-width:0;scroll-snap-align:start}
+.pstr-room figure{position:relative;aspect-ratio:6/5;border-radius:12px;overflow:hidden;background:#ece9e3}
+.pstr-room figure img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.pstr-room .pstr-room__meta{margin:16px 0 7px;font-weight:600;font-size:12.5px;line-height:1.3;letter-spacing:.11em;text-transform:uppercase;color:var(--pstr-ink)}
+.pstr-room h3{font-size:23px;letter-spacing:-.035em;margin-bottom:8px}
+.pstr-room p{font-size:17px}
+.pstr-room .pstr-link{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-size:16px}
+.pstr-voice{margin-top:36px;padding-top:30px;border-top:1px solid var(--pstr-rule);display:grid;gap:26px}
+.pstr-voice blockquote{font-weight:300;font-size:clamp(23px,2.15vw,31px);line-height:1.32;letter-spacing:-.025em;color:var(--pstr-ink)}
+.pstr-voice figcaption{margin-top:14px;font-size:16.5px;line-height:1.4}
+.pstr-stat b{display:block;font-weight:300;font-size:clamp(44px,4vw,58px);line-height:1;letter-spacing:-.045em;color:var(--pstr-ink)}
+.pstr-stat span{display:block;margin-top:8px;font-size:17px}
+
+/* 6 process and terms */
+.pstr-steps{display:grid;margin-top:28px;counter-reset:pstr-step}
+.pstr-step{position:relative;padding:0 0 26px 58px;counter-increment:pstr-step}
+.pstr-step::before{content:counter(pstr-step);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid #cfc7b6;display:grid;place-items:center;font-weight:600;font-size:17px;line-height:1;color:var(--pstr-ink)}
+.pstr-step::after{content:"";position:absolute;left:20px;top:46px;bottom:6px;width:1px;background:#cfc7b6}
+.pstr-step:last-child{padding-bottom:0}
+.pstr-step:last-child::after{display:none}
+.pstr-step h3{font-size:21px;letter-spacing:-.03em;line-height:1.15;padding-top:8px;margin-bottom:6px}
+.pstr-step p{font-size:17px;line-height:1.5}
+.pstr-terms{margin-top:40px;background:#fff;border:1px solid #e3dfd6;border-radius:12px;padding:26px 22px 22px}
+.pstr-terms>h3{font-size:clamp(25px,2.2vw,31px);letter-spacing:-.04em}
+.pstr-terms__grid{display:grid;gap:22px;margin-top:22px}
+.pstr-terms__grid h4{font-family:var(--text-font-family, Nunito, Arial, sans-serif);font-weight:600;font-size:13px;line-height:1.3;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px}
+.pstr-terms__grid p{font-size:17px;line-height:1.5}
+.pstr-terms__foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--pstr-rule-soft);font-size:15.5px;color:var(--pstr-muted)}
+
+/* 7 contact and form */
+.pstr-apply{display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
+.pstr-apply__text{margin-top:16px;font-size:18px}
+.pstr-person{display:flex;gap:16px;align-items:center;margin-top:26px}
+.pstr-person img{width:76px;height:76px;max-width:none;border-radius:50%;object-fit:cover}
+.pstr-person p{min-width:0}
+.pstr-person b{display:block;font-family:var(--heading-font-family, Nunito, Arial, sans-serif);font-weight:600;font-size:20px;line-height:1.2;letter-spacing:-.02em}
+.pstr-person span{display:block;margin-top:3px;font-size:16px;color:var(--pstr-muted)}
+.pstr-reach{margin-top:18px;display:grid;justify-items:start}
+.pstr-reach a{display:inline-flex;align-items:center;min-height:42px;font-weight:700;font-size:18px;color:var(--pstr-ink)}
+.pstr-reach a:hover{text-decoration:underline;text-underline-offset:4px}
+.pstr-reach small{margin-top:6px;font-size:15.5px;line-height:1.4;color:var(--pstr-muted)}
+.pstr-card{background:var(--pstr-linen);border-radius:12px;padding:26px 20px 28px;min-width:0}
+.pstr-form{margin:0}
+.pstr-modes{border:0;min-width:0}
+.pstr-form__title{display:block;width:100%;padding:0;font-family:var(--heading-font-family, Nunito, Arial, sans-serif);font-weight:600;font-size:clamp(25px,2.2vw,31px);letter-spacing:-.04em;line-height:1.1;color:var(--pstr-ink)}
+.pstr-modes__grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.pstr-mode{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;background:#fff;border:1px solid var(--pstr-field);border-radius:8px;font-weight:600;font-size:16px;line-height:1.2;color:var(--pstr-ink);cursor:pointer}
+.pstr-mode input{-webkit-appearance:none;appearance:none;width:21px;height:21px;margin:0;border:1.5px solid #8d887f;border-radius:50%;background:#fff;flex:none;cursor:pointer}
+.pstr-mode input:checked{border-color:var(--pstr-ink);background:radial-gradient(circle,var(--pstr-ink) 0 5px,#fff 5.6px)}
+.pstr-mode:has(input:checked){border-color:var(--pstr-ink);box-shadow:inset 0 0 0 1px var(--pstr-ink)}
+.pstr-mode input:focus-visible{outline:none}
+.pstr-mode:has(input:focus-visible){outline:3px solid #8a6a1f;outline-offset:3px}
+.pstr-form__hint{margin:14px 0 22px;font-size:16.5px}
+.pstr-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.pstr-field{min-width:0}
+.pstr-field label{display:inline-block;margin-bottom:7px;font-weight:600;font-size:16px;line-height:1.3;color:var(--pstr-ink)}
+.pstr-opt{margin-left:3px;font-size:15.5px;color:var(--pstr-muted)}
+.pstr-field :is(input,textarea){-webkit-appearance:none;appearance:none;display:block;width:100%;height:54px;margin:0;padding:0 15px;background:#fff;border:1px solid var(--pstr-field);border-radius:8px;font-family:inherit;font-weight:300;font-size:17px;line-height:1.4;letter-spacing:0;color:var(--pstr-ink);box-shadow:none}
+.pstr-field textarea{height:auto;min-height:108px;padding:13px 15px;resize:vertical}
+.pstr-field textarea::placeholder{color:#7b766d;opacity:1}
+.pstr-field :is(input,textarea):focus{border-color:var(--pstr-ink);outline:2px solid var(--pstr-ink);outline-offset:0}
+.pstr-form__send{margin-top:24px;width:100%}
+.pstr-form__fine{margin-top:14px;font-size:15.5px;color:var(--pstr-muted)}
+.pstr-form__fine .pstr-link{font-weight:600;white-space:nowrap}
+.pstr-alert{margin-bottom:20px;padding:14px 16px;background:#fbeee9;border:1px solid #e3b7a8;border-radius:8px;font-size:16.5px;color:var(--pstr-ink)}
+.pstr-alert ul{margin-top:6px;padding-left:18px;list-style:disc}
+.pstr-done{display:grid;justify-items:start;gap:12px;padding-block:6px}
+.pstr-done__ic{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--pstr-gold)}
+.pstr-done__ic svg{width:26px;height:26px;stroke-width:2}
+.pstr-done h3{font-size:clamp(25px,2.2vw,31px);letter-spacing:-.04em;line-height:1.12}
+.pstr-done p{font-size:18px}
+.pstr-done .pstr-link{display:inline-flex;align-items:center;min-height:44px}
+
+/* 8 questions */
+.pstr-faq{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.pstr-faq__list details{border-top:1px solid var(--pstr-rule)}
+.pstr-faq__list details:last-child{border-bottom:1px solid var(--pstr-rule)}
+.pstr-faq__list summary{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:17px 2px;font-weight:600;font-size:18.5px;line-height:1.3;letter-spacing:-.012em;color:var(--pstr-ink);cursor:pointer;list-style:none}
+.pstr-faq__list summary::-webkit-details-marker{display:none}
+.pstr-chev{width:34px;height:34px;border-radius:50%;background:#ebe8e1;display:grid;place-items:center;flex:none;color:var(--pstr-ink);transition:background-color .15s ease,color .15s ease}
+.pstr-chev svg{width:15px;height:15px;stroke-width:2.4;transition:transform .15s ease}
+.pstr-faq__list details[open] .pstr-chev{background:var(--pstr-ink);color:#fff}
+.pstr-faq__list details[open] .pstr-chev svg{transform:rotate(180deg)}
+.pstr-faq__a{padding:0 40px 20px 2px;font-size:17px}
+.pstr-faq__a p+p{margin-top:10px}
+.pstr-faq__a a{text-decoration:underline;text-underline-offset:4px;font-weight:600;color:var(--pstr-ink)}
+.pstr-faq__more{font-size:17px}
+.pstr-faq__more .pstr-link{display:inline-flex;align-items:center;min-height:44px}
+
+@media (min-width:700px){
+  .pstr{font-size:17.5px}
+  .pstr-wrap{width:min(100% - 64px, 1296px)}
+  .pstr-sec{padding-block:68px}
+  .pstr-label{font-size:14px;gap:14px;letter-spacing:.145em}
+  .pstr-label::before{width:40px}
+  .pstr-hero__grid{padding-block:36px 44px}
+  .pstr-hero__art{aspect-ratio:2/1;border-radius:12px}
+  .pstr-hero__actions{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:26px}
+  .pstr-hero__actions .button{white-space:nowrap}
+  .pstr-hero__note{margin-top:14px;font-size:16px}
+  .pstr-lede{font-size:19px;max-width:640px}
+  .pstr-band__grid{grid-template-columns:1fr 1fr}
+  .pstr-band__item{display:block;padding:24px 28px 26px;border-top:0;border-left:1px solid var(--pstr-rule-soft)}
+  .pstr-band__item:nth-child(odd){border-left:0;padding-left:0}
+  .pstr-band__item:nth-child(n+3){border-top:1px solid var(--pstr-rule-soft)}
+  .pstr-band__num{font-size:36px;margin-bottom:8px}
+  .pstr-band__text{font-size:17px;max-width:270px}
+  .pstr-feats{gap:24px;margin-top:36px}
+  .pstr-feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .pstr-feat--plain{grid-template-columns:minmax(0,1fr)}
+  .pstr-feat__art{border-bottom:0;border-right:1px solid var(--pstr-rule-soft)}
+  .pstr-feat__art--photo{aspect-ratio:auto;min-height:300px}
+  .pstr-feat__copy{padding:30px 30px 30px}
+  .pstr-minis{grid-template-columns:1fr 1fr;gap:34px 40px;margin-top:44px}
+  .pstr-promise{margin-top:44px;padding:24px 28px 18px}
+  .pstr-rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px;margin-inline:0;padding-inline:0;overflow:visible}
+  .pstr-room{flex:none}
+  .pstr-terms{padding:36px 36px 30px}
+  .pstr-terms__grid{grid-template-columns:1fr 1fr;gap:28px 44px;margin-top:26px}
+  .pstr-card{padding:38px 40px 40px}
+  .pstr-fields{grid-template-columns:1fr 1fr;gap:20px 18px}
+  .pstr-field--full{grid-column:1 / -1}
+  .pstr-mode{padding:8px 18px;gap:12px;font-size:17.5px;min-height:58px}
+  .pstr-form__send{width:auto}
+}
+
+@media (min-width:1000px){
+  .pstr{font-size:18px}
+  .pstr-wrap{width:min(100% - 96px, 1296px)}
+  .pstr-sec{padding-block:80px}
+  .pstr-h2{margin-top:18px}
+  .pstr-hero__grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;grid-template-areas:". art" "head art" "body art" ". art";column-gap:clamp(40px,5vw,72px);padding-block:52px 56px}
+  .pstr-hero__head{grid-area:head}
+  .pstr-hero__body{grid-area:body;margin-top:28px}
+  .pstr-hero__art{grid-area:art;margin-top:0;aspect-ratio:auto;min-height:clamp(410px,34.7vw,500px)}
+  .pstr-h1{margin-top:28px}
+  .pstr-lede{font-size:clamp(19px,1.46vw,21px);max-width:545px}
+  .pstr-hero__actions{margin-top:36px;gap:8px 32px}
+  .pstr-hero__actions .pstr-link{font-size:17px}
+  .pstr-hero__note{margin-top:22px;font-size:16.5px}
+  .pstr-band__grid{grid-template-columns:.86fr .86fr 1.28fr 1fr}
+  .pstr-band__item:nth-child(n){padding:30px clamp(22px,2.5vw,36px) 32px;border-top:0;border-left:1px solid var(--pstr-rule-soft)}
+  .pstr-band__item:nth-child(n):first-child{border-left:0;padding-left:0}
+  .pstr-band__num{font-size:clamp(33px,3.2vw,46px);line-height:1.05;margin-bottom:9px;white-space:nowrap}
+  .pstr-band__text{font-size:17.5px}
+  .pstr-feats{margin-top:40px}
+  .pstr-feat__copy{padding:36px 40px 36px}
+  .pstr-feat__copy h3{margin:16px 0 12px}
+  .pstr-feat__text{margin-bottom:24px}
+  .pstr-feat__note{padding:16px 20px;gap:14px;font-size:17px}
+  .pstr-feat__note svg{width:26px;height:26px}
+  .pstr-promise{margin-top:52px;display:flex;gap:26px;padding:28px 38px}
+  .pstr-promise__ic{width:58px;height:58px;flex:none}
+  .pstr-promise__body{display:block}
+  .pstr-promise__ic svg{width:30px;height:30px}
+  .pstr-promise h3{font-size:25px;margin-bottom:6px}
+  .pstr-promise p{font-size:18px}
+  .pstr-promise .pstr-link{margin-left:auto;white-space:nowrap;font-size:17px}
+  .pstr-split{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(48px,7.6vw,110px)}
+  .pstr-side__text{margin-top:20px;font-size:18px;max-width:400px}
+  .pstr-rows>div{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:28px;padding:25px 0}
+  .pstr-rows h3{font-size:24px}
+  .pstr-rows p{margin-top:0;font-size:17.5px}
+  .pstr-pair{gap:16px}
+  .pstr-pair>p{font-size:18px;max-width:640px}
+  .pstr-rooms{gap:32px;margin-top:46px}
+  .pstr-room .pstr-room__meta{margin:22px 0 9px;font-size:13.5px;letter-spacing:.115em}
+  .pstr-room h3{font-size:clamp(23px,1.9vw,27px);margin-bottom:10px}
+  .pstr-room p{font-size:17.5px}
+  .pstr-room .pstr-link{margin-top:8px;font-size:16.5px}
+  .pstr-voice{grid-template-columns:minmax(0,1fr) auto;gap:clamp(48px,6.2vw,90px);align-items:center;margin-top:56px;padding-top:44px}
+  .pstr-voice blockquote{max-width:850px}
+  .pstr-voice figcaption{margin-top:18px;font-size:17.5px}
+  .pstr-stat{padding-left:clamp(36px,4.2vw,60px);border-left:1px solid var(--pstr-rule)}
+  .pstr-stat--solo{padding-left:0;border-left:0}
+  .pstr-stat span{font-size:17.5px}
+  .pstr-steps{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(24px,2.8vw,40px);margin-top:44px}
+  .pstr-step{padding:66px 0 0}
+  .pstr-step::before{width:46px;height:46px;font-size:19px}
+  .pstr-step::after{left:60px;right:calc(-1 * clamp(24px,2.8vw,40px) + 14px);top:23px;bottom:auto;width:auto;height:1px}
+  .pstr-step h3{font-size:clamp(21px,1.7vw,24px);padding-top:0;margin-bottom:9px}
+  .pstr-step p{font-size:17.5px}
+  .pstr-terms{margin-top:56px;padding:44px 48px 36px}
+  .pstr-terms__grid{gap:34px 56px;margin-top:32px}
+  .pstr-terms__grid h4{font-size:13.5px;margin-bottom:9px}
+  .pstr-terms__grid p{font-size:17.5px}
+  .pstr-terms__foot{margin-top:34px;padding-top:20px;font-size:16px}
+  .pstr-apply{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(48px,6.7vw,96px);align-items:start}
+  .pstr-apply__text{margin-top:22px;font-size:19px;max-width:440px}
+  .pstr-person{gap:20px;margin-top:40px}
+  .pstr-person img{width:94px;height:94px}
+  .pstr-person b{font-size:22px}
+  .pstr-person span{font-size:17px}
+  .pstr-reach{margin-top:22px}
+  .pstr-reach a{font-size:19px}
+  .pstr-reach small{font-size:16px}
+  .pstr-card{padding:44px 48px 44px}
+  .pstr-form__hint{margin:15px 0 26px;font-size:17px}
+  .pstr-field label{font-size:16.5px}
+  .pstr-form__send{margin-top:28px}
+  .pstr-form__fine{margin-top:16px;font-size:16px}
+  .pstr-faq{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto 1fr;column-gap:clamp(48px,7.6vw,110px);row-gap:0}
+  .pstr-faq__head{grid-column:1;grid-row:1}
+  .pstr-faq__more{grid-column:1;grid-row:2;margin-top:22px;font-size:18px}
+  .pstr-faq__list{grid-column:2;grid-row:1 / span 2}
+  .pstr-faq__list summary{padding:21px 4px;font-size:20.5px;gap:24px}
+  .pstr-faq__a{padding:0 60px 22px 4px;font-size:17.5px;max-width:700px}
+}
+
+@media (min-width:1100px){
+  .pstr-terms__grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+@media (min-width:1160px){
+  .pstr-feats{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+  .pstr-feat{display:flex}
+  .pstr-feat__art{border-right:0;border-bottom:1px solid var(--pstr-rule-soft);aspect-ratio:2.1/1}
+  .pstr-feat__art--photo{min-height:0}
+  .pstr-minis{grid-template-columns:repeat(4,minmax(0,1fr));gap:44px;margin-top:52px}
+  .pstr-mini{display:block}
+  .pstr-mini svg{width:34px;height:34px;margin-top:0}
+  .pstr-mini h3{font-size:23px;margin:14px 0 8px}
+  .pstr-mini p{margin-top:0;font-size:17.5px}
+}
+
+/* heading row above the rooms: from this width the text fits in three lines beside the heading. It takes the same three columns
+   as the photos below: the text stands exactly above photo three and on the baseline of the heading. Below this width it stands under the heading. */
+@media (min-width:1280px){
+  .pstr-pair{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;align-items:end;align-items:last baseline}
+  .pstr-pair>div{grid-column:1 / 3}
+  .pstr-pair>p{max-width:none}
+}
+
+/* fewer blocks than the page ships with: three, two or one fact; only one of the two cards */
+@media (min-width:1000px){
+  .pstr-band__grid[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pstr-band__grid[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pstr-band__grid[data-count="1"]{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:1160px){
+  .pstr-feats--one{grid-template-columns:minmax(0,1fr)}
+  .pstr-feats--one .pstr-feat{display:grid}
+  .pstr-feats--one .pstr-feat__art{border-bottom:0;border-right:1px solid var(--pstr-rule-soft);aspect-ratio:auto}
+  .pstr-feats--one .pstr-feat__art--photo{min-height:300px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .pstr *,.pstr *::before,.pstr *::after{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+
+<div class="pstr" data-pstr>
+
+  <section class="pstr-hero" aria-labelledby="pstr-title">
+    <div class="pstr-wrap pstr-hero__grid">
+      <div class="pstr-hero__head">
+        {%- if s.hero_label != blank -%}<p class="pstr-label">{{ s.hero_label | escape }}</p>{%- endif -%}
+        <h1 class="pstr-h1" id="pstr-title">{{ s.hero_title | escape }}{% if s.hero_title_2 != blank %} <span>{{ s.hero_title_2 | escape }}</span>{% endif %}</h1>
+      </div>
+      {%- if s.hero_image != blank -%}
+        <figure class="pstr-hero__art">
+          {{ s.hero_image | image_url: width: 1800 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480, 720, 1022, 1400, 1800', sizes: '(min-width: 1000px) 46vw, 100vw', alt: hero_alt }}
+        </figure>
+      {%- endif -%}
+      <div class="pstr-hero__body">
+        {%- if s.hero_text != blank -%}<p class="pstr-lede">{{ s.hero_text | escape }}</p>{%- endif -%}
+        <div class="pstr-hero__actions">
+          {%- if s.hero_button != blank -%}<a class="button button--xl" href="#ps-trade-apply" data-pstr-start="apply">{{ s.hero_button | escape }}</a>{%- endif -%}
+          {%- if s.hero_link != blank -%}<a class="pstr-link" href="#ps-trade-apply" data-pstr-start="question">{{ s.hero_link | escape }}</a>{%- endif -%}
+        </div>
+        {%- if s.hero_note != blank -%}<p class="pstr-hero__note">{{ s.hero_note | escape }}</p>{%- endif -%}
+      </div>
+    </div>
+  </section>
+
+  {%- if fact_blocks.size > 0 -%}
+  <section class="pstr-band" aria-label="The program at a glance">
+    <div class="pstr-wrap pstr-band__grid" data-count="{{ fact_blocks.size }}">
+      {%- for block in fact_blocks -%}
+        <div class="pstr-band__item" {{ block.shopify_attributes }}>
+          <p class="pstr-band__num">{{ block.settings.value | escape }}</p>
+          <p class="pstr-band__text">{{ block.settings.text | escape }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </section>
+  {%- endif -%}
+
+  <section class="pstr-sec" id="ps-trade-benefits" aria-labelledby="pstr-get-title">
+    <div class="pstr-wrap">
+      {%- if s.get_label != blank -%}<p class="pstr-label">{{ s.get_label | escape }}</p>{%- endif -%}
+      <h2 class="pstr-h2" id="pstr-get-title">{{ s.get_title | escape }}</h2>
+
+      {%- if b_price or b_custom -%}
+      <div class="pstr-feats{% unless b_price and b_custom %} pstr-feats--one{% endunless %}">
+        {%- if b_price -%}
+        <article class="pstr-feat{% if b_price.settings.image == blank %} pstr-feat--plain{% endif %}" {{ b_price.shopify_attributes }}>
+          {%- if b_price.settings.image != blank -%}
+            <div class="pstr-feat__art pstr-feat__art--photo">
+              {{ b_price.settings.image | image_url: width: 1300 | image_tag: loading: 'lazy', widths: '400, 650, 850, 1300', sizes: '(min-width: 700px) 46vw, 100vw', alt: price_alt }}
+            </div>
+          {%- endif -%}
+          <div class="pstr-feat__copy">
+            {%- if b_price.settings.label != blank -%}<p class="pstr-label">{{ b_price.settings.label | escape }}</p>{%- endif -%}
+            <h3>{{ b_price.settings.title | escape }}</h3>
+            <p class="pstr-feat__text">{{ b_price.settings.text | escape }}</p>
+            {%- if b_price.settings.note_text != blank -%}
+              <p class="pstr-feat__note">
+                <svg class="pstr-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="m9 12 2.2 2.2L15.3 10"/></svg>
+                <span>{% if b_price.settings.note_title != blank %}<b>{{ b_price.settings.note_title | escape }}</b> {% endif %}{{ b_price.settings.note_text | escape }}</span>
+              </p>
+            {%- endif -%}
+          </div>
+        </article>
+        {%- endif -%}
+
+        {%- if b_custom -%}
+        <article class="pstr-feat" {{ b_custom.shopify_attributes }}>
+          {%- if b_custom.settings.image != blank -%}
+            <div class="pstr-feat__art pstr-feat__art--photo">
+              {{ b_custom.settings.image | image_url: width: 1300 | image_tag: loading: 'lazy', widths: '400, 650, 850, 1300', sizes: '(min-width: 700px) 46vw, 100vw', alt: custom_alt }}
+            </div>
+          {%- else -%}
+            <div class="pstr-feat__art">
+              <div class="pstr-plan" role="img" aria-label="Example of a dimensioned drawing: Los Angeles sectional with the chaise on the right, 118 inches wide, 67 inches deep, seat depth 25 inches, with a line for the client’s sign-off">
+                <svg viewBox="0 0 486 300" aria-hidden="true" focusable="false">
+                  <defs><pattern id="pstr-plan-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#efece6" stroke-width="1"/></pattern></defs>
+                  <rect width="486" height="300" fill="url(#pstr-plan-grid)"/>
+                  <path d="M78 54H432V255H324V174H78Z" fill="#fff" stroke="#272727" stroke-width="1.7" stroke-linejoin="round"/>
+                  <path d="M102 54V174M408 54V255M102 99H408M176 54V174M250 54V174M324 54V174" fill="none" stroke="#272727" stroke-width="1.1"/>
+                  <g fill="none" stroke="#886742" stroke-width="1">
+                    <path d="M78 48V22M432 48V22M78 30H432M78 26v8M432 26v8"/>
+                    <path d="M438 54H466M438 255H466M458 54V255M454 54h8M454 255h8"/>
+                    <path d="M72 54H44M72 174H44M52 54V174M48 54h8M48 174h8"/>
+                    <path d="M324 261V285M432 261V285M324 277H432M324 273v8M432 273v8"/>
+                    <path class="pstr-plan__inner" d="M128 105V168M124 105h8M124 168h8"/>
+                  </g>
+                  <g text-anchor="middle" dominant-baseline="central">
+                    <text x="255" y="30">118 in</text>
+                    <text x="378" y="277">36 in</text>
+                    <text transform="translate(458 154.5) rotate(-90)">67 in</text>
+                    <text transform="translate(52 114) rotate(-90)">40 in</text>
+                    <text class="pstr-plan__inner" x="137" y="136.5" text-anchor="start">25 in</text>
+                  </g>
+                </svg>
+                <div class="pstr-sheet" aria-hidden="true">
+                  <p class="pstr-sheet__line">Los Angeles · Chaise right</p>
+                  <dl>
+                    <div><dt>Drawing</dt><dd>C-2417</dd></div>
+                    <div><dt>Model</dt><dd>Los Angeles</dd></div>
+                    <div><dt>Layout</dt><dd>Chaise right</dd></div>
+                    <div><dt>Width</dt><dd>118 in, custom</dd></div>
+                  </dl>
+                  <p class="pstr-sheet__sign"><span>Client sign-off</span><i><svg class="pstr-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i></p>
+                </div>
+              </div>
+            </div>
+          {%- endif -%}
+          <div class="pstr-feat__copy">
+            {%- if b_custom.settings.label != blank -%}<p class="pstr-label">{{ b_custom.settings.label | escape }}</p>{%- endif -%}
+            <h3>{{ b_custom.settings.title | escape }}</h3>
+            <p class="pstr-feat__text">{{ b_custom.settings.text | escape }}</p>
+            {%- if b_custom.settings.note_text != blank -%}
+              <p class="pstr-feat__note">
+                <svg class="pstr-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8.4 12.3 2.4 2.4 4.8-5"/></svg>
+                <span>{% if b_custom.settings.note_title != blank %}<b>{{ b_custom.settings.note_title | escape }}</b> {% endif %}{{ b_custom.settings.note_text | escape }}</span>
+              </p>
+            {%- endif -%}
+          </div>
+        </article>
+        {%- endif -%}
+      </div>
+      {%- endif -%}
+
+      <div class="pstr-minis">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'benefit' -%}
+            <div class="pstr-mini" {{ block.shopify_attributes }}>
+              {%- case block.settings.icon -%}
+                {%- when 'contact' -%}
+                  <svg class="pstr-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9h8M8 12.3h5"/></svg>
+                {%- when 'files' -%}
+                  <svg class="pstr-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>
+                {%- when 'delivery' -%}
+                  <svg class="pstr-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 6.5H14v10H2.5zM14 9.5h4l3.5 3.6v3.4H14z"/><circle cx="7" cy="17.6" r="1.9"/><circle cx="17.4" cy="17.6" r="1.9"/></svg>
+                {%- else -%}
+                  <svg class="pstr-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="18" rx="2"/><path d="m10 8.5 5.4-3.1 3.6 6.2-9 5.2"/><path d="M10 21h9a2 2 0 0 0 2-2v-4.6"/><circle cx="6.5" cy="17.4" r=".7"/></svg>
+              {%- endcase -%}
+              <h3>{{ block.settings.title | escape }}</h3>
+              <p>{{ block.settings.text | escape }}</p>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      {%- if b_promise and b_promise.settings.title != blank -%}
+        <div class="pstr-promise" {{ b_promise.shopify_attributes }}>
+          <span class="pstr-promise__ic"><svg class="pstr-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 11 8-7 8 7v9H4z"/><path d="m9.3 14.4 2 2 3.6-4"/></svg></span>
+          <div class="pstr-promise__body">
+            <h3>{{ b_promise.settings.title | escape }}</h3>
+            {%- if b_promise.settings.text != blank -%}<p>{{ b_promise.settings.text | escape }}</p>{%- endif -%}
+          </div>
+          {%- if b_promise.settings.link_label != blank and warranty_page.id -%}
+            <a class="pstr-link" href="{{ warranty_page.url }}">{{ b_promise.settings.link_label | escape }}</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+
+  <section class="pstr-sec pstr-sec--paper" aria-labelledby="pstr-who-title">
+    <div class="pstr-wrap pstr-split">
+      <div class="pstr-side">
+        {%- if s.who_label != blank -%}<p class="pstr-label">{{ s.who_label | escape }}</p>{%- endif -%}
+        <h2 class="pstr-h2 pstr-h2--side" id="pstr-who-title">{{ s.who_title | escape }}</h2>
+        {%- if s.who_text != blank -%}<p class="pstr-side__text">{{ s.who_text | escape }}</p>{%- endif -%}
+      </div>
+      <div class="pstr-rows">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'audience' -%}
+            <div {{ block.shopify_attributes }}>
+              <h3>{{ block.settings.title | escape }}</h3>
+              <p>{{ block.settings.text | escape }}</p>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+
+  <section class="pstr-sec" id="ps-trade-rooms" aria-labelledby="pstr-rooms-title">
+    <div class="pstr-wrap">
+      <div class="pstr-pair">
+        <div>
+          {%- if s.rooms_label != blank -%}<p class="pstr-label">{{ s.rooms_label | escape }}</p>{%- endif -%}
+          <h2 class="pstr-h2" id="pstr-rooms-title">{{ s.rooms_title | escape }}</h2>
+        </div>
+        {%- if s.rooms_text != blank -%}<p>{{ s.rooms_text | escape }}</p>{%- endif -%}
+      </div>
+
+      <div class="pstr-rooms">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'room' -%}
+            {%- assign room_alt = block.settings.image.alt | default: block.settings.meta -%}
+            <article class="pstr-room" {{ block.shopify_attributes }}>
+              {%- if block.settings.image != blank -%}
+                <figure>
+                  {{ block.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '300, 450, 600, 900, 1200', sizes: '(min-width: 700px) 31vw, 78vw', alt: room_alt }}
+                </figure>
+              {%- endif -%}
+              {%- if block.settings.meta != blank -%}<p class="pstr-room__meta">{{ block.settings.meta | escape }}</p>{%- endif -%}
+              <h3>{{ block.settings.title | escape }}</h3>
+              {%- if block.settings.text != blank -%}<p>{{ block.settings.text | escape }}</p>{%- endif -%}
+              {%- if block.settings.link_label != blank and block.settings.link != blank -%}
+                <a class="pstr-link" href="{{ block.settings.link }}">{{ block.settings.link_label | escape }}</a>
+              {%- endif -%}
+            </article>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      {%- if has_voice or has_stat -%}
+        <div class="pstr-voice">
+          {%- if has_voice -%}
+            <figure class="pstr-voice__quote" {{ b_voice.shopify_attributes }}>
+              <blockquote><p>“{{ b_voice.settings.quote | escape }}”</p></blockquote>
+              {%- if b_voice.settings.name != blank -%}
+                <figcaption><b>{{ b_voice.settings.name | escape }}</b>{% if b_voice.settings.detail != blank %} · {{ b_voice.settings.detail | escape }}{% endif %}</figcaption>
+              {%- endif -%}
+            </figure>
+          {%- endif -%}
+          {%- if has_stat -%}
+            <p class="pstr-stat{% unless has_voice %} pstr-stat--solo{% endunless %}" {{ b_stat.shopify_attributes }}><b>{{ b_stat.settings.value | escape }}</b><span>{{ b_stat.settings.text | escape }}</span></p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+
+  <section class="pstr-sec pstr-sec--paper" id="ps-trade-process" aria-labelledby="pstr-run-title">
+    <div class="pstr-wrap">
+      {%- if s.run_label != blank -%}<p class="pstr-label">{{ s.run_label | escape }}</p>{%- endif -%}
+      <h2 class="pstr-h2" id="pstr-run-title">{{ s.run_title | escape }}</h2>
+
+      <ol class="pstr-steps">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'step' -%}
+            <li class="pstr-step" {{ block.shopify_attributes }}>
+              <h3>{{ block.settings.title | escape }}</h3>
+              <p>{{ block.settings.text | escape }}</p>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ol>
+
+      <div class="pstr-terms">
+        {%- if s.terms_title != blank -%}<h3>{{ s.terms_title | escape }}</h3>{%- endif -%}
+        <div class="pstr-terms__grid">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'term' -%}
+              <div {{ block.shopify_attributes }}>
+                <h4>{{ block.settings.title | escape }}</h4>
+                <p>{{ block.settings.text | escape }}</p>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        {%- if s.terms_foot != blank -%}<p class="pstr-terms__foot">{{ s.terms_foot | escape }}</p>{%- endif -%}
+      </div>
+    </div>
+  </section>
+
+  <section class="pstr-sec" id="ps-trade-apply" aria-labelledby="pstr-apply-title">
+    <span id="ps-trade-ask"></span>
+    <div class="pstr-wrap pstr-apply">
+      <div class="pstr-apply__copy">
+        {%- if s.apply_label != blank -%}<p class="pstr-label">{{ s.apply_label | escape }}</p>{%- endif -%}
+        <h2 class="pstr-h2" id="pstr-apply-title">{{ s.apply_title | escape }}</h2>
+        {%- if s.apply_text != blank -%}<p class="pstr-apply__text">{{ s.apply_text | escape }}</p>{%- endif -%}
+        {%- if b_person and b_person.settings.name != blank -%}
+          <div class="pstr-person" {{ b_person.shopify_attributes }}>
+            {%- if b_person.settings.image != blank -%}
+              {{ b_person.settings.image | image_url: width: 300 | image_tag: loading: 'lazy', widths: '100, 200, 300', sizes: '94px', alt: '' }}
+            {%- endif -%}
+            <p><b>{{ b_person.settings.name | escape }}</b>{% if b_person.settings.role != blank %}<span>{{ b_person.settings.role | escape }}</span>{% endif %}</p>
+          </div>
+        {%- endif -%}
+        <div class="pstr-reach">
+          {%- if s.phone != blank -%}<a href="tel:{{ tel | escape }}">{{ s.phone | escape }}</a>{%- endif -%}
+          {%- if s.email != blank -%}<a href="mailto:{{ s.email | escape }}">{{ s.email | escape }}</a>{%- endif -%}
+          {%- if s.hours != blank -%}<small>{{ s.hours | escape }}</small>{%- endif -%}
+        </div>
+      </div>
+
+      <div class="pstr-card" {{ b_form.shopify_attributes }}>
+        {%- form 'contact', id: 'ps-trade-form', class: 'pstr-form' -%}
+          {%- if form.posted_successfully? -%}
+            <div class="pstr-done" data-pstr-done tabindex="-1">
+              <span class="pstr-done__ic"><svg class="pstr-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+              <h3>{{ ft_done_title | escape }}</h3>
+              {%- if ft_reply_time != blank -%}<p>You’ll hear from us within {{ ft_reply_time | escape }}.</p>{%- endif -%}
+              <a class="pstr-link" href="{{ request.path }}#ps-trade-apply">Send another message</a>
+            </div>
+          {%- else -%}
+            {%- if form.errors -%}
+              <div class="pstr-alert" role="alert" tabindex="-1" data-pstr-alert>
+                <p><strong>Your message was not sent.</strong> Please check the fields below and send it again.</p>
+                {{ form.errors | default_errors }}
+              </div>
+            {%- endif -%}
+            <fieldset class="pstr-modes">
+              <legend class="pstr-form__title">{{ ft_form_title | escape }}</legend>
+              <div class="pstr-modes__grid">
+                <label class="pstr-mode"><input type="radio" name="contact[Inquiry type]" value="Trade application" data-pstr-mode="apply" checked><span>{{ ft_mode_apply | escape }}</span></label>
+                <label class="pstr-mode"><input type="radio" name="contact[Inquiry type]" value="Project question" data-pstr-mode="question"><span>{{ ft_mode_question | escape }}</span></label>
+              </div>
+            </fieldset>
+            <p class="pstr-form__hint" data-pstr-hint data-apply="{{ ft_hint_apply | escape }}" data-question="{{ ft_hint_question | escape }}" aria-live="polite">{{ ft_hint_apply | escape }}</p>
+            <div class="pstr-fields">
+              <div class="pstr-field">
+                <label for="pstr-name">Your name</label>
+                <input id="pstr-name" name="contact[name]" type="text" autocomplete="name" value="{{ form.name | escape }}" required>
+              </div>
+              <div class="pstr-field">
+                <label for="pstr-email">Work email</label>
+                <input id="pstr-email" name="contact[email]" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="{{ form.email | escape }}" required>
+              </div>
+              <div class="pstr-field">
+                <label for="pstr-studio">Studio or business name</label><span class="pstr-opt" data-pstr-opt="question" hidden>(optional)</span>
+                <input id="pstr-studio" name="contact[Studio]" type="text" autocomplete="organization" data-pstr-studio>
+              </div>
+              <div class="pstr-field">
+                <label for="pstr-website">Website or portfolio</label><span class="pstr-opt" data-pstr-opt="question" hidden>(optional)</span>
+                <input id="pstr-website" name="contact[Website]" type="text" inputmode="url" autocapitalize="off" spellcheck="false" data-pstr-website>
+              </div>
+              <div class="pstr-field pstr-field--full">
+                <label for="pstr-body">Your project or question</label><span class="pstr-opt" data-pstr-opt="apply">(optional)</span>
+                <textarea id="pstr-body" name="contact[body]" rows="4" placeholder="{{ ft_body_placeholder | escape }}" data-pstr-body>{{ form.body | escape }}</textarea>
+              </div>
+            </div>
+            <input type="hidden" name="contact[Form]" value="Trade Program page" data-wc-ignore="true">
+            <button type="submit" class="button button--xl pstr-form__send" data-pstr-send data-apply="{{ ft_send_apply | escape }}" data-question="{{ ft_send_question | escape }}">{{ ft_send_apply | escape }}</button>
+            <p class="pstr-form__fine">
+              {{ ft_form_fine | escape }}
+              {% if shop.privacy_policy %}<a class="pstr-link" href="{{ shop.privacy_policy.url }}">Privacy policy</a>{% endif %}
+            </p>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    </div>
+  </section>
+
+  {%- if faq_blocks.size > 0 -%}
+    <section class="pstr-sec pstr-sec--paper" id="ps-trade-faq" aria-labelledby="pstr-faq-title">
+      <div class="pstr-wrap pstr-faq">
+        <div class="pstr-faq__head">
+          {%- if s.faq_label != blank -%}<p class="pstr-label">{{ s.faq_label | escape }}</p>{%- endif -%}
+          <h2 class="pstr-h2 pstr-h2--side" id="pstr-faq-title">{{ s.faq_title | escape }}</h2>
+        </div>
+        <div class="pstr-faq__list">
+          {%- for block in faq_blocks -%}
+            <details {{ block.shopify_attributes }}{% if forloop.first %} open{% endif %}>
+              <summary><span>{{ block.settings.question | escape }}</span><span class="pstr-chev" aria-hidden="true"><svg class="pstr-ic" viewBox="0 0 24 24" focusable="false"><path d="m5 9 7 7 7-7"/></svg></span></summary>
+              <div class="pstr-faq__a">{{ block.settings.answer }}</div>
+            </details>
+          {%- endfor -%}
+        </div>
+        {%- if s.faq_text != blank or s.faq_link != blank -%}
+          <p class="pstr-faq__more">
+            {{ s.faq_text | escape }}
+            {%- if s.faq_link != blank -%}<br><a class="pstr-link" href="#ps-trade-apply" data-pstr-start="question">{{ s.faq_link | escape }}</a>{%- endif -%}
+          </p>
+        {%- endif -%}
+      </div>
+    </section>
+  {%- endif -%}
+
+</div>
+
+{%- if faq_blocks.size > 0 -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- for block in faq_blocks -%}
+          {
+            "@type": "Question",
+            "name": {{ block.settings.question | json }},
+            "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | json }} }
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}
+
+<script>
+(function () {
+  'use strict';
+
+  /* The form has two ways in: a trade application and a project question.
+     Without this script the form still works; only the "required" rules of the two ways are then not applied. */
+
+  function setMode(root, mode) {
+    var question = mode === 'question';
+    var radio = root.querySelector('[data-pstr-mode="' + (question ? 'question' : 'apply') + '"]');
+    if (!radio) return;
+    radio.checked = true;
+
+    var hint = root.querySelector('[data-pstr-hint]');
+    var send = root.querySelector('[data-pstr-send]');
+    var studio = root.querySelector('[data-pstr-studio]');
+    var website = root.querySelector('[data-pstr-website]');
+    var body = root.querySelector('[data-pstr-body]');
+
+    if (hint) hint.textContent = hint.getAttribute(question ? 'data-question' : 'data-apply');
+    if (send) send.textContent = send.getAttribute(question ? 'data-question' : 'data-apply');
+    if (studio) studio.required = !question;
+    if (website) website.required = !question;
+    if (body) body.required = question;
+
+    var marks = root.querySelectorAll('[data-pstr-opt]');
+    for (var i = 0; i < marks.length; i++) {
+      var shownIn = marks[i].getAttribute('data-pstr-opt');
+      marks[i].hidden = shownIn !== (question ? 'question' : 'apply');
+    }
+    root.setAttribute('data-pstr-active', question ? 'question' : 'apply');
+  }
+
+  function fromHash(root) {
+    if (window.location.hash === '#ps-trade-ask') setMode(root, 'question');
+  }
+
+  function init(root) {
+    if (!root || root.getAttribute('data-pstr-ready') === 'true') return;
+    root.setAttribute('data-pstr-ready', 'true');
+
+    var radios = root.querySelectorAll('[data-pstr-mode]');
+    for (var i = 0; i < radios.length; i++) {
+      radios[i].addEventListener('change', function (event) {
+        if (event.target.checked) setMode(root, event.target.getAttribute('data-pstr-mode'));
+      });
+    }
+
+    var starts = root.querySelectorAll('[data-pstr-start]');
+    for (var j = 0; j < starts.length; j++) {
+      starts[j].addEventListener('click', function (event) {
+        setMode(root, event.currentTarget.getAttribute('data-pstr-start'));
+      });
+    }
+
+    var checked = root.querySelector('[data-pstr-mode]:checked');
+    setMode(root, checked ? checked.getAttribute('data-pstr-mode') : 'apply');
+    fromHash(root);
+    window.addEventListener('hashchange', function () { fromHash(root); });
+
+    var landed = root.querySelector('[data-pstr-done], [data-pstr-alert]');
+    if (landed && typeof landed.focus === 'function') {
+      try { landed.focus({ preventScroll: true }); } catch (error) { landed.focus(); }
+    }
+  }
+
+  function boot(scope) {
+    var base = scope && scope.querySelectorAll ? scope : document;
+    var roots = base.querySelectorAll('[data-pstr]');
+    for (var i = 0; i < roots.length; i++) init(roots[i]);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { boot(document); });
+  } else {
+    boot(document);
+  }
+  document.addEventListener('shopify:section:load', function (event) { boot(event.target); });
+}());
+</script>
+
+{% schema %}
+{
+  "name": "Trade-Program-Seite",
+  "tag": "div",
+  "class": "shopify-section--ps-trade-program",
+  "max_blocks": 50,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Fakten, Karten, Zeilen, Kundenräume, Schritte, Bedingungen, Ansprechpartner, Formulartexte und Fragen sind Blöcke. Sie stehen in der linken Leiste unter diesem Abschnitt."
+    },
+    {
+      "type": "header",
+      "content": "Kopf der Seite"
+    },
+    {
+      "type": "text",
+      "id": "hero_label",
+      "label": "Kleine Zeile",
+      "default": "BULLHOFF · To the trade"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Überschrift, Zeile 1",
+      "default": "Trade Program"
+    },
+    {
+      "type": "text",
+      "id": "hero_title_2",
+      "label": "Überschrift, Zeile 2 (leicht gesetzt)",
+      "default": "for Interior Designers"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_text",
+      "label": "Einleitung",
+      "default": "Trade pricing on every BULLHOFF sofa, custom sizes included. A dimensioned drawing for your client’s sign-off. One dedicated contact from the first swatch to White Glove delivery."
+    },
+    {
+      "type": "text",
+      "id": "hero_button",
+      "label": "Text des Knopfs",
+      "default": "Apply for trade pricing",
+      "info": "Führt zum Formular, Weg „bewerben“."
+    },
+    {
+      "type": "text",
+      "id": "hero_link",
+      "label": "Text des Links daneben",
+      "default": "Ask about a project",
+      "info": "Führt zum Formular, Weg „Projektfrage“. Leer = kein Link."
+    },
+    {
+      "type": "text",
+      "id": "hero_note",
+      "label": "Zeile unter dem Knopf",
+      "default": "No active project or finished floor plan needed."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Foto im Kopf",
+      "info": "Querformat, mindestens 1.300 Pixel breit."
+    },
+    {
+      "type": "header",
+      "content": "Vorteile"
+    },
+    {
+      "type": "text",
+      "id": "get_label",
+      "label": "Kleine Zeile",
+      "default": "Working with BULLHOFF"
+    },
+    {
+      "type": "text",
+      "id": "get_title",
+      "label": "Überschrift",
+      "default": "What you get as a trade partner."
+    },
+    {
+      "type": "header",
+      "content": "Für wen"
+    },
+    {
+      "type": "text",
+      "id": "who_label",
+      "label": "Kleine Zeile",
+      "default": "Who it’s for"
+    },
+    {
+      "type": "text",
+      "id": "who_title",
+      "label": "Überschrift",
+      "default": "Is trade right for my studio?"
+    },
+    {
+      "type": "textarea",
+      "id": "who_text",
+      "label": "Satz darunter",
+      "default": "To apply, all we need is your studio name and a website or portfolio."
+    },
+    {
+      "type": "header",
+      "content": "Kundenräume"
+    },
+    {
+      "type": "text",
+      "id": "rooms_label",
+      "label": "Kleine Zeile",
+      "default": "From real homes"
+    },
+    {
+      "type": "text",
+      "id": "rooms_title",
+      "label": "Überschrift",
+      "default": "What’s possible in a real room."
+    },
+    {
+      "type": "textarea",
+      "id": "rooms_text",
+      "label": "Text daneben",
+      "default": "Three BULLHOFF installations in customer homes. Read each one the way you would for your own client: footprint, function, finish."
+    },
+    {
+      "type": "header",
+      "content": "Ablauf und Bedingungen"
+    },
+    {
+      "type": "text",
+      "id": "run_label",
+      "label": "Kleine Zeile",
+      "default": "From inquiry to install"
+    },
+    {
+      "type": "text",
+      "id": "run_title",
+      "label": "Überschrift",
+      "default": "How a project runs."
+    },
+    {
+      "type": "text",
+      "id": "terms_title",
+      "label": "Überschrift der Bedingungen",
+      "default": "The terms, in plain words."
+    },
+    {
+      "type": "text",
+      "id": "terms_foot",
+      "label": "Zeile unter den Bedingungen",
+      "default": "BULLHOFF is sold in the United States by Premium Sofas LLC, Newark, Delaware."
+    },
+    {
+      "type": "header",
+      "content": "Ansprechpartner und Kontakt"
+    },
+    {
+      "type": "text",
+      "id": "apply_label",
+      "label": "Kleine Zeile",
+      "default": "The trade desk"
+    },
+    {
+      "type": "text",
+      "id": "apply_title",
+      "label": "Überschrift",
+      "default": "Let’s talk about your studio."
+    },
+    {
+      "type": "textarea",
+      "id": "apply_text",
+      "label": "Text",
+      "default": "Apply for future projects, or ask about a sofa you’re considering today. Either way, you’ll hear from a person."
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Telefonnummer",
+      "default": "+1 (302) 956-1191",
+      "info": "So eintragen, wie sie auf der Seite stehen soll, mit +1 am Anfang. Den Anruf-Link bildet die Seite selbst."
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "E-Mail-Adresse",
+      "default": "trade@premium-sofas.com"
+    },
+    {
+      "type": "text",
+      "id": "hours",
+      "label": "Telefonzeiten",
+      "default": "Mon–Fri 9am–8pm ET · Sat 10am–5pm ET"
+    },
+    {
+      "type": "header",
+      "content": "Fragen"
+    },
+    {
+      "type": "text",
+      "id": "faq_label",
+      "label": "Kleine Zeile",
+      "default": "Trade FAQ"
+    },
+    {
+      "type": "text",
+      "id": "faq_title",
+      "label": "Überschrift",
+      "default": "Before you specify."
+    },
+    {
+      "type": "text",
+      "id": "faq_text",
+      "label": "Satz neben den Fragen",
+      "default": "Something else on your mind?"
+    },
+    {
+      "type": "text",
+      "id": "faq_link",
+      "label": "Text des Links zum Formular",
+      "default": "Ask your trade contact",
+      "info": "Leer = kein Link."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "Fakt im Band",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Groß (Zahl oder kurzes Wort)"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text darunter"
+        }
+      ]
+    },
+    {
+      "type": "card_price",
+      "name": "Karte: Preis",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Kleine Zeile",
+          "default": "Trade pricing"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titel",
+          "default": "15% off every sofa."
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Standard models and custom sizes alike. Use your personal trade code at checkout, or ask for a written quote to present to your client."
+        },
+        {
+          "type": "text",
+          "id": "note_title",
+          "label": "Hinweis, fett",
+          "default": "Price protection."
+        },
+        {
+          "type": "text",
+          "id": "note_text",
+          "label": "Hinweis, Text",
+          "default": "During a sitewide promotion, you pay whichever price is lower."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Foto",
+          "info": "Querformat, etwa 2 : 1."
+        }
+      ]
+    },
+    {
+      "type": "card_custom",
+      "name": "Karte: Maßänderung",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Kleine Zeile",
+          "default": "Custom sizing"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titel",
+          "default": "Drawn to the inch."
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Tell us the model and the space. We check which widths, chaise layouts and features work together, then send a dimensioned drawing for sign-off."
+        },
+        {
+          "type": "text",
+          "id": "note_title",
+          "label": "Hinweis, fett",
+          "default": "Nothing is built before sign-off."
+        },
+        {
+          "type": "text",
+          "id": "note_text",
+          "label": "Hinweis, Text",
+          "default": "You and your client approve the drawing first."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Eigenes Bild statt der Beispielzeichnung",
+          "info": "Leer lassen: Die Seite zeigt die mitgelieferte Beispielzeichnung. Ein Bild hier (zum Beispiel eine echte Zeichnung, Querformat 2 : 1) ersetzt sie."
+        }
+      ]
+    },
+    {
+      "type": "benefit",
+      "name": "Vorteil (kleine Zeile)",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Zeichen",
+          "options": [
+            {
+              "value": "swatches",
+              "label": "Muster"
+            },
+            {
+              "value": "contact",
+              "label": "Ansprechpartner"
+            },
+            {
+              "value": "files",
+              "label": "Unterlagen"
+            },
+            {
+              "value": "delivery",
+              "label": "Lieferung"
+            }
+          ],
+          "default": "swatches"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titel"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "promise",
+      "name": "Zusage nach Lieferung",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titel",
+          "default": "After delivery, we stay responsible."
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "If something needs attention under warranty, a technician comes to your client’s home. Parts, labor and shipping are on us."
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Text des Links",
+          "default": "See the warranty"
+        },
+        {
+          "type": "text",
+          "id": "handle",
+          "label": "Adresse der Warranty-Seite (Teil nach /pages/)",
+          "default": "warranty",
+          "info": "Der Link erscheint erst, wenn es eine Seite mit genau dieser Adresse gibt."
+        }
+      ]
+    },
+    {
+      "type": "audience",
+      "name": "Für wen: Zeile",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titel"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "room",
+      "name": "Kundenraum",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Foto",
+          "info": "Querformat 6 : 5, mindestens 900 Pixel breit."
+        },
+        {
+          "type": "text",
+          "id": "meta",
+          "label": "Kleine Zeile (Modell · Ort)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titel"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Text des Links",
+          "info": "Leer = kein Link."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Ziel des Links"
+        }
+      ]
+    },
+    {
+      "type": "voice",
+      "name": "Designer-Stimme",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Zitat (ohne Anführungszeichen)",
+          "default": "The drawing made sign-off easy. My client saw the exact sofa, with every dimension, before we ordered."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Marissa Cole"
+        },
+        {
+          "type": "text",
+          "id": "detail",
+          "label": "Studio und Ort",
+          "default": "Cole Interiors, Austin, TX · Trade partner"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "name": "Kundenzahl",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Zahl",
+          "default": "30,000+"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text zur Zahl",
+          "default": "customers worldwide"
+        }
+      ]
+    },
+    {
+      "type": "step",
+      "name": "Ablauf: Schritt",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titel"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "term",
+      "name": "Bedingung",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titel"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "person",
+      "name": "Ansprechpartner",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Foto",
+          "info": "Quadratisch, mindestens 300 Pixel. Ohne Foto erscheinen nur Name und Funktion."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Daniel Brooks"
+        },
+        {
+          "type": "text",
+          "id": "role",
+          "label": "Funktion",
+          "default": "Trade Program Manager"
+        }
+      ]
+    },
+    {
+      "type": "form_texts",
+      "name": "Formular: Texte",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Ohne diesen Block zeigt das Formular die mitgelieferten Standardtexte."
+        },
+        {
+          "type": "text",
+          "id": "form_title",
+          "label": "Überschrift",
+          "default": "How can we help?"
+        },
+        {
+          "type": "text",
+          "id": "mode_apply",
+          "label": "Weg 1, Beschriftung",
+          "default": "Apply for trade"
+        },
+        {
+          "type": "text",
+          "id": "mode_question",
+          "label": "Weg 2, Beschriftung",
+          "default": "Ask about a project"
+        },
+        {
+          "type": "text",
+          "id": "hint_apply",
+          "label": "Weg 1, Satz unter der Auswahl",
+          "default": "Start with your studio details. No active project needed."
+        },
+        {
+          "type": "text",
+          "id": "hint_question",
+          "label": "Weg 2, Satz unter der Auswahl",
+          "default": "No application needed. Tell us which sofa you have in mind and what you’d like to know."
+        },
+        {
+          "type": "text",
+          "id": "send_apply",
+          "label": "Weg 1, Text des Sende-Knopfs",
+          "default": "Send trade application"
+        },
+        {
+          "type": "text",
+          "id": "send_question",
+          "label": "Weg 2, Text des Sende-Knopfs",
+          "default": "Send project question"
+        },
+        {
+          "type": "text",
+          "id": "body_placeholder",
+          "label": "Beispieltext im Nachrichtenfeld",
+          "default": "Which sofa are you considering, and what would you like to know?"
+        },
+        {
+          "type": "text",
+          "id": "form_fine",
+          "label": "Satz unter dem Knopf",
+          "default": "We use these details to reply to your inquiry."
+        },
+        {
+          "type": "text",
+          "id": "reply_time",
+          "label": "Antwortzeit in der Bestätigung",
+          "default": "1 business day",
+          "info": "Nur die Frist, zum Beispiel: 1 business day"
+        },
+        {
+          "type": "text",
+          "id": "done_title",
+          "label": "Bestätigung nach dem Senden",
+          "default": "Thank you. Your message is with our trade desk."
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "Frage",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Frage"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Antwort"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
