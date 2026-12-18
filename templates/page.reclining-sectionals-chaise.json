@@ -1,0 +1,460 @@
+{
+  "sections": {
+    "main": {
+      "type": "ps-reclining-chaise",
+      "blocks": {
+        "layout_statement_leather_u": {
+          "type": "layout",
+          "settings": {
+            "title": "Leather · Statement · U-Chaise",
+            "product": "leather-sectional-sofa-los-angeles",
+            "material": "leather",
+            "style": "statement",
+            "layout_name": "U-Chaise",
+            "size": "144.5″ W × 86.5″ D",
+            "text": "Face each other across the coffee table, with a chaise at one end."
+          }
+        },
+        "layout_statement_leather_l": {
+          "type": "layout",
+          "settings": {
+            "title": "Leather · Statement · L-Chaise",
+            "product": "leather-chaise-sofa-los-angeles-iii",
+            "material": "leather",
+            "style": "statement",
+            "layout_name": "L-Chaise",
+            "size": "127″ W × 73″ D",
+            "text": "Leave one side open for the walkway into the next room."
+          }
+        },
+        "layout_statement_leather_u_large": {
+          "type": "layout",
+          "settings": {
+            "title": "Leather · Statement · Large U-Chaise",
+            "product": "oversized-leather-sectional-los-angeles-large",
+            "material": "leather",
+            "style": "statement",
+            "layout_name": "Large U-Chaise",
+            "size": "173″ W × 115″ D",
+            "text": "Add 28.5″ in both directions for a longer row and a deeper return."
+          }
+        },
+        "layout_statement_leather_l_large": {
+          "type": "layout",
+          "settings": {
+            "title": "Leather · Statement · Large L-Chaise",
+            "product": "leather-sectional-couch-los-angeles-iii-lg",
+            "material": "leather",
+            "style": "statement",
+            "layout_name": "Large L-Chaise",
+            "size": "155″ W × 73″ D",
+            "text": "Gain 28″ along the wall while keeping the same chaise length."
+          }
+        },
+        "layout_refined_leather_u": {
+          "type": "layout",
+          "settings": {
+            "title": "Leather · Refined · U-Chaise",
+            "product": "los-angeles-modern-leather-u-chaise-sectional",
+            "material": "leather",
+            "style": "refined",
+            "layout_name": "U-Chaise",
+            "size": "144.5″ W × 86.5″ D",
+            "text": "Face each other across the coffee table, with a chaise at one end."
+          }
+        },
+        "layout_refined_leather_l": {
+          "type": "layout",
+          "settings": {
+            "title": "Leather · Refined · L-Chaise",
+            "product": "los-angeles-iii-modern-leather-chaise-sofa",
+            "material": "leather",
+            "style": "refined",
+            "layout_name": "L-Chaise",
+            "size": "122″ W × 73″ D",
+            "text": "Leave one side open for the walkway into the next room."
+          }
+        },
+        "layout_refined_leather_u_large": {
+          "type": "layout",
+          "settings": {
+            "title": "Leather · Refined · Large U-Chaise",
+            "product": "los-angeles-lg-modern-leather-u-chaise-sectional-large",
+            "material": "leather",
+            "style": "refined",
+            "layout_name": "Large U-Chaise",
+            "size": "173″ W × 115″ D",
+            "text": "Add 28.5″ in both directions for a longer row and a deeper return."
+          }
+        },
+        "layout_refined_leather_l_large": {
+          "type": "layout",
+          "settings": {
+            "title": "Leather · Refined · Large L-Chaise",
+            "product": "los-angeles-iii-lg-modern-leather-chaise-sectional",
+            "material": "leather",
+            "style": "refined",
+            "layout_name": "Large L-Chaise",
+            "size": "150″ W × 73″ D",
+            "text": "Gain 28″ along the wall while keeping the same chaise length."
+          }
+        },
+        "layout_statement_fabric_u": {
+          "type": "layout",
+          "settings": {
+            "title": "Fabric · Statement · U-Chaise",
+            "product": "los-angeles-fabric-u-chaise-sectional",
+            "material": "fabric",
+            "style": "statement",
+            "layout_name": "U-Chaise",
+            "size": "144.5″ W × 86.5″ D",
+            "text": "Face each other across the coffee table, with a chaise at one end."
+          }
+        },
+        "layout_statement_fabric_l": {
+          "type": "layout",
+          "settings": {
+            "title": "Fabric · Statement · L-Chaise",
+            "product": "los-angeles-iii-fabric-chaise-sofa",
+            "material": "fabric",
+            "style": "statement",
+            "layout_name": "L-Chaise",
+            "size": "127″ W × 73″ D",
+            "text": "Leave one side open for the walkway into the next room."
+          }
+        },
+        "layout_statement_fabric_u_large": {
+          "type": "layout",
+          "settings": {
+            "title": "Fabric · Statement · Large U-Chaise",
+            "product": "los-angeles-lg-fabric-u-chaise-sectional-large",
+            "material": "fabric",
+            "style": "statement",
+            "layout_name": "Large U-Chaise",
+            "size": "173″ W × 115″ D",
+            "text": "Add 28.5″ in both directions for a longer row and a deeper return."
+          }
+        },
+        "layout_statement_fabric_l_large": {
+          "type": "layout",
+          "settings": {
+            "title": "Fabric · Statement · Large L-Chaise",
+            "product": "los-angeles-iii-lg-fabric-chaise-sectional",
+            "material": "fabric",
+            "style": "statement",
+            "layout_name": "Large L-Chaise",
+            "size": "155″ W × 73″ D",
+            "text": "Gain 28″ along the wall while keeping the same chaise length."
+          }
+        },
+        "layout_refined_fabric_u": {
+          "type": "layout",
+          "settings": {
+            "title": "Fabric · Refined · U-Chaise",
+            "product": "los-angeles-modern-fabric-u-chaise-sectional",
+            "material": "fabric",
+            "style": "refined",
+            "layout_name": "U-Chaise",
+            "size": "144.5″ W × 86.5″ D",
+            "text": "Face each other across the coffee table, with a chaise at one end."
+          }
+        },
+        "layout_refined_fabric_l": {
+          "type": "layout",
+          "settings": {
+            "title": "Fabric · Refined · L-Chaise",
+            "product": "los-angeles-iii-modern-fabric-chaise-sofa",
+            "material": "fabric",
+            "style": "refined",
+            "layout_name": "L-Chaise",
+            "size": "122″ W × 73″ D",
+            "text": "Leave one side open for the walkway into the next room."
+          }
+        },
+        "layout_refined_fabric_u_large": {
+          "type": "layout",
+          "settings": {
+            "title": "Fabric · Refined · Large U-Chaise",
+            "product": "los-angeles-lg-modern-fabric-u-chaise-sectional-large",
+            "material": "fabric",
+            "style": "refined",
+            "layout_name": "Large U-Chaise",
+            "size": "173″ W × 115″ D",
+            "text": "Add 28.5″ in both directions for a longer row and a deeper return."
+          }
+        },
+        "layout_refined_fabric_l_large": {
+          "type": "layout",
+          "settings": {
+            "title": "Fabric · Refined · Large L-Chaise",
+            "product": "los-angeles-iii-lg-modern-fabric-chaise-sectional",
+            "material": "fabric",
+            "style": "refined",
+            "layout_name": "Large L-Chaise",
+            "size": "150″ W × 73″ D",
+            "text": "Gain 28″ along the wall while keeping the same chaise length."
+          }
+        },
+        "family_phoenix": {
+          "type": "family",
+          "settings": {
+            "product": "phoenix-modern-leather-u-chaise-sectional",
+            "title": "Phoenix Modern",
+            "kicker": "U-Chaise",
+            "text": "An open shelf beside the chaise keeps your book and remote within reach.",
+            "note": "Power recliner: seat & headrest"
+          }
+        },
+        "family_texas": {
+          "type": "family",
+          "settings": {
+            "product": "texas-lg-modern-leather-l-sectional-large",
+            "title": "Texas LG Modern",
+            "kicker": "Large L-Sectional",
+            "text": "Three seats line the long side, with two more around the corner.",
+            "note": "Power recliner: seat only"
+          }
+        },
+        "family_chicago": {
+          "type": "family",
+          "settings": {
+            "product": "leather-l-shape-sectional-sofa-chicago",
+            "link": "/collections/chicago-sofa-collection-bullhoff/recliner",
+            "title": "Chicago",
+            "kicker": "Statement L-Sectional",
+            "text": "Wide, sculpted arms frame the corner seating, with a softly lit glass shelf at each end.",
+            "note": "Power recliner: seat only"
+          }
+        },
+        "fabric_modena": {
+          "type": "fabric",
+          "settings": {
+            "title": "Modena",
+            "kind": "Performance Matte Velvet",
+            "copy": "A soft, even nap that changes shade as you brush it."
+          }
+        },
+        "fabric_nubuck": {
+          "type": "fabric",
+          "settings": {
+            "title": "Nubuck",
+            "kind": "Performance Textured Velvet",
+            "copy": "A fine, suede-like surface with a subtle pattern."
+          }
+        },
+        "fabric_milano": {
+          "type": "fabric",
+          "settings": {
+            "title": "Milano",
+            "kind": "Performance Woven Chenille",
+            "copy": "A close weave with soft, raised yarns."
+          }
+        },
+        "fabric_galliano": {
+          "type": "fabric",
+          "settings": {
+            "title": "Galliano",
+            "kind": "Performance Textured Weave",
+            "copy": "Two tones of yarn give the fabric a flecked appearance."
+          }
+        },
+        "fabric_venice": {
+          "type": "fabric",
+          "settings": {
+            "title": "Venice",
+            "kind": "Performance Linen",
+            "copy": "An airy weave with subtle variations in the yarn."
+          }
+        },
+        "fabric_florence": {
+          "type": "fabric",
+          "settings": {
+            "title": "Florence",
+            "kind": "Performance Linen",
+            "copy": "A fine weave with a visible grain and a soft drape."
+          }
+        },
+        "fabric_imperial": {
+          "type": "fabric",
+          "settings": {
+            "title": "Imperial",
+            "kind": "Performance Bouclé",
+            "copy": "Small, distinct loops give the surface a plush texture."
+          }
+        },
+        "faq_chaise": {
+          "type": "faq",
+          "settings": {
+            "title": "Does the chaise itself recline?",
+            "answer": "<p>The chaise stays fixed. You can add power to the seats beside it. On the Los Angeles U-Chaise shown above, the 12″ charging armrest creates enough space for two people to recline around the corner at the same time.</p>",
+            "action": "corner",
+            "link_label": "See both seats recline around the corner"
+          }
+        },
+        "faq_order": {
+          "type": "faq",
+          "settings": {
+            "title": "How do I order a sofa with power recline?",
+            "answer": "<p>Choose your layout, design and upholstery. On the product page, pick the number of power seats under <strong>Reclining</strong>, then choose which seats they are. The starting prices in our layout comparison cover fixed seats.</p>",
+            "action": "link",
+            "link_label": "Shop with one power seat included",
+            "link_url": "#power-included"
+          }
+        },
+        "faq_side": {
+          "type": "faq",
+          "settings": {
+            "title": "Which side should the chaise be on?",
+            "answer": "<p>Stand facing the sofa. A left-facing chaise extends toward you on your left. Keep the main path into the room open, and allow space for the reclining seats to extend.</p>",
+            "action": "sides",
+            "link_label": "Preview both sides"
+          }
+        },
+        "faq_sleeper": {
+          "type": "faq",
+          "settings": {
+            "title": "Can I combine a sleeper with reclining seats?",
+            "answer": "<p>The pull-out bed needs the center of the sofa. Adding a recliner there rules out the sleeper. If you want both, ask us to check the available positions on your layout.</p>",
+            "action": "link"
+          }
+        },
+        "faq_outlet": {
+          "type": "faq",
+          "settings": {
+            "title": "Does the sofa have to sit next to an outlet?",
+            "answer": "<p>The Los Angeles power recliner includes a battery pack for cordless use. You can float the sofa in an open room without running a cord across the walkway.</p>",
+            "action": "link"
+          }
+        },
+        "faq_back": {
+          "type": "faq",
+          "settings": {
+            "title": "What does the sofa look like from behind?",
+            "answer": "<p>The Los Angeles has a finished, upholstered back for open rooms. Choose Full Leather for genuine leather on the back and sides. With a Softline combination, those panels use a matching synthetic upholstery.</p>",
+            "action": "link"
+          }
+        },
+        "faq_control": {
+          "type": "faq",
+          "settings": {
+            "title": "How do I control the power seat?",
+            "answer": "<p>Use the built-in switches or the wireless remote to adjust the seat and the headrest.</p>",
+            "action": "video",
+            "link_label": "Watch the controls"
+          }
+        },
+        "faq_weight": {
+          "type": "faq",
+          "settings": {
+            "title": "How much weight can a power seat support?",
+            "answer": "<p>Each power seat supports up to 350 lbs.</p>",
+            "action": "link"
+          }
+        },
+        "faq_space": {
+          "type": "faq",
+          "settings": {
+            "title": "How much space does a fully open recliner need?",
+            "answer": "<p>For Los Angeles, allow 4″ behind the reclining seats. Check the distance to the coffee table with the footrest fully extended. Your chaise length and the length of the open recliner are two different measurements.</p>",
+            "action": "guide",
+            "link_label": "See how to measure"
+          }
+        },
+        "faq_time": {
+          "type": "faq",
+          "settings": {
+            "title": "How long will my order take?",
+            "answer": "<p>These made-to-order sofas typically arrive in 10–14 weeks. Free White Glove Delivery includes assembly and packaging removal in eligible service areas with suitable access.</p>",
+            "action": "link",
+            "link_label": "Delivery and scheduling",
+            "link_url": "/pages/delivery-and-returns"
+          }
+        },
+        "faq_trial": {
+          "type": "faq",
+          "settings": {
+            "title": "Is my configuration eligible for the 100-day trial?",
+            "answer": "<p>Standard options chosen in the online configurator qualify for the 100-day home trial, which starts at delivery. Custom changes agreed outside the configurator are final sale.</p>",
+            "action": "link",
+            "link_label": "Read the return policy",
+            "link_url": "/policies/refund-policy"
+          }
+        }
+      },
+      "block_order": [
+        "layout_statement_leather_u",
+        "layout_statement_leather_l",
+        "layout_statement_leather_u_large",
+        "layout_statement_leather_l_large",
+        "layout_refined_leather_u",
+        "layout_refined_leather_l",
+        "layout_refined_leather_u_large",
+        "layout_refined_leather_l_large",
+        "layout_statement_fabric_u",
+        "layout_statement_fabric_l",
+        "layout_statement_fabric_u_large",
+        "layout_statement_fabric_l_large",
+        "layout_refined_fabric_u",
+        "layout_refined_fabric_l",
+        "layout_refined_fabric_u_large",
+        "layout_refined_fabric_l_large",
+        "family_phoenix",
+        "family_texas",
+        "family_chicago",
+        "fabric_modena",
+        "fabric_nubuck",
+        "fabric_milano",
+        "fabric_galliano",
+        "fabric_venice",
+        "fabric_florence",
+        "fabric_imperial",
+        "faq_chaise",
+        "faq_order",
+        "faq_side",
+        "faq_sleeper",
+        "faq_outlet",
+        "faq_back",
+        "faq_control",
+        "faq_weight",
+        "faq_space",
+        "faq_time",
+        "faq_trial"
+      ],
+      "settings": {
+        "hero_label": "The BULLHOFF collection",
+        "hero_title": "Modern Reclining\nSectionals\nwith Chaise",
+        "hero_lead": "One of you stretches out on the chaise. The other reclines at the touch of a button.",
+        "hero_tone": "brown",
+        "rating_text": "4.8/5 from 1,700+ reviews",
+        "reviews_url": "/pages/customer-reviews",
+        "video": "shopify://files/videos/ps-recline-video.mp4",
+        "featured_product": "los-angeles-leather-reclining-u-chaise-sectional",
+        "featured_variant": "56233515516276",
+        "featured_specs": "U-Chaise · 144.5″ W × 86.5″ D",
+        "trust_1": "Free White Glove Delivery",
+        "trust_2": "100-Day Home Trial",
+        "trust_3": "Free Returns",
+        "recline_price": "+$1,190 per seat",
+        "product_new_tab": false,
+        "l_sectional_product": "leather-sectional-sofa-l-shape-los-angeles-ii",
+        "charging_arm_product": "12-sofa-arm-cupholders-wireless-charging",
+        "cupholder_arm_product": "10-sofa-arm-with-2-cup-holders",
+        "leather_product": "los-angeles-modern-leather-u-chaise-sectional",
+        "fabric_product": "los-angeles-modern-fabric-u-chaise-sectional",
+        "fabric_view": "sofa",
+        "start_color": "Oxford",
+        "leather_option": "Leather Color",
+        "fabric_option": "Fabric",
+        "side_option": "Chaise",
+        "consultation_url": "/pages/free-sofa-design-consultation",
+        "swatches_url": "/pages/free-swatches",
+        "collection_url": "/collections/reclining-sectionals",
+        "phone_label": "(302) 956-1191",
+        "phone_link": "+13029561191"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
