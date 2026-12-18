@@ -1,0 +1,211 @@
+{
+  "sections": {
+    "main": {
+      "type": "ps-feature-your-home",
+      "blocks": {
+        "hero": {
+          "type": "hero",
+          "settings": {
+            "hero_photo_1": "shopify://shop_images/Custom-LA3-29.jpg",
+            "hero_photo_2": "shopify://shop_images/Custom-LA-8.jpg",
+            "wall_link": "/pages/customer-reviews",
+            "hero_kicker": "Feature Your Home",
+            "hero_heading": "Show us your",
+            "hero_heading_accent": "Sunday.",
+            "hero_text": "Share a few photos or a short video of your BULLHOFF at home.",
+            "hero_amount_1": "$50",
+            "hero_amount_1_label": "for every complete submission",
+            "hero_amount_2_prefix": "up to",
+            "hero_amount_2": "$300",
+            "hero_amount_2_label": "more when we feature your home",
+            "hero_micro": "About 2 minutes · Phone photos are perfect",
+            "hero_photo_1_alt": "A dark BULLHOFF sectional in a loft living room",
+            "hero_photo_1_caption": "Audrey O. · Tennessee",
+            "hero_photo_2_alt": "A cream BULLHOFF sectional in a bright living room",
+            "hero_photo_2_caption": "James L. · Utah",
+            "add_label": "Add yours",
+            "add_caption": "Your home",
+            "wall_caption": "Real homes, shared by BULLHOFF owners",
+            "wall_link_label": "See all"
+          }
+        },
+        "how": {
+          "type": "how",
+          "settings": {
+            "how_kicker": "How it works",
+            "how_heading_1": "Three steps.",
+            "how_heading_2": "About two minutes.",
+            "step_1_title": "Send your photos",
+            "step_1_text": "Pick a few from your phone, or record a short video. One photo is enough to start.",
+            "step_2_title": "We say thank you",
+            "step_2_text": "We confirm your order and send your $50 within 5 business days.",
+            "step_3_title": "We feature our favorites",
+            "step_3_text": "If we feature your home, we’ll email you first and send the rest of your thank-you."
+          }
+        },
+        "thanks": {
+          "type": "thanks",
+          "settings": {
+            "thanks_kicker": "Your thank-you",
+            "thanks_heading": "A thank-you for sharing.",
+            "card_label": "Thank you",
+            "card_amount": "$50",
+            "card_title": "for every complete submission",
+            "card_text": "A photo or video of your delivered sofa, sent with the email you ordered with.",
+            "tiers_heading": "Featured homes get more",
+            "tiers_text": "On top of your $50 when we feature your home:",
+            "tier_1_amount": "+$150",
+            "tier_1_title": "Photos",
+            "tier_1_text": "Three or more, in daylight",
+            "tier_2_amount": "+$200",
+            "tier_2_title": "Room video",
+            "tier_2_text": "About 30 seconds, no talking",
+            "tier_3_amount": "+$300",
+            "tier_3_title": "You, on camera",
+            "tier_3_text": "Tell us what you love about it, in your own words",
+            "tier_3_tag": "Most helpful",
+            "tiers_note": "One thank-you per home, at the highest level you send.",
+            "story_amount": "$500–$1,000",
+            "story_title": "The Home Story",
+            "story_text": "A professional photo shoot at your home, by invitation. We bring the photographer. You approve the date, the plan and the thank-you first.",
+            "choice_text": "Your choice: money back on your order, or accessories of equal value."
+          }
+        },
+        "send": {
+          "type": "send",
+          "settings": {
+            "send_photo_1": "shopify://shop_images/Custom-LA-38.jpg",
+            "send_photo_2": "shopify://shop_images/Custom-LA-39.jpg",
+            "send_photo_3": "shopify://shop_images/Custom-LV-29.jpg",
+            "send_kicker": "What to send",
+            "send_heading": "What we love to see.",
+            "send_photo_1_alt": "Example: the whole room with the sofa",
+            "send_photo_1_caption": "Whole room",
+            "send_photo_2_alt": "Example: the sofa from a side angle",
+            "send_photo_2_caption": "Side angle",
+            "send_photo_3_alt": "Example: a close-up of the leather and seams",
+            "send_photo_3_caption": "A detail",
+            "send_photo_3_zoom": 265,
+            "send_photo_3_x": 39,
+            "send_photo_3_y": 39,
+            "send_privacy": "Before you shoot: keep mail, addresses and family photos out of the frame.",
+            "send_sure_lead": "Not sure it’s good enough?",
+            "send_sure_text": "Send what you have. If we need another angle, we’ll ask.",
+            "cam_heading_1": "On camera?",
+            "cam_heading_2": "Three questions are all it takes.",
+            "cam_q1": "What were you looking for?",
+            "cam_q2": "Why this sofa?",
+            "cam_q3": "What do you love most about it now?",
+            "cam_note": "30 to 60 seconds. No script, no editing."
+          }
+        },
+        "rights": {
+          "type": "rights",
+          "settings": {
+            "terms_link": "/pages/feature-your-home-terms",
+            "rights_kicker": "Good to know",
+            "rights_heading": "Your photos, your call.",
+            "right_1_lead": "They stay yours.",
+            "right_1_text": "You keep full ownership and choose the credit: first name and state, your Instagram handle, or no name at all.",
+            "right_2_lead": "No ads without a separate OK.",
+            "right_2_text": "Sending your photos lets us show them on our website, in our emails and on our own social channels. For paid advertising, we always ask first.",
+            "right_3_lead": "Changed your mind?",
+            "right_3_text": "One email, and we stop using your photos.",
+            "terms_label": "Read the submission terms",
+            "faq_heading": "Questions, answered."
+          }
+        },
+        "q_participate": {
+          "type": "question",
+          "settings": {
+            "question": "Who can participate?",
+            "answer": "<p>Anyone in the U.S. with a delivered BULLHOFF sofa. Send your photos or video with the email you ordered with, so we can match them to your order. Designers, photographers and stagers can participate with the homeowner’s permission and the rights to share the images.</p>"
+          }
+        },
+        "q_thankyou": {
+          "type": "question",
+          "settings": {
+            "question": "How do I get my thank-you?",
+            "answer": "<p>You choose when you send your photos: by PayPal, back to your original payment method, or as accessories of equal value. Refunds to the original payment method are only possible for a limited time after a purchase. If that window has passed, we’ll email you to arrange another way.</p>"
+          }
+        },
+        "q_picture": {
+          "type": "question",
+          "settings": {
+            "question": "Do I have to be in the picture?",
+            "answer": "<p>No. The sofa can be the whole story. If someone is recognizable, get their permission first. A parent or legal guardian must agree for any identifiable child.</p>"
+          }
+        },
+        "q_story": {
+          "type": "question",
+          "settings": {
+            "question": "What happens at a Home Story shoot?",
+            "answer": "<p>A Home Story invitation is optional. We bring the photographer and agree on the date, the plan and your thank-you with you in advance. Availability depends on your location. You can share phone photos without ever agreeing to a visit.</p>"
+          }
+        },
+        "closing": {
+          "type": "closing",
+          "settings": {
+            "closing_heading": "Two minutes, a few photos.",
+            "closing_text": "Your home could be the next one here.",
+            "contact_intro": "Questions first?",
+            "contact_phone": "+1 (302) 532-2563",
+            "contact_email": "info@premium-sofas.com"
+          }
+        },
+        "done": {
+          "type": "done",
+          "settings": {
+            "done_button_link": "/pages/customer-reviews",
+            "done_back_link": "/",
+            "done_heading": "Thank you. Your home is in.",
+            "done_text": "A confirmation is on its way to",
+            "done_text_fallback": "your inbox",
+            "done_next_heading": "What happens next",
+            "done_1_title": "Within 5 business days",
+            "done_1_text": "We confirm your order and send your $50.",
+            "done_2_title": "If we feature your home",
+            "done_2_text": "We’ll email you first and send the rest of your thank-you.",
+            "done_3_title": "Anytime",
+            "done_3_text": "Add more photos or a video with the link in your confirmation email.",
+            "done_button_label": "See real customer homes",
+            "done_back_label": "Back to the shop"
+          }
+        }
+      },
+      "block_order": [
+        "hero",
+        "how",
+        "thanks",
+        "send",
+        "rights",
+        "q_participate",
+        "q_thankyou",
+        "q_picture",
+        "q_story",
+        "closing",
+        "done"
+      ],
+      "settings": {
+        "tally_pages": 2,
+        "sheet_title": "Share your home",
+        "sheet_loading": "Loading the form…",
+        "sheet_fallback_label": "Form not loading? Open it in a new tab",
+        "show_qr": true,
+        "qr_title": "Photos on your phone?",
+        "qr_text": "Scan and continue there.",
+        "button_label": "Upload photos or video",
+        "show_sticky": true,
+        "sticky_chat_space": false,
+        "hide_klaviyo_teaser": true,
+        "color_accent": "#86622a",
+        "color_paper": "#f8f3e8",
+        "tally_form_id": "",
+        "fallback_url": "/pages/contact"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
