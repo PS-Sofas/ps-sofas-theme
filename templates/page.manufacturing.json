@@ -62,17 +62,6 @@
             "pill_2": "Longer side"
           }
         },
-        "home_3": {
-          "type": "home",
-          "settings": {
-            "image": "shopify://shop_images/ps-custom-made-home-3.jpg",
-            "alt": "Los Angeles leather sectional with two chaises in a customer’s home",
-            "model": "Los Angeles Sectional",
-            "owner": "Daniel R. · Florida",
-            "pill_1": "Second chaise",
-            "pill_2": "Both chaises 7 in. shorter"
-          }
-        },
         "home_1": {
           "type": "home",
           "settings": {
@@ -82,6 +71,17 @@
             "owner": "Carter A. · North Carolina",
             "pill_1": "Custom Layout",
             "pill_2": "Chaise 4 in. shorter"
+          }
+        },
+        "home_3": {
+          "type": "home",
+          "settings": {
+            "image": "shopify://shop_images/ps-custom-made-home-3.jpg",
+            "alt": "Los Angeles leather sectional with two chaises in a customer’s home",
+            "model": "Los Angeles Sectional",
+            "owner": "Daniel R. · Florida",
+            "pill_1": "Second chaise",
+            "pill_2": "Both chaises 7 in. shorter"
           }
         },
         "home_4": {
@@ -249,8 +249,8 @@
         "card_layout",
         "card_elements",
         "home_2",
-        "home_3",
         "home_1",
+        "home_3",
         "home_4",
         "review",
         "step_1",
