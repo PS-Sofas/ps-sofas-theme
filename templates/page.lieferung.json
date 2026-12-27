@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -13,7 +22,7 @@
             "photo": "shopify://shop_images/ps-delivery-returns-white-glove.jpg",
             "image": "ps-delivery-returns-white-glove.jpg",
             "image_alt": "Two delivery professionals positioning a cream sofa in a living room",
-            "coverage": "Included at serviced addresses in the contiguous U.S.",
+            "coverage": "Included for eligible addresses in the contiguous U.S. only. We do not deliver to Alaska, Hawaii, or U.S. territories.",
             "coverage_link": "Ask about your ZIP code",
             "prep_title": "Before the team arrives",
             "arrival_title": "Before the team leaves",
