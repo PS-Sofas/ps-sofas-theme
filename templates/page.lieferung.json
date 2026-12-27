@@ -155,7 +155,7 @@
           "type": "return_step",
           "settings": {
             "title": "We schedule free pickup",
-            "text": "We arrange the pickup and cover the cost. If the White Glove team took the boxes, we’ll provide suitable packing materials."
+            "text": "We arrange the pickup and cover the cost. Since our White Glove Delivery team removed the original packaging, we’ll provide you with suitable packing materials."
           }
         },
         "return_step_3": {
