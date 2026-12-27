@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -51,11 +60,76 @@
         "method_4",
         "method_5"
       ],
+      "custom_css": [],
       "settings": {
+        "eyebrow": "Payment & financing",
+        "title": "Three ways to pay for your sofa",
+        "lead": "Same sofa, same white glove delivery, same 100-day home trial.",
+        "way1_title": "Pay in full",
+        "way1_line": "One payment at checkout.",
+        "way2_title": "Split 50/50",
+        "way2_line": "Half now, half before delivery.",
+        "way3_title": "Pay monthly",
+        "way3_line": "With Affirm, as low as 0% APR.",
         "hero_image": "shopify://shop_images/ps-payment-hero.jpg",
+        "pay_title": "Accepted at checkout",
+        "pay_sub": "Pay in full with the method you already use, or pay monthly with Affirm.",
+        "sec_title": "Secure checkout",
+        "sec_text": "Card details go into encrypted checkout fields only. We never see or store your full card number, and we'll never ask you to email it.",
+        "tl_title": "What you pay, and when",
+        "tl_sub": "Timing for made-to-order sofas, counted from the day you order.",
+        "st1_when": "Order day",
+        "st1_title": "Due at checkout",
+        "st1_v3": "Varies by plan",
+        "st1_note": "Affirm shows any down payment and your due dates before you confirm. Monthly payments can start before delivery.",
         "img_order": "shopify://shop_images/ps-payment-order.jpg",
+        "st2_when": "About 60 days",
+        "st2_title": "Final payment for Split 50/50",
+        "st2_text": "The remaining half of your order is due before your sofa ships.",
+        "st3_when": "Estimated 10–14 weeks",
+        "st3_title": "Your sofa ships",
+        "st3_text": "Each sofa's product page shows its shipping estimate. We'll contact you to schedule delivery.",
+        "st4_when": "On delivery day",
+        "st4_title": "Nothing to pay at the door",
+        "st4_text": "White glove delivery is included. For eligible orders, your 100-day home trial starts the day your sofa arrives.",
         "img_delivery": "shopify://shop_images/ps-payment-home.jpg",
-        "eg_product": "leather-sectional-sofa-los-angeles"
+        "how_title": "How each way works",
+        "eg_product": "leather-sectional-sofa-los-angeles",
+        "eg_label": "Example order",
+        "eg_name": "",
+        "eg_price_note": "before tax",
+        "eg_link_label": "View this sofa",
+        "eg_amount": 5990,
+        "w1_text": "<p>Choose your card or digital wallet <strong>at checkout</strong>. The full amount is due when you order.</p>",
+        "w1_more": "See accepted payment methods",
+        "w1_l1": "At checkout",
+        "w2_text": "<p>For a made-to-order sofa, select the <strong>50% option in your cart</strong>, below the checkout button. The balance is due about 60 days after you order, before your sofa ships.</p>",
+        "w2_small": "Same price, with no interest or credit check. Choose either 50/50 or a monthly plan.",
+        "w2_l1": "At checkout",
+        "w2_l2": "About day 60",
+        "w3_text": "<p>Choose <strong>Affirm at checkout</strong>. Before you accept a plan, you'll see any down payment, your rate, the due dates and the total you'll pay.</p>",
+        "w3_small": "Checking eligibility won't affect your credit score.",
+        "m_mode": "table",
+        "m_title": "Monthly payment at 0% APR",
+        "m_terms": "6,12,24",
+        "m_unit": "months",
+        "m_note": "Example for the sofa above, before tax and with $0 down. Payments are rounded. Actual rates range from 0% to 36% APR and depend on eligibility.",
+        "m_live_wait": "Affirm shows your monthly payment at checkout.",
+        "m_live_note": "Rates from 0% to 36% APR, based on eligibility. A down payment may be required.",
+        "m_btn": "See if you qualify",
+        "c_title": "If your plans change",
+        "c_sub": "Clear terms at every stage, whichever way you pay.",
+        "c1_title": "Before delivery",
+        "c1_text": "<p>You can cancel by emailing us your order number. Until your order reaches our shipping hub, the cancellation fee is 3% of the purchase price, or 8% if you chose a monthly plan. After that, it is 10% of the order total.</p><p>The rest is refunded to your original payment method, typically within 7–14 business days.</p>",
+        "c1_small": "Custom and in-stock orders have their own terms.",
+        "c1_link_label": "Cancellation policy",
+        "c1_link": "",
+        "c2_title": "After delivery",
+        "c2_text": "<p>Live with your sofa for 100 days. If it isn't right, we arrange and pay for the pickup, then refund the purchase price within 10 business days of pickup. There is no restocking fee.</p>",
+        "c2_small": "For standard orders from our online configurator, returned clean and undamaged. Custom modifications and unboxed in-stock pieces are final sale.",
+        "c2_link_label": "Return & refund policy",
+        "c2_link": "",
+        "c_refund": "Refunds go back the way you paid. If you chose a monthly plan, we refund Affirm, and Affirm adjusts or closes your plan."
       }
     },
     "end": {
@@ -192,11 +266,35 @@
         "card_3"
       ],
       "settings": {
+        "q_eyebrow": "Before you choose",
+        "q_title": "Short answers to the questions that matter on a high-value order.",
         "q_text": "Our team can explain every option. Only the financing provider can approve or change a financing offer.",
+        "q_btn_label": "Ask a sofa specialist",
+        "q_btn_link": "/pages/contact",
         "legal_title": "Financing disclosures",
         "legal_text": "<p>Rates from 0–36% APR. Payment options through Affirm and Shop Pay Installments are subject to an eligibility check and are provided by these lending partners: <a href=\"https://www.affirm.com/lenders\">affirm.com/lenders</a>. Options depend on your purchase amount, and a down payment may be required. CA residents: Loans by Affirm Loan Services, LLC are made or arranged pursuant to a California Financing Law license. For licenses and disclosures, see <a href=\"https://www.affirm.com/licenses\">affirm.com/licenses</a>.</p>",
+        "b_eyebrow": "One last question?",
         "b_title": "Choose the sofa first. The payment path follows.",
-        "b_text": "Free swatches settle the material. Each product page shows the shipping estimate and the monthly payment for your configuration."
+        "b_text": "Free swatches settle the material. Each product page shows the shipping estimate and the monthly payment for your configuration.",
+        "b_proof": "4.8/5 from 1,756 reviews · 30,000+ customers worldwide",
+        "b_btn1_label": "Shop sectionals",
+        "b_btn1_link": "/collections/sectionals",
+        "b_btn2_label": "Order free swatches",
+        "b_btn2_link": "/pages/free-swatches",
+        "b_note": "",
+        "c_eyebrow": "Talk to us",
+        "c_phone": "+1 (302) 956-1191",
+        "c_hours": "Mon–Fri 9am–8pm ET, Sat 10am–5pm ET",
+        "c_email": "info@premium-sofas.com",
+        "c_msg_label": "Send us a message",
+        "c_msg_link": "/pages/contact",
+        "g_eyebrow": "Keep reading",
+        "g_title": "Everything around your order, in one place.",
+        "g_all_label": "Visit the Help Center",
+        "g_all_link": "/pages/help-center",
+        "track_event": "",
+        "b_btn1_track": "help_shop",
+        "b_btn2_track": "help_swatches"
       }
     }
   },
