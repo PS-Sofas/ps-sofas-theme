@@ -71,7 +71,7 @@
         "way2_line": "Half now, half before delivery.",
         "way3_title": "Pay monthly",
         "way3_line": "With Affirm, as low as 0% APR.",
-        "hero_image": "shopify://shop_images/ps-payment-hero.jpg",
+        "hero_image": "shopify://shop_images/Securepayment-b.jpg",
         "pay_title": "Accepted at checkout",
         "pay_sub": "Pay in full with the method you already use, or pay monthly with Affirm.",
         "sec_title": "Secure checkout",
@@ -232,7 +232,7 @@
             "text": "10-year frame warranty, 2 years on cover, foam and mechanisms, in-home service.",
             "link_label": "Read the guide",
             "link": "/pages/warranty",
-            "image": "shopify://shop_images/ps-end-warranty-sofa.jpg",
+            "image": "shopify://shop_images/ps-recline-seats-depth_ec4f5a54-c9fe-4200-9a63-e17ededf0c3b.webp",
             "image_file": "ps-end-warranty-sofa.jpg"
           }
         },
@@ -244,7 +244,7 @@
             "text": "Special dimensions, layouts and colors, quoted individually and confirmed in writing.",
             "link_label": "Read more",
             "link": "/pages/custom-made-sofas",
-            "image": "shopify://shop_images/ps-end-custom-made.jpg",
+            "image": "shopify://shop_images/ps-payment-order.jpg",
             "image_file": "ps-end-custom-made.jpg"
           }
         }
