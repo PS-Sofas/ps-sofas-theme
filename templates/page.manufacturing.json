@@ -51,17 +51,6 @@
             "link_label": "Discuss my idea"
           }
         },
-        "home_1": {
-          "type": "home",
-          "settings": {
-            "image": "shopify://shop_images/ps-custom-made-home-1.jpg",
-            "alt": "Black-and-white California leather sectional in a customer’s living room",
-            "model": "California Sectional",
-            "owner": "Carter A. · North Carolina",
-            "pill_1": "Overall width +14 in.",
-            "pill_2": "Chaise 6 in. shorter"
-          }
-        },
         "home_2": {
           "type": "home",
           "settings": {
@@ -81,7 +70,18 @@
             "model": "Los Angeles Sectional",
             "owner": "Daniel R. · Florida",
             "pill_1": "Second chaise",
-            "pill_2": "Both chaises 8 in. shorter"
+            "pill_2": "Both chaises 7 in. shorter"
+          }
+        },
+        "home_1": {
+          "type": "home",
+          "settings": {
+            "image": "shopify://shop_images/ps-custom-made-home-1.jpg",
+            "alt": "Black-and-white California leather sectional in a customer’s living room",
+            "model": "California Sectional",
+            "owner": "Carter A. · North Carolina",
+            "pill_1": "Custom Layout",
+            "pill_2": "Chaise 4 in. shorter"
           }
         },
         "home_4": {
@@ -91,7 +91,7 @@
             "alt": "Ivory Los Angeles recliner sectional in a customer’s living room",
             "model": "Los Angeles Recliner",
             "owner": "Chloe N. · Pennsylvania",
-            "pill_1": "Overall width 122 in.",
+            "pill_1": "Overall width 150 in.",
             "pill_2": "Chaise 8 in. shorter"
           }
         },
@@ -248,9 +248,9 @@
         "card_size",
         "card_layout",
         "card_elements",
-        "home_1",
         "home_2",
         "home_3",
+        "home_1",
         "home_4",
         "review",
         "step_1",
