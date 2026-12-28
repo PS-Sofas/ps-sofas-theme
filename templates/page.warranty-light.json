@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -131,12 +140,43 @@
         "step_visit"
       ],
       "settings": {
+        "hero_style": "dark",
+        "hero_kicker": "BULLHOFF Limited Warranty",
+        "hero_title": "Built to last.",
+        "hero_title_2": "Backed in writing.",
+        "hero_text": "Every BULLHOFF sofa is covered by our limited warranty from the day it’s delivered, at no extra cost.",
+        "hero_button": "See what’s covered",
+        "hero_link": "Report an issue",
         "hero_image": "shopify://shop_images/ps-warranty-hero.jpg",
+        "band_title": "Included with every BULLHOFF sofa",
+        "band_note": "From the day of delivery",
+        "parts_title": "From the frame to the last stitch.",
+        "parts_text": "Three parts of your sofa, each with its own term. Every term starts the day your sofa is delivered.",
         "parts_image": "shopify://shop_images/ps-warranty-sofa.jpg",
+        "service_kicker": "In-home warranty service",
+        "service_title": "We come to you.",
+        "service_text": "If your sofa ever needs a warranty repair, a technician comes to your home and takes care of it there. Nothing to pack, nothing to ship back.",
+        "service_note": "In-home service everywhere we deliver.",
         "service_image": "shopify://shop_images/ps-warranty-service.jpg",
+        "life_kicker": "Everyday life & delivery",
+        "life_title": "Made for real life.",
+        "life_text": "Your warranty covers the way your sofa was built. Everyday life is a different matter, and each case has its own next step.",
         "life_image": "shopify://shop_images/ps-warranty-home.jpg",
-        "terms_link": "/pages/warranty-terms",
-        "hero_style": "light"
+        "report_kicker": "Already have your sofa?",
+        "report_title": "Tell us what you’ve noticed.",
+        "report_text": "Your order number, two photos and a few words are all our U.S. service team needs.",
+        "report_button": "Email your claim",
+        "report_email": "info@premium-sofas.com",
+        "report_subject": "Warranty claim",
+        "report_body": "Order number: \n\nWhat I’ve noticed: \n\nPhotos to attach: one of the whole sofa and one close-up.",
+        "report_phone": "+1 (302) 956-1191",
+        "report_hours": "Mon–Fri 9am–8pm ET, Sat 10am–5pm ET",
+        "steps_title": "What happens next",
+        "report_note": "Please wait for our reply before trying a repair or a strong cleaner.",
+        "terms_title": "BULLHOFF Limited Warranty",
+        "terms_text": "The complete written terms, issued by Premium Sofas LLC, Newark, Delaware.",
+        "terms_button": "Read the full warranty",
+        "terms_link": "/pages/warranty-terms"
       }
     }
   },
