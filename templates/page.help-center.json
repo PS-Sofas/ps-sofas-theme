@@ -620,7 +620,7 @@
           "type": "question",
           "settings": {
             "title": "Which sofas are ready to ship?",
-            "answer": "<p>You’ll find them in our In-Stock collection. Each listing shows the exact sofa and its delivery estimate. If you’d rather configure your own, that sofa is made to order and follows the made-to-order timeline.</p>",
+            "answer": "<p>Browse our In-Stock Collection for sofas that are already built.<br/><br/>•\tNEW sofas are brand new, unused, and have never been on display.<br/>•\tUNBOXED sofas have been unpacked and are offered at a discount. They’re final sale and don’t qualify for the 100-day home trial.<br/><br/>Some listings use reference photos. Check the written details for the exact layout, color,&nbsp;</p>",
             "link_1_label": "Shop in-stock sofas",
             "link_1_url": "/collections/in-stock-sectional-sofas",
             "link_2_label": "",
@@ -669,7 +669,7 @@
           "type": "question",
           "settings": {
             "title": "When will my sofa arrive?",
-            "answer": "<p>Made-to-order sofas arrive in <strong>10–14 weeks</strong> from your order date. That includes production, shipping and White Glove delivery to the room of your choice.</p><p>In-stock sofas arrive sooner. Each listing shows its own estimate.</p>",
+            "answer": "<p>For most made-to-order sofas, we estimate <strong>10–14 weeks from your order date to delivery</strong>. Timing varies by model, configuration, and delivery address. Special requests may add up to six weeks. In-stock sofas are typically available sooner.</p><p>A <strong>“Ships in”</strong> estimate tells you when we expect to ship your sofa. Allow additional time for delivery to your home. Our delivery partner will contact you to schedule your appointment.</p>",
             "link_1_label": "Delivery & Returns",
             "link_1_url": "/pages/delivery-and-returns",
             "link_2_label": "Shop in-stock sofas",
@@ -832,7 +832,7 @@
           "type": "question",
           "settings": {
             "title": "Do I need the original packaging for a return?",
-            "answer": "<p>Keep any packaging you still have. If the delivery team took it with them, let us know and we’ll provide packaging for the pickup.</p><p>Return all parts and accessories. The sofa should be clean and usable, without stains, odors, damage or excessive wear.</p>",
+            "answer": "<p>No. You don’t need to keep the original packaging for your sofa. For eligible returns, we provide packing materials at no charge.<br/><br/>We’ll check whether free in-home packing is available at your address. If it is, please send us a photo of the materials next to your sofa once everything arrives so we can schedule the packing appointment.<br/><br/>If the service isn’t available, you’ll need a second person to help you pack the sofa using our instructions. Send us photos before and after packing, along with the total number of packages. Packing and pickup are separate steps. The carrier can only collect fully packed pieces.<br/></p>",
             "link_1_label": "Return & Refund Policy",
             "link_1_url": "/policies/refund-policy",
             "link_2_label": "",
@@ -879,7 +879,7 @@
           "type": "question",
           "settings": {
             "title": "How do I report a problem with my sofa?",
-            "answer": "<p>Send us your order number, a short description and photos: one of the whole sofa and close-ups of the affected area. For a moving part, a short video helps.</p><p>If your sofa arrived damaged, tell us within 24 hours of delivery. For a defect that shows up later, your warranty applies. Please contact us before attempting a repair.</p>",
+            "answer": "<p>Email us with your order number, a brief description, a photo of the entire sofa, and a close-up of the issue. For a moving part, a short video can help. Please report visible damage within 24 hours of delivery. If you discover concealed damage or a possible manufacturing defect later, contact us as soon as reasonably possible. We’ll review the issue, check what coverage applies, and explain the next steps.<br/></p>",
             "link_1_label": "Send us a message",
             "link_1_url": "/pages/contact",
             "link_2_label": "Call +1 (302) 956-1191",
