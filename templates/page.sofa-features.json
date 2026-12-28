@@ -82,6 +82,41 @@
             "head_mark": "84.8,32.6"
           }
         },
+        "texas": {
+          "type": "sofa",
+          "settings": {
+            "title": "Texas",
+            "form": "Refined · Leather L-sectional Large",
+            "url": "/products/texas-lg-modern-leather-l-sectional-large",
+            "image": "ps-features-sofa-texas.webp",
+            "alt": "A Texas LG Refined sectional with extra-wide seats in warm brown leather.",
+            "all_tag": "Optional sleeper",
+            "all_text": "The extra-wide seats make room for a pull-out mattress that’s 63″ wide.",
+            "power_tag": "Optional · Wide seats",
+            "power_text": "Pair the extra-wide seats with power recline. Use the seat switch or remote to find your position.",
+            "power_image": "",
+            "power_alt": "",
+            "sleep_tag": "Optional · 63″ wide",
+            "sleep_text": "The Texas mattress gives guests 15″ more room across than the sleeper on Los Angeles or Phoenix.",
+            "sleep_image": "",
+            "sleep_alt": "",
+            "drawer_tag": "",
+            "drawer_text": "",
+            "drawer_image": "",
+            "drawer_alt": "",
+            "drawer_mark": "",
+            "light_tag": "",
+            "light_text": "",
+            "light_image": "",
+            "light_alt": "",
+            "light_mark": "",
+            "head_tag": "",
+            "head_text": "",
+            "head_image": "",
+            "head_alt": "",
+            "head_mark": ""
+          }
+        },
         "chicago": {
           "type": "sofa",
           "settings": {
@@ -115,41 +150,6 @@
             "head_image": "ps-features-sofa-chicago-headrests.webp",
             "head_alt": "A Chicago sectional with headrests along the back.",
             "head_mark": "27.5,29"
-          }
-        },
-        "texas": {
-          "type": "sofa",
-          "settings": {
-            "title": "Texas",
-            "form": "Refined · Leather L-sectional",
-            "url": "/products/texas-modern-leather-l-sectional",
-            "image": "ps-features-sofa-texas.webp",
-            "alt": "A Texas Refined sectional with extra-wide seats in warm brown leather.",
-            "all_tag": "Optional sleeper",
-            "all_text": "The extra-wide seats make room for a pull-out mattress that’s 63″ wide.",
-            "power_tag": "Optional · Wide seats",
-            "power_text": "Pair the extra-wide seats with power recline. Use the seat switch or remote to find your position.",
-            "power_image": "",
-            "power_alt": "",
-            "sleep_tag": "Optional · 63″ wide",
-            "sleep_text": "The Texas mattress gives guests 15″ more room across than the sleeper on Los Angeles or Phoenix.",
-            "sleep_image": "",
-            "sleep_alt": "",
-            "drawer_tag": "",
-            "drawer_text": "",
-            "drawer_image": "",
-            "drawer_alt": "",
-            "drawer_mark": "",
-            "light_tag": "",
-            "light_text": "",
-            "light_image": "",
-            "light_alt": "",
-            "light_mark": "",
-            "head_tag": "",
-            "head_text": "",
-            "head_image": "",
-            "head_alt": "",
-            "head_mark": ""
           }
         },
         "california_ii": {
@@ -296,8 +296,8 @@
       "block_order": [
         "los_angeles",
         "phoenix",
-        "chicago",
         "texas",
+        "chicago",
         "california_ii",
         "florida_lg",
         "new_york",
