@@ -1047,34 +1047,34 @@
             "link": "/pages/customer-reviews"
           }
         },
-        "guide_CNgB9X": {
-          "type": "guide",
-          "settings": {
-            "title": "Premium Sofas Difference",
-            "text": "Our sofas in real homes.",
-            "photo": "shopify://shop_images/ps-recline-seats-chaise_433eebc5-f55b-47ac-8f0a-895ac4777677.webp",
-            "image": "ps-help-center-guide-customer-homes.jpg",
-            "link": "/pages/customer-reviews"
-          }
-        },
         "guide_w8nxya": {
           "type": "guide",
           "settings": {
             "title": "Sofa Features",
-            "text": "Our sofas in real homes.",
+            "text": "Explore the built-in extras.",
             "photo": "shopify://shop_images/ps-features-arm-charging.webp",
-            "image": "ps-help-center-guide-customer-homes.jpg",
-            "link": "/pages/customer-reviews"
+            "image": "",
+            "link": "/pages/sofa-features"
           }
         },
         "guide_6Tg6Vp": {
           "type": "guide",
           "settings": {
             "title": "Power Recline",
-            "text": "Our sofas in real homes.",
+            "text": "Relax at the touch of a button.",
             "photo": "shopify://shop_images/ps-features-hero.webp",
-            "image": "ps-help-center-guide-customer-homes.jpg",
-            "link": "/pages/customer-reviews"
+            "image": "",
+            "link": "/pages/power-recline"
+          }
+        },
+        "guide_CNgB9X": {
+          "type": "guide",
+          "settings": {
+            "title": "Premium Sofas Difference",
+            "text": "Discover what sets us apart.",
+            "photo": "shopify://shop_images/ps-recline-seats-chaise_433eebc5-f55b-47ac-8f0a-895ac4777677.webp",
+            "image": "",
+            "link": "/pages/premium-sofas-difference"
           }
         },
         "guide_fit": {
@@ -1140,9 +1140,9 @@
         "guide_buying",
         "guide_swatches",
         "guide_homes",
-        "guide_CNgB9X",
         "guide_w8nxya",
         "guide_6Tg6Vp",
+        "guide_CNgB9X",
         "guide_fit",
         "guide_materials",
         "guide_care",
