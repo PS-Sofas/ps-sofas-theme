@@ -138,7 +138,6 @@
 .psr .psr-whereBody{padding:4px 0 24px}
 .psr .psr-wherePhoto{position:relative;width:66%;max-width:235px;margin:0 auto 18px;mix-blend-mode:multiply}
 .psr .psr-wherePhoto img{width:100%}
-.psr .psr-wherePhoto span{position:absolute;left:76.7%;top:66.35%;width:18%;height:8.8%;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:100px;box-shadow:0 0 0 1.5px var(--psr-ink)}
 .psr .psr-whereBody p{font-size:15px;line-height:1.6;margin-top:8px}
 .psr .psr-builtin{display:grid;margin-top:34px;border-top:1px solid var(--psr-line)}
 .psr .psr-builtin li{padding:18px 0;border-bottom:1px solid var(--psr-line)}
@@ -580,7 +579,7 @@
       <details class="psr-where">
         <summary><span>Where are the switches?</span><svg class="psr-icon psr-plus" aria-hidden="true" focusable="false"><use href="#psr-g-plus"></use></svg></summary>
         <div class="psr-whereBody">
-          <figure class="psr-wherePhoto">{%- assign psr_img = st.img_switch_location | default: images['ps-recline-switch-location.jpg'] -%}{%- if psr_img != blank -%}<img src="{{ psr_img | image_url: width: 652 }}" srcset="{% if psr_img.width >= 330 %}{{ psr_img | image_url: width: 330 }} 330w, {% endif %}{% if psr_img.width >= 652 %}{{ psr_img | image_url: width: 652 }} 652w, {% endif %}{{ psr_img | image_url: width: 1000 }} {% if psr_img.width < 1000 %}{{ psr_img.width }}{% else %}1000{% endif %}w" sizes="(min-width: 700px) 24vw, 235px" width="{{ psr_img.width }}" height="{{ psr_img.height }}" alt="{{ psr_img.alt | default: 'A single power seat seen from the side, with the switch panel set into the seat cushion near the front.' | escape }}" loading="lazy" decoding="async">{%- endif -%}<span aria-hidden="true"></span></figure>
+          <figure class="psr-wherePhoto">{%- assign psr_img = st.img_switch_location | default: images['ps-recline-switch-location.jpg'] -%}{%- if psr_img != blank -%}<img src="{{ psr_img | image_url: width: 652 }}" srcset="{% if psr_img.width >= 330 %}{{ psr_img | image_url: width: 330 }} 330w, {% endif %}{% if psr_img.width >= 652 %}{{ psr_img | image_url: width: 652 }} 652w, {% endif %}{{ psr_img | image_url: width: 1000 }} {% if psr_img.width < 1000 %}{{ psr_img.width }}{% else %}1000{% endif %}w" sizes="(min-width: 700px) 24vw, 235px" width="{{ psr_img.width }}" height="{{ psr_img.height }}" alt="{{ psr_img.alt | default: 'A single power seat seen from the side, with the switch panel set into the seat cushion near the front.' | escape }}" loading="lazy" decoding="async">{%- endif -%}</figure>
           <div>
             <h4>Just below the seat seam</h4>
             <p>The switches sit on the side of the seat cushion, near the front edge. The seat is shown on its own so you can see exactly where to reach.</p>
