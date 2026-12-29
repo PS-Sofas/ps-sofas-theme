@@ -755,6 +755,24 @@
     var linked = resolve((window.location.hash || '').slice(1));
     if (!linked) { try { linked = resolve(new URLSearchParams(window.location.search).get('topic')); } catch (e) {} }
     update(saved || linked || 'sofa');
+    /* other pages can hand over a message and a sofa model, for example the sofa brief of the buying guide:
+       /pages/contact?topic=sofa&model=los-angeles&message=...#sofa (the visitor still checks and sends it) */
+    if (!alertBox) {
+      try {
+        var q = new URLSearchParams(window.location.search);
+        var given = (q.get('message') || '').slice(0, 3000);
+        if (given && !msg.value.trim()) msg.value = given;
+        var slug = function (v) { return String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); };
+        var want = slug(q.get('model'));
+        var prod = $('#psct-product');
+        if (want && prod && !prod.disabled) {
+          Array.prototype.some.call(prod.options, function (o) {
+            if (o.value && slug(o.value) === want) { o.selected = true; return true; }
+            return false;
+          });
+        }
+      } catch (e) {}
+    }
     root.classList.add('is-ready');
     if (alertBox) { try { alertBox.focus({ preventScroll: true }); } catch (e) {} alertBox.scrollIntoView({ block: 'center' }); }
     else if (linked) jump();
