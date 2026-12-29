@@ -149,6 +149,7 @@
 .psct .psct-input--area{height:auto;min-height:124px;padding:13px 16px;line-height:1.5;resize:vertical}
 .psct-select{position:relative}
 .psct .psct-select .psct-input{padding-right:46px;font-weight:600;cursor:pointer}
+.psct .psct-select--plain .psct-input{font-weight:inherit}
 .psct-select svg{position:absolute;right:16px;top:50%;width:18px;height:18px;transform:translateY(-50%);pointer-events:none}
 .psct-hints{margin-top:14px;max-width:62ch}
 .psct-hints a,.psct-note a,.psct-self a,.psct-send__note a{font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
@@ -429,7 +430,18 @@
                 </div>
                 <div class="psct-field" data-psct-context="product">
                   <div class="psct-labelrow"><label class="psct-label" for="psct-product">Sofa model</label><span class="psct-opt" id="psct-product-opt">(optional)</span></div>
-                  <input class="psct-input" id="psct-product" name="contact[Which product are you interested in?]" type="text" aria-describedby="psct-product-opt">
+                  <div class="psct-select psct-select--plain">
+                    <select class="psct-input" id="psct-product" name="contact[Which product are you interested in?]" aria-describedby="psct-product-opt">
+                      <option value="">Choose a model</option>
+                      {%- assign models = s.models | newline_to_br | split: '<br />' -%}
+                      {%- for model in models -%}
+                        {%- assign model_name = model | strip -%}
+                        {%- if model_name != blank -%}<option>{{ model_name | escape }}</option>{%- endif -%}
+                      {%- endfor -%}
+                      <option>Not sure yet</option>
+                    </select>
+                    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+                  </div>
                 </div>
                 <div class="psct-field" data-psct-context="swatches" hidden>
                   <div class="psct-labelrow"><label class="psct-label" for="psct-material">Material or color</label><span class="psct-opt" id="psct-material-opt">(optional)</span></div>
@@ -623,7 +635,7 @@
 
     /* a field that is not shown is switched off, so the shop and the lead tracking receive the same data */
     function setField(wrap, on) {
-      var el = wrap.querySelector('input');
+      var el = wrap.querySelector('input, select');
       wrap.hidden = !on;
       el.disabled = !on;
       if (on) el.removeAttribute('data-wc-ignore'); else el.setAttribute('data-wc-ignore', 'true');
@@ -889,6 +901,17 @@
       "type": "url",
       "id": "link_payment",
       "label": "Payment-Seite"
+    },
+    {
+      "type": "header",
+      "content": "Modellauswahl im Formular"
+    },
+    {
+      "type": "textarea",
+      "id": "models",
+      "label": "Sofamodelle zur Auswahl",
+      "default": "Los Angeles\nTexas\nChicago\nCalifornia\nLas Vegas\nFlorida\nPhoenix\nNew York",
+      "info": "Ein Modell pro Zeile. „Not sure yet“ kommt automatisch ans Ende. Erscheint im Feld „Sofa model“."
     },
     {
       "type": "header",
