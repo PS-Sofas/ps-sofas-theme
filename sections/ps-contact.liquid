@@ -121,13 +121,13 @@
 .psct-write:focus{outline:0}
 .psct .psct-form{margin:0;padding:0}
 .psct-work{display:grid;row-gap:24px}
-.psct .psct-dept{border:0;border-bottom:1px solid var(--line-2);min-width:0;display:grid;grid-template-columns:1fr 1fr}
-.psct-tab{position:relative;display:block;cursor:pointer}
+.psct .psct-dept{border:0;border-bottom:1px solid var(--line-2);min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.psct-tab{position:relative;display:block;margin-bottom:-1px;cursor:pointer}
 .psct-tab input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.psct-tab__in{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:6px 8px;font-size:16px;line-height:1.2;text-align:center;color:var(--ink-2)}
+.psct-tab__in{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:6px 8px;border:1px solid var(--line-2);border-radius:var(--rounded-input,8px) var(--rounded-input,8px) 0 0;background:var(--line);font-size:16px;line-height:1.2;text-align:center;color:var(--ink-2)}
 .psct-tab__in svg{width:20px;height:20px}
-.psct-tab input:checked + .psct-tab__in{color:var(--ink);font-weight:600}
-.psct-tab input:checked + .psct-tab__in::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--ink)}
+.psct-tab input:checked + .psct-tab__in{border-bottom-color:#fff;background:#fff;color:var(--ink);font-weight:600}
+.psct-tab input:checked + .psct-tab__in::after{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:4px;border-radius:var(--rounded-input,8px) var(--rounded-input,8px) 0 0;background:var(--ink)}
 .psct-tab input:focus-visible + .psct-tab__in{outline:2px solid var(--ink);outline-offset:-4px}
 .psct-topics{display:none}
 .psct-topic{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:10px 14px;border-radius:8px;background:none;font-size:17px;line-height:1.3;text-align:left;color:var(--ink);cursor:pointer}
@@ -195,6 +195,7 @@
   .psct-phone:hover .psct-phone__num,.psct-mail:hover span{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
   .psct-topic[aria-checked="false"]:hover{background:var(--surface)}
   .psct-tab:hover .psct-tab__in{color:var(--ink)}
+  .psct-tab:hover input:not(:checked) + .psct-tab__in{background:var(--sand)}
 }
 @media (max-width:389px){
   .psct-phone__num{font-size:21px}
