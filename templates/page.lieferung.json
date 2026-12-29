@@ -183,7 +183,7 @@
             "fold_2_title": "Custom-made orders",
             "fold_2_text": "Special dimensions, colors or layout changes agreed by email add about two to four weeks. We’ll contact you about any significant delay.",
             "fold_3_title": "Need to change or cancel?",
-            "fold_3_link": "Email us with your order number",
+            "fold_3_link": "Message us with your order number",
             "fold_3_text": "as soon as possible. Fees can depend on the order type, stage and payment method.",
             "fold_3_policy": "Cancellation policy"
           }
@@ -236,7 +236,7 @@
       ],
       "settings": {
         "lead_time": "10–14 weeks",
-        "email": "info@premium-sofas.com",
+        "contact_url": "/pages/contact",
         "phone_display": "(302) 956-1191",
         "phone_link": "+13029561191",
         "hero_eyebrow": "Delivery & Returns",
@@ -260,7 +260,8 @@
         "help_title": "Let’s talk it through.",
         "help_text": "A narrow staircase, a moving date, a question about your order? Tell us what you’re planning. If you’ve already ordered, include your order number.",
         "help_phone_label": "Call our team",
-        "help_email_label": "Email customer care",
+        "help_email_label": "Write to customer care",
+        "help_form_text": "Send us a message",
         "hours_1": "Mon–Fri 9 am–8 pm ET",
         "hours_2": "Sat 10 am–5 pm ET"
       }

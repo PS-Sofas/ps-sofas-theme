@@ -3,11 +3,12 @@
   Version V9, December 2026.
   This one file holds the markup, the styles, the small script and the settings.
   All texts, links and image file names are set in templates/page.delivery-returns.json or in the theme editor.
+  Contact links open the shop's contact form (setting contact_url) on the matching topic.
   The images are chosen with the image pickers; if a picker is empty, the file name field is looked up in Content > Files.
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
-  assign mail = s.email | strip
+  assign contact = s.contact_url | strip | default: '/pages/contact'
   for block in section.blocks
     case block.type
       when 'delivery'
@@ -451,7 +452,7 @@
           </ul>
           <p class="psdr-coverage">
             <svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-pin"/></svg>
-            <span>{{ d.coverage | escape }} {% if d.coverage_link != blank -%}<a href="mailto:{{ mail | escape }}?subject=White%20Glove%20delivery%20to%20my%20ZIP%20code&amp;body=My%20ZIP%20code%3A%20%0ASofa%20I%20am%20considering%3A%20%0AAccess%20or%20building%20questions%3A%20">{{ d.coverage_link | escape }}</a>{%- endif -%}</span>
+            <span>{{ d.coverage | escape }} {% if d.coverage_link != blank -%}<a href="{{ contact | escape }}#sofa">{{ d.coverage_link | escape }}</a>{%- endif -%}</span>
           </p>
         </div>
       </div>
@@ -482,7 +483,7 @@
             <h4>{{ d.damage_title | escape }}</h4>
             <p>{{ d.damage_text }}</p>
             {%- if d.damage_link != blank -%}
-              <a class="psdr-tlink" href="mailto:{{ mail | escape }}?subject=Sofa%20delivery%20damage%20or%20defect&amp;body=Order%20number%3A%20%0ADelivery%20date%3A%20%0AWhat%20I%20noticed%3A%20%0APlease%20attach%20photos.">{{ d.damage_link | escape }} <svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-arrow"/></svg></a>
+              <a class="psdr-tlink" href="{{ contact | escape }}#damage">{{ d.damage_link | escape }} <svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-arrow"/></svg></a>
             {%- endif -%}
           </div>
           {%- if d.later_text != blank -%}
@@ -545,7 +546,7 @@
         </div>
         <div class="psdr-rt-actions">
           {%- if r.btn != blank -%}
-            <a class="psdr-btn" href="mailto:{{ mail | escape }}?subject=Sofa%20return%20or%20exchange&amp;body=Order%20number%3A%20%0AReason%20for%20return%20or%20exchange%3A%20">{{ r.btn | escape }} <svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-arrow"/></svg></a>
+            <a class="psdr-btn" href="{{ contact | escape }}#returns">{{ r.btn | escape }} <svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-arrow"/></svg></a>
           {%- endif -%}
           {%- if s.phone_display != blank -%}
             <a class="psdr-rt-phone" href="tel:{{ s.phone_link | strip | escape }}">{{ r.phone_label | escape }} {{ s.phone_display | escape }}</a>
@@ -614,7 +615,7 @@
       <div class="psdr-upd">
         <h3>{{ t.updates_title | escape }}</h3>
         {%- if t.link != blank -%}
-          <a class="psdr-tlink psdr-upd-status" href="mailto:{{ mail | escape }}?subject=Timing%20for%20my%20sofa%20order&amp;body=Order%20number%3A%20%0AMy%20question%3A%20">{{ t.link | escape }} <svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-arrow"/></svg></a>
+          <a class="psdr-tlink psdr-upd-status" href="{{ contact | escape }}#order">{{ t.link | escape }} <svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-arrow"/></svg></a>
         {%- endif -%}
         <ol class="psdr-upd-steps">
           {%- for block in section.blocks -%}
@@ -647,7 +648,7 @@
           </div>
           <div>
             <h4>{{ t.fold_3_title | escape }}</h4>
-            <p>{% if t.fold_3_link != blank -%}<a href="mailto:{{ mail | escape }}?subject=Change%20or%20cancellation%20request&amp;body=Order%20number%3A%20%0AI%20would%20like%20to%20request%3A%20">{{ t.fold_3_link | escape }}</a>{%- endif %} {{ t.fold_3_text | escape }}</p>
+            <p>{% if t.fold_3_link != blank -%}<a href="{{ contact | escape }}#change">{{ t.fold_3_link | escape }}</a>{%- endif %} {{ t.fold_3_text | escape }}</p>
             {%- if t.fold_3_policy != blank and s.cancellation_policy_url != blank -%}
               <a class="psdr-tlink" href="{{ s.cancellation_policy_url | escape }}">{{ t.fold_3_policy | escape }} <svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-arrow"/></svg></a>
             {%- endif -%}
@@ -675,8 +676,8 @@
           {%- if s.phone_display != blank -%}
             <a class="psdr-help-row" href="tel:{{ s.phone_link | strip | escape }}"><svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-phone"/></svg><span><small>{{ s.help_phone_label | escape }}</small><strong>{{ s.phone_display | escape }}</strong></span><svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-arrow"/></svg></a>
           {%- endif -%}
-          {%- if mail != blank -%}
-            <a class="psdr-help-row" href="mailto:{{ mail | escape }}"><svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-mail"/></svg><span><small>{{ s.help_email_label | escape }}</small><strong>{{ mail | escape }}</strong></span><svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-arrow"/></svg></a>
+          {%- if contact != blank -%}
+            <a class="psdr-help-row" href="{{ contact | escape }}#customer-care"><svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-mail"/></svg><span><small>{{ s.help_email_label | escape }}</small><strong>{{ s.help_form_text | escape }}</strong></span><svg class="psdr-ico" aria-hidden="true" focusable="false"><use href="#psdr-i-arrow"/></svg></a>
           {%- endif -%}
           {%- if s.hours_1 != blank -%}
             <p class="psdr-help-hours"><span class="psdr-nb">{{ s.hours_1 | escape }}</span>{% if s.hours_2 != blank %}<span class="psdr-sep" aria-hidden="true">·</span><span class="psdr-nb">{{ s.hours_2 | escape }}</span>{% endif %}</p>
@@ -739,10 +740,10 @@
     },
     {
       "type": "text",
-      "id": "email",
-      "label": "E-Mail-Adresse",
-      "default": "info@premium-sofas.com",
-      "info": "Alle E-Mail-Links der Seite benutzen diese Adresse."
+      "id": "contact_url",
+      "label": "Adresse des Kontaktformulars",
+      "default": "/pages/contact",
+      "info": "Alle Kontakt-Links der Seite öffnen dieses Formular, jeweils mit passendem Thema."
     },
     {
       "type": "text",
@@ -905,8 +906,14 @@
     {
       "type": "text",
       "id": "help_email_label",
-      "label": "Kleine Zeile über der E-Mail-Adresse",
-      "default": "Email customer care"
+      "label": "Kontaktformular: kleine Zeile",
+      "default": "Write to customer care"
+    },
+    {
+      "type": "text",
+      "id": "help_form_text",
+      "label": "Kontaktformular: große Zeile",
+      "default": "Send us a message"
     },
     {
       "type": "text",
@@ -1334,7 +1341,7 @@
           "type": "text",
           "id": "fold_3_link",
           "label": "Spalte 3: Text des E-Mail-Links (Satzanfang)",
-          "default": "Email us with your order number"
+          "default": "Message us with your order number"
         },
         {
           "type": "textarea",
