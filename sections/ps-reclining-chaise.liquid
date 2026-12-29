@@ -673,7 +673,7 @@ html.psr-lock body{padding-right:var(--psr-sbw,0px)}
   {%- if s.recliner_image != blank -%}
     <img src="{{ s.recliner_image | image_url: width: 1350 }}" srcset="{{ s.recliner_image | image_url: width: 700 }} 700w, {{ s.recliner_image | image_url: width: 1350 }} 1350w" sizes="(max-width: 760px) 90vw, 43vw" width="{{ s.recliner_image.width }}" height="{{ s.recliner_image.height }}" alt="A woman leaning back with her feet up on a white power recliner beside a cupholder arm." loading="lazy">
   {%- else -%}
-    <img src="{{ 'ps-recline-recliner.webp' | file_img_url: '1350x' }}" srcset="{{ 'ps-recline-recliner.webp' | file_img_url: '700x' }} 700w, {{ 'ps-recline-recliner.webp' | file_img_url: '1350x' }} 1350w" sizes="(max-width: 760px) 90vw, 43vw" width="1350" height="900" alt="A woman leaning back with her feet up on a white power recliner beside a cupholder arm." loading="lazy">
+    <img src="{{ 'ps-recline-recliner.webp' | file_url }}&width=1350" srcset="{{ 'ps-recline-recliner.webp' | file_url }}&width=700 700w, {{ 'ps-recline-recliner.webp' | file_url }}&width=1350 1350w" sizes="(max-width: 760px) 90vw, 43vw" width="1350" height="900" alt="A woman leaning back with her feet up on a white power recliner beside a cupholder arm." loading="lazy">
   {%- endif -%}
 {%- endcapture -%}
 {%- capture shop_target -%}{%- if s.product_new_tab %} target="_blank" rel="noopener"{% endif -%}{%- endcapture -%}
@@ -690,7 +690,7 @@ html.psr-lock body{padding-right:var(--psr-sbw,0px)}
   <div class="psr-scene" data-psr-scene data-slide="0">
     <img class="psr-current" src="{{ 'ps-recline-hero-1.jpg' | file_img_url: '1600x' }}" srcset="{{ 'ps-recline-hero-1.jpg' | file_img_url: '900x' }} 900w, {{ 'ps-recline-hero-1.jpg' | file_img_url: '1600x' }} 1600w, {{ 'ps-recline-hero-1.jpg' | file_img_url: '2000x' }} 2000w" sizes="(max-width: 760px) 100vw, 79vw" width="2000" height="1333" alt="Sunlit cognac leather Los Angeles sectional with a right-hand chaise and removable headrests." fetchpriority="high" data-name="Los Angeles · U-Chaise" data-seat="0.555,0.5" data-chaise="0.74,0.64">
     <img src="{{ 'ps-recline-hero-2.jpg' | file_img_url: '1400x' }}" srcset="{{ 'ps-recline-hero-2.jpg' | file_img_url: '900x' }} 900w, {{ 'ps-recline-hero-2.jpg' | file_img_url: '1400x' }} 1400w" sizes="(max-width: 760px) 100vw, 79vw" width="1400" height="933" alt="A Los Angeles Statement sectional with two power seats extended next to the chaise." loading="lazy" data-name="Two power seats extended" data-seat="0.5,0.5" data-chaise="0.7,0.57" hidden>
-    <img src="{{ 'ps-recline-hero-3.webp' | file_img_url: '1550x' }}" srcset="{{ 'ps-recline-hero-3.webp' | file_img_url: '900x' }} 900w, {{ 'ps-recline-hero-3.webp' | file_img_url: '1550x' }} 1550w" sizes="(max-width: 760px) 100vw, 79vw" width="1550" height="1033" alt="Ocean blue Los Angeles sectional with a right-hand chaise and low backs." loading="lazy" data-name="Los Angeles · Ocean leather" data-seat="0.52,0.44" data-chaise="0.68,0.6" hidden>
+    <img src="{{ 'ps-recline-hero-3.webp' | file_url }}&width=1550" srcset="{{ 'ps-recline-hero-3.webp' | file_url }}&width=900 900w, {{ 'ps-recline-hero-3.webp' | file_url }}&width=1550 1550w" sizes="(max-width: 760px) 100vw, 79vw" width="1550" height="1033" alt="Ocean blue Los Angeles sectional with a right-hand chaise and low backs." loading="lazy" data-name="Los Angeles · Ocean leather" data-seat="0.52,0.44" data-chaise="0.68,0.6" hidden>
     <button type="button" class="psr-hot psr-hot-seat psr-js" data-psr-open="psr-seat-pop" aria-label="Explore the power seat"><i>{{ icon_plus }}</i><span>Power recline</span></button>
     <button type="button" class="psr-hot psr-hot-chaise psr-js" data-psr-open="psr-chaise-pop" aria-label="Explore the chaise lounge"><i>{{ icon_plus }}</i><span>Chaise lounge</span></button>
     <div class="psr-reel psr-js">
@@ -1007,7 +1007,7 @@ html.psr-lock body{padding-right:var(--psr-sbw,0px)}
           assign depth_file = 'ps-recline-depth-' | append: depth_files[i] | append: '.webp'
         -%}
         <button type="button" class="psr-depth-item" data-name="{{ depth_name }}" data-inches="{{ depth_inches[i] }}" aria-haspopup="dialog" aria-label="Enlarge {{ depth_name }}, {{ depth_inches[i] }} inches. {{ depth_hints[i] }}. {{ depth_powers[i] }}.">
-          <span class="psr-depth-photo" style="--psr-reading-x:{{ depth_readings[i] }}"><img src="{{ depth_file | file_img_url: '1536x' }}" srcset="{{ depth_file | file_img_url: '500x' }} 500w, {{ depth_file | file_img_url: '900x' }} 900w, {{ depth_file | file_img_url: '1536x' }} 1536w" sizes="(max-width: 760px) 40vw, 22vw" width="1536" height="1024" loading="lazy" alt="{{ depth_name }} seat, {{ depth_inches[i] }} inches from the back cushion to the front edge.">
+          <span class="psr-depth-photo" style="--psr-reading-x:{{ depth_readings[i] }}"><img src="{{ depth_file | file_url }}&width=1536" srcset="{{ depth_file | file_url }}&width=500 500w, {{ depth_file | file_url }}&width=900 900w, {{ depth_file | file_url }}&width=1536 1536w" sizes="(max-width: 760px) 40vw, 22vw" width="1536" height="1024" loading="lazy" alt="{{ depth_name }} seat, {{ depth_inches[i] }} inches from the back cushion to the front edge.">
             <svg class="psr-dim" viewBox="0 0 1536 1024" aria-hidden="true" focusable="false">
               <path class="psr-dim-guide" d="M558 522V375.568M{{ depth_ends[i] }} 612V375.568"/>
               <circle class="psr-dim-point" cx="558" cy="522" r="5.207"/><circle class="psr-dim-point" cx="{{ depth_ends[i] }}" cy="612" r="5.207"/>
@@ -1019,7 +1019,7 @@ html.psr-lock body{padding-right:var(--psr-sbw,0px)}
         </button>
       {%- endfor -%}
     </div>
-    <img src="{{ 'ps-recline-cupholders.webp' | file_img_url: '850x' }}" width="850" height="567" loading="lazy" hidden alt="Two cupholders recessed into an upholstered armrest.">
+    <img src="{{ 'ps-recline-cupholders.webp' | file_url }}&width=850" width="850" height="567" loading="lazy" hidden alt="Two cupholders recessed into an upholstered armrest.">
   </div>
   <div class="psr-options" data-psr-options>
     <details open><summary>What moves on a power seat?</summary>
@@ -1123,7 +1123,7 @@ html.psr-lock body{padding-right:var(--psr-sbw,0px)}
         <p class="psr-side-text" data-psr-fabric-side-text>Left and right are shown as you face the sofa.</p>
         {%- if fabric_product != blank -%}<a class="psr-link" href="{{ fabric_product.url }}"{{ shop_target }} data-psr-fabric-link>Customize this fabric {{ icon_arrow }}</a>{%- endif -%}
       </div>
-      <div class="psr-sample"><img src="{{ 'ps-recline-swatch-box.webp' | file_img_url: '600x' }}" width="1000" height="500" loading="lazy" alt="Upholstery samples next to a tablet.">
+      <div class="psr-sample"><img src="{{ 'ps-recline-swatch-box.webp' | file_url }}&width=600" width="1000" height="500" loading="lazy" alt="Upholstery samples next to a tablet.">
         <div><p>See leather and fabric in your own light.</p><a class="psr-under" href="{{ swatches_url }}">Order free swatches</a></div>
       </div>
     </div>
@@ -1156,11 +1156,11 @@ html.psr-lock body{padding-right:var(--psr-sbw,0px)}
     <div class="psr-homes-heading"><div><p class="psr-label">Customer photos</p><h2>Los Angeles in real homes</h2></div>
       <a class="psr-link" href="{{ reviews_url }}">More customer homes {{ icon_arrow }}</a></div>
     <div class="psr-houses">
-      <figure><button type="button" class="psr-photo" data-psr-zoom="James · Utah" aria-label="Enlarge James’s living room"><img src="{{ 'ps-recline-home-james.webp' | file_img_url: '600x' }}" alt="A light leather Los Angeles LG Statement in James’s living room." width="600" height="500" loading="lazy"><span class="psr-round psr-js">{{ icon_zoom }}</span></button>
+      <figure><button type="button" class="psr-photo" data-psr-zoom="James · Utah" aria-label="Enlarge James’s living room"><img src="{{ 'ps-recline-home-james.webp' | file_url }}&width=600" alt="A light leather Los Angeles LG Statement in James’s living room." width="600" height="500" loading="lazy"><span class="psr-round psr-js">{{ icon_zoom }}</span></button>
         <figcaption><b>James · Utah</b>Los Angeles LG Statement in leather</figcaption></figure>
-      <figure><button type="button" class="psr-photo" data-psr-zoom="Chloe · Pennsylvania" aria-label="Enlarge Chloe’s living room"><img src="{{ 'ps-recline-home-chloe.webp' | file_img_url: '600x' }}" alt="Chloe’s custom-sized Los Angeles sectional in light leather with dark red cushions." width="600" height="500" loading="lazy"><span class="psr-round psr-js">{{ icon_zoom }}</span></button>
+      <figure><button type="button" class="psr-photo" data-psr-zoom="Chloe · Pennsylvania" aria-label="Enlarge Chloe’s living room"><img src="{{ 'ps-recline-home-chloe.webp' | file_url }}&width=600" alt="Chloe’s custom-sized Los Angeles sectional in light leather with dark red cushions." width="600" height="500" loading="lazy"><span class="psr-round psr-js">{{ icon_zoom }}</span></button>
         <figcaption><b>Chloe · Pennsylvania</b>Custom-sized Los Angeles with recliner</figcaption></figure>
-      <figure><button type="button" class="psr-photo" data-psr-zoom="KO · New Mexico" aria-label="Enlarge KO’s living room"><img src="{{ 'ps-recline-home-ko.webp' | file_img_url: '600x' }}" alt="A blue leather Los Angeles reclining sectional around a large rug." width="600" height="500" loading="lazy"><span class="psr-round psr-js">{{ icon_zoom }}</span></button>
+      <figure><button type="button" class="psr-photo" data-psr-zoom="KO · New Mexico" aria-label="Enlarge KO’s living room"><img src="{{ 'ps-recline-home-ko.webp' | file_url }}&width=600" alt="A blue leather Los Angeles reclining sectional around a large rug." width="600" height="500" loading="lazy"><span class="psr-round psr-js">{{ icon_zoom }}</span></button>
         <figcaption><b>KO · New Mexico</b>Los Angeles with recliner in leather</figcaption></figure>
     </div>
     <a class="psr-link psr-mobile-more" href="{{ reviews_url }}">More customer homes {{ icon_arrow }}</a>
@@ -1213,8 +1213,8 @@ html.psr-lock body{padding-right:var(--psr-sbw,0px)}
 </dialog>
 <dialog id="psr-styles" aria-labelledby="psr-style-title"><div class="psr-modal-top"><h3 id="psr-style-title">Statement or Refined?</h3><button type="button" class="psr-close" aria-label="Close comparison" data-psr-close>{{ icon_plus }}</button></div>
   <div class="psr-compare">
-    <div><img src="{{ 'ps-recline-style-statement.webp' | file_img_url: '850x' }}" width="850" height="567" loading="lazy" alt="Statement leather U-Chaise with glass shelves at both ends."><h3>Statement</h3><p>Wide, sculpted arms with glass shelves and built-in lighting. The L-Chaise measures 127″ across, or 155″ in Large.</p><button type="button" class="psr-under" data-psr-pick="statement">Choose Statement</button></div>
-    <div><img src="{{ 'ps-recline-style-refined.webp' | file_img_url: '1100x' }}" width="1100" height="733" loading="lazy" alt="Refined leather U-Chaise with understated arms."><h3>Refined</h3><p>Clean upholstered ends and a slimmer profile. The L-Chaise measures 122″ across, or 150″ in Large.</p><button type="button" class="psr-under" data-psr-pick="refined">Choose Refined</button></div>
+    <div><img src="{{ 'ps-recline-style-statement.webp' | file_url }}&width=850" width="850" height="567" loading="lazy" alt="Statement leather U-Chaise with glass shelves at both ends."><h3>Statement</h3><p>Wide, sculpted arms with glass shelves and built-in lighting. The L-Chaise measures 127″ across, or 155″ in Large.</p><button type="button" class="psr-under" data-psr-pick="statement">Choose Statement</button></div>
+    <div><img src="{{ 'ps-recline-style-refined.webp' | file_url }}&width=1100" width="1100" height="733" loading="lazy" alt="Refined leather U-Chaise with understated arms."><h3>Refined</h3><p>Clean upholstered ends and a slimmer profile. The L-Chaise measures 122″ across, or 150″ in Large.</p><button type="button" class="psr-under" data-psr-pick="refined">Choose Refined</button></div>
   </div>
 </dialog>
 
