@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -70,6 +79,8 @@
         "voice_3"
       ],
       "settings": {
+        "hero_image": "shopify://shop_images/ps-difference-hero.jpg",
+        "hero_image_2": "shopify://shop_images/ps-difference-hero-recliners.jpg",
         "hero_chip": "Los Angeles Statement in leather",
         "hero_chip_2": "Los Angeles with power recliners open",
         "eyebrow": "The Premium Sofas Difference",
@@ -82,27 +93,28 @@
         "custom_time": "2 to 4 weeks",
         "phone": "+1 (302) 956-1191",
         "hours": "Mon–Fri 9am–8pm ET · Sat 10am–5pm ET",
+        "mechanism_brand": "",
         "note_1": "A sofa shouldn’t feel like a fragile museum piece you’re afraid to sit on—and it shouldn’t cost $15,000 just because a retailer leases a glass corner in Manhattan.",
         "note_2": "It should look sculptural in morning light, hold your whole family at night, fit your walls to the inch, and still feel extraordinary in year ten.",
         "note_name": "Alessia Klein",
         "note_role": "Co-Founder & Managing Director, BULLHOFF",
+        "design_image": "shopify://shop_images/ps-difference-recliner.jpg",
         "design_caption": "A power recliner, extended. Closed, it is a clean, tailored seat.",
+        "detail_image_1": "shopify://shop_images/ps-difference-statement-arm.jpg",
         "detail_caption_1": "Statement arm with glass shelf and light",
+        "detail_image_2": "shopify://shop_images/headrest.png",
         "detail_caption_2": "The headrests lift off",
+        "swatch_image": "shopify://shop_images/ps-difference-swatches.jpg",
         "swatch_caption": "Real leather and fabric samples, to hold next to your own floor",
+        "closing_image": "shopify://shop_images/ps-difference-closing.jpg",
         "design_quote": "I searched everywhere in the U.S. for a high-end sofa that offered both reclining seats and a proper chaise longue, and I couldn’t find anything comparable.",
         "design_quote_name": "Patrick M.",
         "design_quote_detail": "Verified buyer · Los Angeles III",
         "wait_quote": "The delivery time is a little long, 13 weeks is a long wait, but I got exactly the sofa I wanted.",
         "wait_quote_name": "Lina V.",
         "wait_quote_detail": "Verified buyer",
-        "hero_image": "shopify://shop_images/ps-difference-hero.jpg",
-        "hero_image_2": "shopify://shop_images/ps-difference-hero-recliners.jpg",
-        "design_image": "shopify://shop_images/ps-difference-recliner.jpg",
-        "detail_image_1": "shopify://shop_images/ps-difference-statement-arm.jpg",
-        "detail_image_2": "shopify://shop_images/ps-difference-headrest.jpg",
-        "swatch_image": "shopify://shop_images/ps-difference-swatches.jpg",
-        "closing_image": "shopify://shop_images/ps-difference-closing.jpg"
+        "url_homes": "",
+        "url_warranty": ""
       }
     }
   },
