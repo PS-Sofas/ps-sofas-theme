@@ -665,6 +665,13 @@ html.psr-lock body{padding-right:var(--psr-sbw,0px)}
     endif
   endif
 -%}
+{%- capture recliner_img_tag -%}
+  {%- if s.recliner_image != blank -%}
+    <img src="{{ s.recliner_image | image_url: width: 1350 }}" srcset="{{ s.recliner_image | image_url: width: 700 }} 700w, {{ s.recliner_image | image_url: width: 1350 }} 1350w" sizes="(max-width: 760px) 90vw, 43vw" width="{{ s.recliner_image.width }}" height="{{ s.recliner_image.height }}" alt="A woman leaning back with her feet up on a white power recliner beside a cupholder arm." loading="lazy">
+  {%- else -%}
+    <img src="{{ 'ps-recline-recliner.webp' | file_img_url: '1350x' }}" srcset="{{ 'ps-recline-recliner.webp' | file_img_url: '700x' }} 700w, {{ 'ps-recline-recliner.webp' | file_img_url: '1350x' }} 1350w" sizes="(max-width: 760px) 90vw, 43vw" width="1350" height="900" alt="A woman leaning back with her feet up on a white power recliner beside a cupholder arm." loading="lazy">
+  {%- endif -%}
+{%- endcapture -%}
 {%- capture shop_target -%}{%- if s.product_new_tab %} target="_blank" rel="noopener"{% endif -%}{%- endcapture -%}
 {%- capture icon_arrow -%}<svg class="psr-icon psr-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h17M14 5l7 7-7 7"/></svg>{%- endcapture -%}
 {%- capture icon_zoom -%}<svg class="psr-icon psr-zoom" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 10V5h5m4 0h5v5M5 14v5h5m4 0h5v-5"/></svg>{%- endcapture -%}
@@ -739,10 +746,10 @@ html.psr-lock body{padding-right:var(--psr-sbw,0px)}
     </figure>
     <figure>
       {%- if film_src != '' -%}
-      <button type="button" class="psr-photo" aria-label="Watch the 14-second power recliner video" data-psr-play><img src="{{ 'ps-recline-recliner.webp' | file_img_url: '1350x' }}" srcset="{{ 'ps-recline-recliner.webp' | file_img_url: '700x' }} 700w, {{ 'ps-recline-recliner.webp' | file_img_url: '1350x' }} 1350w" sizes="(max-width: 760px) 90vw, 43vw" width="1350" height="900" alt="A woman leaning back with her feet up on a white power recliner beside a cupholder arm." loading="lazy">
+      <button type="button" class="psr-photo" aria-label="Watch the 14-second power recliner video" data-psr-play>{{ recliner_img_tag }}
       <span class="psr-play-label psr-js">{{ icon_play }} Play video <small>0:14</small></span></button>
       {%- else -%}
-      <div class="psr-photo"><img src="{{ 'ps-recline-recliner.webp' | file_img_url: '1350x' }}" srcset="{{ 'ps-recline-recliner.webp' | file_img_url: '700x' }} 700w, {{ 'ps-recline-recliner.webp' | file_img_url: '1350x' }} 1350w" sizes="(max-width: 760px) 90vw, 43vw" width="1350" height="900" alt="A woman leaning back with her feet up on a white power recliner beside a cupholder arm." loading="lazy"></div>
+      <div class="psr-photo">{{ recliner_img_tag }}</div>
       {%- endif -%}
       <figcaption><h3>The power recliner</h3><p>Raise your feet and ease back with the built-in controls or remote. When you sit up, the footrest folds back under the seat cushion.</p></figcaption>
     </figure>
@@ -1801,6 +1808,12 @@ html.psr-lock body{padding-right:var(--psr-sbw,0px)}
       "id": "video",
       "label": "Film vom Recliner",
       "info": "Öffnet sich über „Watch it recline“, „Play video“ und „See the controls in action“. Ohne Film verschwinden diese Knöpfe."
+    },
+    {
+      "type": "image_picker",
+      "id": "recliner_image",
+      "label": "Foto „The power recliner“",
+      "info": "Das Foto, über das der Film startet. Leer: die Datei ps-recline-recliner.webp aus Inhalte > Dateien."
     },
     {
       "type": "header",
