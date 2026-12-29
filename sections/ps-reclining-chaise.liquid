@@ -622,6 +622,10 @@ html.psr-lock body{padding-right:var(--psr-sbw,0px)}
       endif
     endfor
   endif
+  if featured != blank and s.featured_extra > 0
+    assign featured_extra_cents = s.featured_extra | times: 100
+    assign featured_price = featured_price | plus: featured_extra_cents
+  endif
 
   assign leather_product = s.leather_product
   assign leather_color_pos = -1
@@ -1830,6 +1834,12 @@ html.psr-lock body{padding-right:var(--psr-sbw,0px)}
       "id": "featured_variant",
       "label": "Varianten-ID",
       "info": "Optional. Die Zahl hinter ?variant= in der Adresse des Produkts. Preis und Link gelten dann für genau diese Variante."
+    },
+    {
+      "type": "number",
+      "id": "featured_extra",
+      "label": "Aufpreis für den Recliner in $",
+      "info": "Wird zum Preis aus dem Shop addiert, zum Beispiel 1190. Leer oder 0: nur der Preis aus dem Shop."
     },
     {
       "type": "text",
