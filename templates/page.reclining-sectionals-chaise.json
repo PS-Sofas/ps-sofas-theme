@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -199,6 +208,7 @@
           "type": "family",
           "settings": {
             "product": "phoenix-modern-leather-u-chaise-sectional",
+            "link": "",
             "title": "Phoenix Modern",
             "kicker": "U-Chaise",
             "text": "An open shelf beside the chaise keeps your book and remote within reach.",
@@ -209,6 +219,7 @@
           "type": "family",
           "settings": {
             "product": "texas-lg-modern-leather-l-sectional-large",
+            "link": "",
             "title": "Texas LG Modern",
             "kicker": "Large L-Sectional",
             "text": "Three seats line the long side, with two more around the corner.",
@@ -287,8 +298,9 @@
           "settings": {
             "title": "Does the chaise itself recline?",
             "answer": "<p>The chaise stays fixed. You can add power to the seats beside it. On the Los Angeles U-Chaise shown above, the 12″ charging armrest creates enough space for two people to recline around the corner at the same time.</p>",
+            "link_label": "See both seats recline around the corner",
             "action": "corner",
-            "link_label": "See both seats recline around the corner"
+            "link_url": ""
           }
         },
         "faq_order": {
@@ -296,8 +308,8 @@
           "settings": {
             "title": "How do I order a sofa with power recline?",
             "answer": "<p>Choose your layout, design and upholstery. On the product page, pick the number of power seats under <strong>Reclining</strong>, then choose which seats they are. The starting prices in our layout comparison cover fixed seats.</p>",
-            "action": "link",
             "link_label": "Shop with one power seat included",
+            "action": "link",
             "link_url": "#power-included"
           }
         },
@@ -306,8 +318,9 @@
           "settings": {
             "title": "Which side should the chaise be on?",
             "answer": "<p>Stand facing the sofa. A left-facing chaise extends toward you on your left. Keep the main path into the room open, and allow space for the reclining seats to extend.</p>",
+            "link_label": "Preview both sides",
             "action": "sides",
-            "link_label": "Preview both sides"
+            "link_url": ""
           }
         },
         "faq_sleeper": {
@@ -315,7 +328,9 @@
           "settings": {
             "title": "Can I combine a sleeper with reclining seats?",
             "answer": "<p>The pull-out bed needs the center of the sofa. Adding a recliner there rules out the sleeper. If you want both, ask us to check the available positions on your layout.</p>",
-            "action": "link"
+            "link_label": "",
+            "action": "link",
+            "link_url": ""
           }
         },
         "faq_outlet": {
@@ -323,7 +338,9 @@
           "settings": {
             "title": "Does the sofa have to sit next to an outlet?",
             "answer": "<p>The Los Angeles power recliner includes a battery pack for cordless use. You can float the sofa in an open room without running a cord across the walkway.</p>",
-            "action": "link"
+            "link_label": "",
+            "action": "link",
+            "link_url": ""
           }
         },
         "faq_back": {
@@ -331,7 +348,9 @@
           "settings": {
             "title": "What does the sofa look like from behind?",
             "answer": "<p>The Los Angeles has a finished, upholstered back for open rooms. Choose Full Leather for genuine leather on the back and sides. With a Softline combination, those panels use a matching synthetic upholstery.</p>",
-            "action": "link"
+            "link_label": "",
+            "action": "link",
+            "link_url": ""
           }
         },
         "faq_control": {
@@ -339,8 +358,9 @@
           "settings": {
             "title": "How do I control the power seat?",
             "answer": "<p>Use the built-in switches or the wireless remote to adjust the seat and the headrest.</p>",
+            "link_label": "Watch the controls",
             "action": "video",
-            "link_label": "Watch the controls"
+            "link_url": ""
           }
         },
         "faq_weight": {
@@ -348,7 +368,9 @@
           "settings": {
             "title": "How much weight can a power seat support?",
             "answer": "<p>Each power seat supports up to 350 lbs.</p>",
-            "action": "link"
+            "link_label": "",
+            "action": "link",
+            "link_url": ""
           }
         },
         "faq_space": {
@@ -356,8 +378,9 @@
           "settings": {
             "title": "How much space does a fully open recliner need?",
             "answer": "<p>For Los Angeles, allow 4″ behind the reclining seats. Check the distance to the coffee table with the footrest fully extended. Your chaise length and the length of the open recliner are two different measurements.</p>",
+            "link_label": "See how to measure",
             "action": "guide",
-            "link_label": "See how to measure"
+            "link_url": ""
           }
         },
         "faq_time": {
@@ -365,8 +388,8 @@
           "settings": {
             "title": "How long will my order take?",
             "answer": "<p>These made-to-order sofas typically arrive in 10–14 weeks. Free White Glove Delivery includes assembly and packaging removal in eligible service areas with suitable access.</p>",
-            "action": "link",
             "link_label": "Delivery and scheduling",
+            "action": "link",
             "link_url": "/pages/delivery-and-returns"
           }
         },
@@ -375,8 +398,8 @@
           "settings": {
             "title": "Is my configuration eligible for the 100-day trial?",
             "answer": "<p>Standard options chosen in the online configurator qualify for the 100-day home trial, which starts at delivery. Custom changes agreed outside the configurator are final sale.</p>",
-            "action": "link",
             "link_label": "Read the return policy",
+            "action": "link",
             "link_url": "/policies/refund-policy"
           }
         }
@@ -427,16 +450,17 @@
         "hero_tone": "brown",
         "rating_text": "4.8/5 from 1,700+ reviews",
         "reviews_url": "/pages/customer-reviews",
-        "video": "shopify://files/videos/ps-recline-video.mp4",
+        "video": "shopify://files/videos/ps-recline-video_f8891574-5a45-4f0c-b48d-d37699982e57.mp4",
         "featured_product": "los-angeles-leather-reclining-u-chaise-sectional",
         "featured_variant": "56233515516276",
         "featured_specs": "U-Chaise · 144.5″ W × 86.5″ D",
+        "featured_note": "",
         "trust_1": "Free White Glove Delivery",
         "trust_2": "100-Day Home Trial",
         "trust_3": "Free Returns",
         "recline_price": "+$1,190 per seat",
-        "product_new_tab": false,
         "l_sectional_product": "leather-sectional-sofa-l-shape-los-angeles-ii",
+        "product_new_tab": false,
         "charging_arm_product": "12-sofa-arm-cupholders-wireless-charging",
         "cupholder_arm_product": "10-sofa-arm-with-2-cup-holders",
         "leather_product": "los-angeles-modern-leather-u-chaise-sectional",
@@ -446,6 +470,8 @@
         "leather_option": "Leather Color",
         "fabric_option": "Fabric",
         "side_option": "Chaise",
+        "guide_url": "",
+        "guide_space_url": "",
         "consultation_url": "/pages/free-sofa-design-consultation",
         "swatches_url": "/pages/free-swatches",
         "collection_url": "/collections/reclining-sectionals",
