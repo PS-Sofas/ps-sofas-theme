@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -7,9 +16,9 @@
         "intro": "Five decisions settle whether a sofa suits your room and the way you sit: shape, size, seat depth, material and features. This guide takes them in order, with the measurements and trade-offs for each.",
         "rating_text": "4.8/5 from 1,756 reviews",
         "customers_text": "30,000+ customers worldwide",
+        "show_finder": true,
         "lead_time": "10–14 weeks",
         "email": "info@premium-sofas.com",
-        "show_finder": true,
         "hero_image": "shopify://shop_images/Lifestyle-LosAngeles-Statement-Leather_3e_logic3.jpg",
         "recliner_image": "shopify://shop_images/Los-Angeles-New-Lifestyle-5.jpg",
         "sleeper_image": "shopify://shop_images/Los-Angeles-New-Lifestyle-6b.jpg",
@@ -164,10 +173,33 @@
       "settings": {
         "q_eyebrow": "Quick answers",
         "q_title": "Questions buyers ask before ordering",
+        "q_text": "Don't see your question? Our team is glad to help.",
+        "q_btn_label": "Ask a sofa specialist",
+        "q_btn_link": "",
+        "legal_title": "",
+        "legal_text": "",
         "b_eyebrow": "Still deciding?",
         "b_title": "Talk it through.",
         "b_text": "Send us your room measurements or your brief. Our team checks the fit, answers questions about leather, fabric and delivery, and prepares a custom quote if you need one.",
-        "track_event": "buying_guide_cta"
+        "b_proof": "4.8/5 from 1,756 reviews · 30,000+ customers worldwide",
+        "b_btn1_label": "Shop sectionals",
+        "b_btn1_link": "/collections/sectionals",
+        "b_btn2_label": "Order free swatches",
+        "b_btn2_link": "/pages/free-swatches",
+        "b_note": "",
+        "c_eyebrow": "Talk to us",
+        "c_phone": "+1 (302) 956-1191",
+        "c_hours": "Mon–Fri 9am–8pm ET, Sat 10am–5pm ET",
+        "c_email": "",
+        "c_msg_label": "Send us a message",
+        "c_msg_link": "/pages/contact",
+        "g_eyebrow": "Keep reading",
+        "g_title": "Everything around your order, in one place.",
+        "g_all_label": "Visit the Help Center",
+        "g_all_link": "/pages/help-center",
+        "track_event": "buying_guide_cta",
+        "b_btn1_track": "help_shop",
+        "b_btn2_track": "help_swatches"
       }
     }
   },
