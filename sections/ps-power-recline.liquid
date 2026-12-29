@@ -317,8 +317,8 @@
 .psr .psr-handPair figcaption{margin-top:0}
 .psr .psr-handPair figcaption p{font-size:1em}
 .psr .psr-where{margin-top:36px}
-.psr .psr-builtin{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0;padding-top:34px;border-top:0}
-.psr .psr-builtin--four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.psr .psr-builtin{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0;padding-top:34px;border-top:0}
+.psr .psr-builtin--three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .psr .psr-builtin li{padding:0 clamp(18px,2.4vw,40px);border-bottom:0}
 .psr .psr-builtin li:first-child{padding-left:0}
 .psr .psr-builtin li:last-child{padding-right:0}
@@ -590,9 +590,8 @@
       </details>
     </div>
 
-    <ul class="psr-builtin{% if st.show_warranty %} psr-builtin--four{% endif %}">
+    <ul class="psr-builtin{% if st.show_warranty %} psr-builtin--three{% endif %}">
       <li><h3>Made in Italy</h3><p>The reclining mechanism is made in Italy. As you sit back up, the footrest folds neatly under the seat cushion.</p></li>
-      <li><h3>USB-C charging</h3><p>A discreet USB-C port in every power seat keeps your phone charged where you sit.</p></li>
       <li><h3>Battery or outlet</h3><p>The included battery pack runs the seat without a cord. Prefer to plug in? That works, too.</p></li>
       {%- if st.show_warranty -%}
       <li><h3>Two-year coverage</h3><p>The mechanism and electronics are covered for two years, with service at your home.{% if st.url_warranty != blank %} <a class="psr-inline" href="{{ st.url_warranty }}">Warranty details</a>{% endif %}</p></li>
@@ -1275,7 +1274,7 @@
       "id": "show_warranty",
       "label": "Vierten Punkt »Two-year coverage« zeigen",
       "default": false,
-      "info": "Steht neben »Made in Italy«, »USB-C charging« und »Battery or outlet«. Erst einschalten, wenn die Warranty-Seite dieselben Angaben nennt."
+      "info": "Steht neben »Made in Italy« und »Battery or outlet«. Erst einschalten, wenn die Warranty-Seite dieselben Angaben nennt."
     },
     {
       "type": "header",
