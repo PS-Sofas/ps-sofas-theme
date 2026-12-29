@@ -157,7 +157,6 @@
 .psr .psr-behindCopy{grid-area:copy}
 .psr .psr-behindMore{grid-area:more}
 .psr .psr-behindFacts{border-top:1px solid var(--psr-line)}
-.psr .psr-behindMore .psr-link{margin-top:24px}
 .psr .psr-rear{grid-area:rear;position:relative;background:#fff;margin-inline:var(--psr-bleed);touch-action:pan-y pinch-zoom;outline-offset:-4px}
 .psr .psr-rearPhoto{aspect-ratio:3/2;overflow:hidden;background:var(--psr-photo)}
 .psr .psr-rearPhoto img{width:100%;height:100%;object-fit:cover;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
@@ -694,9 +693,6 @@
           <div class="psr-answer"><p>Yes. The back is finished, and with the battery pack no cord has to cross the floor. If you’d rather keep it plugged in, plan an outlet close to the sofa.</p></div>
         </details>
       </div>
-      {%- if st.url_contact != blank -%}
-      <a class="psr-link" href="{{ st.url_contact }}">Request rear views of your sofa <svg class="psr-icon" aria-hidden="true" focusable="false"><use href="#psr-g-arrow"></use></svg></a>
-      {%- endif -%}
     </div>
   </div>
 </section>
@@ -1335,7 +1331,7 @@
       "type": "url",
       "id": "url_contact",
       "label": "Kontaktseite",
-      "info": "Drei Stellen: »Request rear views of your sofa«, »Ask about your layout«, »Ask a sofa specialist«."
+      "info": "Zwei Stellen: »Ask about your layout« und »Ask a sofa specialist«."
     },
     {
       "type": "url",
