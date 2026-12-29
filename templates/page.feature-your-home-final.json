@@ -15,27 +15,27 @@
         "hero": {
           "type": "hero",
           "settings": {
-            "hero_photo_1": "shopify://shop_images/Custom-LA3-29.jpg",
-            "hero_photo_2": "shopify://shop_images/Custom-LA-8.jpg",
-            "wall_link": "/pages/customer-reviews",
             "hero_kicker": "Feature Your Home",
             "hero_heading": "Show us your",
             "hero_heading_accent": "Sunday.",
             "hero_text": "Share a few photos or a short video of your BULLHOFF at home.",
-            "hero_amount_1": "$50",
+            "hero_amount_1": "$30",
             "hero_amount_1_label": "for every complete submission",
             "hero_amount_2_prefix": "up to",
             "hero_amount_2": "$300",
             "hero_amount_2_label": "more when we feature your home",
             "hero_micro": "About 2 minutes · Phone photos are perfect",
+            "hero_photo_1": "shopify://shop_images/Custom-LA3-29.jpg",
             "hero_photo_1_alt": "A dark BULLHOFF sectional in a loft living room",
             "hero_photo_1_caption": "Audrey O. · Tennessee",
+            "hero_photo_2": "shopify://shop_images/Custom-LA-8.jpg",
             "hero_photo_2_alt": "A cream BULLHOFF sectional in a bright living room",
             "hero_photo_2_caption": "James L. · Utah",
             "add_label": "Add yours",
             "add_caption": "Your home",
             "wall_caption": "Real homes, shared by BULLHOFF owners",
-            "wall_link_label": "See all"
+            "wall_link_label": "See all",
+            "wall_link": "/pages/customer-reviews"
           }
         },
         "how": {
@@ -58,18 +58,18 @@
             "thanks_kicker": "Your thank-you",
             "thanks_heading": "A thank-you for sharing.",
             "card_label": "Thank you",
-            "card_amount": "$50",
+            "card_amount": "$30",
             "card_title": "for every complete submission",
             "card_text": "A photo or video of your delivered sofa, sent with the email you ordered with.",
             "tiers_heading": "Featured homes get more",
-            "tiers_text": "On top of your $50 when we feature your home:",
-            "tier_1_amount": "+$150",
+            "tiers_text": "On top of your $30 when we feature your home:",
+            "tier_1_amount": "+$50",
             "tier_1_title": "Photos",
             "tier_1_text": "Three or more, in daylight",
-            "tier_2_amount": "+$200",
+            "tier_2_amount": "+$100",
             "tier_2_title": "Room video",
             "tier_2_text": "About 30 seconds, no talking",
-            "tier_3_amount": "+$300",
+            "tier_3_amount": "+$200",
             "tier_3_title": "You, on camera",
             "tier_3_text": "Tell us what you love about it, in your own words",
             "tier_3_tag": "Most helpful",
@@ -83,15 +83,15 @@
         "send": {
           "type": "send",
           "settings": {
-            "send_photo_1": "shopify://shop_images/Custom-LA-38.jpg",
-            "send_photo_2": "shopify://shop_images/Custom-LA-39.jpg",
-            "send_photo_3": "shopify://shop_images/Custom-LV-29.jpg",
             "send_kicker": "What to send",
             "send_heading": "What we love to see.",
+            "send_photo_1": "shopify://shop_images/Custom-LA-38.jpg",
             "send_photo_1_alt": "Example: the whole room with the sofa",
             "send_photo_1_caption": "Whole room",
+            "send_photo_2": "shopify://shop_images/Custom-LA-39.jpg",
             "send_photo_2_alt": "Example: the sofa from a side angle",
             "send_photo_2_caption": "Side angle",
+            "send_photo_3": "shopify://shop_images/Custom-LV-29.jpg",
             "send_photo_3_alt": "Example: a close-up of the leather and seams",
             "send_photo_3_caption": "A detail",
             "send_photo_3_zoom": 265,
@@ -111,7 +111,6 @@
         "rights": {
           "type": "rights",
           "settings": {
-            "terms_link": "/pages/feature-your-home-terms",
             "rights_kicker": "Good to know",
             "rights_heading": "Your photos, your call.",
             "right_1_lead": "They stay yours.",
@@ -121,6 +120,7 @@
             "right_3_lead": "Changed your mind?",
             "right_3_text": "One email, and we stop using your photos.",
             "terms_label": "Read the submission terms",
+            "terms_link": "/pages/feature-your-home-terms",
             "faq_heading": "Questions, answered."
           }
         },
@@ -159,14 +159,12 @@
             "closing_text": "Your home could be the next one here.",
             "contact_intro": "Questions first?",
             "contact_phone": "+1 (302) 532-2563",
-            "contact_email": "info@premium-sofas.com"
+            "contact_email": ""
           }
         },
         "done": {
           "type": "done",
           "settings": {
-            "done_button_link": "/pages/customer-reviews",
-            "done_back_link": "/",
             "done_heading": "Thank you. Your home is in.",
             "done_text": "A confirmation is on its way to",
             "done_text_fallback": "your inbox",
@@ -178,7 +176,9 @@
             "done_3_title": "Anytime",
             "done_3_text": "Add more photos or a video with the link in your confirmation email.",
             "done_button_label": "See real customer homes",
-            "done_back_label": "Back to the shop"
+            "done_button_link": "/pages/customer-reviews",
+            "done_back_label": "Back to the shop",
+            "done_back_link": "/"
           }
         }
       },
@@ -196,7 +196,9 @@
         "done"
       ],
       "settings": {
+        "tally_form_id": "",
         "tally_pages": 2,
+        "fallback_url": "/pages/contact",
         "sheet_title": "Share your home",
         "sheet_loading": "Loading the form…",
         "sheet_fallback_label": "Form not loading? Open it in a new tab",
@@ -208,9 +210,7 @@
         "sticky_chat_space": false,
         "hide_klaviyo_teaser": true,
         "color_accent": "#86622a",
-        "color_paper": "#f8f3e8",
-        "tally_form_id": "",
-        "fallback_url": "/pages/contact"
+        "color_paper": "#f8f3e8"
       }
     }
   },
