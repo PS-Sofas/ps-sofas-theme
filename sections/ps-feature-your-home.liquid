@@ -1,0 +1,1673 @@
+{%- comment -%}
+  Feature Your Home (premium-sofas.com). Version V8, December 2026.
+  One section holds the whole page: markup, styles, script and settings.
+  The upload form itself is a Tally form. It is embedded in the sheet that
+  opens when a visitor presses one of the upload buttons.
+{%- endcomment -%}
+{%- liquid
+  assign g = section.settings
+  assign tally_id = g.tally_form_id | strip
+  assign nw = '<span class="fyh-nw">thank-you</span>'
+  assign pages = g.tally_pages | default: 2
+  assign open_url = g.fallback_url
+  if tally_id != blank
+    assign open_url = 'https://tally.so/r/' | append: tally_id
+  endif
+  if open_url == blank
+    assign open_url = '#'
+  endif
+-%}
+{%- capture ic_plus -%}<svg class="fyh-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>{%- endcapture -%}
+{%- capture ic_close -%}<svg class="fyh-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>{%- endcapture -%}
+{%- capture ic_photos -%}<svg class="fyh-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="6" width="15" height="14" rx="2"/><path d="m3 16 4-4 5 5 2-2 4 4M7 3h12a2 2 0 0 1 2 2v11"/><circle cx="13.5" cy="10" r="1.25"/></svg>{%- endcapture -%}
+{%- capture ic_camera -%}<svg class="fyh-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6.7h3.3L9.2 4h5.6l1.9 2.7H20a2 2 0 0 1 2 2v9.1a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.7a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4.1"/><path d="M18.5 9.5h.3"/></svg>{%- endcapture -%}
+{%- capture ic_gift -%}<svg class="fyh-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="4.5" rx="1.2"/><path d="M5 12.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5M12 8v13"/><path d="M12 8C10.9 5.3 9.4 3.6 7.9 3.6a2.2 2.2 0 0 0 0 4.4H12Zm0 0c1.1-2.7 2.6-4.4 4.1-4.4a2.2 2.2 0 0 1 0 4.4H12Z"/></svg>{%- endcapture -%}
+{%- capture ic_star -%}<svg class="fyh-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3.6Z"/></svg>{%- endcapture -%}
+{%- capture ic_check -%}<svg class="fyh-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>{%- endcapture -%}
+
+{%- comment -%} The theme loads its text font only in 300 and 600; the page also uses 400, 500 and 700. {%- endcomment -%}
+{%- assign fyh_f400 = settings.text_font | font_modify: 'weight', '400' -%}
+{%- assign fyh_f500 = settings.text_font | font_modify: 'weight', '500' -%}
+{%- assign fyh_f700 = settings.text_font | font_modify: 'weight', '700' -%}
+<style>
+{%- if fyh_f400 -%}
+  {{ fyh_f400 | font_face: font_display: 'swap' }}
+{%- endif -%}
+{%- if fyh_f500 -%}
+  {{ fyh_f500 | font_face: font_display: 'swap' }}
+{%- endif -%}
+{%- if fyh_f700 -%}
+  {{ fyh_f700 | font_face: font_display: 'swap' }}
+{%- endif %}
+.fyh-scope{--f-ink:#272727;--f-muted:rgba(39,39,39,.8);--f-line:rgba(39,39,39,.12);--f-hair:rgba(39,39,39,.16);--f-surface:#f9f8f5;--f-tint:#f5edd0;--f-gold:#ac894c;--f-greige:#dad4cb;--f-ok:#5f7a4c;--f-ok-bg:#eef1eb;--f-bad:#b3261e;--f-print:#fffdf9;--f-shadow:60,44,24;--f-accent:#86622a;--f-paper:#f8f3e8;--f-gut:var(--container-gutter,1.25rem);color:var(--f-ink);font-family:var(--text-font-family,Nunito,sans-serif);font-weight:300;font-size:max(1rem,var(--text-base,1rem));line-height:1.6;text-align:left;-webkit-font-smoothing:antialiased}
+.fyh-scope *,.fyh-scope *::before,.fyh-scope *::after{box-sizing:border-box}
+.fyh-scope :where(h1,h2,h3,p,ul,ol,li,figure,figcaption){margin:0;padding:0}
+.fyh-scope :where(ul,ol){list-style:none}
+.fyh-scope :where(p,li){text-wrap:pretty}
+.fyh-scope :where(img,svg){display:block}
+.fyh-scope :where(img){max-width:100%;height:auto}
+.fyh-scope :where(a){color:inherit}
+.fyh-scope :where(button){-webkit-appearance:none;appearance:none;font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:0;margin:0;cursor:pointer;text-align:inherit;text-transform:none;letter-spacing:inherit;box-shadow:none;-webkit-tap-highlight-color:transparent}
+.fyh-scope :where(h1,h2,h3){font-family:var(--heading-font-family,inherit);font-weight:600;letter-spacing:0;text-transform:none;color:inherit;text-wrap:balance}
+.fyh-scope :focus-visible{outline:2px solid var(--f-accent);outline-offset:3px}
+.fyh-scope [hidden]{display:none!important}
+html.fyh-lock,html.fyh-lock body{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.fyh-scope *,.fyh-scope *::before,.fyh-scope *::after{animation:none!important;transition:none!important}}
+.fyh-ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.fyh-nw{white-space:nowrap}
+
+/* page frame */
+.fyh{background:#fff;overflow:hidden}
+.fyh-band{padding:48px 0 46px}
+.fyh-in{max-width:1320px;margin:0 auto;padding:0 var(--f-gut)}
+.fyh-paper{background:var(--f-paper)}
+.fyh-kicker{font-weight:700;font-size:13px;line-height:18px;letter-spacing:.14em;text-transform:uppercase;color:var(--f-accent);margin-bottom:10px}
+.fyh-h1{font-size:var(--text-h1,2.5rem);line-height:1.1}
+.fyh-h2{font-size:var(--text-h2,2rem);line-height:1.1;margin-bottom:20px}
+.fyh-part{display:block}
+.fyh-amt{font-weight:500;color:var(--f-accent);white-space:nowrap}
+.fyh-fine{font-size:14.5px;line-height:21px;font-weight:400;color:var(--f-muted)}
+.fyh-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:16px 24px;border-radius:var(--rounded-button,6px);background:var(--f-ink);color:#fff;font-weight:500;font-size:15px;line-height:24px;letter-spacing:0;text-transform:uppercase;text-decoration:none;text-align:center;cursor:pointer;transition:background-color .15s ease}
+.fyh-btn:hover{background:#000;color:#fff}
+.fyh-btn--sec{background:var(--f-greige);color:var(--f-ink)}
+.fyh-btn--sec:hover{background:#cfc8bd;color:var(--f-ink)}
+.fyh-editor-note{margin:0;padding:10px var(--f-gut);background:#fff3cd;color:#272727;font-size:14px;line-height:20px;font-weight:400}
+
+/* A  hero: the only place with photo prints */
+.fyh-hero{background:var(--f-paper);padding:26px 0 30px}
+.fyh-h1 em{font-style:normal;color:var(--f-accent);display:block}
+.fyh-hero .fyh-h1{margin-bottom:12px}
+.fyh-lead{font-size:19px;line-height:28px;margin-bottom:22px;text-wrap:balance}
+.fyh-reward{display:grid;grid-template-columns:auto 1fr;gap:0 20px;margin-bottom:24px}
+.fyh-reward>div+div{border-left:1px solid rgba(39,39,39,.2);padding-left:20px}
+.fyh-reward__big{display:flex;align-items:baseline;gap:6px}
+.fyh-reward b{font-weight:500;font-size:36px;line-height:40px;color:var(--f-accent)}
+.fyh-reward__pre{font-size:15px;line-height:20px;font-weight:600;color:var(--f-accent)}
+.fyh-reward__lbl{display:block;font-size:15px;line-height:21px;margin-top:2px;font-weight:400;max-width:160px}
+.fyh-micro{font-size:14.5px;line-height:21px;color:var(--f-muted);text-align:center;margin-top:10px;font-weight:400}
+.fyh-pile{position:relative;aspect-ratio:350/312;margin-top:28px}
+.fyh-print{position:absolute;display:block;background:var(--f-print);padding:7px 7px 0;border-radius:2px;transform:rotate(var(--r,0deg));box-shadow:0 1px 2px rgba(var(--f-shadow),.18),0 10px 18px -9px rgba(var(--f-shadow),.34),0 24px 40px -20px rgba(var(--f-shadow),.30);text-decoration:none;color:inherit}
+.fyh-print__ph{display:block;width:100%;height:auto;aspect-ratio:1.2;object-fit:cover;border-radius:1px;background:#e9e4da}
+.fyh-print__cap{display:block;font-size:14px;line-height:18px;font-weight:600;padding:8px 2px 9px;white-space:nowrap}
+.fyh-print--a{--r:-4deg;left:-1.1%;top:9%;width:63.4%;z-index:1}
+.fyh-print--b{--r:4.5deg;right:-.6%;top:0;width:43.4%;z-index:2}
+.fyh-print--e{--r:-2.5deg;right:.6%;top:48.7%;width:45.1%;z-index:3;cursor:pointer}
+.fyh-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;width:100%;aspect-ratio:1.2;border:1.5px dashed var(--f-accent);border-radius:2px;background:var(--f-paper)}
+.fyh-slot__plus{width:32px;height:32px;border-radius:50%;background:var(--f-accent);color:#fff;display:grid;place-items:center}
+.fyh-slot__plus .fyh-ic{width:17px;height:17px;stroke-width:2.2}
+.fyh-slot b{font-size:14px;line-height:18px;font-weight:600}
+.fyh-print--e .fyh-print__cap{color:var(--f-accent)}
+.fyh-wallcap{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;line-height:21px;color:var(--f-muted);margin-top:14px;font-weight:400}
+.fyh-wallcap a{color:var(--f-ink);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+
+/* B  how it works: numerals only */
+.fyh-steps{display:grid;gap:24px}
+.fyh-steps li{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:baseline;align-content:start}
+.fyh-steps__n{font-weight:300;font-size:28px;line-height:26px;color:var(--f-accent)}
+.fyh-steps__i{display:none}
+.fyh-steps h3{font-size:20px;line-height:27px}
+.fyh-steps p{grid-column:1/-1;margin-top:4px}
+
+/* C  thank-you: one card, then quiet tiers with the amount in front */
+.fyh-note{background:var(--f-print);border-radius:6px;padding:18px 20px 20px;margin-top:4px;box-shadow:0 1px 2px rgba(var(--f-shadow),.16),0 12px 22px -10px rgba(var(--f-shadow),.30),0 28px 44px -24px rgba(var(--f-shadow),.26)}
+.fyh-note__ty{display:flex;align-items:center;gap:10px;font-weight:700;font-size:12px;line-height:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--f-accent)}
+.fyh-note__ty::after{content:'';flex:1;height:1px;background:rgba(39,39,39,.16)}
+.fyh-note__row{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin-top:10px}
+.fyh-note__amt{font-size:54px;line-height:58px}
+.fyh-note h3{font-size:19px;line-height:25px;margin-bottom:3px}
+.fyh-note p{font-size:15px;line-height:22px;font-weight:400}
+.fyh-sub{margin-top:38px;font-size:20px;line-height:27px}
+.fyh-subp{font-size:15px;line-height:22px;font-weight:400;color:var(--f-muted);margin-top:2px}
+.fyh-tiers{margin-top:18px;display:grid;gap:18px}
+.fyh-tiers li{display:grid;grid-template-columns:84px 1fr;column-gap:14px;align-items:center}
+.fyh-tiers .fyh-amt{font-size:26px;line-height:28px}
+.fyh-tiers__t{font-size:18px;line-height:24px;font-weight:600}
+.fyh-tiers__h{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px}
+.fyh-tiers__top{display:inline-block;font-weight:700;font-size:11px;line-height:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--f-accent);white-space:nowrap}
+.fyh-tiers__d{display:block;font-size:15px;line-height:22px;font-weight:400;color:var(--f-muted);margin-top:1px}
+.fyh-onenote{margin-top:16px}
+.fyh-hs{margin-top:28px;background:var(--f-print);border:1px solid rgba(var(--f-shadow),.2);border-radius:6px;padding:18px 20px 20px}
+.fyh-hs h3{display:flex;align-items:center;gap:10px;font-size:20px;line-height:26px}
+.fyh-hs h3 .fyh-ic{width:24px;height:24px;color:var(--f-accent);margin-left:-1.5px}
+.fyh-hs .fyh-amt{display:block;font-size:36px;line-height:42px;margin-top:6px}
+.fyh-hs p{margin-top:6px;text-wrap:pretty}
+.fyh-choice{margin-top:22px;font-size:15px;line-height:22px;font-weight:400}
+
+/* D  examples */
+.fyh-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fyh-trio__ph{display:block;position:relative;width:100%;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#e9e4da}
+.fyh-trio__ph img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.fyh-trio__ph--zoom img{transform:scale(calc(var(--z,100)/100));transform-origin:var(--x,50%) var(--y,50%)}
+.fyh-trio figcaption{font-size:15px;line-height:21px;font-weight:600;margin-top:8px}
+.fyh-frame{margin-top:14px}
+.fyh-sure{margin-top:14px}
+.fyh-sure b,.fyh-rights b{font-weight:600}
+.fyh-cam{font-size:21px;line-height:28px;margin-top:32px}
+.fyh-qs{margin-top:14px;border-left:2px solid var(--f-accent);padding-left:16px;display:grid;gap:8px}
+.fyh-qs li{font-size:18px;line-height:26px;font-weight:400}
+.fyh-qs em{font-style:normal;color:var(--f-accent);font-weight:600;margin-right:10px}
+.fyh-after{margin-top:12px}
+
+/* E  rights and questions */
+.fyh-band.fyh-rightsband{padding-top:0}
+.fyh-rule{height:1px;background:var(--f-hair);margin-bottom:46px}
+.fyh-rights{display:grid;gap:14px}
+.fyh-terms{margin-top:16px;font-size:15.5px;line-height:22px;font-weight:400}
+.fyh-terms a{color:var(--f-ink);text-decoration:underline;text-underline-offset:3px}
+.fyh-faqh{font-size:24px;line-height:30px;margin-top:40px}
+.fyh-faq{margin-top:12px;border-top:1px solid var(--f-hair)}
+.fyh-faq details{border-bottom:1px solid var(--f-hair)}
+.fyh-faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;font-size:17px;line-height:24px;font-weight:600;cursor:pointer}
+.fyh-faq summary::-webkit-details-marker{display:none}
+.fyh-faq summary::marker{content:''}
+.fyh-faq summary .fyh-ic{width:18px;height:18px;color:var(--f-accent);stroke-width:1.8;transition:transform .2s ease}
+.fyh-faq details[open] summary .fyh-ic{transform:rotate(45deg)}
+.fyh-faq__a{padding:0 26px 16px 0}
+.fyh-faq__a p+p{margin-top:10px}
+.fyh-faq__a a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:699.98px){
+.fyh-band.fyh-rightsband{padding:0}
+.fyh-rightsband .fyh-in{padding:0}
+.fyh-rule{display:none}
+.fyh-rights__l{background:var(--f-paper);padding:48px var(--f-gut) 46px}
+.fyh-rights__r{padding:48px var(--f-gut) 46px}
+.fyh-rights__r .fyh-faqh{margin-top:0}
+}
+
+/* F  closing */
+.fyh-closing{background:var(--f-paper);padding:40px 0 44px}
+.fyh-closing h2{font-size:25px;line-height:32px;margin-bottom:6px}
+.fyh-closing__t{font-size:17px;line-height:26px;margin-bottom:20px}
+.fyh-contact{font-size:15px;line-height:22px;text-align:center;margin-top:14px;font-weight:400}
+.fyh-contact a{text-decoration:none}
+.fyh-contact b{font-weight:600;white-space:nowrap}
+
+/* upload button that stays at the bottom (phones only) */
+.fyh-sticky{position:fixed;left:0;right:0;bottom:0;z-index:9;background:#fff;border-top:1px solid var(--f-line);padding:12px 20px 16px;box-shadow:0 -8px 24px -12px rgba(0,0,0,.18);transform:translateY(110%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
+.fyh-sticky.is-on{transform:translateY(0);visibility:visible;transition:transform .25s ease}
+.fyh-sticky--chat{padding-right:88px}
+
+/* upload sheet: frame, progress, confirmation. The form itself is drawn by Tally. */
+.fyh-overlay{position:fixed;inset:0;z-index:1001}
+.fyh-dim{position:absolute;inset:0;background:rgba(39,39,39,.56);opacity:0;transition:opacity .22s ease}
+.fyh-overlay.is-in .fyh-dim{opacity:1}
+.fyh-sheet{position:absolute;left:0;right:0;top:min(56px,7%);bottom:0;background:#fff;border-radius:16px 16px 0 0;display:flex;flex-direction:column;outline:0;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.fyh-overlay.is-in .fyh-sheet{transform:translateY(0)}
+.fyh-sheet__head{display:flex;justify-content:space-between;align-items:center;padding:12px 10px 8px 20px;font-weight:600;font-size:15px;line-height:24px}
+.fyh-x{width:40px;height:40px;display:grid;place-items:center}
+.fyh-x .fyh-ic{width:20px;height:20px}
+.fyh-prog{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;padding:0 20px}
+.fyh-prog i{height:4px;border-radius:2px;background:rgba(39,39,39,.14)}
+.fyh-prog i.is-on{background:var(--f-ink)}
+.fyh-sheet__body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:14px 20px 24px}
+.fyh-qr{display:none}
+.fyh-form{position:relative;min-height:240px}
+.fyh-form iframe{display:block;width:100%;border:0}
+.fyh-loading{font-size:14px;line-height:20px;font-weight:400;color:var(--f-muted);padding:24px 0;text-align:center}
+.fyh-fallback{font-size:15px;line-height:22px;font-weight:400;text-align:center;padding:0 0 20px}
+.fyh-fallback a{color:var(--f-ink);text-decoration:underline;text-underline-offset:3px}
+.fyh-done{padding:16px 0 8px}
+.fyh-done__ok{width:56px;height:56px;border-radius:50%;background:var(--f-ok-bg);color:var(--f-ok);display:grid;place-items:center;margin-bottom:18px}
+.fyh-done__ok .fyh-ic{width:28px;height:28px;stroke-width:2.2}
+.fyh-done h3{font-size:28px;line-height:33px;margin-bottom:8px}
+.fyh-done__help{font-size:15px;line-height:22px}
+.fyh-done__help b{font-weight:600;overflow-wrap:anywhere}
+.fyh-next{background:var(--f-surface);border-radius:12px;padding:16px 16px 18px;margin-top:22px}
+.fyh-next>b{display:block;font-size:15px;line-height:22px;font-weight:600;margin-bottom:12px}
+.fyh-next ol{display:grid;gap:14px}
+.fyh-next li{display:grid;grid-template-columns:26px 1fr;gap:12px}
+.fyh-next li i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--f-tint);display:grid;place-items:center;font-size:13px;line-height:1;font-weight:600}
+.fyh-next li b{display:block;font-size:14.5px;line-height:20px;font-weight:600}
+.fyh-next li span{display:block;font-size:14px;line-height:20px;font-weight:400;color:var(--f-muted);margin-top:1px}
+.fyh-done .fyh-btn{margin-top:22px}
+.fyh-back{display:block;text-align:center;font-size:15px;line-height:22px;font-weight:400;margin-top:14px;text-decoration:underline;text-underline-offset:3px}
+
+@media (min-width:700px){
+.fyh-band{padding:64px 0}
+.fyh-h2 .fyh-part{display:inline}
+.fyh-h2{margin-bottom:28px}
+.fyh-hero{padding:48px 0 56px}
+.fyh-hero__text{max-width:620px}
+.fyh-cta .fyh-btn{width:auto;display:inline-flex;min-height:64px;padding:19px 40px;font-size:16px;line-height:25.6px}
+.fyh-micro{text-align:left}
+.fyh-pile,.fyh-wallcap{max-width:560px}
+.fyh-pile{margin-top:40px}
+.fyh-print{padding:10px 10px 0}
+.fyh-print__cap{font-size:16px;line-height:21px;padding:11px 3px 12px}
+.fyh-slot b{font-size:17px;line-height:23px}
+.fyh-slot__plus{width:40px;height:40px}
+.fyh-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.fyh-steps li{grid-template-columns:minmax(0,1fr)}
+.fyh-steps__n{display:none}
+.fyh-steps__i{display:block;color:var(--f-accent);line-height:0;margin-bottom:12px}
+.fyh-steps__i .fyh-ic{width:36px;height:36px;stroke-width:1.3;margin-left:calc(var(--in,0)*-1.5px + 1px)}
+.fyh-note,.fyh-tiers,.fyh-subp,.fyh-onenote,.fyh-hs{max-width:560px}
+.fyh-trio{gap:16px;max-width:760px}
+.fyh-trio__ph{border-radius:10px}
+.fyh-trio figcaption{font-size:17px;line-height:23px;margin-top:10px}
+.fyh-rule{margin-bottom:64px}
+.fyh-rights,.fyh-faq,.fyh-qs{max-width:680px}
+.fyh-closing{padding:56px 0 60px}
+.fyh-closing h2{font-size:var(--text-h3,2rem);line-height:1.15}
+.fyh-closing .fyh-btn{width:auto;display:inline-flex;min-height:64px;padding:19px 40px;font-size:16px;line-height:25.6px}
+.fyh-contact{text-align:left}
+.fyh-sticky{display:none}
+.fyh-sheet{left:50%;right:auto;top:50%;bottom:auto;width:640px;max-width:calc(100% - 48px);max-height:min(880px,calc(100% - 64px));border-radius:16px;transform:translate(-50%,-47%);opacity:0;transition:transform .25s ease,opacity .2s ease}
+.fyh-overlay.is-in .fyh-sheet{transform:translate(-50%,-50%);opacity:1}
+.fyh-sheet__head{padding:16px 14px 10px 28px;font-size:16px}
+.fyh-prog{padding:0 28px}
+.fyh-sheet__body{padding:18px 28px 28px}
+}
+@media (min-width:1000px){
+.fyh-band{padding:80px 0}
+.fyh{font-size:17.5px}
+.fyh-kicker{font-size:14px;line-height:20px;margin-bottom:14px}
+.fyh-h1{font-size:clamp(56px,5.3vw,76px);line-height:1.04}
+.fyh-h2{font-size:clamp(42px,3.75vw,54px);line-height:1.08;margin-bottom:30px}
+.fyh-fine{font-size:15.5px;line-height:23px}
+.fyh-hero{padding:44px 0 34px}
+.fyh-hero .fyh-in{display:grid;grid-template-columns:minmax(0,18fr) minmax(0,25fr);column-gap:40px;align-items:center}
+.fyh-hero .fyh-h1{margin-bottom:20px}
+.fyh-lead{font-size:clamp(20px,1.55vw,22px);line-height:1.5;max-width:24em;margin-bottom:30px}
+.fyh-reward{margin-bottom:30px;gap:0 24px}
+.fyh-reward>div+div{padding-left:24px}
+.fyh-reward b{font-size:clamp(40px,3.9vw,52px);line-height:1.08}
+.fyh-reward__pre{font-size:17px;line-height:24px;white-space:nowrap}
+.fyh-reward__lbl{font-size:17px;line-height:24px;max-width:190px;margin-top:4px}
+.fyh-micro{margin-top:14px;font-size:16px;line-height:24px}
+/* the three prints stand side by side, overlapping a little */
+.fyh-pile{margin:0 calc(-1*clamp(16px,(100vw - 1320px)/2 + 8px,64px)) 0 0;max-width:none;aspect-ratio:756/396}
+.fyh-print--a{left:0;top:0;width:51%}
+.fyh-print--b{left:35%;right:auto;top:12%;width:42%}
+.fyh-print--e{left:auto;right:0;top:3%;width:35%}
+.fyh-print__cap{font-size:clamp(13px,1.15vw,16px)}
+.fyh-slot b{font-size:clamp(14px,1.2vw,17px)}
+.fyh-wallcap{margin-left:0;max-width:none;font-size:16px;line-height:24px;margin-top:18px}
+.fyh-steps{gap:56px}
+.fyh-steps__i{margin-bottom:16px}
+.fyh-steps__i .fyh-ic{width:44px;height:44px;stroke-width:1.2;margin-left:calc(var(--in,0)*-1.8333px + 1px)}
+.fyh-steps h3{font-size:clamp(22px,1.85vw,26px);line-height:1.3}
+.fyh-steps p{margin-top:8px;max-width:24em}
+.fyh-thanks .fyh-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:88px;align-items:start}
+.fyh-thanks__l .fyh-h2{margin-bottom:32px}
+.fyh-thanks__r{padding-top:30px}
+.fyh-note{margin-top:0;padding:28px 32px 32px}
+.fyh-note__ty{font-size:13.5px}
+.fyh-note__row{gap:26px;margin-top:14px}
+.fyh-note__amt{font-size:80px;line-height:84px}
+.fyh-note h3{font-size:25px;line-height:32px;margin-bottom:4px}
+.fyh-note p{font-size:17px;line-height:26px}
+.fyh-sub{margin-top:0;font-size:28px;line-height:36px}
+.fyh-subp{font-size:17px;line-height:26px;margin-top:4px}
+.fyh-tiers{margin-top:28px;gap:26px;max-width:none}
+.fyh-tiers li{grid-template-columns:132px 1fr;column-gap:22px;align-items:center}
+.fyh-tiers .fyh-amt{font-size:40px;line-height:42px}
+.fyh-tiers__t{font-size:23px;line-height:30px}
+.fyh-tiers__h{column-gap:14px}
+.fyh-tiers__top{font-size:12.5px}
+.fyh-tiers__d{font-size:17px;line-height:26px;margin-top:2px}
+.fyh-onenote{margin-top:24px}
+.fyh-hs{grid-column:1/-1;max-width:none;display:grid;grid-template-columns:calc((100% - 8px)*5/11 - 40px) minmax(0,1fr);grid-template-areas:"head text" "amt text";column-gap:88px;align-items:center;margin-top:52px;padding:30px 40px 34px}
+.fyh-hs h3{grid-area:head;align-self:end;gap:12px;font-size:26px;line-height:34px}
+.fyh-hs h3 .fyh-ic{width:28px;height:28px;margin-left:-1.6px}
+.fyh-hs .fyh-amt{grid-area:amt;align-self:start;font-size:48px;line-height:54px;margin-top:4px}
+.fyh-hs p{grid-area:text;margin-top:0;font-size:19px;line-height:30px;max-width:30em}
+.fyh-choice{grid-column:1/-1;margin-top:26px;font-size:16.5px;line-height:25px}
+.fyh-send .fyh-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:88px;align-items:start}
+.fyh-send__head{grid-column:1/-1}
+.fyh-trio{max-width:none}
+.fyh-trio figcaption{font-size:18px;line-height:24px;margin-top:12px}
+.fyh-frame{margin-top:18px}
+.fyh-sure{margin-top:12px}
+.fyh-cam{margin-top:-6px;font-size:clamp(23px,2.1vw,30px);line-height:1.27}
+.fyh-qs{margin-top:16px;gap:8px;padding-left:22px}
+.fyh-qs li{font-size:clamp(19px,1.7vw,24px);line-height:1.42}
+.fyh-qs em{margin-right:14px}
+.fyh-after{margin-top:24px}
+.fyh-band.fyh-send{padding-bottom:64px}
+.fyh-rule{margin-bottom:64px}
+.fyh-rightsband .fyh-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:88px;align-items:start}
+.fyh-rule{grid-column:1/-1}
+.fyh-rights{gap:18px;max-width:none}
+.fyh-terms{margin-top:22px;font-size:16.5px;line-height:25px}
+.fyh-rights__r{padding-top:34px}
+.fyh-faqh{margin-top:0;font-size:32px;line-height:40px}
+.fyh-faq{margin-top:20px;max-width:none}
+.fyh-faq summary{padding:20px 0;font-size:20px;line-height:28px}
+.fyh-faq summary .fyh-ic{width:20px;height:20px}
+.fyh-faq__a{padding:0 40px 20px 0}
+.fyh-closing{padding:64px 0 68px}
+.fyh-closing .fyh-in{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:64px;align-items:center}
+.fyh-closing h2{font-size:clamp(34px,3vw,44px);line-height:1.12;margin-bottom:8px}
+.fyh-closing__t{font-size:clamp(20px,1.55vw,22px);line-height:1.5;margin-bottom:0}
+.fyh-contact{font-size:16px;line-height:24px}
+.fyh-closing__r{min-width:360px}
+.fyh-closing .fyh-btn{width:100%;display:flex}
+.fyh-contact{text-align:center}
+.fyh-done h3{font-size:32px;line-height:38px}
+}
+@media (min-width:1000px) and (hover:hover){
+.fyh-qr{display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:center;background:var(--f-surface);border-radius:10px;padding:12px 16px;margin-bottom:18px}
+.fyh-qr svg{width:76px;height:76px;background:#fff;border-radius:6px;padding:6px}
+.fyh-qr b{display:block;font-size:15px;line-height:22px;font-weight:600}
+.fyh-qr span{display:block;font-size:14px;line-height:20px;font-weight:400;color:var(--f-muted)}
+}
+@media (min-width:1400px){
+.fyh-band{padding:96px 0}
+.fyh-hero{padding:60px 0 50px}
+.fyh-reward{gap:0 28px}
+.fyh-reward>div+div{padding-left:28px}
+.fyh-reward b{font-size:62px;line-height:66px}
+.fyh-closing{padding:72px 0 76px}
+}
+</style>
+{%- if g.hide_klaviyo_teaser -%}
+<style>div[class*="kl-teaser-"]{display:none!important}</style>
+{%- endif -%}
+
+<div class="fyh fyh-scope" data-fyh="{{ section.id }}" data-tally-id="{{ tally_id | escape }}" style="--f-accent: {{ g.color_accent }}; --f-paper: {{ g.color_paper }};">
+  {%- if request.design_mode and tally_id == blank -%}
+    <p class="fyh-editor-note">Hinweis, nur im Editor sichtbar: Die Tally-Formular-Kennung fehlt noch. Bis sie eingetragen ist, führen die Upload-Knöpfe zum Ausweich-Link.</p>
+  {%- endif -%}
+
+  {%- assign blk = section.blocks | where: 'type', 'hero' | first -%}
+  {%- if blk -%}
+  {%- assign s = blk.settings -%}
+  <section class="fyh-hero" data-fyh-area="A" {{ blk.shopify_attributes }}>
+    <div class="fyh-in">
+      <div class="fyh-hero__text">
+        {%- if s.hero_kicker != blank -%}<p class="fyh-kicker">{{ s.hero_kicker | escape }}</p>{%- endif -%}
+        <h1 class="fyh-h1">{{ s.hero_heading | escape }} <em>{{ s.hero_heading_accent | escape }}</em></h1>
+        <p class="fyh-lead">{{ s.hero_text | escape }}</p>
+        <div class="fyh-reward">
+          <div><span class="fyh-reward__big"><b>{{ s.hero_amount_1 | escape }}</b></span><span class="fyh-reward__lbl">{{ s.hero_amount_1_label | escape }}</span></div>
+          <div><span class="fyh-reward__big">{%- if s.hero_amount_2_prefix != blank -%}<span class="fyh-reward__pre">{{ s.hero_amount_2_prefix | escape }}</span>{%- endif -%}<b>{{ s.hero_amount_2 | escape }}</b></span><span class="fyh-reward__lbl">{{ s.hero_amount_2_label | escape }}</span></div>
+        </div>
+        <div class="fyh-cta">
+          <a class="fyh-btn" href="{{ open_url }}" data-fyh-open data-fyh-hero-btn>{{ g.button_label | escape }}</a>
+          {%- if s.hero_micro != blank -%}<p class="fyh-micro">{{ s.hero_micro | escape }}</p>{%- endif -%}
+        </div>
+      </div>
+      <div class="fyh-hero__wall">
+        <div class="fyh-pile">
+          <figure class="fyh-print fyh-print--a">
+            {%- if s.hero_photo_1 != blank -%}
+              <img class="fyh-print__ph" src="{{ s.hero_photo_1 | image_url: width: 1000 }}" alt="{{ s.hero_photo_1_alt | escape }}" width="{{ s.hero_photo_1.width }}" height="{{ s.hero_photo_1.height }}" loading="eager">
+            {%- else -%}
+              <span class="fyh-print__ph"></span>
+            {%- endif -%}
+            <figcaption class="fyh-print__cap">{{ s.hero_photo_1_caption | escape }}</figcaption>
+          </figure>
+          <figure class="fyh-print fyh-print--b">
+            {%- if s.hero_photo_2 != blank -%}
+              <img class="fyh-print__ph" src="{{ s.hero_photo_2 | image_url: width: 800 }}" alt="{{ s.hero_photo_2_alt | escape }}" width="{{ s.hero_photo_2.width }}" height="{{ s.hero_photo_2.height }}" loading="eager">
+            {%- else -%}
+              <span class="fyh-print__ph"></span>
+            {%- endif -%}
+            <figcaption class="fyh-print__cap">{{ s.hero_photo_2_caption | escape }}</figcaption>
+          </figure>
+          <a class="fyh-print fyh-print--e" href="{{ open_url }}" data-fyh-open aria-label="{{ s.add_label | escape }}: {{ g.button_label | escape }}">
+            <span class="fyh-slot"><span class="fyh-slot__plus">{{ ic_plus }}</span><b>{{ s.add_label | escape }}</b></span>
+            <span class="fyh-print__cap">{{ s.add_caption | escape }}</span>
+          </a>
+        </div>
+        <p class="fyh-wallcap"><span>{{ s.wall_caption | escape }}</span>{%- if s.wall_link != blank and s.wall_link_label != blank -%}<a href="{{ s.wall_link }}">{{ s.wall_link_label | escape }}</a>{%- endif -%}</p>
+      </div>
+    </div>
+  </section>
+  {%- endif -%}
+
+  {%- assign blk = section.blocks | where: 'type', 'how' | first -%}
+  {%- if blk -%}
+  {%- assign s = blk.settings -%}
+  <section class="fyh-band fyh-how" data-fyh-area="B" {{ blk.shopify_attributes }}>
+    <div class="fyh-in">
+      {%- if s.how_kicker != blank -%}<p class="fyh-kicker">{{ s.how_kicker | escape }}</p>{%- endif -%}
+      <h2 class="fyh-h2"><span class="fyh-part">{{ s.how_heading_1 | escape }}</span> <span class="fyh-part">{{ s.how_heading_2 | escape }}</span></h2>
+      <ol class="fyh-steps">
+        <li><span class="fyh-steps__n" aria-hidden="true">1</span><span class="fyh-steps__i" style="--in: 2.4;" aria-hidden="true">{{ ic_photos }}</span><h3>{{ s.step_1_title | escape }}</h3><p>{{ s.step_1_text | escape | replace: 'thank-you', nw }}</p></li>
+        <li><span class="fyh-steps__n" aria-hidden="true">2</span><span class="fyh-steps__i" style="--in: 2.4;" aria-hidden="true">{{ ic_gift }}</span><h3>{{ s.step_2_title | escape }}</h3><p>{{ s.step_2_text | escape | replace: 'thank-you', nw }}</p></li>
+        <li><span class="fyh-steps__n" aria-hidden="true">3</span><span class="fyh-steps__i" style="--in: 3;" aria-hidden="true">{{ ic_star }}</span><h3>{{ s.step_3_title | escape }}</h3><p>{{ s.step_3_text | escape | replace: 'thank-you', nw }}</p></li>
+      </ol>
+    </div>
+  </section>
+  {%- endif -%}
+
+  {%- assign blk = section.blocks | where: 'type', 'thanks' | first -%}
+  {%- if blk -%}
+  {%- assign s = blk.settings -%}
+  <section class="fyh-band fyh-paper fyh-thanks" data-fyh-area="C" {{ blk.shopify_attributes }}>
+    <div class="fyh-in">
+      <div class="fyh-thanks__l">
+        {%- if s.thanks_kicker != blank -%}<p class="fyh-kicker">{{ s.thanks_kicker | escape }}</p>{%- endif -%}
+        <h2 class="fyh-h2">{{ s.thanks_heading | escape | replace: 'thank-you', nw }}</h2>
+        <div class="fyh-note">
+          <span class="fyh-note__ty">{{ s.card_label | escape }}</span>
+          <div class="fyh-note__row">
+            <span class="fyh-amt fyh-note__amt">{{ s.card_amount | escape }}</span>
+            <div><h3>{{ s.card_title | escape }}</h3><p>{{ s.card_text | escape }}</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="fyh-thanks__r">
+        <h3 class="fyh-sub">{{ s.tiers_heading | escape }}</h3>
+        <p class="fyh-subp">{{ s.tiers_text | escape }}</p>
+        <ul class="fyh-tiers">
+          <li><span class="fyh-amt">{{ s.tier_1_amount | escape }}</span><div><span class="fyh-tiers__t">{{ s.tier_1_title | escape }}</span><span class="fyh-tiers__d">{{ s.tier_1_text | escape }}</span></div></li>
+          <li><span class="fyh-amt">{{ s.tier_2_amount | escape }}</span><div><span class="fyh-tiers__t">{{ s.tier_2_title | escape }}</span><span class="fyh-tiers__d">{{ s.tier_2_text | escape }}</span></div></li>
+          <li><span class="fyh-amt">{{ s.tier_3_amount | escape }}</span><div><span class="fyh-tiers__h"><span class="fyh-tiers__t">{{ s.tier_3_title | escape }}</span>{%- if s.tier_3_tag != blank -%}<span class="fyh-tiers__top">{{ s.tier_3_tag | escape }}</span>{%- endif -%}</span><span class="fyh-tiers__d">{{ s.tier_3_text | escape }}</span></div></li>
+        </ul>
+        {%- if s.tiers_note != blank -%}<p class="fyh-fine fyh-onenote">{{ s.tiers_note | escape }}</p>{%- endif -%}
+      </div>
+      <div class="fyh-hs">
+        <h3>{{ ic_camera }}<span>{{ s.story_title | escape }}</span></h3>
+        <span class="fyh-amt">{{ s.story_amount | escape }}</span>
+        <p>{{ s.story_text | escape | replace: 'thank-you', nw }}</p>
+      </div>
+      {%- if s.choice_text != blank -%}<p class="fyh-choice">{{ s.choice_text | escape }}</p>{%- endif -%}
+    </div>
+  </section>
+  {%- endif -%}
+
+  {%- assign blk = section.blocks | where: 'type', 'send' | first -%}
+  {%- if blk -%}
+  {%- assign s = blk.settings -%}
+  <section class="fyh-band fyh-send" data-fyh-area="D" {{ blk.shopify_attributes }}>
+    <div class="fyh-in">
+      <div class="fyh-send__head">
+        {%- if s.send_kicker != blank -%}<p class="fyh-kicker">{{ s.send_kicker | escape }}</p>{%- endif -%}
+        <h2 class="fyh-h2">{{ s.send_heading | escape }}</h2>
+      </div>
+      <div class="fyh-send__l">
+        <div class="fyh-trio">
+          <figure>
+            <span class="fyh-trio__ph">{%- if s.send_photo_1 != blank -%}<img src="{{ s.send_photo_1 | image_url: width: 800 }}" alt="{{ s.send_photo_1_alt | escape }}" width="{{ s.send_photo_1.width }}" height="{{ s.send_photo_1.height }}" loading="lazy">{%- endif -%}</span>
+            <figcaption>{{ s.send_photo_1_caption | escape }}</figcaption>
+          </figure>
+          <figure>
+            <span class="fyh-trio__ph">{%- if s.send_photo_2 != blank -%}<img src="{{ s.send_photo_2 | image_url: width: 800 }}" alt="{{ s.send_photo_2_alt | escape }}" width="{{ s.send_photo_2.width }}" height="{{ s.send_photo_2.height }}" loading="lazy">{%- endif -%}</span>
+            <figcaption>{{ s.send_photo_2_caption | escape }}</figcaption>
+          </figure>
+          <figure>
+            <span class="fyh-trio__ph fyh-trio__ph--zoom" style="--z: {{ s.send_photo_3_zoom }}; --x: {{ s.send_photo_3_x }}%; --y: {{ s.send_photo_3_y }}%;">{%- if s.send_photo_3 != blank -%}<img src="{{ s.send_photo_3 | image_url: width: 1200 }}" alt="{{ s.send_photo_3_alt | escape }}" width="{{ s.send_photo_3.width }}" height="{{ s.send_photo_3.height }}" loading="lazy">{%- endif -%}</span>
+            <figcaption>{{ s.send_photo_3_caption | escape }}</figcaption>
+          </figure>
+        </div>
+        {%- if s.send_privacy != blank -%}<p class="fyh-fine fyh-frame">{{ s.send_privacy | escape }}</p>{%- endif -%}
+        {%- if s.send_sure_text != blank -%}<p class="fyh-sure">{%- if s.send_sure_lead != blank -%}<b>{{ s.send_sure_lead | escape }}</b> {% endif -%}{{ s.send_sure_text | escape }}</p>{%- endif -%}
+      </div>
+      <div class="fyh-send__r">
+        <h3 class="fyh-cam"><span class="fyh-part">{{ s.cam_heading_1 | escape }}</span> <span class="fyh-part">{{ s.cam_heading_2 | escape }}</span></h3>
+        <ol class="fyh-qs">
+          <li><em aria-hidden="true">1</em>{{ s.cam_q1 | escape }}</li>
+          <li><em aria-hidden="true">2</em>{{ s.cam_q2 | escape }}</li>
+          <li><em aria-hidden="true">3</em>{{ s.cam_q3 | escape }}</li>
+        </ol>
+        {%- if s.cam_note != blank -%}<p class="fyh-fine fyh-after">{{ s.cam_note | escape }}</p>{%- endif -%}
+      </div>
+    </div>
+  </section>
+  {%- endif -%}
+
+  {%- assign blk = section.blocks | where: 'type', 'rights' | first -%}
+  {%- if blk -%}
+  {%- assign s = blk.settings -%}
+  <section class="fyh-band fyh-rightsband" data-fyh-area="E" {{ blk.shopify_attributes }}>
+    <div class="fyh-in">
+      <div class="fyh-rule"></div>
+      <div class="fyh-rights__l">
+        {%- if s.rights_kicker != blank -%}<p class="fyh-kicker">{{ s.rights_kicker | escape }}</p>{%- endif -%}
+        <h2 class="fyh-h2">{{ s.rights_heading | escape }}</h2>
+        <ul class="fyh-rights">
+          <li><b>{{ s.right_1_lead | escape }}</b> {{ s.right_1_text | escape }}</li>
+          <li><b>{{ s.right_2_lead | escape }}</b> {{ s.right_2_text | escape }}</li>
+          <li><b>{{ s.right_3_lead | escape }}</b> {{ s.right_3_text | escape }}</li>
+        </ul>
+        {%- if s.terms_label != blank and s.terms_link != blank -%}<p class="fyh-terms"><a href="{{ s.terms_link }}">{{ s.terms_label | escape }}</a></p>{%- endif -%}
+      </div>
+      <div class="fyh-rights__r">
+        <h3 class="fyh-faqh">{{ s.faq_heading | escape }}</h3>
+        <div class="fyh-faq">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'question' -%}
+              <details {{ block.shopify_attributes }}>
+                <summary><span>{{ block.settings.question | escape }}</span>{{ ic_plus }}</summary>
+                <div class="fyh-faq__a">{{ block.settings.answer }}</div>
+              </details>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </section>
+  {%- endif -%}
+
+  {%- assign blk = section.blocks | where: 'type', 'closing' | first -%}
+  {%- if blk -%}
+  {%- assign s = blk.settings -%}
+  <section class="fyh-closing" data-fyh-area="F" {{ blk.shopify_attributes }}>
+    <div class="fyh-in">
+      <div class="fyh-closing__l">
+        <h2>{{ s.closing_heading | escape }}</h2>
+        <p class="fyh-closing__t">{{ s.closing_text | escape }}</p>
+      </div>
+      <div class="fyh-closing__r">
+        <a class="fyh-btn" href="{{ open_url }}" data-fyh-open data-fyh-end-btn>{{ g.button_label | escape }}</a>
+        <p class="fyh-contact">{{ s.contact_intro | escape }}<br>
+          {%- if s.contact_phone != blank -%}<a href="tel:{{ s.contact_phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | escape }}"><b>{{ s.contact_phone | escape }}</b></a>{%- endif -%}
+          {%- if s.contact_phone != blank and s.contact_email != blank %} &nbsp;·&nbsp; {% endif -%}
+          {%- if s.contact_email != blank -%}<a href="mailto:{{ s.contact_email | escape }}"><b>{{ s.contact_email | escape }}</b></a>{%- endif -%}
+        </p>
+      </div>
+    </div>
+  </section>
+  {%- endif -%}
+
+  {%- if g.show_sticky -%}
+    <div class="fyh-scope fyh-sticky{% if g.sticky_chat_space %} fyh-sticky--chat{% endif %}" data-fyh-sticky aria-hidden="true">
+      <a class="fyh-btn" href="{{ open_url }}" data-fyh-open tabindex="-1">{{ g.button_label | escape }}</a>
+    </div>
+  {%- endif -%}
+
+  {%- if tally_id != blank -%}
+    <div class="fyh-scope fyh-overlay" data-fyh-overlay data-pages="{{ pages }}" hidden>
+      <div class="fyh-dim" data-fyh-close></div>
+      <div class="fyh-sheet" role="dialog" aria-modal="true" aria-labelledby="fyh-title-{{ section.id }}" tabindex="-1" data-fyh-sheet>
+        <div class="fyh-sheet__head">
+          <span id="fyh-title-{{ section.id }}">{{ g.sheet_title | escape }}</span>
+          <button class="fyh-x" type="button" data-fyh-close aria-label="Close">{{ ic_close }}</button>
+        </div>
+        <div class="fyh-prog" data-fyh-prog aria-hidden="true">
+          {%- for i in (1..pages) -%}<i{% if forloop.first %} class="is-on"{% endif %}></i>{%- endfor -%}
+        </div>
+        <div class="fyh-sheet__body" data-fyh-body>
+          {%- if g.show_qr -%}
+            <div class="fyh-qr" data-fyh-qr>
+              <svg viewBox="0 0 33 33" width="76" height="76" role="img" aria-label="QR code that opens this page on a phone" shape-rendering="crispEdges"><path fill="none" stroke="#000" d="M0 0.5h7m1 0h1m1 0h2m2 0h2m2 0h1m2 0h3m2 0h7m-33 1h1m5 0h1m3 0h3m3 0h1m2 0h1m4 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m2 0h1m5 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m4 0h1m2 0h2m4 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h5m3 0h2m1 0h1m1 0h1m4 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m2 0h1m2 0h5m1 0h5m-25 1h1m3 0h1m1 0h3m1 0h2m5 0h1m3 0h3m1 0h5m2 0h1m-31 1h1m2 0h1m7 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m3 0h3m-32 1h1m1 0h1m1 0h9m2 0h1m1 0h1m2 0h1m2 0h1m5 0h1m1 0h1m-32 1h1m2 0h1m3 0h1m1 0h1m1 0h1m2 0h1m2 0h1m2 0h2m2 0h2m5 0h2m-33 1h2m1 0h1m1 0h5m3 0h3m2 0h1m1 0h5m1 0h1m1 0h2m2 0h1m-32 1h4m2 0h1m1 0h2m5 0h1m1 0h1m3 0h3m2 0h1m1 0h2m-30 1h2m1 0h1m1 0h3m1 0h2m2 0h1m1 0h1m1 0h1m1 0h2m1 0h4m1 0h1m2 0h1m-31 1h1m3 0h1m2 0h1m3 0h1m4 0h1m1 0h3m1 0h4m1 0h1m-29 1h3m2 0h2m1 0h1m1 0h2m3 0h1m1 0h1m2 0h3m1 0h1m1 0h1m1 0h2m1 0h1m-30 1h1m2 0h1m3 0h3m1 0h1m1 0h4m1 0h1m2 0h2m4 0h3m-31 1h2m1 0h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m1 0h2m1 0h3m1 0h1m1 0h1m1 0h1m-32 1h2m1 0h2m2 0h1m1 0h5m2 0h1m3 0h2m2 0h1m2 0h1m3 0h1m-31 1h1m2 0h1m1 0h2m2 0h3m1 0h1m1 0h1m3 0h3m1 0h1m1 0h1m1 0h2m1 0h2m-33 1h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h2m4 0h1m2 0h3m3 0h1m2 0h2m-30 1h5m1 0h1m1 0h2m2 0h2m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m2 0h2m-30 1h2m1 0h1m1 0h2m3 0h2m1 0h4m2 0h1m3 0h2m1 0h2m1 0h1m-32 1h3m1 0h1m1 0h1m1 0h2m1 0h1m2 0h1m2 0h1m2 0h3m1 0h5m3 0h1m-25 1h1m2 0h2m2 0h2m6 0h2m3 0h1m1 0h2m-32 1h7m1 0h2m1 0h1m3 0h3m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m-32 1h1m5 0h1m4 0h1m2 0h1m2 0h2m1 0h3m1 0h1m3 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m5 0h1m2 0h4m2 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m4 0h4m1 0h1m4 0h1m1 0h1m2 0h4m-30 1h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m3 0h3m2 0h4m1 0h1m-31 1h1m5 0h1m2 0h1m1 0h2m4 0h2m1 0h2m2 0h2m-26 1h7m1 0h2m1 0h3m1 0h1m1 0h2m2 0h4m1 0h1m5 0h1"/></svg>
+              <div><b>{{ g.qr_title | escape }}</b><span>{{ g.qr_text | escape }}</span></div>
+            </div>
+          {%- endif -%}
+          <div class="fyh-form" data-fyh-form>
+            <p class="fyh-loading" data-fyh-loading>{{ g.sheet_loading | escape }}</p>
+            {%- if g.sheet_fallback_label != blank -%}<p class="fyh-fallback" data-fyh-fallback hidden><a href="https://tally.so/r/{{ tally_id | url_encode }}" target="_blank" rel="noopener">{{ g.sheet_fallback_label | escape }}</a></p>{%- endif -%}
+            <iframe data-tally-src="https://tally.so/embed/{{ tally_id | url_encode }}?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" width="100%" height="520" title="{{ g.sheet_title | escape }}" loading="lazy"></iframe>
+          </div>
+          {%- assign blk = section.blocks | where: 'type', 'done' | first -%}
+          {%- if blk -%}
+          {%- assign s = blk.settings -%}
+          <div class="fyh-done" data-fyh-done hidden {{ blk.shopify_attributes }}>
+            <span class="fyh-done__ok">{{ ic_check }}</span>
+            <h3>{{ s.done_heading | escape }}</h3>
+            <p class="fyh-done__help">{{ s.done_text | escape }} <b data-fyh-email data-fallback="{{ s.done_text_fallback | escape }}">{{ s.done_text_fallback | escape }}</b>.</p>
+            <div class="fyh-next">
+              <b>{{ s.done_next_heading | escape }}</b>
+              <ol>
+                <li><i aria-hidden="true">1</i><div><b>{{ s.done_1_title | escape }}</b><span>{{ s.done_1_text | escape }}</span></div></li>
+                <li><i aria-hidden="true">2</i><div><b>{{ s.done_2_title | escape }}</b><span>{{ s.done_2_text | escape }}</span></div></li>
+                <li><i aria-hidden="true">3</i><div><b>{{ s.done_3_title | escape }}</b><span>{{ s.done_3_text | escape }}</span></div></li>
+              </ol>
+            </div>
+            {%- if s.done_button_label != blank and s.done_button_link != blank -%}<a class="fyh-btn fyh-btn--sec" href="{{ s.done_button_link }}">{{ s.done_button_label | escape }}</a>{%- endif -%}
+            {%- if s.done_back_label != blank and s.done_back_link != blank -%}<a class="fyh-back" href="{{ s.done_back_link }}">{{ s.done_back_label | escape }}</a>{%- endif -%}
+          </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+</div>
+
+<script>
+(function () {
+  if (window.__fyhBoot) { window.__fyhBoot(); return; }
+  var TALLY = 'https://tally.so';
+
+  function all(root, sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
+
+  /* Events for the tag manager: fyh_open, fyh_step, fyh_submitted */
+  function track(name, data) {
+    var o = { event: name }, k;
+    data = data || {};
+    for (k in data) { if (Object.prototype.hasOwnProperty.call(data, k)) { o[k] = data[k]; } }
+    try { window.dataLayer = window.dataLayer || []; window.dataLayer.push(o); } catch (e) {}
+    try { document.dispatchEvent(new CustomEvent(name, { detail: data })); } catch (e2) {}
+  }
+
+  function loadTally(cb) {
+    if (window.Tally && window.Tally.loadEmbeds) { cb(); return; }
+    var sc = document.querySelector('script[data-fyh-tally]');
+    /* Already finished without success (blocked, offline): do not wait for an event that will not come again. */
+    if (sc && sc.getAttribute('data-fyh-tally') !== 'loading') { cb(); return; }
+    if (!sc) {
+      sc = document.createElement('script');
+      sc.src = TALLY + '/widgets/embed.js';
+      sc.async = true;
+      sc.setAttribute('data-fyh-tally', 'loading');
+      sc.addEventListener('load', function () { sc.setAttribute('data-fyh-tally', 'done'); });
+      sc.addEventListener('error', function () { sc.setAttribute('data-fyh-tally', 'error'); });
+      document.head.appendChild(sc);
+    }
+    sc.addEventListener('load', cb);
+    sc.addEventListener('error', cb);
+  }
+
+  function setup(root) {
+    if (root.getAttribute('data-fyh-ready')) { return; }
+    root.setAttribute('data-fyh-ready', '1');
+
+    var sid = root.getAttribute('data-fyh');
+    var formId = root.getAttribute('data-tally-id') || '';
+    var demo = root.hasAttribute('data-fyh-demo');
+    var overlay = root.querySelector('[data-fyh-overlay]');
+    var sticky = root.querySelector('[data-fyh-sticky]');
+    var heroBtn = root.querySelector('[data-fyh-hero-btn]');
+    var endBtn = root.querySelector('[data-fyh-end-btn]');
+
+    /* The sheet and the bottom bar live at the end of <body>, so no wrapper of the theme can clip them.
+       Layers left over from an earlier render of this section (theme editor) are removed first. */
+    all(document.body, '[data-fyh-layer="' + sid + '"]').forEach(function (n) { if (n.parentNode) { n.parentNode.removeChild(n); } });
+    [overlay, sticky].forEach(function (n) {
+      if (!n) { return; }
+      n.setAttribute('data-fyh-layer', sid);
+      n.style.cssText = root.style.cssText;
+      document.body.appendChild(n);
+    });
+
+    var sheet = overlay && overlay.querySelector('[data-fyh-sheet]');
+    var body = overlay && overlay.querySelector('[data-fyh-body]');
+    var formBox = overlay && overlay.querySelector('[data-fyh-form]');
+    var doneBox = overlay && overlay.querySelector('[data-fyh-done]');
+    var prog = overlay && overlay.querySelector('[data-fyh-prog]');
+    var qr = overlay && overlay.querySelector('[data-fyh-qr]');
+    var loading = overlay && overlay.querySelector('[data-fyh-loading]');
+    var fallback = overlay && overlay.querySelector('[data-fyh-fallback]');
+    var frame = overlay && overlay.querySelector('iframe[data-tally-src]');
+    var canOpen = !!overlay && (demo || !!formId);
+    var isOpen = false, started = false, submitted = false, formSeen = false, lastFocus = null, heroVis = true, endVis = false;
+
+    function setPage(n) {
+      if (prog) { all(prog, 'i').forEach(function (el, i) { el.className = i < n ? 'is-on' : ''; }); }
+      if (body) { body.scrollTop = 0; }
+    }
+
+    function startForm() {
+      if (started) { return; }
+      started = true;
+      if (demo) { document.dispatchEvent(new CustomEvent('fyh_demo_start', { detail: { box: formBox } })); return; }
+      loadTally(function () {
+        var viaTally = false;
+        try { if (window.Tally && window.Tally.loadEmbeds) { window.Tally.loadEmbeds(); viaTally = true; } } catch (e) {}
+        /* If the Tally script could not load, open the form directly. */
+        if (!viaTally && frame && !frame.getAttribute('src')) {
+          var q = window.location.search ? '&' + window.location.search.slice(1) : '';
+          frame.setAttribute('height', '900');
+          frame.setAttribute('src', frame.getAttribute('data-tally-src') + q);
+        }
+      });
+      /* Still nothing after a while (blocked or very slow): offer the form in a new tab. */
+      window.setTimeout(function () { if (!formSeen && fallback) { fallback.hidden = false; } }, 8000);
+    }
+
+    function formIsThere() {
+      formSeen = true;
+      if (loading) { loading.hidden = true; }
+      if (fallback) { fallback.hidden = true; }
+    }
+
+    function updateSticky() {
+      if (!sticky) { return; }
+      var on = !heroVis && !endVis && !isOpen;
+      sticky.classList.toggle('is-on', on);
+      sticky.setAttribute('aria-hidden', on ? 'false' : 'true');
+      var b = sticky.querySelector('a,button');
+      if (b) { b.tabIndex = on ? 0 : -1; }
+    }
+
+    function resetForm() {
+      submitted = false;
+      if (doneBox) { doneBox.hidden = true; }
+      if (formBox) { formBox.hidden = false; }
+      if (prog) { prog.hidden = false; }
+      if (qr) { qr.hidden = false; }
+      setPage(1);
+      if (demo) { document.dispatchEvent(new CustomEvent('fyh_demo_reset')); return; }
+      if (frame && frame.getAttribute('src')) { frame.setAttribute('src', frame.getAttribute('src')); }
+    }
+
+    function showDone(payload) {
+      submitted = true;
+      var mail = '';
+      try {
+        (payload.fields || []).forEach(function (f) {
+          if (!mail && f.type === 'INPUT_EMAIL' && f.answer && f.answer.value) { mail = String(f.answer.value); }
+        });
+      } catch (e) {}
+      var slot = doneBox && doneBox.querySelector('[data-fyh-email]');
+      if (slot) { slot.textContent = mail || slot.getAttribute('data-fallback') || ''; }
+      if (doneBox) {
+        if (formBox) { formBox.hidden = true; }
+        if (prog) { prog.hidden = true; }
+        if (qr) { qr.hidden = true; }
+        doneBox.hidden = false;
+      }
+      if (body) { body.scrollTop = 0; }
+      track('fyh_submitted', { form: 'feature-your-home' });
+    }
+
+    function openSheet(ev) {
+      if (!canOpen) { return; } /* without a form the buttons stay plain links */
+      if (ev) { ev.preventDefault(); }
+      if (isOpen) { return; }
+      isOpen = true;
+      lastFocus = document.activeElement;
+      overlay.hidden = false;
+      document.documentElement.classList.add('fyh-lock');
+      window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { overlay.classList.add('is-in'); }); });
+      try { sheet.focus({ preventScroll: true }); } catch (e) {}
+      startForm();
+      updateSticky();
+      track('fyh_open', {});
+    }
+
+    function closeSheet() {
+      if (!isOpen) { return; }
+      isOpen = false;
+      overlay.classList.remove('is-in');
+      document.documentElement.classList.remove('fyh-lock');
+      var wasDone = submitted;
+      window.setTimeout(function () { overlay.hidden = true; if (wasDone) { resetForm(); } }, 300);
+      try { if (lastFocus && lastFocus.focus) { lastFocus.focus({ preventScroll: true }); } } catch (e) {}
+      updateSticky();
+    }
+
+    var triggers = all(root, '[data-fyh-open]');
+    if (sticky) { triggers = triggers.concat(all(sticky, '[data-fyh-open]')); }
+    triggers.forEach(function (t) { t.addEventListener('click', openSheet); });
+
+    if (overlay) {
+      all(overlay, '[data-fyh-close]').forEach(function (b) { b.addEventListener('click', closeSheet); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen) { closeSheet(); } });
+      if (frame) { frame.addEventListener('load', function () { if (loading && frame.getAttribute('src')) { loading.hidden = true; } }); }
+      if (demo) { formIsThere(); }
+
+      /* Tally reports page changes and the submission to this page. */
+      window.addEventListener('message', function (e) {
+        if (!document.body.contains(overlay)) { return; }
+        if (typeof e.data !== 'string' || e.data.indexOf('Tally.') === -1) { return; }
+        if (!demo && e.origin !== TALLY) { return; }
+        var d;
+        try { d = JSON.parse(e.data); } catch (err) { return; }
+        var p = d.payload || {};
+        if (!demo && p.formId && p.formId !== formId) { return; }
+        if (d.event === 'Tally.FormLoaded') {
+          formIsThere();
+        } else if (d.event === 'Tally.FormPageView') {
+          formIsThere();
+          setPage(p.page || 1);
+          track('fyh_step', { step: p.page || 1 });
+        } else if (d.event === 'Tally.FormSubmitted') {
+          showDone(p);
+        }
+      });
+
+      /* Fetch the Tally script while the page is idle, so the first tap opens the form quickly. */
+      if (!demo && formId) {
+        var idle = window.requestIdleCallback || function (f) { return window.setTimeout(f, 2500); };
+        idle(function () { loadTally(function () {}); });
+      }
+    }
+
+    if (sticky && heroBtn && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.target === heroBtn) { heroVis = en.isIntersecting; } else { endVis = en.isIntersecting; } });
+        updateSticky();
+      }, { threshold: 0 });
+      io.observe(heroBtn);
+      if (endBtn) { io.observe(endBtn); }
+    }
+  }
+
+  function boot() { all(document, '[data-fyh]').forEach(setup); }
+  window.__fyhBoot = boot;
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); } else { boot(); }
+  document.addEventListener('shopify:section:load', boot);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Feature Your Home",
+  "tag": "div",
+  "class": "shopify-section--feature-your-home",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "max_blocks": 20,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Upload (Tally)"
+    },
+    {
+      "type": "text",
+      "id": "tally_form_id",
+      "label": "Tally-Formular-Kennung",
+      "info": "Die Zeichenfolge aus der Adresse des Formulars, zum Beispiel wA7xyz bei tally.so/r/wA7xyz. Ohne Kennung führen die Upload-Knöpfe zum Ausweich-Link."
+    },
+    {
+      "type": "range",
+      "id": "tally_pages",
+      "label": "Seiten des Tally-Formulars",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 2,
+      "info": "So viele Striche zeigt der Fortschritt im Upload-Fenster."
+    },
+    {
+      "type": "url",
+      "id": "fallback_url",
+      "label": "Ausweich-Link",
+      "info": "Ziel der Upload-Knöpfe, solange keine Kennung eingetragen ist."
+    },
+    {
+      "type": "text",
+      "id": "sheet_title",
+      "label": "Titel des Upload-Fensters",
+      "default": "Share your home"
+    },
+    {
+      "type": "text",
+      "id": "sheet_loading",
+      "label": "Text während das Formular lädt",
+      "default": "Loading the form…"
+    },
+    {
+      "type": "text",
+      "id": "sheet_fallback_label",
+      "label": "Link, falls das Formular nicht lädt",
+      "default": "Form not loading? Open it in a new tab",
+      "info": "Erscheint nur, wenn das Formular nach acht Sekunden noch nicht da ist."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_qr",
+      "label": "Am Desktop einen QR-Code zum Handy zeigen",
+      "default": true,
+      "info": "Der Code öffnet premium-sofas.com/pages/feature-your-home. Bei anderer Adresse der Seite ausschalten."
+    },
+    {
+      "type": "text",
+      "id": "qr_title",
+      "label": "QR-Code: Überschrift",
+      "default": "Photos on your phone?"
+    },
+    {
+      "type": "text",
+      "id": "qr_text",
+      "label": "QR-Code: Text",
+      "default": "Scan and continue there."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Text der Upload-Knöpfe",
+      "default": "Upload photos or video",
+      "info": "Gilt für alle Upload-Knöpfe der Seite."
+    },
+    {
+      "type": "header",
+      "content": "Verhalten und Farben"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sticky",
+      "label": "Am Handy bleibt der Upload-Knopf unten stehen",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_chat_space",
+      "label": "Rechts Platz für eine Chat-Blase lassen",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_klaviyo_teaser",
+      "label": "Klaviyo-Teaser auf dieser Seite ausblenden",
+      "default": true,
+      "info": "Die kleine Fläche unten links würde sonst über dem Upload-Knopf liegen."
+    },
+    {
+      "type": "color",
+      "id": "color_accent",
+      "label": "Akzentfarbe",
+      "default": "#86622a"
+    },
+    {
+      "type": "color",
+      "id": "color_paper",
+      "label": "Papierton",
+      "default": "#f8f3e8"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hero",
+      "name": "Kopf",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "hero_kicker",
+          "label": "Kleine Zeile",
+          "default": "Feature Your Home"
+        },
+        {
+          "type": "text",
+          "id": "hero_heading",
+          "label": "Überschrift, erste Zeile",
+          "default": "Show us your"
+        },
+        {
+          "type": "text",
+          "id": "hero_heading_accent",
+          "label": "Überschrift, zweite Zeile (Akzentfarbe)",
+          "default": "Sunday."
+        },
+        {
+          "type": "textarea",
+          "id": "hero_text",
+          "label": "Text",
+          "default": "Share a few photos or a short video of your BULLHOFF at home."
+        },
+        {
+          "type": "text",
+          "id": "hero_amount_1",
+          "label": "Betrag 1",
+          "default": "$50"
+        },
+        {
+          "type": "text",
+          "id": "hero_amount_1_label",
+          "label": "Betrag 1: Erklärung",
+          "default": "for every complete submission"
+        },
+        {
+          "type": "text",
+          "id": "hero_amount_2_prefix",
+          "label": "Betrag 2: Wort davor",
+          "default": "up to"
+        },
+        {
+          "type": "text",
+          "id": "hero_amount_2",
+          "label": "Betrag 2",
+          "default": "$300"
+        },
+        {
+          "type": "text",
+          "id": "hero_amount_2_label",
+          "label": "Betrag 2: Erklärung",
+          "default": "more when we feature your home"
+        },
+        {
+          "type": "text",
+          "id": "hero_micro",
+          "label": "Zeile unter dem Knopf",
+          "default": "About 2 minutes · Phone photos are perfect"
+        },
+        {
+          "type": "image_picker",
+          "id": "hero_photo_1",
+          "label": "Kundenfoto 1 (groß, links)"
+        },
+        {
+          "type": "text",
+          "id": "hero_photo_1_alt",
+          "label": "Kundenfoto 1: Bildbeschreibung",
+          "default": "A dark BULLHOFF sectional in a loft living room"
+        },
+        {
+          "type": "text",
+          "id": "hero_photo_1_caption",
+          "label": "Kundenfoto 1: Bildunterschrift",
+          "default": "Audrey O. · Tennessee"
+        },
+        {
+          "type": "image_picker",
+          "id": "hero_photo_2",
+          "label": "Kundenfoto 2 (oben rechts)"
+        },
+        {
+          "type": "text",
+          "id": "hero_photo_2_alt",
+          "label": "Kundenfoto 2: Bildbeschreibung",
+          "default": "A cream BULLHOFF sectional in a bright living room"
+        },
+        {
+          "type": "text",
+          "id": "hero_photo_2_caption",
+          "label": "Kundenfoto 2: Bildunterschrift",
+          "default": "James L. · Utah"
+        },
+        {
+          "type": "text",
+          "id": "add_label",
+          "label": "Leeres Feld: Text",
+          "default": "Add yours"
+        },
+        {
+          "type": "text",
+          "id": "add_caption",
+          "label": "Leeres Feld: Bildunterschrift",
+          "default": "Your home"
+        },
+        {
+          "type": "text",
+          "id": "wall_caption",
+          "label": "Zeile unter den Fotos",
+          "default": "Real homes, shared by BULLHOFF owners"
+        },
+        {
+          "type": "text",
+          "id": "wall_link_label",
+          "label": "Link unter den Fotos: Text",
+          "default": "See all"
+        },
+        {
+          "type": "url",
+          "id": "wall_link",
+          "label": "Link unter den Fotos: Ziel"
+        }
+      ]
+    },
+    {
+      "type": "how",
+      "name": "So läuft es",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "how_kicker",
+          "label": "Kleine Zeile",
+          "default": "How it works"
+        },
+        {
+          "type": "text",
+          "id": "how_heading_1",
+          "label": "Überschrift, erster Teil",
+          "default": "Three steps."
+        },
+        {
+          "type": "text",
+          "id": "how_heading_2",
+          "label": "Überschrift, zweiter Teil",
+          "default": "About two minutes."
+        },
+        {
+          "type": "text",
+          "id": "step_1_title",
+          "label": "Schritt 1: Titel",
+          "default": "Send your photos"
+        },
+        {
+          "type": "textarea",
+          "id": "step_1_text",
+          "label": "Schritt 1: Text",
+          "default": "Pick a few from your phone, or record a short video. One photo is enough to start."
+        },
+        {
+          "type": "text",
+          "id": "step_2_title",
+          "label": "Schritt 2: Titel",
+          "default": "We say thank you"
+        },
+        {
+          "type": "textarea",
+          "id": "step_2_text",
+          "label": "Schritt 2: Text",
+          "default": "We confirm your order and send your $50 within 5 business days."
+        },
+        {
+          "type": "text",
+          "id": "step_3_title",
+          "label": "Schritt 3: Titel",
+          "default": "We feature our favorites"
+        },
+        {
+          "type": "textarea",
+          "id": "step_3_text",
+          "label": "Schritt 3: Text",
+          "default": "If we feature your home, we’ll email you first and send the rest of your thank-you."
+        }
+      ]
+    },
+    {
+      "type": "thanks",
+      "name": "Dankeschön",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "thanks_kicker",
+          "label": "Kleine Zeile",
+          "default": "Your thank-you"
+        },
+        {
+          "type": "text",
+          "id": "thanks_heading",
+          "label": "Überschrift",
+          "default": "A thank-you for sharing."
+        },
+        {
+          "type": "text",
+          "id": "card_label",
+          "label": "Karte: kleine Zeile",
+          "default": "Thank you"
+        },
+        {
+          "type": "text",
+          "id": "card_amount",
+          "label": "Karte: Betrag",
+          "default": "$50"
+        },
+        {
+          "type": "text",
+          "id": "card_title",
+          "label": "Karte: Titel",
+          "default": "for every complete submission"
+        },
+        {
+          "type": "textarea",
+          "id": "card_text",
+          "label": "Karte: Text",
+          "default": "A photo or video of your delivered sofa, sent with the email you ordered with."
+        },
+        {
+          "type": "text",
+          "id": "tiers_heading",
+          "label": "Stufen: Überschrift",
+          "default": "Featured homes get more"
+        },
+        {
+          "type": "text",
+          "id": "tiers_text",
+          "label": "Stufen: Zeile darunter",
+          "default": "On top of your $50 when we feature your home:"
+        },
+        {
+          "type": "text",
+          "id": "tier_1_amount",
+          "label": "Stufe 1: Betrag",
+          "default": "+$150"
+        },
+        {
+          "type": "text",
+          "id": "tier_1_title",
+          "label": "Stufe 1: Titel",
+          "default": "Photos"
+        },
+        {
+          "type": "text",
+          "id": "tier_1_text",
+          "label": "Stufe 1: Text",
+          "default": "Three or more, in daylight"
+        },
+        {
+          "type": "text",
+          "id": "tier_2_amount",
+          "label": "Stufe 2: Betrag",
+          "default": "+$200"
+        },
+        {
+          "type": "text",
+          "id": "tier_2_title",
+          "label": "Stufe 2: Titel",
+          "default": "Room video"
+        },
+        {
+          "type": "text",
+          "id": "tier_2_text",
+          "label": "Stufe 2: Text",
+          "default": "About 30 seconds, no talking"
+        },
+        {
+          "type": "text",
+          "id": "tier_3_amount",
+          "label": "Stufe 3: Betrag",
+          "default": "+$300"
+        },
+        {
+          "type": "text",
+          "id": "tier_3_title",
+          "label": "Stufe 3: Titel",
+          "default": "You, on camera"
+        },
+        {
+          "type": "text",
+          "id": "tier_3_text",
+          "label": "Stufe 3: Text",
+          "default": "Tell us what you love about it, in your own words"
+        },
+        {
+          "type": "text",
+          "id": "tier_3_tag",
+          "label": "Stufe 3: Hinweis",
+          "default": "Most helpful"
+        },
+        {
+          "type": "text",
+          "id": "tiers_note",
+          "label": "Stufen: Hinweis darunter",
+          "default": "One thank-you per home, at the highest level you send."
+        },
+        {
+          "type": "text",
+          "id": "story_amount",
+          "label": "Home Story: Betrag",
+          "default": "$500–$1,000"
+        },
+        {
+          "type": "text",
+          "id": "story_title",
+          "label": "Home Story: Titel",
+          "default": "The Home Story"
+        },
+        {
+          "type": "textarea",
+          "id": "story_text",
+          "label": "Home Story: Text",
+          "default": "A professional photo shoot at your home, by invitation. We bring the photographer. You approve the date, the plan and the thank-you first."
+        },
+        {
+          "type": "textarea",
+          "id": "choice_text",
+          "label": "Zeile zur Auszahlung",
+          "default": "Your choice: money back on your order, or accessories of equal value."
+        }
+      ]
+    },
+    {
+      "type": "send",
+      "name": "Beispiele",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "send_kicker",
+          "label": "Kleine Zeile",
+          "default": "What to send"
+        },
+        {
+          "type": "text",
+          "id": "send_heading",
+          "label": "Überschrift",
+          "default": "What we love to see."
+        },
+        {
+          "type": "image_picker",
+          "id": "send_photo_1",
+          "label": "Beispielfoto 1"
+        },
+        {
+          "type": "text",
+          "id": "send_photo_1_alt",
+          "label": "Beispielfoto 1: Bildbeschreibung",
+          "default": "Example: the whole room with the sofa"
+        },
+        {
+          "type": "text",
+          "id": "send_photo_1_caption",
+          "label": "Beispielfoto 1: Bildunterschrift",
+          "default": "Whole room"
+        },
+        {
+          "type": "image_picker",
+          "id": "send_photo_2",
+          "label": "Beispielfoto 2"
+        },
+        {
+          "type": "text",
+          "id": "send_photo_2_alt",
+          "label": "Beispielfoto 2: Bildbeschreibung",
+          "default": "Example: the sofa from a side angle"
+        },
+        {
+          "type": "text",
+          "id": "send_photo_2_caption",
+          "label": "Beispielfoto 2: Bildunterschrift",
+          "default": "Side angle"
+        },
+        {
+          "type": "image_picker",
+          "id": "send_photo_3",
+          "label": "Beispielfoto 3 (Detail)",
+          "info": "Dieses Foto wird vergrößert gezeigt. Ausschnitt und Vergrößerung stehen direkt darunter."
+        },
+        {
+          "type": "text",
+          "id": "send_photo_3_alt",
+          "label": "Beispielfoto 3: Bildbeschreibung",
+          "default": "Example: a close-up of the leather and seams"
+        },
+        {
+          "type": "text",
+          "id": "send_photo_3_caption",
+          "label": "Beispielfoto 3: Bildunterschrift",
+          "default": "A detail"
+        },
+        {
+          "type": "range",
+          "id": "send_photo_3_zoom",
+          "label": "Beispielfoto 3: Vergrößerung",
+          "min": 100,
+          "max": 300,
+          "step": 5,
+          "default": 265,
+          "unit": "%",
+          "info": "100 zeigt das ganze Foto."
+        },
+        {
+          "type": "range",
+          "id": "send_photo_3_x",
+          "label": "Beispielfoto 3: Ausschnitt waagerecht",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 39,
+          "unit": "%"
+        },
+        {
+          "type": "range",
+          "id": "send_photo_3_y",
+          "label": "Beispielfoto 3: Ausschnitt senkrecht",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 39,
+          "unit": "%"
+        },
+        {
+          "type": "textarea",
+          "id": "send_privacy",
+          "label": "Hinweis unter den Fotos",
+          "default": "Before you shoot: keep mail, addresses and family photos out of the frame."
+        },
+        {
+          "type": "text",
+          "id": "send_sure_lead",
+          "label": "Ermutigung: fetter Anfang",
+          "default": "Not sure it’s good enough?"
+        },
+        {
+          "type": "text",
+          "id": "send_sure_text",
+          "label": "Ermutigung: Text",
+          "default": "Send what you have. If we need another angle, we’ll ask."
+        },
+        {
+          "type": "text",
+          "id": "cam_heading_1",
+          "label": "Video: Überschrift, erster Teil",
+          "default": "On camera?"
+        },
+        {
+          "type": "text",
+          "id": "cam_heading_2",
+          "label": "Video: Überschrift, zweiter Teil",
+          "default": "Three questions are all it takes."
+        },
+        {
+          "type": "text",
+          "id": "cam_q1",
+          "label": "Video: Frage 1",
+          "default": "What were you looking for?"
+        },
+        {
+          "type": "text",
+          "id": "cam_q2",
+          "label": "Video: Frage 2",
+          "default": "Why this sofa?"
+        },
+        {
+          "type": "text",
+          "id": "cam_q3",
+          "label": "Video: Frage 3",
+          "default": "What do you love most about it now?"
+        },
+        {
+          "type": "text",
+          "id": "cam_note",
+          "label": "Video: Hinweis",
+          "default": "30 to 60 seconds. No script, no editing."
+        }
+      ]
+    },
+    {
+      "type": "rights",
+      "name": "Rechte und Fragen",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Die Fragen selbst stehen als eigene Blöcke „Frage“ in der Liste der Section."
+        },
+        {
+          "type": "text",
+          "id": "rights_kicker",
+          "label": "Kleine Zeile",
+          "default": "Good to know"
+        },
+        {
+          "type": "text",
+          "id": "rights_heading",
+          "label": "Überschrift",
+          "default": "Your photos, your call."
+        },
+        {
+          "type": "text",
+          "id": "right_1_lead",
+          "label": "Recht 1: fetter Anfang",
+          "default": "They stay yours."
+        },
+        {
+          "type": "textarea",
+          "id": "right_1_text",
+          "label": "Recht 1: Text",
+          "default": "You keep full ownership and choose the credit: first name and state, your Instagram handle, or no name at all."
+        },
+        {
+          "type": "text",
+          "id": "right_2_lead",
+          "label": "Recht 2: fetter Anfang",
+          "default": "No ads without a separate OK."
+        },
+        {
+          "type": "textarea",
+          "id": "right_2_text",
+          "label": "Recht 2: Text",
+          "default": "Sending your photos lets us show them on our website, in our emails and on our own social channels. For paid advertising, we always ask first."
+        },
+        {
+          "type": "text",
+          "id": "right_3_lead",
+          "label": "Recht 3: fetter Anfang",
+          "default": "Changed your mind?"
+        },
+        {
+          "type": "textarea",
+          "id": "right_3_text",
+          "label": "Recht 3: Text",
+          "default": "One email, and we stop using your photos."
+        },
+        {
+          "type": "text",
+          "id": "terms_label",
+          "label": "Link zu den Teilnahmebedingungen: Text",
+          "default": "Read the submission terms"
+        },
+        {
+          "type": "url",
+          "id": "terms_link",
+          "label": "Link zu den Teilnahmebedingungen: Ziel",
+          "info": "Ohne Ziel erscheint der Link nicht."
+        },
+        {
+          "type": "text",
+          "id": "faq_heading",
+          "label": "Fragen: Überschrift",
+          "default": "Questions, answered."
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "name": "Schluss",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "closing_heading",
+          "label": "Überschrift",
+          "default": "Two minutes, a few photos."
+        },
+        {
+          "type": "text",
+          "id": "closing_text",
+          "label": "Text",
+          "default": "Your home could be the next one here."
+        },
+        {
+          "type": "text",
+          "id": "contact_intro",
+          "label": "Kontakt: Zeile davor",
+          "default": "Questions first?"
+        },
+        {
+          "type": "text",
+          "id": "contact_phone",
+          "label": "Kontakt: Telefon",
+          "default": "+1 (302) 532-2563"
+        },
+        {
+          "type": "text",
+          "id": "contact_email",
+          "label": "Kontakt: E-Mail",
+          "default": "info@premium-sofas.com"
+        }
+      ]
+    },
+    {
+      "type": "done",
+      "name": "Bestätigung",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "done_heading",
+          "label": "Überschrift",
+          "default": "Thank you. Your home is in."
+        },
+        {
+          "type": "text",
+          "id": "done_text",
+          "label": "Satz vor der E-Mail-Adresse",
+          "default": "A confirmation is on its way to",
+          "info": "Stimmt nur, wenn Tally eine Bestätigung an den Absender schickt. Sonst den Satz ändern."
+        },
+        {
+          "type": "text",
+          "id": "done_text_fallback",
+          "label": "Ersatz, wenn die Adresse unbekannt ist",
+          "default": "your inbox"
+        },
+        {
+          "type": "text",
+          "id": "done_next_heading",
+          "label": "Liste: Überschrift",
+          "default": "What happens next"
+        },
+        {
+          "type": "text",
+          "id": "done_1_title",
+          "label": "Punkt 1: Titel",
+          "default": "Within 5 business days"
+        },
+        {
+          "type": "text",
+          "id": "done_1_text",
+          "label": "Punkt 1: Text",
+          "default": "We confirm your order and send your $50."
+        },
+        {
+          "type": "text",
+          "id": "done_2_title",
+          "label": "Punkt 2: Titel",
+          "default": "If we feature your home"
+        },
+        {
+          "type": "text",
+          "id": "done_2_text",
+          "label": "Punkt 2: Text",
+          "default": "We’ll email you first and send the rest of your thank-you."
+        },
+        {
+          "type": "text",
+          "id": "done_3_title",
+          "label": "Punkt 3: Titel",
+          "default": "Anytime"
+        },
+        {
+          "type": "text",
+          "id": "done_3_text",
+          "label": "Punkt 3: Text",
+          "default": "Add more photos or a video with the link in your confirmation email."
+        },
+        {
+          "type": "text",
+          "id": "done_button_label",
+          "label": "Knopf: Text",
+          "default": "See real customer homes"
+        },
+        {
+          "type": "url",
+          "id": "done_button_link",
+          "label": "Knopf: Ziel"
+        },
+        {
+          "type": "text",
+          "id": "done_back_label",
+          "label": "Link darunter: Text",
+          "default": "Back to the shop"
+        },
+        {
+          "type": "url",
+          "id": "done_back_link",
+          "label": "Link darunter: Ziel"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "name": "Frage",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Frage",
+          "default": "Who can participate?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Antwort",
+          "default": "<p>Anyone in the U.S. with a delivered BULLHOFF sofa.</p>"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
