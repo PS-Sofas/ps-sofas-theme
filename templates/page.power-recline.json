@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -64,13 +73,14 @@
       ],
       "settings": {
         "hero_style": "dark",
+        "img_hero": "shopify://shop_images/Lifestyle-LosAngeles-Statement-Leather-Recliner_3.jpg",
         "shop_buttons": false,
         "video_film": "shopify://files/videos/ps-recline-film.mp4",
         "fit_a_text": "Allow 4″ between the back of the sofa and the wall. If a baseboard or window trim sticks out, measure from there.",
         "fit_b_text": "About 71″ from the top of the raised headrest to the end of the footrest with the Classic seat, and about 75″ with the Premium seat.",
         "fit_c_text": "About 65″ from the back of the sofa to the tip of the open footrest with the Classic seat. The Premium seat adds 4″. Add the wall clearance, and leave room to walk past the coffee table.",
         "faq_battery_answer": "Each power seat comes with its own rechargeable battery pack. A full charge lasts about three weeks of everyday use and takes about six hours to recharge. The charging cable is 6 ft long and plugs into a standard outlet.",
-        "show_warranty": false,
+        "show_warranty": true,
         "url_shop": "/collections/reclining-sectionals",
         "url_la_reclining": "/products/los-angeles-leather-reclining-u-chaise-sectional?variant=56233515909492",
         "url_configure": "/products/leather-sectional-sofa-los-angeles",
