@@ -534,7 +534,7 @@
               <p class="psc-done__p">{{ st.success_text | escape }}</p>
             </div>
           {%- else -%}
-            <input type="hidden" name="contact[Subject]" value="Custom-made sofa request">
+            <input type="hidden" name="contact[Form]" value="Custom-made sofa request">
             <h3>{{ st.form_heading | escape }}</h3>
             {%- if st.form_text != blank -%}<p class="psc-form__sub">{{ st.form_text | escape }}</p>{%- endif -%}
             {%- if form.errors -%}<div class="psc-err psc-err--form" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
