@@ -739,11 +739,11 @@
       var mode = key === 'callback' ? 'callback' : group;
       try { sessionStorage.setItem(KEY, mode); sessionStorage.setItem(KEY_TOPIC, key); } catch (err) {}
       track(root, 'submit_' + mode);
-      /* only dimmed, not disabled: the lead tracking may still need the button after the click */
-      if (button) button.setAttribute('aria-busy', 'true');
+      /* no second click while the page reloads */
+      if (button) { button.setAttribute('aria-busy', 'true'); window.setTimeout(function () { button.disabled = true; }, 0); }
     });
     window.addEventListener('pageshow', function () {
-      if (button) button.removeAttribute('aria-busy');
+      if (button) { button.disabled = false; button.removeAttribute('aria-busy'); }
     });
 
     /* Shopify sent the form back with an error: reopen the topic the visitor had chosen */
