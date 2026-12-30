@@ -2,9 +2,9 @@
   Contact page for premium-sofas.com. Section "Kontaktseite", version V2.
   One file: markup, styles (all scoped to .psct), script and settings.
 
-  Lead tracking: WhatConverts recognizes this form by its id "ps-contact-form" and reads the
-  visible labels, the department buttons and the topic list. Do not rename the id or the
-  field names without updating the tracking setup. See ANLEITUNG.md in the package, chapter 6.
+  Lead tracking: the page holds two forms. WhatConverts recognizes them by their ids
+  "ps-contact-form" (Sofa advice) and "ps-care-form" (Customer Care). Do not rename the ids or
+  the field names without updating the tracking setup.
 
   Links to shop pages that do not exist (yet) are left out, so the page never shows a dead link.
 {%- endcomment -%}
@@ -323,54 +323,60 @@
 
   <section class="psct-write" id="message" tabindex="-1" aria-labelledby="psct-form-h">
     <div class="psct-wrap">
-      {%- form 'contact', id: 'ps-contact-form', class: 'psct-form' -%}
-        {%- if form.posted_successfully? -%}
-          <div class="psct-done" data-psct-done tabindex="-1">
-            <span class="psct-done__icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
-            <h2 id="psct-form-h" data-psct-done-h>Thank you. Your message is with our team.</h2>
-            <p data-psct-done-text>You’ll hear from us within {{ reply_time | escape }}.</p>
-            <p><a class="psct-textlink" href="{{ request.path }}#message" data-psct-again>Send another message</a></p>
-          </div>
-        {%- else -%}
-          {%- if form.errors -%}
-            <div class="psct-alert" role="alert" tabindex="-1" data-psct-alert>
-              <p><strong>Your message was not sent.</strong> Please check the fields below and send it again.</p>
-              {{ form.errors | default_errors }}
-            </div>
-          {%- endif -%}
-          <div class="psct-work">
-
-            <div class="psct-pick">
-              <fieldset class="psct-dept">
-                <legend class="psct-sr">Who would you like to contact?</legend>
-                <label class="psct-tab"><input type="radio" id="psct-dept-sales" name="contact[Department]" value="Sofa advice" data-psct-dept="sales" checked><span class="psct-tab__in"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M4 18v2"/><path d="M20 18v2"/><path d="M12 4v9"/></svg>Sofa advice</span></label>
-                <label class="psct-tab"><input type="radio" id="psct-dept-care" name="contact[Department]" value="Customer Care" data-psct-dept="care"><span class="psct-tab__in"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 14v-2a9 9 0 0 1 18 0v5a4 4 0 0 1-4 4h-3"/><rect x="3" y="11" width="4.5" height="7" rx="1.8"/><rect x="16.5" y="11" width="4.5" height="7" rx="1.8"/><path d="M12 21h2"/></svg>Customer Care</span></label>
-              </fieldset>
-              <div class="psct-topics" role="radiogroup" aria-label="Choose a topic">
-                <button type="button" class="psct-topic" role="radio" data-key="sofa" data-group="sales" aria-checked="true" tabindex="0"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M4 18v2"/><path d="M20 18v2"/><path d="M12 4v9"/></svg><span>Choosing a sofa</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
-                <button type="button" class="psct-topic" role="radio" data-key="custom" data-group="sales" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M13 7 8.7 2.7a2.41 2.41 0 0 0-3.4 0L2.7 5.3a2.41 2.41 0 0 0 0 3.4L7 13"/><path d="m8 6 2-2"/><path d="m18 16 2-2"/><path d="m17 11 4.3 4.3c.94.94.94 2.46 0 3.4l-2.6 2.6c-.94.94-2.46.94-3.4 0L11 17"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg><span>Custom sizes &amp; layouts</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
-                <button type="button" class="psct-topic" role="radio" data-key="swatches" data-group="sales" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M11 17a4 4 0 0 1-8 0V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2Z"/><path d="M16.7 13H19a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7"/><path d="M7 17h.01"/><path d="m11 8 2.3-2.3a2.4 2.4 0 0 1 3.404.004L18.6 7.6a2.4 2.4 0 0 1 .026 3.434L9.9 19.8"/></svg><span>Materials &amp; swatches</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
-                <button type="button" class="psct-topic" role="radio" data-key="quote" data-group="sales" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 4a1 1 0 0 1 1-1h7l10 10-8 8L3 11z"/><circle cx="7.5" cy="7.5" r="1"/></svg><span>Pricing &amp; placing an order</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
-                <button type="button" class="psct-topic" role="radio" data-key="payment" data-group="sales" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg><span>Payment &amp; financing</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
-                <button type="button" class="psct-topic" role="radio" data-key="trade" data-group="sales" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg><span>Trade projects</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
-                <button type="button" class="psct-topic" role="radio" data-key="callback" data-group="sales" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg><span>Request a callback</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
-                <button type="button" class="psct-topic" role="radio" data-key="order" data-group="care" aria-checked="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Order status &amp; delivery</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
-                <button type="button" class="psct-topic" role="radio" data-key="change" data-group="care" aria-checked="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M13 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 5 3 3m-9 9-4 1 1-4L18 3a2 2 0 0 1 3 3z"/></svg><span>Change or cancel an order</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
-                <button type="button" class="psct-topic" role="radio" data-key="returns" data-group="care" aria-checked="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 10h11a5 5 0 1 1 0 10h-4M9 5l-5 5 5 5"/></svg><span>Returns &amp; exchanges</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
-                <button type="button" class="psct-topic" role="radio" data-key="service" data-group="care" aria-checked="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>Warranty &amp; repairs</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
-                <button type="button" class="psct-topic" role="radio" data-key="other" data-group="care" aria-checked="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></svg><span>Something else</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
-              </div>
-            </div>
-
-            <div class="psct-compose">
+      {%- comment -%}
+        Two separate forms, so that the lead tracking can tell them apart:
+        "ps-contact-form" = Sofa advice, "ps-care-form" = Customer Care. The tabs belong to neither of them.
+      {%- endcomment -%}
+      {%- liquid
+        assign posted = false
+        assign alert = ''
+        assign self_ok = false
+        if help_ok or status_ok
+          assign self_ok = true
+        endif
+        assign depts = 'sales,care' | split: ','
+      -%}
+      {%- capture forms -%}
+        {%- for dept in depts -%}
+          {%- liquid
+            assign care = false
+            assign x = ''
+            assign form_id = 'ps-contact-form'
+            if dept == 'care'
+              assign care = true
+              assign x = '-care'
+              assign form_id = 'ps-care-form'
+            endif
+          -%}
+          <div class="psct-compose" data-psct-form="{{ dept }}"{% if care %} hidden{% endif %}>
+            {%- form 'contact', id: form_id, class: 'psct-form' -%}
+              {%- if form.posted_successfully? -%}{%- assign posted = true -%}{%- endif -%}
+              {%- if form.errors -%}
+                {%- capture alert -%}
+                  <div class="psct-alert" role="alert" tabindex="-1" data-psct-alert>
+                    <p><strong>Your message was not sent.</strong> Please check the fields below and send it again.</p>
+                    {{ form.errors | default_errors }}
+                  </div>
+                {%- endcapture -%}
+              {%- endif -%}
+              <input type="hidden" name="contact[Department]" value="{% if care %}Customer Care{% else %}Sofa advice{% endif %}" data-psct-f="dept">
               <div class="psct-head" aria-live="polite" aria-atomic="true">
-                <p class="psct-eyebrow" data-psct-kicker>Free consultation</p>
-                <h2 id="psct-form-h" data-psct-title>Ask a sofa specialist</h2>
+                <p class="psct-eyebrow" data-psct-kicker>{% if care %}Order support{% else %}Free consultation{% endif %}</p>
+                <h2 id="psct-form-h{{ x }}" data-psct-title>{% if care %}Contact Customer Care{% else %}Ask a sofa specialist{% endif %}</h2>
               </div>
               <div class="psct-pull">
-                <label class="psct-label" for="psct-topic">What can we help you with?</label>
+                <label class="psct-label" for="psct-topic{{ x }}">What can we help you with?</label>
                 <div class="psct-select">
-                  <select class="psct-input" id="psct-topic" name="contact[Topic]">
+                  <select class="psct-input" id="psct-topic{{ x }}" data-psct-f="topic" name="contact[Topic]">
+                    {%- if care %}
+                    <optgroup label="Customer Care" data-group="care">
+                      <option data-key="order" data-context="order" value="Order status &amp; delivery">Order status &amp; delivery</option>
+                      <option data-key="change" data-context="order" value="Change or cancel an order">Change or cancel an order</option>
+                      <option data-key="returns" data-context="order" value="Returns &amp; exchanges">Returns &amp; exchanges</option>
+                      <option data-key="service" data-context="order" value="Warranty &amp; repairs">Warranty &amp; repairs</option>
+                      <option data-key="other" data-context="" value="Something else">Something else</option>
+                    </optgroup>
+                    {%- else %}
                     <optgroup label="Sofa advice" data-group="sales">
                       <option data-key="sofa" data-context="product" value="Choosing a sofa">Choosing a sofa</option>
                       <option data-key="custom" data-context="product" value="Custom sizes &amp; layouts">Custom sizes &amp; layouts</option>
@@ -380,18 +386,19 @@
                       <option data-key="trade" data-context="trade" value="Trade projects">Trade projects</option>
                       <option data-key="callback" data-context="product" value="Request a callback">Request a callback</option>
                     </optgroup>
-                    <optgroup label="Customer Care" data-group="care">
-                      <option data-key="order" data-context="order" value="Order status &amp; delivery">Order status &amp; delivery</option>
-                      <option data-key="change" data-context="order" value="Change or cancel an order">Change or cancel an order</option>
-                      <option data-key="returns" data-context="order" value="Returns &amp; exchanges">Returns &amp; exchanges</option>
-                      <option data-key="service" data-context="order" value="Warranty &amp; repairs">Warranty &amp; repairs</option>
-                      <option data-key="other" data-context="" value="Something else">Something else</option>
-                    </optgroup>
+                    {%- endif %}
                   </select>
                   <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
                 </div>
               </div>
               <div class="psct-hints" aria-live="polite" aria-atomic="true">
+                {%- if care %}
+                <p data-psct-hint="order">For an update on your order or delivery, use the email address you ordered with if possible.</p>
+                <p data-psct-hint="change" hidden>Send us your order number and the change you need as soon as possible.</p>
+                <p data-psct-hint="returns" hidden>Tell us what you’d like to return or exchange, and include your order number and the reason.</p>
+                <p data-psct-hint="service" hidden>Tell us what happened and when you first noticed the issue. You can send photos when you reply to our email.</p>
+                <p data-psct-hint="other" hidden>Tell us how we can help. If your question is about an order, include the order number if you have it.</p>
+                {%- else %}
                 <p data-psct-hint="sofa">Tell us about your room and how you like to sit. We’ll help you narrow down your options.</p>
                 <p data-psct-hint="custom" hidden>Share your ideal dimensions or the space you have to work with.{% if custom_ok %} <a href="{{ s.link_custom }}" data-psct-track="hint_custom">See our custom-made service</a>{% endif %}</p>
                 <p data-psct-hint="swatches" hidden>Which colors or textures are you considering?{% if swatches_ok %} <a href="{{ s.link_swatches }}" data-psct-track="hint_swatches">Order free swatches</a>{% endif %}</p>
@@ -399,36 +406,40 @@
                 <p data-psct-hint="payment" hidden>You can paste a link to your sofa below. Please leave out card and bank details.{% if payment_ok %} <a href="{{ s.link_payment }}" data-psct-track="hint_payment">See payment options</a>{% endif %}</p>
                 <p data-psct-hint="trade" hidden>Tell us about your project, the pieces you need and your timeline.</p>
                 <p data-psct-hint="callback" hidden>Tell us when you’re usually available and include your time zone. A sofa specialist will call you.</p>
-                <p data-psct-hint="order" hidden>For an update on your order or delivery, use the email address you ordered with if possible.</p>
-                <p data-psct-hint="change" hidden>Send us your order number and the change you need as soon as possible.</p>
-                <p data-psct-hint="returns" hidden>Tell us what you’d like to return or exchange, and include your order number and the reason.</p>
-                <p data-psct-hint="service" hidden>Tell us what happened and when you first noticed the issue. You can send photos when you reply to our email.</p>
-                <p data-psct-hint="other" hidden>Tell us how we can help. If your question is about an order, include the order number if you have it.</p>
+                {%- endif %}
               </div>
-              {%- if help_ok or status_ok -%}
-                <p class="psct-self" data-psct-self hidden>Looking for a quick answer?
+              {%- if care and self_ok %}
+                <p class="psct-self">Looking for a quick answer?
                   {%- if help_ok %} <a href="{{ s.help_center_url }}" data-psct-track="help_center">Visit the Help Center</a>{% endif -%}
                   {%- if help_ok and status_ok %} or{% endif -%}
                   {%- if status_ok %} <a href="{{ s.order_status_url }}" data-psct-track="order_status">{% if help_ok %}check your order status{% else %}Check your order status{% endif %}</a>{% endif -%}
                 </p>
               {%- endif -%}
-              <div class="psct-note" data-psct-damage hidden>
+              {%- if care %}
+              <div class="psct-note" data-psct-damage>
                 <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg>
                 <p><strong>Visible delivery damage?</strong> Report it here within 24 hours of delivery and include your order number.{% if s.email != blank %} To send photos right away, <a href="mailto:{{ s.email | escape }}?subject=Delivery%20damage&amp;body=Order%20number%3A%20%0ADelivery%20date%3A%20%0ADamage%3A%20" data-psct-track="damage_email">email us</a>.{% endif %}{% if shop.refund_policy.url != blank %} <a href="{{ shop.refund_policy.url }}">See policy</a>{% endif %}</p>
               </div>
+              {%- endif %}
               <div class="psct-fields">
                 <div class="psct-field">
-                  <label class="psct-label" for="psct-name">Name</label>
-                  <input class="psct-input" id="psct-name" name="contact[name]" type="text" autocomplete="name" value="{{ form.name | escape }}" required>
+                  <label class="psct-label" for="psct-name{{ x }}">Name</label>
+                  <input class="psct-input" id="psct-name{{ x }}" data-psct-f="name" name="contact[name]" type="text" autocomplete="name" value="{{ form.name | escape }}" required>
                 </div>
                 <div class="psct-field">
-                  <label class="psct-label" for="psct-email">Email address</label>
-                  <input class="psct-input" id="psct-email" name="contact[email]" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="{{ form.email | escape }}" required>
+                  <label class="psct-label" for="psct-email{{ x }}">Email address</label>
+                  <input class="psct-input" id="psct-email{{ x }}" data-psct-f="email" name="contact[email]" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="{{ form.email | escape }}" required>
                 </div>
                 <div class="psct-field">
-                  <div class="psct-labelrow"><label class="psct-label" for="psct-phone">Phone</label><span class="psct-opt" id="psct-phone-opt" data-psct-phone-opt>(optional)</span></div>
-                  <input class="psct-input" id="psct-phone" name="contact[Phone]" type="tel" autocomplete="tel" pattern="(?:\D*\d){7,}\D*" title="Please enter a phone number where we can reach you." aria-describedby="psct-phone-opt">
+                  <div class="psct-labelrow"><label class="psct-label" for="psct-phone{{ x }}">Phone</label><span class="psct-opt" id="psct-phone-opt{{ x }}" data-psct-phone-opt>(optional)</span></div>
+                  <input class="psct-input" id="psct-phone{{ x }}" data-psct-f="phone" name="contact[Phone]" type="tel" autocomplete="tel" pattern="(?:\D*\d){7,}\D*" title="Please enter a phone number where we can reach you." aria-describedby="psct-phone-opt{{ x }}">
                 </div>
+                {%- if care %}
+                <div class="psct-field" data-psct-context="order">
+                  <div class="psct-labelrow"><label class="psct-label" for="psct-order">Order number</label><span class="psct-opt" id="psct-order-opt">(optional)</span></div>
+                  <input class="psct-input" id="psct-order" name="contact[Order number]" type="text" autocomplete="off" aria-describedby="psct-order-opt">
+                </div>
+                {%- else %}
                 <div class="psct-field" data-psct-context="product">
                   <div class="psct-labelrow"><label class="psct-label" for="psct-product">Sofa model</label><span class="psct-opt" id="psct-product-opt">(optional)</span></div>
                   <div class="psct-select psct-select--plain">
@@ -448,10 +459,6 @@
                   <div class="psct-labelrow"><label class="psct-label" for="psct-material">Material or color</label><span class="psct-opt" id="psct-material-opt">(optional)</span></div>
                   <input class="psct-input" id="psct-material" name="contact[Material or color]" type="text" aria-describedby="psct-material-opt" data-wc-ignore="true" disabled>
                 </div>
-                <div class="psct-field" data-psct-context="order" hidden>
-                  <div class="psct-labelrow"><label class="psct-label" for="psct-order">Order number</label><span class="psct-opt" id="psct-order-opt">(optional)</span></div>
-                  <input class="psct-input" id="psct-order" name="contact[Order number]" type="text" autocomplete="off" aria-describedby="psct-order-opt" data-wc-ignore="true" disabled>
-                </div>
                 <div class="psct-field" data-psct-context="trade" hidden>
                   <div class="psct-labelrow"><label class="psct-label" for="psct-company">Company</label><span class="psct-opt" id="psct-company-opt">(optional)</span></div>
                   <input class="psct-input" id="psct-company" name="contact[Company]" type="text" autocomplete="organization" aria-describedby="psct-company-opt" data-wc-ignore="true" disabled>
@@ -460,21 +467,62 @@
                   <div class="psct-labelrow"><label class="psct-label" for="psct-calltime">Best time to call</label><span class="psct-opt" id="psct-calltime-opt">(optional)</span></div>
                   <input class="psct-input" id="psct-calltime" name="contact[Best time to call]" type="text" placeholder="Day, time and time zone" aria-describedby="psct-calltime-opt" data-wc-ignore="true" disabled>
                 </div>
+                {%- endif %}
                 <div class="psct-field psct-field--wide">
-                  <div class="psct-labelrow"><label class="psct-label" for="psct-body">Message</label><span class="psct-opt" id="psct-body-opt" data-psct-msg-opt hidden>(optional)</span></div>
-                  <textarea class="psct-input psct-input--area" id="psct-body" name="contact[body]" rows="4" placeholder="Which sofas are you considering? What matters most to you?" required>{{ form.body | escape }}</textarea>
+                  <div class="psct-labelrow"><label class="psct-label" for="psct-body{{ x }}">Message</label><span class="psct-opt" id="psct-body-opt{{ x }}" data-psct-msg-opt hidden>(optional)</span></div>
+                  <textarea class="psct-input psct-input--area" id="psct-body{{ x }}" data-psct-f="body" name="contact[body]" rows="4" placeholder="{% if care %}What would you like to know about your order?{% else %}Which sofas are you considering? What matters most to you?{% endif %}" required>{{ form.body | escape }}</textarea>
                 </div>
               </div>
-              <p class="psct-attach" data-psct-attach><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"/></svg><span data-psct-attach-text>Have photos or a floor plan? Send your message first, then attach them when you reply to our email.</span></p>
+              <p class="psct-attach" data-psct-attach{% if care %} hidden{% endif %}><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"/></svg><span data-psct-attach-text>{% if care %}Have photos to share?{% else %}Have photos or a floor plan?{% endif %} Send your message first, then attach them when you reply to our email.</span></p>
               <div class="psct-send">
-                <button type="submit" class="button button--xl" data-psct-submit><span data-psct-send>Send my question</span></button>
+                <button type="submit" class="button button--xl" data-psct-submit><span data-psct-send>{% if care %}Send to Customer Care{% else %}Send my question{% endif %}</span></button>
                 <p class="psct-send__note"><span data-psct-reply>We reply by email within {{ reply_time | escape }}.</span>{% if shop.privacy_policy.url != blank %} <a href="{{ shop.privacy_policy.url }}">Privacy policy</a>{% endif %}</p>
+              </div>
+            {%- endform -%}
+          </div>
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if posted -%}
+        <div class="psct-form" id="ps-contact-form">
+          <span id="ps-care-form"></span>
+          <div class="psct-done" data-psct-done tabindex="-1">
+            <span class="psct-done__icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+            <h2 id="psct-form-h" data-psct-done-h>Thank you. Your message is with our team.</h2>
+            <p data-psct-done-text>You’ll hear from us within {{ reply_time | escape }}.</p>
+            <p><a class="psct-textlink" href="{{ request.path }}#message" data-psct-again>Send another message</a></p>
+          </div>
+        </div>
+      {%- else -%}
+        {{ alert }}
+        <div class="psct-work">
+
+            <div class="psct-pick">
+              <fieldset class="psct-dept">
+                <legend class="psct-sr">Who would you like to contact?</legend>
+                <label class="psct-tab"><input type="radio" id="psct-dept-sales" name="psct-dept" value="Sofa advice" data-psct-dept="sales" checked><span class="psct-tab__in"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M4 18v2"/><path d="M20 18v2"/><path d="M12 4v9"/></svg>Sofa advice</span></label>
+                <label class="psct-tab"><input type="radio" id="psct-dept-care" name="psct-dept" value="Customer Care" data-psct-dept="care"><span class="psct-tab__in"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 14v-2a9 9 0 0 1 18 0v5a4 4 0 0 1-4 4h-3"/><rect x="3" y="11" width="4.5" height="7" rx="1.8"/><rect x="16.5" y="11" width="4.5" height="7" rx="1.8"/><path d="M12 21h2"/></svg>Customer Care</span></label>
+              </fieldset>
+              <div class="psct-topics" role="radiogroup" aria-label="Choose a topic">
+                <button type="button" class="psct-topic" role="radio" data-key="sofa" data-group="sales" aria-checked="true" tabindex="0"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M4 18v2"/><path d="M20 18v2"/><path d="M12 4v9"/></svg><span>Choosing a sofa</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                <button type="button" class="psct-topic" role="radio" data-key="custom" data-group="sales" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M13 7 8.7 2.7a2.41 2.41 0 0 0-3.4 0L2.7 5.3a2.41 2.41 0 0 0 0 3.4L7 13"/><path d="m8 6 2-2"/><path d="m18 16 2-2"/><path d="m17 11 4.3 4.3c.94.94.94 2.46 0 3.4l-2.6 2.6c-.94.94-2.46.94-3.4 0L11 17"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg><span>Custom sizes &amp; layouts</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                <button type="button" class="psct-topic" role="radio" data-key="swatches" data-group="sales" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M11 17a4 4 0 0 1-8 0V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2Z"/><path d="M16.7 13H19a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7"/><path d="M7 17h.01"/><path d="m11 8 2.3-2.3a2.4 2.4 0 0 1 3.404.004L18.6 7.6a2.4 2.4 0 0 1 .026 3.434L9.9 19.8"/></svg><span>Materials &amp; swatches</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                <button type="button" class="psct-topic" role="radio" data-key="quote" data-group="sales" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 4a1 1 0 0 1 1-1h7l10 10-8 8L3 11z"/><circle cx="7.5" cy="7.5" r="1"/></svg><span>Pricing &amp; placing an order</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                <button type="button" class="psct-topic" role="radio" data-key="payment" data-group="sales" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg><span>Payment &amp; financing</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                <button type="button" class="psct-topic" role="radio" data-key="trade" data-group="sales" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg><span>Trade projects</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                <button type="button" class="psct-topic" role="radio" data-key="callback" data-group="sales" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg><span>Request a callback</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                <button type="button" class="psct-topic" role="radio" data-key="order" data-group="care" aria-checked="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Order status &amp; delivery</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                <button type="button" class="psct-topic" role="radio" data-key="change" data-group="care" aria-checked="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M13 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 5 3 3m-9 9-4 1 1-4L18 3a2 2 0 0 1 3 3z"/></svg><span>Change or cancel an order</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                <button type="button" class="psct-topic" role="radio" data-key="returns" data-group="care" aria-checked="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 10h11a5 5 0 1 1 0 10h-4M9 5l-5 5 5 5"/></svg><span>Returns &amp; exchanges</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                <button type="button" class="psct-topic" role="radio" data-key="service" data-group="care" aria-checked="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>Warranty &amp; repairs</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                <button type="button" class="psct-topic" role="radio" data-key="other" data-group="care" aria-checked="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></svg><span>Something else</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
               </div>
             </div>
 
-          </div>
-        {%- endif -%}
-      {%- endform -%}
+{{ forms }}
+
+        </div>
+        <noscript><style>.psct [data-psct-form][hidden]{display:block!important}</style></noscript>
+      {%- endif -%}
     </div>
   </section>
 
@@ -524,10 +572,6 @@
   var TITLE = { sales: 'Ask a sofa specialist', care: 'Contact Customer Care', callback: 'Request a callback' };
   var KICKER = { sales: 'Free consultation', care: 'Order support', other: 'General questions' };
   var SEND = { sales: 'Send my question', care: 'Send to Customer Care', callback: 'Request my callback' };
-  var ATTACH_TEXT = {
-    sales: 'Have photos or a floor plan? Send your message first, then attach them when you reply to our email.',
-    care: 'Have photos to share? Send your message first, then attach them when you reply to our email.'
-  };
   var PLACEHOLDER = {
     sofa: 'Which sofas are you considering? What matters most to you?',
     custom: 'What dimensions or layout would work for your space?',
@@ -568,7 +612,6 @@
     var $ = function (s) { return root.querySelector(s); };
     var $$ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
     var set = function (s, text) { var el = $(s); if (el && el.textContent !== text) el.textContent = text; };
-    var show = function (s, on) { var el = $(s); if (el) el.hidden = !on; };
     var reply = root.getAttribute('data-reply-time') || '1 business day';
     var section = $('#message');
     var starts = $$('[data-psct-start]');
@@ -606,31 +649,29 @@
       return;
     }
 
-    var form = $('form.psct-form');
-    var picker = $('#psct-topic');
-    if (!form || !picker || !section) return;
-    var groups = {};
+    var picks = $$('[data-psct-form]');
+    if (picks.length < 2 || !section) return;
+    /* one entry per form: "sales" (ps-contact-form) and "care" (ps-care-form) */
+    var panes = {};
     var topics = {};
-    $$('#psct-topic optgroup').forEach(function (g) {
-      var name = g.getAttribute('data-group');
-      groups[name] = g;
-      Array.prototype.slice.call(g.children).forEach(function (o) {
+    picks.forEach(function (wrap) {
+      var name = wrap.getAttribute('data-psct-form');
+      var q = function (s) { return wrap.querySelector(s); };
+      var all = function (s) { return Array.prototype.slice.call(wrap.querySelectorAll(s)); };
+      var f = function (n) { return q('[data-psct-f="' + n + '"]'); };
+      panes[name] = {
+        wrap: wrap, q: q, form: q('form'), dept: f('dept'), deptValue: f('dept').getAttribute('value'), picker: f('topic'),
+        name: f('name'), email: f('email'), phone: f('phone'), msg: f('body'), button: q('[data-psct-submit]'),
+        contexts: all('[data-psct-context]'), hints: all('[data-psct-hint]'), heading: q('[data-psct-title]')
+      };
+      all('option[data-key]').forEach(function (o) {
         topics[o.getAttribute('data-key')] = { opt: o, group: name, context: o.getAttribute('data-context') || '' };
       });
     });
-    var radios = $$('input[name="contact[Department]"]');
+    var radios = $$('input[name="psct-dept"]');
     var buttons = $$('.psct-topic');
-    var contexts = $$('[data-psct-context]');
-    var hints = $$('[data-psct-hint]');
-    var msg = $('#psct-body');
-    var phone = $('#psct-phone');
-    var nameField = $('#psct-name');
-    var emailField = $('#psct-email');
-    var callWrap = $('[data-psct-calltime]');
-    var button = $('[data-psct-submit]');
     var alertBox = $('[data-psct-alert]');
     var memory = { sales: 'sofa', care: 'order' };
-    var drafts = { sales: '', care: '' };
     var group = '';
     var key = '';
 
@@ -641,6 +682,8 @@
       el.disabled = !on;
       if (on) el.removeAttribute('data-wc-ignore'); else el.setAttribute('data-wc-ignore', 'true');
     }
+    function put(el, text) { if (el && el.textContent !== text) el.textContent = text; }
+    function reveal(el, on) { if (el) el.hidden = !on; }
     function resolve(value) {
       var k = String(value || '').toLowerCase();
       return topics[k] ? k : (ALIAS[k] || null);
@@ -648,14 +691,14 @@
     function update(k, byUser) {
       var t = topics[k];
       if (!t) return;
-      if (group && group !== t.group) { drafts[group] = msg.value; msg.value = drafts[t.group]; }
+      var p = panes[t.group];
+      /* changing the tab: contact details move along, each form keeps its own message */
+      if (group && group !== t.group) ['name', 'email', 'phone'].forEach(function (n) { p[n].value = panes[group][n].value; });
       group = t.group; key = k; memory[group] = k;
       var call = k === 'callback';
       var sales = group === 'sales';
-      if (picker.firstElementChild !== groups[group] || picker.children.length > 1) {
-        while (picker.firstChild) picker.removeChild(picker.firstChild);
-        picker.appendChild(groups[group]);
-      }
+      Object.keys(panes).forEach(function (n) { panes[n].wrap.hidden = n !== group; });
+      section.setAttribute('aria-labelledby', p.heading.id);
       t.opt.selected = true;
       radios.forEach(function (r) { r.checked = r.getAttribute('data-psct-dept') === group; });
       var last = null;
@@ -668,22 +711,21 @@
         if (!b.hidden) last = b;
       });
       if (last) last.classList.add('is-last');
-      contexts.forEach(function (c) { setField(c, c.getAttribute('data-psct-context') === t.context); });
-      hints.forEach(function (h) { h.hidden = h.getAttribute('data-psct-hint') !== k; });
-      show('[data-psct-damage]', !!DAMAGE[k]);
-      show('[data-psct-self]', !sales);
-      show('[data-psct-attach]', !!ATTACH[k]);
-      set('[data-psct-attach-text]', ATTACH_TEXT[sales ? 'sales' : 'care']);
-      phone.required = call;
-      show('[data-psct-phone-opt]', !call);
-      setField(callWrap, call);
-      msg.required = !call;
-      show('[data-psct-msg-opt]', call);
-      msg.placeholder = PLACEHOLDER[k] || PLACEHOLDER.other;
-      set('[data-psct-title]', call ? TITLE.callback : TITLE[group]);
-      set('[data-psct-kicker]', sales ? KICKER.sales : (k === 'other' ? KICKER.other : KICKER.care));
-      set('[data-psct-send]', call ? SEND.callback : SEND[group]);
-      set('[data-psct-reply]', call ? 'We’ll call you.' : 'We reply by email within ' + reply + '.');
+      p.contexts.forEach(function (c) { setField(c, c.getAttribute('data-psct-context') === t.context); });
+      p.hints.forEach(function (h) { h.hidden = h.getAttribute('data-psct-hint') !== k; });
+      reveal(p.q('[data-psct-damage]'), !!DAMAGE[k]);
+      reveal(p.q('[data-psct-attach]'), !!ATTACH[k]);
+      p.phone.required = call;
+      reveal(p.q('[data-psct-phone-opt]'), !call);
+      var callWrap = p.q('[data-psct-calltime]');
+      if (callWrap) setField(callWrap, call);
+      p.msg.required = !call;
+      reveal(p.q('[data-psct-msg-opt]'), call);
+      p.msg.placeholder = PLACEHOLDER[k] || PLACEHOLDER.other;
+      put(p.heading, call ? TITLE.callback : TITLE[group]);
+      put(p.q('[data-psct-kicker]'), sales ? KICKER.sales : (k === 'other' ? KICKER.other : KICKER.care));
+      put(p.q('[data-psct-send]'), call ? SEND.callback : SEND[group]);
+      put(p.q('[data-psct-reply]'), call ? 'We’ll call you.' : 'We reply by email within ' + reply + '.');
       if (byUser) track(root, 'topic_' + k);
     }
     function jump() {
@@ -692,9 +734,12 @@
     }
     function trim(el) { var v = el.value.trim(); if (v !== el.value) el.value = v; }
 
-    picker.addEventListener('change', function () {
-      var o = picker.options[picker.selectedIndex];
-      if (o) update(o.getAttribute('data-key'), true);
+    Object.keys(panes).forEach(function (n) {
+      var picker = panes[n].picker;
+      picker.addEventListener('change', function () {
+        var o = picker.options[picker.selectedIndex];
+        if (o) update(o.getAttribute('data-key'), true);
+      });
     });
     radios.forEach(function (r) {
       r.addEventListener('change', function () { if (r.checked) update(memory[r.getAttribute('data-psct-dept')], true); });
@@ -731,19 +776,26 @@
       else if (/^(message|contact-form|form)$/i.test(h)) jump();
     }
     window.addEventListener('hashchange', onHash);
-    [nameField, emailField, msg].forEach(function (el) { el.addEventListener('blur', function () { trim(el); }); });
 
-    form.addEventListener('submit', function (e) {
-      [nameField, emailField, msg].forEach(trim);
-      if (!form.checkValidity()) { e.preventDefault(); form.reportValidity(); return; }
-      var mode = key === 'callback' ? 'callback' : group;
-      try { sessionStorage.setItem(KEY, mode); sessionStorage.setItem(KEY_TOPIC, key); } catch (err) {}
-      track(root, 'submit_' + mode);
-      /* no second click while the page reloads */
-      if (button) { button.setAttribute('aria-busy', 'true'); window.setTimeout(function () { button.disabled = true; }, 0); }
+    Object.keys(panes).forEach(function (n) {
+      var p = panes[n], fields = [p.name, p.email, p.msg];
+      fields.forEach(function (el) { el.addEventListener('blur', function () { trim(el); }); });
+      p.form.addEventListener('submit', function (e) {
+        fields.forEach(trim);
+        p.dept.value = p.deptValue;
+        if (!p.form.checkValidity()) { e.preventDefault(); p.form.reportValidity(); return; }
+        var mode = key === 'callback' ? 'callback' : group;
+        try { sessionStorage.setItem(KEY, mode); sessionStorage.setItem(KEY_TOPIC, key); } catch (err) {}
+        track(root, 'submit_' + mode);
+        /* no second click while the page reloads */
+        if (p.button) { p.button.setAttribute('aria-busy', 'true'); window.setTimeout(function () { p.button.disabled = true; }, 0); }
+      });
     });
     window.addEventListener('pageshow', function () {
-      if (button) { button.disabled = false; button.removeAttribute('aria-busy'); }
+      Object.keys(panes).forEach(function (n) {
+        var b = panes[n].button;
+        if (b) { b.disabled = false; b.removeAttribute('aria-busy'); }
+      });
     });
 
     /* Shopify sent the form back with an error: reopen the topic the visitor had chosen */
@@ -755,6 +807,9 @@
     var linked = resolve((window.location.hash || '').slice(1));
     if (!linked) { try { linked = resolve(new URLSearchParams(window.location.search).get('topic')); } catch (e) {} }
     update(saved || linked || 'sofa');
+    /* after an error Shopify fills in both forms: the message belongs to the one that was sent */
+    if (alertBox) panes[group === 'sales' ? 'care' : 'sales'].msg.value = '';
+    var msg = panes[group].msg;
     /* other pages can hand over a message and a sofa model, for example the sofa brief of the buying guide:
        /pages/contact?topic=sofa&model=los-angeles&message=...#sofa (the visitor still checks and sends it) */
     if (!alertBox) {
@@ -764,7 +819,7 @@
         if (given && !msg.value.trim()) msg.value = given;
         var slug = function (v) { return String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); };
         var want = slug(q.get('model'));
-        var prod = $('#psct-product');
+        var prod = panes[group].q('#psct-product');
         if (want && prod && !prod.disabled) {
           Array.prototype.some.call(prod.options, function (o) {
             if (o.value && slug(o.value) === want) { o.selected = true; return true; }
