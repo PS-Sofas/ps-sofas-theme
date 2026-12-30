@@ -432,7 +432,7 @@
                 </div>
                 <div class="psct-field">
                   <div class="psct-labelrow"><label class="psct-label" for="psct-phone{{ x }}">Phone</label><span class="psct-opt" id="psct-phone-opt{{ x }}" data-psct-phone-opt>(optional)</span></div>
-                  <input class="psct-input" id="psct-phone{{ x }}" data-psct-f="phone" name="contact[Phone]" type="tel" autocomplete="tel" pattern="(?:\D*\d){7,}\D*" title="Please enter a phone number where we can reach you." aria-describedby="psct-phone-opt{{ x }}">
+                  <input class="psct-input" id="psct-phone{{ x }}" data-psct-f="phone" name="contact[Phone]" type="tel" autocomplete="tel" pattern="^$|^(?:\D*\d){7,}\D*$" title="Please enter a phone number where we can reach you." aria-describedby="psct-phone-opt{{ x }}">
                 </div>
                 {%- if care %}
                 <div class="psct-field" data-psct-context="order">
