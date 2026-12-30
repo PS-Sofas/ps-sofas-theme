@@ -487,6 +487,7 @@
         },
         "richtext_mobile_yrGRci": {
           "type": "richtext_mobile",
+          "disabled": true,
           "settings": {
             "css_class": "",
             "content": "<p>At Premium Sofas, we don’t just design furniture — we design atmosphere. Your home tells your story. Some want bold statements. Others seek quiet elegance. We create pieces that live beautifully in both worlds.</p>",
@@ -741,7 +742,7 @@
           "type": "item",
           "settings": {
             "unique_id": "",
-            "title": "Is the 3-months wait worth it?",
+            "title": "Is the 3-month wait worth it?",
             "content": "<p>Yes, if you want a sofa made specifically for you rather than an off-the-shelf model. The approximately three-month timeline allows your sofa to be made in your selected configuration, upholstery, color, and available options. The result is a personalized, high-end sofa designed to fit your home and the way you live.</p><p>Premium Sofas is best for buyers who want a custom, high-end sofa and are comfortable with a made-to-order timeline, not for buyers who need immediate delivery.</p>",
             "custom_content": "",
             "is_comfort_tab": false,
